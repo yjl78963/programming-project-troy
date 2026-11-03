@@ -29,7 +29,10 @@ from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 from pp_msgs.msg import (Actor, ActorArray, ControlCmd, DrivingMode, EgoState, FaultEvent, Obstacle,
-                         ObstacleArray, SimEvent, TargetSpeed, Zone, ZoneMap)
+                         ObstacleArray, SimEvent, TargetSpeed, VisibleSegment, VisibleSegmentArray,
+                         Zone, ZoneMap)
+
+from . import gt_vis
 
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
@@ -45,10 +48,7 @@ QOS_EVENT = QoSProfile(depth=50, reliability=ReliabilityPolicy.RELIABLE,
                        durability=DurabilityPolicy.TRANSIENT_LOCAL)  # late joiners (rosbag) get past events
 QOS_LATCH = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                        history=HistoryPolicy.KEEP_LAST, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-# CARLA 0.9.15 semantic tags (CityScapes palette): pedestrian 12, rider 13, car 14, truck 15, bus 16,
-# train 17, motorcycle 18, bicycle 19
-PED_TAGS = (12,)
-GT_TAGS = (12, 13, 14, 15, 16, 17, 18, 19)
+GT_VIS_RANGE = 100.0  # m, actors farther than this from the camera are not projected
 ZONE_TYPES = {'GENERAL': Zone.GENERAL, 'SCHOOL_ZONE': Zone.SCHOOL_ZONE,
               'RESIDENTIAL': Zone.RESIDENTIAL}
 
@@ -115,10 +115,12 @@ class CarlaBridge(Node):
         self.pub_state = self.create_publisher(EgoState, '/ego/state', QOS_TICK)
         self.pub_cmd = self.create_publisher(ControlCmd, '/control/cmd', QOS_TICK)
         self.pub_gt = self.create_publisher(ActorArray, '/sim/gt/actors', QOS_TICK)
+        self.pub_seg = self.create_publisher(VisibleSegmentArray, '/sim/gt/segments', QOS_TICK)
         self.pub_event = self.create_publisher(SimEvent, '/sim/events', QOS_EVENT)
         self.pub_fault = self.create_publisher(FaultEvent, '/sim/fault', QOS_EVENT)
         self.faults = [dict(f, active=False, done=False) for f in (self.scn.get('faults') or [])]
-        self.vis_mode_logged = False
+        self.vis_checked = False
+        self.vis_stats = [0, 0, 0]   # segments, matched to an actor, ticks
         self.collisions = queue.Queue()
         self.pub_route = self.create_publisher(Path, '/map/route', QOS_LATCH)
         self.pub_zones = self.create_publisher(ZoneMap, '/map/zones', QOS_LATCH)
@@ -276,6 +278,7 @@ class CarlaBridge(Node):
 
         w, h, fov = p('camera_front.width'), p('camera_front.height'), p('camera_front.fov')
         f = w / (2.0 * math.tan(math.radians(fov) / 2.0))
+        self.cam_k = (f, w / 2.0, h / 2.0, w, h)
         ci = CameraInfo()
         ci.header.frame_id = 'camera_front_optical'
         ci.width, ci.height = w, h
@@ -350,25 +353,49 @@ class CarlaBridge(Node):
                         f'ego hit {other.type_id if other is not None else "unknown"}')
 
     # ── ground-truth visibility (evaluation / auto-labeling only) ──
-    def _visibility(self, data):
-        """Instance segmentation: R = semantic tag, G + 256*B = instance id (= actor id for
-        spawned actors). Returns {id: (pixels, [x0, y0, x1, y1])} and the pedestrian aggregate."""
-        a = np.frombuffer(data.raw_data, dtype=np.uint8).reshape(data.height, data.width, 4)
-        tag = a[:, :, 2]
-        inst = a[:, :, 1].astype(np.uint32) | (a[:, :, 0].astype(np.uint32) << 8)
-        keep = np.isin(tag, GT_TAGS)
-        out = {}
-        if keep.any():
-            ids, counts = np.unique(inst[keep], return_counts=True)
-            for i, c in zip(ids, counts):
-                ys, xs = np.nonzero(keep & (inst == i))
-                out[int(i)] = (int(c), [float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max())])
-        ped = None
-        pm = np.isin(tag, PED_TAGS)
-        if pm.any():
-            ys, xs = np.nonzero(pm)
-            ped = (int(pm.sum()), [float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max())])
-        return out, ped
+    def _visibility(self, data, actors):
+        """-> (segments, {actor_id: segment}). Segments come from the instance-segmentation image;
+        each is matched to an actor by 3D bounding-box projection (instance id != actor id)."""
+        segs = gt_vis.segments(data.raw_data, data.height, data.width)
+        if not segs:
+            return segs, {}
+        f, cx, cy, w, h = self.cam_k
+        w2c = np.array(data.transform.get_inverse_matrix())
+        cam = data.transform.location
+        projs = []
+        for a, kind in actors:
+            d = a.get_location().distance(cam)
+            if d > GT_VIS_RANGE:
+                continue
+            corners = [(v.x, v.y, v.z) for v in a.bounding_box.get_world_vertices(a.get_transform())]
+            projs.append(dict(id=a.id, kind=kind, dist=d,
+                              box=gt_vis.project_box(corners, w2c, f, cx, cy, w, h)))
+        matched = gt_vis.match(segs, projs)
+        self.vis_stats[0] += len(segs)
+        self.vis_stats[1] += len(matched)
+        self.vis_stats[2] += 1
+        if not self.vis_checked:
+            walkers = [a for a, k in actors if k == 'walker']
+            wsegs = [sg for sg in segs if sg['tag'] in gt_vis.WALKER_TAGS]
+            if len(walkers) == 1 and len(wsegs) == 1:
+                # the old single-walker rule (all pedestrian pixels = that walker) must agree
+                ok = matched.get(walkers[0].id) is wsegs[0]
+                (self.get_logger().info if ok else self.get_logger().warn)(
+                    f'GT visibility: projection matching {"agrees with" if ok else "DIFFERS from"} '
+                    f'the single-walker rule ({wsegs[0]["pixels"]} px)')
+                self.vis_checked = True
+        return segs, matched
+
+    def _segments_msg(self, stamp, frame, segs):
+        m = VisibleSegmentArray()
+        m.header.stamp = stamp
+        m.header.frame_id = 'camera_front_optical'
+        m.tick = frame
+        for sg in segs:
+            m.segments.append(VisibleSegment(semantic_tag=sg['tag'], instance_id=sg['inst'],
+                                             actor_id=sg['actor'], pixels=sg['pixels'],
+                                             bbox=sg['bbox']))
+        return m
 
     # ── fault injection (F1 camera drop, F3 lidar drop) ──
     def _update_faults(self, stamp, frame, sim_rel):
@@ -442,20 +469,23 @@ class CarlaBridge(Node):
         msg.lane_count = 1
         return msg
 
-    def _gt_actors(self, stamp, frame, vis=None):
-        msg = ActorArray()
-        msg.header.stamp = stamp
-        msg.header.frame_id = 'map'
-        msg.tick = frame
+    def _scene_actors(self):
+        out = []
         for a in self.world.get_actors():
             if a.id == self.ego.id:
                 continue
             if a.type_id.startswith('walker.'):
-                kind = 'walker'
+                out.append((a, 'walker'))
             elif a.type_id.startswith('vehicle.'):
-                kind = 'vehicle'
-            else:
-                continue
+                out.append((a, 'vehicle'))
+        return out
+
+    def _gt_actors(self, stamp, frame, actors, matched=None):
+        msg = ActorArray()
+        msg.header.stamp = stamp
+        msg.header.frame_id = 'map'
+        msg.tick = frame
+        for a, kind in actors:
             ext = a.bounding_box.extent
             tf = a.get_transform()
             # walker origin is at body center -> shift to bottom center
@@ -463,20 +493,10 @@ class CarlaBridge(Node):
                         pose=transform_to_pose(tf, z_offset=-ext.z if kind == 'walker' else 0.0),
                         velocity=vec_to_ros(a.get_velocity()))
             act.size.x, act.size.y, act.size.z = 2 * ext.x, 2 * ext.y, 2 * ext.z
-            if vis is not None:
-                per_id, ped = vis
-                v = per_id.get(a.id)
-                if v is None and kind == 'walker' and ped is not None and self.n_walkers == 1:
-                    v = ped  # instance id != actor id: fall back to the pedestrian tag (single walker)
-                    if not self.vis_mode_logged:
-                        self.get_logger().info('GT visibility: walker matched by semantic tag (fallback)')
-                        self.vis_mode_logged = True
-                elif v is not None and not self.vis_mode_logged:
-                    self.get_logger().info('GT visibility: instance id == actor id')
-                    self.vis_mode_logged = True
-                if v is not None:
-                    act.visible_pixels = v[0]
-                    act.visible_bbox = v[1]
+            sg = matched.get(a.id) if matched else None
+            if sg is not None:
+                act.visible_pixels = sg['pixels']
+                act.visible_bbox = sg['bbox']
             msg.actors.append(act)
         return msg
 
@@ -535,7 +555,6 @@ class CarlaBridge(Node):
         self.reported_collisions = set()
         started = False
         sim_start = None
-        self.n_walkers = len(self.world.get_actors().filter('walker.*'))
         t0 = next_wall = time.perf_counter()
         spectator = self.world.get_spectator()
         if p('start_delay') > 0:
@@ -572,12 +591,15 @@ class CarlaBridge(Node):
                 self.pub_info.publish(self.camera_info)
             if 'lidar' in got and not self._dropped('lidar_top'):
                 self.pub_lidar.publish(self._lidar_msg(got['lidar'], stamp))
-            vis = self._visibility(got['inst']) if 'inst' in got else None
+            actors = self._scene_actors()
+            segs, matched = self._visibility(got['inst'], actors) if 'inst' in got else (None, None)
 
             self.tf_br.sendTransform(make_tf(stamp, 'map', 'base_link', loc_to_ros(tf.location),
                                              euler_to_quat(*rot_to_ros(tf.rotation))))
             self.pub_state.publish(self._ego_state(stamp, frame, tf))
-            self.pub_gt.publish(self._gt_actors(stamp, frame, vis))
+            self.pub_gt.publish(self._gt_actors(stamp, frame, actors, matched))
+            if segs is not None:
+                self.pub_seg.publish(self._segments_msg(stamp, frame, segs))
 
             if not started:
                 started = True
@@ -611,7 +633,10 @@ class CarlaBridge(Node):
                 el = time.perf_counter() - t0
                 self.get_logger().info(
                     f'{n} ticks, route_s {self.route_s:.1f}/{self.route.length:.1f} m, '
-                    f'{n / el:.1f} ticks/s, sensor misses {misses}, cmd timeouts {self.timeouts}')
+                    f'{n / el:.1f} ticks/s, sensor misses {misses}, cmd timeouts {self.timeouts}'
+                    + (f', GT segments/tick {self.vis_stats[0] / self.vis_stats[2]:.1f} '
+                       f'(matched to actors {self.vis_stats[1] / self.vis_stats[2]:.1f})'
+                       if self.vis_stats[2] else ''))
             if p('max_ticks') and n >= p('max_ticks'):
                 self.get_logger().info('max_ticks reached')
                 break
