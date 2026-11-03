@@ -7,6 +7,9 @@ hidden pedestrian's GT visibility exactly like scripts/probe_detection.py (GT mo
   recall      ticks with the walker visible (>= MIN_VIS_PX px) within 30 m that have a matching box
   first det   GT distance at the first visible tick with a match
   background  person boxes that match no walker and do not touch one
+  zone FP     background boxes whose foot point (bottom center, flat ground, camera 1.6 m, pitch 0)
+              is within --zone-dist ahead and --zone-half-width of the ego lane center: the ones a
+              planner could brake for
 Ground truth: evaluation only. Bags need gt:=true (/sim/gt/actors with visibility) + /ego/state.
 
     python3 scripts/eval_detector.py ~/pp_bags/20261103_epic \\
@@ -95,10 +98,24 @@ def filter_boxes(xyxy, confs, cls, min_h, contain):
     return keep
 
 
+CAM_H, FX, CX, CY = 1.6, 640.0, 640.0, 360.0   # sensors.yaml: z 1.6 m, 1280x720, fov 90
+ZONE = [30.0, 3.5]                               # set from args
+
+
+def in_zone(b):
+    """Foot point of a box -> (distance ahead, lateral) on flat ground; True if inside ZONE."""
+    v = b[3] - CY
+    if v <= 1.0:          # at or above the horizon: far away
+        return False
+    d = FX * CAM_H / v
+    lat = ((b[0] + b[2]) / 2.0 - CX) * d / FX
+    return d <= ZONE[0] and abs(lat) <= ZONE[1]
+
+
 def score(frames, boxes_per_frame, dump=None):
     """dump: None or (dir, prefix, max_images) -> frames with background FPs saved as jpg
     (red = background FP, green = GT visible box of the walker, yellow = other detections)."""
-    vis, hit, first, fp = 0, 0, None, 0
+    vis, hit, first, fp, zfp = 0, 0, None, 0, 0
     dumped = 0
     for (img, gt, ego), boxes in zip(frames, boxes_per_frame):
         walkers = [a for a in gt.actors if a.type == 'walker']
@@ -117,6 +134,7 @@ def score(frames, boxes_per_frame, dump=None):
         unmatched = [b for b in boxes if not any(same(b, x) for x in wboxes)]
         bg = [b for b in unmatched if not any(iou(b, x) > 0.0 for x in wboxes)]
         fp += len(bg)
+        zfp += sum(1 for b in bg if in_zone(b))
         if dump and bg and dumped < dump[2]:
             import cv2
             im = img.copy()
@@ -130,7 +148,7 @@ def score(frames, boxes_per_frame, dump=None):
             os.makedirs(dump[0], exist_ok=True)
             cv2.imwrite(os.path.join(dump[0], f'{dump[1]}_t{gt.tick}.jpg'), im)
             dumped += 1
-    return vis, hit, first, fp
+    return vis, hit, first, fp, zfp
 
 
 def main():
@@ -147,12 +165,15 @@ def main():
     ap.add_argument('--dump-fp', default=None,
                     help='folder: save frames with background false positives (per bag and model)')
     ap.add_argument('--dump-max', type=int, default=15, help='max saved frames per bag and model')
+    ap.add_argument('--zone-dist', type=float, default=30.0, help='m ahead for zone FP')
+    ap.add_argument('--zone-half-width', type=float, default=3.5, help='m left/right of lane center')
     ap.add_argument('--sweep', nargs='+', type=float, default=None,
                     help='score several confidence thresholds from one detection pass, e.g. '
                          '--sweep 0.1 0.2 0.3 0.4 0.5 0.6 0.7 (writes --csv)')
     ap.add_argument('--csv', default='eval_sweep.csv', help='output of --sweep')
     args = ap.parse_args()
 
+    ZONE[0], ZONE[1] = args.zone_dist, args.zone_half_width
     import logging
     from ultralytics import YOLO
     from ultralytics.utils import LOGGER
@@ -198,11 +219,11 @@ def main():
                 return out
             if args.sweep:
                 for th in sorted(args.sweep):
-                    v, h, f, fp = score(frames, boxes_at(th))
-                    sweep_rows.append((name, label, th, v, h, f, fp))
+                    v, h, f, fp, zfp = score(frames, boxes_at(th))
+                    sweep_rows.append((name, label, th, v, h, f, fp, zfp))
                     print(f'{name:44s} {label:40s} conf {th:.2f} recall {h}/{v} = '
                           f'{100.0 * h / max(v, 1):5.1f}%  first {"-" if f is None else f"{f:.1f} m"}  '
-                          f'background FP {fp}', flush=True)
+                          f'background FP {fp} (zone {zfp})', flush=True)
                 continue
             per = boxes_at(args.conf)
             dump = None
@@ -213,36 +234,40 @@ def main():
                        else os.path.splitext(os.path.basename(mp))[0])
                 dump = (os.path.expanduser(args.dump_fp), f'{name}__{tag}', args.dump_max)
             rows.append((name, label) + score(frames, per, dump))
-            v, h, f, fp = rows[-1][2:]
+            v, h, f, fp, zfp = rows[-1][2:]
             print(f'{name:44s} {label:40s} recall {h}/{v} = {100.0 * h / max(v, 1):5.1f}%  '
-                  f'first {"-" if f is None else f"{f:.1f} m"}  background FP {fp}', flush=True)
+                  f'first {"-" if f is None else f"{f:.1f} m"}  background FP {fp} (zone {zfp})',
+                  flush=True)
 
     if args.sweep:
         import csv
         with open(os.path.expanduser(args.csv), 'w', newline='') as f:
             w = csv.writer(f)
             w.writerow(['bag', 'model', 'conf', 'visible_ticks', 'hits', 'recall', 'first_det_m',
-                        'background_fp'])
-            for name, label, th, v, h, fd, fp in sweep_rows:
+                        'background_fp', 'zone_fp'])
+            for name, label, th, v, h, fd, fp, zfp in sweep_rows:
                 w.writerow([name, label, th, v, h, round(h / max(v, 1), 4),
-                            '' if fd is None else round(fd, 2), fp])
+                            '' if fd is None else round(fd, 2), fp, zfp])
         print(f'\nsweep -> {args.csv}')
-        print(f'{"model":40s} {"conf":>5s} {"recall (all bags)":>18s} {"background FP":>14s}')
+        print(f'{"model":40s} {"conf":>5s} {"recall (all bags)":>18s} {"background FP":>14s} '
+              f'{"zone FP":>8s}')
         for label in dict.fromkeys(r[1] for r in sweep_rows):
             for th in sorted(args.sweep):
                 rs = [r for r in sweep_rows if r[1] == label and r[2] == th]
-                v, h, fp = sum(r[3] for r in rs), sum(r[4] for r in rs), sum(r[6] for r in rs)
-                print(f'{label[-40:]:40s} {th:5.2f} {100.0 * h / max(v, 1):17.1f}% {fp:14d}')
+                v, h = sum(r[3] for r in rs), sum(r[4] for r in rs)
+                fp, zfp = sum(r[6] for r in rs), sum(r[7] for r in rs)
+                print(f'{label[-40:]:40s} {th:5.2f} {100.0 * h / max(v, 1):17.1f}% {fp:14d} {zfp:8d}')
         return
-    print('\n===== summary: recall (first detection, background FP) =====')
+    print('\n===== summary: recall (first detection, background FP / zone FP) =====')
     labels = [lb for lb, _, _ in models]
     print(f'{"bag":44s} ' + ' | '.join(f'{lb[-30:]:>30s}' for lb in labels))
     for name in dict.fromkeys(r[0] for r in rows):
         cells = []
         for lb in labels:
             r = next(x for x in rows if x[0] == name and x[1] == lb)
-            v, h, f, fp = r[2:]
-            cells.append(f'{100.0 * h / max(v, 1):5.1f}% ({"-" if f is None else f"{f:4.1f}m"}, {fp:3d})'.rjust(30))
+            v, h, f, fp, zfp = r[2:]
+            cells.append(f'{100.0 * h / max(v, 1):5.1f}% ({"-" if f is None else f"{f:4.1f}m"}, '
+                         f'{fp:3d}/{zfp:2d})'.rjust(30))
         print(f'{name:44s} ' + ' | '.join(cells))
 
 
