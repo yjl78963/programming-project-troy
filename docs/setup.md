@@ -74,3 +74,13 @@ python3 scripts/record_bag.py --scenario scenarios/s5_night_rain.yaml   # -> YYY
 - 박스 트럭(`vehicle.carlamotors.carlacola`, 5.2×2.6×2.5 m)은 Sprinter와 크기가 거의 같아 S6 조건에서 뺐다.
 - `front_s`는 가림 차량 앞끝 위치. S2 로그의 `front s=` 값과 맞추면 횡단선이 S2와 같아진다.
 - `s2.launch.py`는 브리지가 끝나면 launch 전체를 종료한다(`exit_with_bridge:=true` 기본값). 그래서 여러 실행을 `;`로 이어 붙이거나 스크립트로 반복할 수 있다. 판단 노드 등을 계속 띄워 두려면 `exit_with_bridge:=false`.
+
+## 자동 라벨링 (scripts/export_yolo_labels.py)
+녹화본(mcap, `gt:=true`로 녹화) → YOLO 데이터셋. 정답 박스는 `/sim/gt/actors`의 `visible_bbox`(보이는 부분), 같은 틱의 카메라 이미지와 짝짓는다.
+```bash
+python3 scripts/export_yolo_labels.py ~/pp_bags/20261103_S2_samples/* --out ~/pp_datasets/test --preview 10
+# 분할은 녹화본 단위: --val <이름 일부>  예) --val S5_night_rain
+```
+- 클래스: 지금은 사람만. 차량은 정답 매칭(투영, TODO) 후 녹화본에서 다시 내보낸다.
+- 사람이 보이지만 작은 프레임(`--min-px` 40, `--min-h` 10 px 미만)과 보행자 2명 이상 프레임은 버린다. 사람 없는 프레임은 `--neg-every` 5개 중 1개만 넣는다.
+- 결과: `images/{train,val}`, `labels/{train,val}`, `data.yaml`, `export_meta.yaml`(녹화본별 개수·설정·커밋), `preview/`(박스 그린 확인용 이미지).
