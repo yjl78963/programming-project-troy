@@ -1,0 +1,33 @@
+# C1 data collection (night, heavy rain): background traffic for detector training data (not an evaluation
+# scenario). The ego follows a route with the Traffic Manager (stops for cars / lights), with
+# vehicles and walkers (30 % children, some crossing anywhere) spawned around the route.
+# Routes avoid spawn point 10 (S2/S5/S6 evaluation street) to keep train and test scenes apart.
+# Record with gt:=true; export with export_yolo_labels.py --every 5 (consecutive frames are alike).
+id: C1
+variant: night_rain
+road_env: R3
+town: Town10HD_Opt
+seed: 13
+settle_ticks: 20
+max_ticks: 1200           # 60 s of simulation
+
+route:
+  start_spawn_index: 90   # check the logged route length; change if it is short
+  length: 400.0
+  step: 2.0
+
+weather:
+  label: night_rain
+  preset: HardRainNight
+  fog_density: 2.0
+  wetness: 100.0
+
+traffic:
+  vehicles: 30
+  vehicle_radius: 120.0
+  vehicle_types: [car, van, truck, bus, motorcycle, bicycle]
+  walkers: 60
+  walker_radius: 40.0
+  child_ratio: 0.3
+  cross_factor: 0.3
+  ego_autopilot: true

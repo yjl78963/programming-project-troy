@@ -100,3 +100,10 @@ OUT=~/pp_bags/test scripts/record_batch.sh scenarios/s6_bus.yaml
 ```
 - 트리거 거리에 `TRIGGER_ADD`(기본 17 m)를 더한다: 아이가 오래 보여야 검출을 잴 수 있음 (S2 8 → 25 m = 예전 d25m). `TRIGGER_ADD=0`이면 YAML 값 그대로.
 - 실행별 로그 `<OUT>/logs/`, 끝에 녹화본별 재현율·첫 검출·배경 오검출 표.
+
+## 데이터 수집 장면 (scenarios/c1_collect_*.yaml, pp_bridge/traffic.py)
+YAML `traffic:` 블록 → 자차 경로 주변에 차량(Traffic Manager 오토파일럿)과 보행자(AI, 어린이 30 %, 일부 무단횡단)를 뿌리고, 자차도 Traffic Manager로 경로를 따라 달린다(앞차·신호에 선다). `max_ticks`로 끝난다. 평가 거리(스폰 10번)와 다른 경로를 쓴다.
+```bash
+DETECT=false OUT=~/pp_bags/$(date +%Y%m%d)_collect scripts/record_batch.sh scenarios/c1_collect_*.yaml
+python3 scripts/export_yolo_labels.py ~/pp_bags/<날짜>_collect --out ~/pp_datasets/c1 --every 5 --neg-every 20 --preview 20
+```
