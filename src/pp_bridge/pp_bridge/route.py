@@ -8,10 +8,20 @@ def _yaw_diff_deg(a, b):
 
 
 class Route:
-    def __init__(self, carla, cmap, start_location, length, step=2.0):
+    def __init__(self, carla, cmap, start_location, length, step=2.0, lane_shift=0):
+        """lane_shift: lanes to the left (+) / right (-) of the start lane, same direction only
+        (S6: ego in the inner lane, large vehicle stopped in the outer lane)."""
         self.carla = carla
         wp = cmap.get_waypoint(start_location, project_to_road=True,
                                lane_type=carla.LaneType.Driving)
+        for _ in range(abs(int(lane_shift))):
+            nb = wp.get_left_lane() if lane_shift > 0 else wp.get_right_lane()
+            if nb is None or nb.lane_type != carla.LaneType.Driving or \
+                    (nb.lane_id > 0) != (wp.lane_id > 0):
+                raise RuntimeError(f'route.lane_shift {lane_shift}: no same-direction driving lane '
+                                   f'next to road {wp.road_id} lane {wp.lane_id}')
+            wp = nb
+        self.start_lane = (wp.road_id, wp.lane_id)
         wps = [wp]
         total = 0.0
         while total < length:
