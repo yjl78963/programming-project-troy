@@ -4,6 +4,7 @@
     ros2 launch pp_bringup s2.launch.py scenario:=scenarios/s2_parked_crossing.yaml stub_speed:=6.0
     ros2 launch pp_bringup s2.launch.py use_stub:=false      # when the real supervisor runs
     ros2 launch pp_bringup s2.launch.py detection:=true      # also run the YOLO detector
+    ros2 launch pp_bringup s2.launch.py gt:=true             # GT visibility camera (evaluation runs)
 """
 import os
 
@@ -31,10 +32,12 @@ def generate_launch_description():
         DeclareLaunchArgument('use_stub', default_value='true'),
         DeclareLaunchArgument('realtime', default_value='false'),
         DeclareLaunchArgument('detection', default_value='false'),
+        DeclareLaunchArgument('gt', default_value='false'),
         Node(package='pp_bridge', executable='carla_bridge', name='carla_bridge', output='screen',
              parameters=[os.path.join(cfg, 'sensors.yaml'), os.path.join(cfg, 'bridge.yaml'),
                          {'scenario_file': LaunchConfiguration('scenario'),
                           'realtime': LaunchConfiguration('realtime'),
+                          'gt_visibility': LaunchConfiguration('gt'),
                           'use_sim_time': False}]),
         Node(package='pp_bridge', executable='stub_supervisor', name='stub_supervisor',
              output='screen', condition=IfCondition(LaunchConfiguration('use_stub')),
