@@ -107,3 +107,9 @@ YAML `traffic:` 블록 → 자차 경로 주변에 차량(Traffic Manager 오토
 DETECT=false OUT=~/pp_bags/$(date +%Y%m%d)_collect scripts/record_batch.sh scenarios/c1_collect_*.yaml
 python3 scripts/export_yolo_labels.py ~/pp_bags/<날짜>_collect --out ~/pp_datasets/c1 --every 5 --neg-every 20 --preview 20
 ```
+
+## 검출기 비교 (scripts/eval_detector.py)
+같은 녹화본 이미지로 여러 모델을 탐지 노드와 같은 설정·필터로 돌리고, 프로브와 같은 기준(숨은 보행자 가시 픽셀 ≥ 40, 30 m 이내)으로 재현율·첫 검출 거리·배경 오검출을 비교한다. 기존 모델은 실시간 프로브 수치와 같아야 한다(스크립트 검증).
+```bash
+python3 scripts/eval_detector.py ~/pp_bags/20261103_epic --models ~/pp_models/yolo11n.pt ~/pp_runs/c1_test/weights/best.pt
+```

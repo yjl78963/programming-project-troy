@@ -127,7 +127,7 @@ class Traffic:
             self.tm.auto_lane_change(ego, False)
             self.tm.ignore_lights_percentage(ego, float(cfg.get('ego_ignore_lights', 0.0)))
             if hasattr(self.tm, 'set_path'):
-                self.tm.set_path(ego, [w.transform.location for w in route.wps[::5]])
+                self.tm.set_path(ego, [w.transform.location for w in route.wps[::2]])  # dense: no wrong turn at junctions
             self.log.info('ego: Traffic Manager autopilot along the route')
 
     @property

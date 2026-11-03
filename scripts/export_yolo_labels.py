@@ -10,8 +10,9 @@ Two sources, chosen per bag:
   segments  /sim/gt/segments (bridge with projection matching, 2026-11-03 or later): every visible
             object, any number of them, classes person / bicycle / car / motorcycle / bus / truck
             (CARLA tags 12+13 / 19 / 14 / 18 / 16 / 15), including map-placed parked cars.
-            Objects below --min-px / --min-h are filled with gray (114) so the model is not
-            taught that they are background (unless they overlap a labeled box).
+            Objects below --min-px / --min-h (and with --min-contrast, boxes too dark to see)
+            are painted out with the surrounding mean colour (--fill gray: 114) so the model is
+            not taught that they are background (unless they overlap a labeled box).
   actors    older bags (only /sim/gt/actors): person only; frames with a small visible walker or
             > 1 walker are skipped (single-walker semantic-tag rule).
 Negatives (no labeled object): every --neg-every-th one is kept. Frames without an image (F1
@@ -39,6 +40,19 @@ CLASS_NAMES = ('person', 'bicycle', 'car', 'motorcycle', 'bus', 'truck')  # COCO
 TAG2NAME = {12: 'person', 13: 'person', 19: 'bicycle', 14: 'car', 18: 'motorcycle', 16: 'bus',
             15: 'truck'}
 GRAY = 114
+# COCO-80 ids for --coco-ids (keeps a COCO-pretrained head intact when fine-tuning)
+COCO_ID = {'person': 0, 'bicycle': 1, 'car': 2, 'motorcycle': 3, 'bus': 5, 'truck': 7}
+COCO_NAMES = ['person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat',
+              'traffic light', 'fire hydrant', 'stop sign', 'parking meter', 'bench', 'bird', 'cat',
+              'dog', 'horse', 'sheep', 'cow', 'elephant', 'bear', 'zebra', 'giraffe', 'backpack',
+              'umbrella', 'handbag', 'tie', 'suitcase', 'frisbee', 'skis', 'snowboard', 'sports ball',
+              'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard', 'tennis racket',
+              'bottle', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana', 'apple',
+              'sandwich', 'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair',
+              'couch', 'potted plant', 'bed', 'dining table', 'toilet', 'tv', 'laptop', 'mouse',
+              'remote', 'keyboard', 'cell phone', 'microwave', 'oven', 'toaster', 'sink',
+              'refrigerator', 'book', 'clock', 'vase', 'scissors', 'teddy bear', 'hair drier',
+              'toothbrush']
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
@@ -85,6 +99,13 @@ def classify_segments(segs, cls_id, min_px, min_h):
             boxes.append((cls_id[name], b))
     ignore = [b for b in small if not any(_overlap(b, x) for _, x in boxes)]
     return ('pos' if boxes else 'neg'), boxes, ignore
+
+
+def low_contrast(gray, b, min_std):
+    """True if the box region is too flat to show anything (e.g. a walker in an unlit area)."""
+    x0, y0, x1, y1 = (int(round(v)) for v in b)
+    patch = gray[max(0, y0):y1 + 1, max(0, x0):x1 + 1]
+    return patch.size == 0 or float(patch.std()) < min_std
 
 
 def _overlap(a, b):
@@ -170,6 +191,12 @@ def main():
                     help='bags whose name contains one of these strings (or glob) go to val')
     ap.add_argument('--classes', nargs='+', default=list(CLASS_NAMES), choices=CLASS_NAMES,
                     help='classes to label (ids follow this order)')
+    ap.add_argument('--coco-ids', action='store_true',
+                    help='write COCO-80 class ids/names (fine-tune a COCO model without a new head)')
+    ap.add_argument('--min-contrast', type=float, default=0.0,
+                    help='grayscale std inside a box below this -> not labeled, grayed (dark scenes); 0 = off')
+    ap.add_argument('--fill', choices=('mean', 'gray'), default='mean',
+                    help='how ignored objects are painted out: surrounding mean colour or gray 114')
     ap.add_argument('--min-px', type=int, default=40, help='min visible pixels (probe MIN_VIS_PX)')
     ap.add_argument('--min-h', type=float, default=10.0, help='min visible box height (px)')
     ap.add_argument('--neg-every', type=int, default=5, help='keep every N-th negative frame (0 = none)')
@@ -193,6 +220,10 @@ def main():
 
     names = [c for c in CLASS_NAMES if c in args.classes]
     cls_id = {n: i for i, n in enumerate(names)}
+    out_names = names
+    if args.coco_ids:
+        cls_id = {n: COCO_ID[n] for n in names}
+        out_names = COCO_NAMES
 
     def is_val(name):
         return any(p in name or fnmatch.fnmatch(name, p) for p in args.val)
@@ -203,7 +234,7 @@ def main():
         name = os.path.basename(bag)
         split = 'val' if is_val(name) else 'train'
         st = dict(split=split, source='', ticks=0, no_image=0, no_gt=0, pos=0, neg=0, neg_dropped=0,
-                  skip_small=0, skip_multi_walker=0, pos_dropped=0, boxes=0, ignored=0,
+                  skip_small=0, skip_multi_walker=0, pos_dropped=0, boxes=0, ignored=0, dark=0,
                   per_class={n: 0 for n in names}, gt_seen=False)
         n_pos = n_neg = 0
         it = read_bag(bag)
@@ -251,16 +282,32 @@ def main():
                     continue
             stem = f'{name}_t{tick}'
             bgr = image_to_bgr(img)
+            if args.min_contrast > 0 and val:
+                g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+                dark = [b for _, b in val if low_contrast(g, b, args.min_contrast)]
+                if dark:
+                    val = [(c, b) for c, b in val if not low_contrast(g, b, args.min_contrast)]
+                    ignore = list(ignore) + [b for b in dark if not any(_overlap(b, x) for _, x in val)]
+                    st['dark'] += len(dark)
+                    if not val:
+                        kind = 'neg'
+
             if ignore:
                 bgr = bgr.copy()
                 for b in ignore:
-                    bgr[int(b[1]):int(b[3]) + 1, int(b[0]):int(b[2]) + 1] = GRAY
+                    x0, y0, x1, y1 = int(b[0]), int(b[1]), int(b[2]) + 1, int(b[3]) + 1
+                    if args.fill == 'gray':
+                        bgr[y0:y1, x0:x1] = GRAY
+                    else:  # mean colour of a ring around the box: blends in at night too
+                        m = 4
+                        ring = bgr[max(0, y0 - m):y1 + m, max(0, x0 - m):x1 + m].reshape(-1, 3)
+                        bgr[y0:y1, x0:x1] = ring.mean(axis=0).astype(np.uint8) if ring.size else GRAY
                 st['ignored'] += len(ignore)
             cv2.imwrite(os.path.join(out, 'images', split, stem + '.jpg'), bgr,
                         [cv2.IMWRITE_JPEG_QUALITY, args.jpg_quality])
             lines = [yolo_line(c, b, img.width, img.height) for c, b in val]
             for c, _ in val:
-                st['per_class'][names[c]] += 1
+                st['per_class'][out_names[c]] += 1
             with open(os.path.join(out, 'labels', split, stem + '.txt'), 'w') as f:
                 f.write('\n'.join(lines) + ('\n' if lines else ''))
             st[kind] += 1
@@ -274,7 +321,7 @@ def main():
         pc = ', '.join(f'{k} {v}' for k, v in st['per_class'].items() if v)
         print(f'{name} [{split}, {st["source"]}]: ticks {st["ticks"]}, positives {st["pos"]} '
               f'({st["boxes"]} boxes: {pc or "-"}), negatives {st["neg"]} (+{st["neg_dropped"]} '
-              f'dropped), small ignored {st["ignored"]}, skipped small {st["skip_small"]} / '
+              f'dropped), small ignored {st["ignored"]}, dark {st["dark"]}, skipped small {st["skip_small"]} / '
               f'multi-walker {st["skip_multi_walker"]}, no image {st["no_image"]}')
 
     if args.preview and previews:
@@ -287,14 +334,14 @@ def main():
             for c, b in boxes:
                 p0, p1 = (int(b[0]), int(b[1])), (int(b[2]), int(b[3]))
                 cv2.rectangle(im, p0, p1, colors[c % len(colors)], 2)
-                cv2.putText(im, names[c], (p0[0], max(10, p0[1] - 3)), cv2.FONT_HERSHEY_SIMPLEX,
+                cv2.putText(im, out_names[c], (p0[0], max(10, p0[1] - 3)), cv2.FONT_HERSHEY_SIMPLEX,
                             0.4, colors[c % len(colors)], 1)
             cv2.imwrite(os.path.join(pdir, stem + '.jpg'), im)
         print(f'preview: {min(args.preview, len(previews))} images in {pdir}')
 
     n_val = sum(s['pos'] + s['neg'] for s in stats.values() if s['split'] == 'val')
     data = {'path': out, 'train': 'images/train', 'val': 'images/val' if n_val else 'images/train',
-            'names': {i: n for i, n in enumerate(names)}}
+            'names': {i: n for i, n in enumerate(out_names)}}
     with open(os.path.join(out, 'data.yaml'), 'w') as f:
         yaml.safe_dump(data, f, sort_keys=False)
     if not n_val:
@@ -311,7 +358,7 @@ def main():
     with open(os.path.join(out, 'export_meta.yaml'), 'w') as f:
         yaml.safe_dump(meta, f, sort_keys=False, allow_unicode=True)
     tot = {k: sum(s[k] for s in stats.values()) for k in ('pos', 'neg', 'boxes')}
-    pc = {n: sum(s['per_class'][n] for s in stats.values()) for n in names}
+    pc = {n: sum(s['per_class'].get(n, 0) for s in stats.values()) for n in names}
     print(f'done: {tot["pos"]} positive + {tot["neg"]} negative images, {tot["boxes"]} boxes '
           f'({", ".join(f"{k} {v}" for k, v in pc.items())}) -> {out}')
 
