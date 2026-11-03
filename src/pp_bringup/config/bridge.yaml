@@ -9,6 +9,7 @@ carla_bridge:
     command_timeout: 1.0       # s (real time) -> max brake + warning
     command_delay_ticks: 0     # apply command k ticks late (reaction-delay experiments)
     sensor_timeout: 1.0        # s (real time)
+    start_delay: 2.0           # s before the first tick, so rosbag/other nodes can subscribe
     realtime: false            # true = pace to 20 Hz wall clock (watching / demo)
     follow_spectator: true
     exit_on_finish: true

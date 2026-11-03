@@ -28,8 +28,10 @@ LIDAR_Z = 2.0      # lidar_top z in base_link (sensors.yaml)
 BODY_R = 0.45      # m, horizontal radius around the pedestrian center
 MIN_POINTS = 5     # LiDAR hits on the body to count as visible
 MAX_RANGE = 30.0
-MIN_VIS_PX = 40    # GT visible pixels to count as visible
+MIN_VIS_PX = 40    # GT visible pixels to count as visible (main metric)
+VIS_LEVELS = (20, 40, 100, 300)  # recall reported per visibility level
 IOU_MATCH = 0.3
+COVER_MATCH = 0.5  # or: the box covers >= 50% of the visible GT box (partly hidden pedestrian)
 
 
 def iou(a, b):
@@ -38,6 +40,18 @@ def iou(a, b):
     inter = ix * iy
     ua = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
     return inter / ua if ua > 0 else 0.0
+
+
+def cover(det, gt):
+    """Fraction of the GT box covered by the detection box."""
+    ix = max(0.0, min(det[2], gt[2]) - max(det[0], gt[0]))
+    iy = max(0.0, min(det[3], gt[3]) - max(det[1], gt[1]))
+    ga = (gt[2] - gt[0]) * (gt[3] - gt[1])
+    return ix * iy / ga if ga > 0 else 0.0
+
+
+def same(det, gt):
+    return iou(det, gt) >= IOU_MATCH or cover(det, gt) >= COVER_MATCH
 
 
 def yaw_of(q):
@@ -59,6 +73,7 @@ class Probe(Node):
         self.gt_mode = False
         self.fp_boxes = 0
         self.fp_ticks = 0
+        self.fp_near = 0     # unmatched boxes touching a pedestrian's visible box
 
     def on_ego(self, m):
         self.stamp_tick[(m.header.stamp.sec, m.header.stamp.nanosec)] = m.tick
@@ -111,10 +126,13 @@ class Probe(Node):
         if self.gt_mode:
             visible = w.visible_pixels >= MIN_VIS_PX
             vb = list(w.visible_bbox)
-            matched = visible and any(iou(b, vb) >= IOU_MATCH for b in boxes)
+            matched = w.visible_pixels > 0 and any(same(b, vb) for b in boxes)
             wboxes = [list(a.visible_bbox) for a in walkers if a.visible_pixels > 0]
-            fp = sum(1 for b in boxes if not any(iou(b, x) >= IOU_MATCH for x in wboxes))
+            unmatched = [b for b in boxes if not any(same(b, x) for x in wboxes)]
+            near = [b for b in unmatched if any(iou(b, x) > 0.0 for x in wboxes)]
+            fp = len(unmatched)
             self.fp_boxes += fp
+            self.fp_near += len(near)
             self.fp_ticks += 1 if fp else 0
             vis_txt = f'vis_px={w.visible_pixels:5d}'
         else:
@@ -123,8 +141,8 @@ class Probe(Node):
             fp = 0
             vis_txt = f'lidar_hits={nhit:3d}'
         best = max((d.score for d in persons), default=0.0)
-        self.rows.append((tick, dist, in_fov, visible, 1 if matched else 0))
-        if matched and self.first is None:
+        self.rows.append((tick, dist, in_fov, visible, 1 if matched else 0, w.visible_pixels))
+        if matched and visible and self.first is None:
             self.first = (tick, dist, best)
             self.get_logger().info(f'FIRST detection while visible: tick {tick}, GT {dist:.1f} m, '
                                    f'score {best:.2f}')
@@ -152,7 +170,14 @@ class Probe(Node):
         if vis and self.first:
             print(f'detection delay after first visible: {self.first[0] - vis[0][0]} ticks')
         if self.gt_mode:
-            print(f'false positive person boxes: {self.fp_boxes} in {self.fp_ticks} ticks')
+            print('recall by visible pixels (<= 30 m):')
+            for lv in VIS_LEVELS:
+                rr = [r for r in self.rows if r[5] >= lv and r[1] <= MAX_RANGE]
+                if rr:
+                    print(f'  >= {lv:4d} px: {sum(r[4] for r in rr)}/{len(rr)} = '
+                          f'{100.0 * sum(r[4] for r in rr) / len(rr):.0f}%')
+            print(f'unmatched person boxes: {self.fp_boxes} in {self.fp_ticks} ticks '
+                  f'(touching the pedestrian: {self.fp_near}, background: {self.fp_boxes - self.fp_near})')
 
 
 def main():
