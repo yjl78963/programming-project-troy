@@ -3,6 +3,7 @@
 
     python3 scripts/record_bag.py --scenario scenarios/s2_parked_crossing.yaml
     python3 scripts/record_bag.py --scenario ... --cond d8m_vp2.0 --all
+    python3 scripts/record_bag.py --scenario scenarios/s5_night_rain.yaml   # -> ..._S5_night_rain_d8m_vp2_seed1
 Start this FIRST, then `ros2 launch pp_bringup s2.launch.py` in another terminal.
 Stop with Ctrl+C after the bridge prints "route finished".
 Name: YYYYMMDD_<scenario>_<condition>_seed<N>, saved under --out (default ~/pp_bags).
@@ -49,6 +50,8 @@ def main():
     if not args.cond:
         for f in scn.get('faults') or []:
             cond += f'_{f["id"]}'
+        if scn.get('variant'):  # S5 weather / S6 occluder type: e.g. S5_night_rain_d8m_vp2
+            cond = f'{scn["variant"]}_{cond}'
     name = f'{datetime.date.today():%Y%m%d}_{scn["id"]}_{cond}_seed{seed}'
     out_dir = os.path.expanduser(args.out)
     os.makedirs(out_dir, exist_ok=True)
@@ -80,7 +83,10 @@ def main():
         'git_commit': git('rev-parse', 'HEAD'),
         'git_branch': git('rev-parse', '--abbrev-ref', 'HEAD'),
         'git_dirty': bool(git('status', '--porcelain')),
-        'note': 'trigger tick / sim time: see the bridge log line "[S2] pedestrian triggered"',
+        'variant': scn.get('variant'),
+        'weather': scn.get('weather', 'server default (not set in scenario)'),
+        'note': 'trigger tick / sim time: /sim/events "pedestrian_trigger" '
+                '(bridge log "[<id>] pedestrian triggered"); applied weather: /sim/events "weather"',
     }
     if os.path.isdir(path):
         with open(os.path.join(path, 'meta.yaml'), 'w') as f:

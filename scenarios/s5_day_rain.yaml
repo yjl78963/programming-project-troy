@@ -1,0 +1,41 @@
+# S5 (heavy rain, daytime): same scene and trigger as s2_parked_crossing.yaml, only the weather differs.
+# CARLA weather mostly changes what the camera sees; road friction does not change (README §7).
+# Record S5 at -quality-level=Epic: Low skips most night lighting / rain rendering.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+id: S5
+variant: rain             # bag name: YYYYMMDD_S5_rain_<cond>_seed1
+road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on the right
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+
+weather:                  # bridge restores the original weather on exit
+  label: rain
+  preset: HardRainNoon
+  fog_density: 2.0        # presets add fog (HardRainNight: 100); keep S2's fog so only sun/rain differ
+  wetness: 100.0          # HardRainNoon preset has wetness 0; same as night_rain so only the sun differs
+  street_lights: auto     # on when the sun is below the horizon
+  ego_headlights: auto    # low beam when the sun is below the horizon
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 8.0
+  speed: 2.0
+  cross_distance: 7.0

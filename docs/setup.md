@@ -49,3 +49,28 @@ ros2 launch pp_bringup s2.launch.py
 - rclpy에서 `uint8[]` 필드에 `bytes`를 넣으면 매우 느리다 → `array.array('B')`로 넣는다 (2.9 → 20 ticks/s).
 - 동기 모드 클라이언트가 비정상 종료되면 서버가 멈춘 것처럼 보인다 → `pkill -f CarlaUE4` 후 재시작.
 - 오토파일럿 차량은 끄고(set_autopilot False) 한 틱 진행한 뒤 destroy 해야 종료 시 abort가 안 난다.
+- 날씨는 CARLA 서버에 남는다. 브리지가 종료 시 원래 날씨·가로등으로 되돌리지만, 브리지가 강제 종료(kill -9 등)되면 남을 수 있다 → S2를 돌리기 전 로그의 `weather: unchanged (server current: ...)` 줄에서 sun_altitude_angle이 양수인지 확인한다.
+
+## 시나리오 파일 (scenarios/)
+| 파일 | ID | 바뀌는 것 (S2 대비) |
+| --- | --- | --- |
+| `s2_parked_crossing.yaml` | S2 | 기준 (자차 바깥 차로, 갓길에 Sprinter, 트리거 8 m) |
+| `s5_night_clear.yaml` | S5 night | 날씨 `ClearNight` (가로등·전조등 자동 ON) |
+| `s5_day_rain.yaml` | S5 rain | 날씨 `HardRainNoon` |
+| `s5_night_rain.yaml` | S5 night_rain | 날씨 `HardRainNight` |
+| `s6_van.yaml` | S6 van | 자차 안쪽 차로(`route.lane_shift: 1`), 바깥 차로에 Sprinter 정차(`placement: right_lane`, 앞끝 58 m), 트리거 12 m, 횡단 9 m. S6 bus의 기준 조건 |
+| `s6_bus.yaml` | S6 bus | 위와 같고 가림 차량만 `vehicle.mitsubishi.fusorosa`(10.3×3.9×4.3 m, 미러 포함), 트리거 16 m, 횡단 9.5 m |
+
+```bash
+# S5는 Epic으로 (Low는 야간 조명·비 표현을 대부분 생략)
+cd ~/carla && ./CarlaUE4.sh -quality-level=Epic -prefernvidia
+ros2 launch pp_bringup s2.launch.py scenario:=$PWD/scenarios/s5_night_rain.yaml detection:=true gt:=true
+python3 scripts/record_bag.py --scenario scenarios/s5_night_rain.yaml   # -> YYYYMMDD_S5_night_rain_d8m_vp2_seed1
+```
+- `variant`가 녹화본 이름에 들어간다. 적용된 날씨는 `/sim/events`의 `weather` 이벤트에 남는다.
+- S6 첫 실행 때 브리지 로그에서 확인: `route ... lane -1`, `occluder ... LxWxH`, `occluder settled: drift/roll/pitch`(경고가 뜨면 `physics: false`), 보행자 스폰 성공.
+- S6 배치 이유: 갓길에 세우면 버스(bbox 폭 3.94 m, 미러 포함)가 연석에 걸려 6° 기울고, 차선 쪽으로 당기면 미러가 자차 경로에 닿는다 → 자차를 안쪽 차로로 옮기고 가림 차량은 바깥 차로 가운데에 세운다.
+- S6 트리거: 아이가 한 차로를 더 건너므로, 자차 앞이 횡단선에 닿은 뒤 아이가 자차 옆면에 닿기까지의 시간이 S2 d8m(약 0.35 s)과 비슷하도록 정했다 (11/03 실측: 버스 0.43 s).
+- 박스 트럭(`vehicle.carlamotors.carlacola`, 5.2×2.6×2.5 m)은 Sprinter와 크기가 거의 같아 S6 조건에서 뺐다.
+- `front_s`는 가림 차량 앞끝 위치. S2 로그의 `front s=` 값과 맞추면 횡단선이 S2와 같아진다.
+- `s2.launch.py`는 브리지가 끝나면 launch 전체를 종료한다(`exit_with_bridge:=true` 기본값). 그래서 여러 실행을 `;`로 이어 붙이거나 스크립트로 반복할 수 있다. 판단 노드 등을 계속 띄워 두려면 `exit_with_bridge:=false`.

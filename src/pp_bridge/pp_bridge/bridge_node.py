@@ -14,6 +14,7 @@ import os
 import queue
 import sys
 import time
+import traceback
 from collections import deque
 
 import numpy as np
@@ -34,6 +35,7 @@ from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
 from .scenario import ParkedCrossing
+from .weather import SceneWeather
 
 DT = 0.05
 QOS_TICK = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
@@ -145,6 +147,8 @@ class CarlaBridge(Node):
         self.sensors = []
         self.queues = {}
         self.scenario = None
+        self.weather = None
+        self.base_lights = 0
 
     # ── callbacks ─────────────────────────────────────────
     def _on_cmd(self, msg):
@@ -166,12 +170,16 @@ class CarlaBridge(Node):
         self.world.apply_settings(s)
         seed = int(self.scn.get('seed', 0))
         self.world.set_pedestrians_seed(seed)
+        # weather (S5) before anything is spawned; restored in cleanup()
+        self.weather = SceneWeather(carla, self.world, self.scn.get('weather'), self.get_logger())
+        self.weather.apply()
         self.world.tick()
 
         # route + ego
         rc = self.scn['route']
         spawn_tf = self.map.get_spawn_points()[rc['start_spawn_index']]
-        self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0))
+        self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0),
+                           lane_shift=int(rc.get('lane_shift', 0)))
         start_wp = self.route.wps[0]
         ego_tf = carla.Transform(start_wp.transform.location + carla.Location(z=0.5),
                                  start_wp.transform.rotation)
@@ -179,8 +187,14 @@ class CarlaBridge(Node):
         bp.set_attribute('role_name', 'ego_vehicle')
         self.ego = self.world.spawn_actor(bp, ego_tf)
         self.ego_half_len = self.ego.bounding_box.extent.x
+        ls = carla.VehicleLightState
+        if self.weather.headlights():
+            self.base_lights = int(ls.Position) | int(ls.LowBeam)
+            self.ego.set_light_state(ls(self.base_lights))
+            self.get_logger().info('ego headlights ON (low beam)')
         self.get_logger().info(f'route {self.route.length:.1f} m from spawn point '
-                               f'{rc["start_spawn_index"]} ({len(self.route.wps)} waypoints)')
+                               f'{rc["start_spawn_index"]} ({len(self.route.wps)} waypoints), '
+                               f'road {self.route.start_lane[0]} lane {self.route.start_lane[1]}')
 
         # scenario actors
         if self.scn.get('occluder'):
@@ -191,6 +205,8 @@ class CarlaBridge(Node):
         self._spawn_sensors()
         for _ in range(int(self.scn.get('settle_ticks', 20))):  # let actors settle on the ground
             self.world.tick()
+        if self.scenario:
+            self.scenario.check_settled()
         for q in self.queues.values():
             while not q.empty():
                 q.get_nowait()
@@ -500,7 +516,8 @@ class CarlaBridge(Node):
         hazard = self.mode in (DrivingMode.MRM, DrivingMode.MRC)
         if hazard != self.hazard_on:
             ls = carla.VehicleLightState
-            self.ego.set_light_state(ls(ls.LeftBlinker | ls.RightBlinker) if hazard else ls.NONE)
+            blink = int(ls.LeftBlinker) | int(ls.RightBlinker)
+            self.ego.set_light_state(ls(self.base_lights | blink if hazard else self.base_lights))
             self.hazard_on = hazard
         self.ego.apply_control(ctrl)
         m = ControlCmd()
@@ -564,8 +581,15 @@ class CarlaBridge(Node):
 
             if not started:
                 started = True
+                variant = self.scn.get('variant')
                 self._event(stamp, frame, 'scenario_start', 0, 0.0,
-                            f'{self.scn.get("id")} seed {self.scn.get("seed", 0)}')
+                            f'{self.scn.get("id")}{" " + variant if variant else ""} '
+                            f'seed {self.scn.get("seed", 0)}')
+                w = self.weather.applied
+                self._event(stamp, frame, 'weather', 0, w.sun_altitude_angle,
+                            f'{self.weather.label}: precipitation {w.precipitation:.0f}, '
+                            f'wetness {w.wetness:.0f}, fog {w.fog_density:.0f}, '
+                            f'headlights {"on" if self.base_lights else "off"}')
             self._drain_collisions(stamp, frame)
             if self.scenario:
                 was = self.scenario.triggered
@@ -617,6 +641,11 @@ class CarlaBridge(Node):
                 self.ego.destroy()
             self.world.tick()
         finally:
+            if self.weather is not None:
+                try:
+                    self.weather.restore()
+                except RuntimeError as e:
+                    self.get_logger().error(f'weather restore failed: {e}')
             self.world.apply_settings(self.original_settings)
             self.get_logger().info('settings restored, actors destroyed')
 
@@ -624,18 +653,31 @@ class CarlaBridge(Node):
 def main():
     rclpy.init()
     node = None
+    rc = 0
     try:
         node = CarlaBridge()
         node.setup()
         node.run()
     except KeyboardInterrupt:
         pass
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        rc = 1
     finally:
         if node is not None:
-            node.cleanup()
+            try:
+                node.cleanup()
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+                rc = 1
             node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+    # Everything is cleaned up. Skip interpreter finalization: freeing leftover carla objects
+    # (sensor callbacks, lights) at that point can abort with a GIL error (exit code -6).
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(rc)
 
 
 if __name__ == '__main__':
