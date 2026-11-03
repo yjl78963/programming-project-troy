@@ -1,0 +1,500 @@
+#!/usr/bin/env python3
+"""carla_bridge — CARLA 0.9.15 <-> ROS 2 Humble (docs/interfaces.md).
+
+Per tick (lockstep):
+  1. world.tick()
+  2. publish /clock, /ego/camera/front/*, /ego/lidar/points, /ego/state, /tf, /sim/gt/actors
+  3. wait for /control/target_speed with the same tick (real-time timeout -> max brake)
+  4. apply it through the LocalPlanner (PID) and publish /control/cmd
+One-shot (transient_local): /map/route, /map/zones, /map/static_obstacles, /tf_static
+"""
+import array
+import math
+import os
+import queue
+import sys
+import time
+from collections import deque
+
+import numpy as np
+import rclpy
+import yaml
+from geometry_msgs.msg import PoseStamped
+from nav_msgs.msg import Path
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+from rosgraph_msgs.msg import Clock
+from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
+from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
+
+from pp_msgs.msg import (Actor, ActorArray, ControlCmd, DrivingMode, EgoState, Obstacle,
+                         ObstacleArray, TargetSpeed, Zone, ZoneMap)
+
+from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
+                          to_time_msg, transform_to_pose, vec_to_ros)
+from .route import Route
+from .scenario import ParkedCrossing
+
+DT = 0.05
+QOS_TICK = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
+                      history=HistoryPolicy.KEEP_LAST)
+QOS_LATCH = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                       history=HistoryPolicy.KEEP_LAST, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+ZONE_TYPES = {'GENERAL': Zone.GENERAL, 'SCHOOL_ZONE': Zone.SCHOOL_ZONE,
+              'RESIDENTIAL': Zone.RESIDENTIAL}
+
+
+def _bytes_to_uint8_array(b):
+    # assigning `bytes` to a uint8[] field is very slow in rclpy (per-element check)
+    a = array.array('B')
+    a.frombytes(b)
+    return a
+
+
+class CarlaBridge(Node):
+    def __init__(self):
+        super().__init__('carla_bridge')
+        P = self.declare_parameter
+        # connection / run
+        P('host', '127.0.0.1'); P('port', 2000)
+        P('carla_pythonapi', '~/carla/PythonAPI/carla')
+        P('scenario_file', '')
+        P('ego_blueprint', 'vehicle.lincoln.mkz_2020')
+        P('wait_for_command', True)       # lockstep (experiments). false = demo only
+        P('command_timeout', 1.0)         # s, real time
+        P('command_delay_ticks', 0)
+        P('sensor_timeout', 1.0)          # s, real time
+        P('realtime', False)              # pace ticks to wall clock (demo / watching)
+        P('follow_spectator', True)
+        P('exit_on_finish', True)
+        P('max_ticks', 0)                 # 0 = until route end
+        P('max_brake_pid', 0.5)           # LocalPlanner PID brake limit (emergency uses 1.0)
+        # sensors (sensors.yaml) — mount in base_link, ROS convention, degrees
+        for s, d in (('camera_front', dict(x=1.5, y=0.0, z=1.6)),
+                     ('lidar_top', dict(x=0.0, y=0.0, z=2.0))):
+            for k in ('x', 'y', 'z'):
+                P(f'{s}.{k}', d[k])
+            for k in ('roll', 'pitch', 'yaw'):
+                P(f'{s}.{k}', 0.0)
+        P('camera_front.width', 1280); P('camera_front.height', 720); P('camera_front.fov', 90.0)
+        P('lidar_top.channels', 32); P('lidar_top.range', 50.0)
+        P('lidar_top.points_per_second', 640000)
+        P('lidar_top.upper_fov', 10.0); P('lidar_top.lower_fov', -30.0)
+        self.p = lambda n: self.get_parameter(n).value
+
+        api = os.path.expanduser(self.p('carla_pythonapi'))
+        if api not in sys.path:
+            sys.path.insert(0, api)
+        import carla  # noqa: E402
+        from agents.navigation.local_planner import LocalPlanner, RoadOption  # noqa: E402
+        self.carla, self.LocalPlanner, self.RoadOption = carla, LocalPlanner, RoadOption
+
+        sf = os.path.expanduser(self.p('scenario_file'))
+        if not sf or not os.path.isfile(sf):
+            raise RuntimeError(f'scenario_file not found: "{sf}"')
+        with open(sf) as f:
+            self.scn = yaml.safe_load(f)
+        self.get_logger().info(f'scenario {self.scn.get("id")} from {sf}')
+
+        # publishers
+        self.pub_clock = self.create_publisher(Clock, '/clock', QOS_TICK)
+        self.pub_img = self.create_publisher(Image, '/ego/camera/front/image_raw', QOS_TICK)
+        self.pub_info = self.create_publisher(CameraInfo, '/ego/camera/front/camera_info', QOS_TICK)
+        self.pub_lidar = self.create_publisher(PointCloud2, '/ego/lidar/points', QOS_TICK)
+        self.pub_state = self.create_publisher(EgoState, '/ego/state', QOS_TICK)
+        self.pub_cmd = self.create_publisher(ControlCmd, '/control/cmd', QOS_TICK)
+        self.pub_gt = self.create_publisher(ActorArray, '/sim/gt/actors', QOS_TICK)
+        self.pub_route = self.create_publisher(Path, '/map/route', QOS_LATCH)
+        self.pub_zones = self.create_publisher(ZoneMap, '/map/zones', QOS_LATCH)
+        self.pub_obst = self.create_publisher(ObstacleArray, '/map/static_obstacles', QOS_LATCH)
+        self.tf_br = TransformBroadcaster(self)
+        self.static_br = StaticTransformBroadcaster(self)
+        # subscriptions
+        self.cmd_by_tick = {}
+        self.latest_cmd = None
+        self.create_subscription(TargetSpeed, '/control/target_speed', self._on_cmd, QOS_TICK)
+        self.mode = None
+        self.create_subscription(DrivingMode, '/system/mode', self._on_mode, QOS_TICK)
+
+        # CARLA
+        self.client = carla.Client(self.p('host'), self.p('port'))
+        self.client.set_timeout(60.0)
+        town = self.scn['town']
+        world = self.client.get_world()
+        if not world.get_map().name.endswith(town):
+            self.get_logger().info(f'loading {town} ...')
+            world = self.client.load_world(town)
+        self.world = world
+        self.map = world.get_map()
+        self.original_settings = world.get_settings()
+        self.ego = None
+        self.sensors = []
+        self.queues = {}
+        self.scenario = None
+
+    # ── callbacks ─────────────────────────────────────────
+    def _on_cmd(self, msg):
+        self.cmd_by_tick[msg.tick] = msg
+        self.latest_cmd = msg
+
+    def _on_mode(self, msg):
+        self.mode = msg.mode
+
+    # ── setup ─────────────────────────────────────────────
+    def setup(self):
+        carla, p = self.carla, self.p
+        s = self.world.get_settings()
+        s.synchronous_mode = True
+        s.fixed_delta_seconds = DT
+        s.substepping = True
+        s.max_substep_delta_time = 0.01
+        s.max_substeps = 10
+        self.world.apply_settings(s)
+        seed = int(self.scn.get('seed', 0))
+        self.world.set_pedestrians_seed(seed)
+        self.world.tick()
+
+        # route + ego
+        rc = self.scn['route']
+        spawn_tf = self.map.get_spawn_points()[rc['start_spawn_index']]
+        self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0))
+        start_wp = self.route.wps[0]
+        ego_tf = carla.Transform(start_wp.transform.location + carla.Location(z=0.5),
+                                 start_wp.transform.rotation)
+        bp = self.world.get_blueprint_library().find(p('ego_blueprint'))
+        bp.set_attribute('role_name', 'ego_vehicle')
+        self.ego = self.world.spawn_actor(bp, ego_tf)
+        self.ego_half_len = self.ego.bounding_box.extent.x
+        self.get_logger().info(f'route {self.route.length:.1f} m from spawn point '
+                               f'{rc["start_spawn_index"]} ({len(self.route.wps)} waypoints)')
+
+        # scenario actors
+        if self.scn.get('occluder'):
+            self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
+            self.scenario.spawn()
+
+        # sensors
+        self._spawn_sensors()
+        for _ in range(int(self.scn.get('settle_ticks', 20))):  # let actors settle on the ground
+            self.world.tick()
+        for q in self.queues.values():
+            while not q.empty():
+                q.get_nowait()
+
+        # controller (LocalPlanner + PID), runs inside the bridge
+        self.lp = self.LocalPlanner(self.ego, opt_dict={
+            'dt': DT, 'target_speed': 0.0, 'sampling_radius': 2.0,
+            'max_brake': float(p('max_brake_pid'))})
+        self.lp.set_global_plan(self.route.global_plan(self.RoadOption),
+                                stop_waypoint_creation=True, clean_queue=True)
+        self.cmd_hist = deque(maxlen=int(p('command_delay_ticks')) + 1)
+
+        stamp = to_time_msg(self.world.get_snapshot().timestamp.elapsed_seconds)
+        self._publish_static_tf(stamp)
+        self._publish_map(stamp)
+
+    def _spawn_sensors(self):
+        carla, p = self.carla, self.p
+        lib = self.world.get_blueprint_library()
+
+        def mount(name):
+            return [p(f'{name}.{k}') for k in ('x', 'y', 'z', 'roll', 'pitch', 'yaw')]
+
+        cam_bp = lib.find('sensor.camera.rgb')
+        cam_bp.set_attribute('image_size_x', str(p('camera_front.width')))
+        cam_bp.set_attribute('image_size_y', str(p('camera_front.height')))
+        cam_bp.set_attribute('fov', str(p('camera_front.fov')))
+        cam_bp.set_attribute('sensor_tick', '0.0')
+        cam = self.world.spawn_actor(cam_bp, ros_mount_to_carla(carla, *mount('camera_front')),
+                                     attach_to=self.ego)
+
+        li_bp = lib.find('sensor.lidar.ray_cast')
+        li_bp.set_attribute('channels', str(p('lidar_top.channels')))
+        li_bp.set_attribute('range', str(p('lidar_top.range')))
+        li_bp.set_attribute('rotation_frequency', str(1.0 / DT))
+        li_bp.set_attribute('points_per_second', str(p('lidar_top.points_per_second')))
+        li_bp.set_attribute('upper_fov', str(p('lidar_top.upper_fov')))
+        li_bp.set_attribute('lower_fov', str(p('lidar_top.lower_fov')))
+        li_bp.set_attribute('sensor_tick', '0.0')
+        lidar = self.world.spawn_actor(li_bp, ros_mount_to_carla(carla, *mount('lidar_top')),
+                                       attach_to=self.ego)
+
+        for name, sen in (('camera', cam), ('lidar', lidar)):
+            q = queue.Queue()
+            sen.listen(q.put)
+            self.sensors.append(sen)
+            self.queues[name] = q
+
+        w, h, fov = p('camera_front.width'), p('camera_front.height'), p('camera_front.fov')
+        f = w / (2.0 * math.tan(math.radians(fov) / 2.0))
+        ci = CameraInfo()
+        ci.header.frame_id = 'camera_front_optical'
+        ci.width, ci.height = w, h
+        ci.distortion_model = 'plumb_bob'
+        ci.d = [0.0] * 5
+        ci.k = [f, 0.0, w / 2.0, 0.0, f, h / 2.0, 0.0, 0.0, 1.0]
+        ci.r = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        ci.p = [f, 0.0, w / 2.0, 0.0, 0.0, f, h / 2.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+        self.camera_info = ci
+
+    def _publish_static_tf(self, stamp):
+        p = self.p
+        tfs = []
+        for name in ('camera_front', 'lidar_top'):
+            xyz = (p(f'{name}.x'), p(f'{name}.y'), p(f'{name}.z'))
+            q = euler_to_quat(*(math.radians(p(f'{name}.{k}')) for k in ('roll', 'pitch', 'yaw')))
+            tfs.append(make_tf(stamp, 'base_link', name, xyz, q))
+        tfs.append(make_tf(stamp, 'camera_front', 'camera_front_optical', (0.0, 0.0, 0.0),
+                           euler_to_quat(-math.pi / 2, 0.0, -math.pi / 2)))
+        self.static_br.sendTransform(tfs)
+
+    def _publish_map(self, stamp):
+        path = Path()
+        path.header.stamp = stamp
+        path.header.frame_id = 'map'
+        for wp in self.route.wps:
+            ps = PoseStamped()
+            ps.header = path.header
+            ps.pose = transform_to_pose(wp.transform)
+            path.poses.append(ps)
+        self.pub_route.publish(path)
+
+        zm = ZoneMap()
+        zm.header.stamp = stamp
+        zm.header.frame_id = 'map'
+        for z in self.scn.get('zones', []):
+            zm.zones.append(Zone(type=ZONE_TYPES[z['type']], s_start=float(z['s_start']),
+                                 s_end=float(z['s_end']), speed_limit=float(z['speed_limit'])))
+        self.pub_zones.publish(zm)
+
+        oa = ObstacleArray()
+        oa.header.stamp = stamp
+        oa.header.frame_id = 'map'
+        if self.scenario:
+            for oid, tf, ext in self.scenario.static_obstacles():
+                o = Obstacle(id=oid, pose=transform_to_pose(tf))
+                o.size.x, o.size.y, o.size.z = 2 * ext.x, 2 * ext.y, 2 * ext.z
+                oa.obstacles.append(o)
+        self.pub_obst.publish(oa)
+
+    # ── per-tick messages ─────────────────────────────────
+    def _image_msg(self, data, stamp):
+        arr = np.frombuffer(data.raw_data, dtype=np.uint8).reshape(data.height, data.width, 4)
+        msg = Image()
+        msg.header.stamp = stamp
+        msg.header.frame_id = 'camera_front_optical'
+        msg.height, msg.width = data.height, data.width
+        msg.encoding = 'bgr8'
+        msg.step = data.width * 3
+        msg.data = _bytes_to_uint8_array(np.ascontiguousarray(arr[:, :, :3]).tobytes())
+        return msg
+
+    def _lidar_msg(self, data, stamp):
+        pts = np.frombuffer(data.raw_data, dtype=np.float32).reshape(-1, 4).copy()
+        pts[:, 1] *= -1.0
+        msg = PointCloud2()
+        msg.header.stamp = stamp
+        msg.header.frame_id = 'lidar_top'
+        msg.height, msg.width = 1, pts.shape[0]
+        msg.fields = [PointField(name=n, offset=4 * i, datatype=PointField.FLOAT32, count=1)
+                      for i, n in enumerate(('x', 'y', 'z', 'intensity'))]
+        msg.is_bigendian = False
+        msg.point_step = 16
+        msg.row_step = 16 * pts.shape[0]
+        msg.is_dense = True
+        msg.data = _bytes_to_uint8_array(pts.tobytes())
+        return msg
+
+    def _ego_state(self, stamp, frame, tf):
+        e = self.ego
+        fwd = tf.get_forward_vector()
+        dot = lambda a, b: a.x * b.x + a.y * b.y + a.z * b.z  # noqa: E731
+        msg = EgoState()
+        msg.header.stamp = stamp
+        msg.header.frame_id = 'map'
+        msg.tick = frame
+        msg.pose = transform_to_pose(tf)
+        msg.speed = dot(e.get_velocity(), fwd)
+        msg.accel = dot(e.get_acceleration(), fwd)
+        msg.yaw_rate = -math.radians(e.get_angular_velocity().z)
+        msg.route_s = self.route_s
+        msg.lane_index = 0
+        msg.lane_count = 1
+        return msg
+
+    def _gt_actors(self, stamp, frame):
+        msg = ActorArray()
+        msg.header.stamp = stamp
+        msg.header.frame_id = 'map'
+        msg.tick = frame
+        for a in self.world.get_actors():
+            if a.id == self.ego.id:
+                continue
+            if a.type_id.startswith('walker.'):
+                kind = 'walker'
+            elif a.type_id.startswith('vehicle.'):
+                kind = 'vehicle'
+            else:
+                continue
+            ext = a.bounding_box.extent
+            tf = a.get_transform()
+            # walker origin is at body center -> shift to bottom center
+            act = Actor(carla_id=a.id, type=kind,
+                        pose=transform_to_pose(tf, z_offset=-ext.z if kind == 'walker' else 0.0),
+                        velocity=vec_to_ros(a.get_velocity()))
+            act.size.x, act.size.y, act.size.z = 2 * ext.x, 2 * ext.y, 2 * ext.z
+            msg.actors.append(act)
+        return msg
+
+    # ── command ───────────────────────────────────────────
+    def _wait_command(self, frame):
+        if not self.p('wait_for_command'):
+            rclpy.spin_once(self, timeout_sec=0.0)
+            return self.latest_cmd
+        deadline = time.monotonic() + self.p('command_timeout')
+        while time.monotonic() < deadline:
+            if frame in self.cmd_by_tick:
+                cmd = self.cmd_by_tick.pop(frame)
+                for t in [t for t in self.cmd_by_tick if t < frame]:
+                    del self.cmd_by_tick[t]
+                return cmd
+            rclpy.spin_once(self, timeout_sec=0.002)
+        return None
+
+    def _apply(self, cmd, frame, stamp):
+        carla = self.carla
+        self.cmd_hist.append(cmd)
+        use = self.cmd_hist[0] if len(self.cmd_hist) == self.cmd_hist.maxlen else None
+        if cmd is None and self.p('wait_for_command'):
+            self.timeouts += 1
+            self.get_logger().warn(f'tick {frame}: no /control/target_speed within '
+                                   f'{self.p("command_timeout")} s -> max brake (bug: check supervisor)')
+            ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
+        elif use is None:
+            ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
+        elif use.emergency:
+            self.lp.set_speed(0.0)
+            ctrl = self.lp.run_step()
+            ctrl.throttle, ctrl.brake = 0.0, 1.0
+        else:
+            self.lp.set_speed(max(0.0, use.speed) * 3.6)  # LocalPlanner takes km/h
+            ctrl = self.lp.run_step()
+        hazard = self.mode in (DrivingMode.MRM, DrivingMode.MRC)
+        if hazard != self.hazard_on:
+            ls = carla.VehicleLightState
+            self.ego.set_light_state(ls(ls.LeftBlinker | ls.RightBlinker) if hazard else ls.NONE)
+            self.hazard_on = hazard
+        self.ego.apply_control(ctrl)
+        m = ControlCmd()
+        m.header.stamp = stamp
+        m.tick = frame
+        m.throttle, m.brake, m.steer = float(ctrl.throttle), float(ctrl.brake), float(ctrl.steer)
+        m.hazard_lights = hazard
+        self.pub_cmd.publish(m)
+
+    # ── main loop ─────────────────────────────────────────
+    def run(self):
+        p = self.p
+        n, misses, self.timeouts, self.hazard_on = 0, 0, 0, False
+        self.route_s = 0.0
+        t0 = next_wall = time.perf_counter()
+        spectator = self.world.get_spectator()
+        while rclpy.ok():
+            frame = self.world.tick()
+            snap = self.world.get_snapshot()
+            sim_t = snap.timestamp.elapsed_seconds
+            stamp = to_time_msg(sim_t)
+            self.pub_clock.publish(Clock(clock=stamp))
+
+            got = {}
+            for name, q in self.queues.items():
+                try:
+                    while True:
+                        d = q.get(timeout=p('sensor_timeout'))
+                        if d.frame == frame:
+                            got[name] = d
+                            break
+                except queue.Empty:
+                    misses += 1
+                    self.get_logger().warn(f'tick {frame}: {name} sensor timeout')
+            if 'camera' in got:
+                self.pub_img.publish(self._image_msg(got['camera'], stamp))
+                self.camera_info.header.stamp = stamp
+                self.pub_info.publish(self.camera_info)
+            if 'lidar' in got:
+                self.pub_lidar.publish(self._lidar_msg(got['lidar'], stamp))
+
+            tf = self.ego.get_transform()
+            self.route_s = self.route.project(tf.location.x, tf.location.y)
+            self.tf_br.sendTransform(make_tf(stamp, 'map', 'base_link', loc_to_ros(tf.location),
+                                             euler_to_quat(*rot_to_ros(tf.rotation))))
+            self.pub_state.publish(self._ego_state(stamp, frame, tf))
+            self.pub_gt.publish(self._gt_actors(stamp, frame))
+
+            if self.scenario:
+                self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len)
+
+            self._apply(self._wait_command(frame), frame, stamp)
+
+            if p('follow_spectator'):
+                back = tf.location - tf.get_forward_vector() * 10 + self.carla.Location(z=5)
+                spectator.set_transform(self.carla.Transform(
+                    back, self.carla.Rotation(pitch=-20, yaw=tf.rotation.yaw)))
+
+            n += 1
+            if n % 100 == 0:
+                el = time.perf_counter() - t0
+                self.get_logger().info(
+                    f'{n} ticks, route_s {self.route_s:.1f}/{self.route.length:.1f} m, '
+                    f'{n / el:.1f} ticks/s, sensor misses {misses}, cmd timeouts {self.timeouts}')
+            if p('max_ticks') and n >= p('max_ticks'):
+                self.get_logger().info('max_ticks reached')
+                break
+            if p('exit_on_finish') and self.lp.done() and \
+                    self.ego.get_velocity().length() < 0.1:
+                self.get_logger().info('route finished')
+                break
+            if p('realtime'):
+                next_wall += DT
+                sl = next_wall - time.perf_counter()
+                if sl > 0:
+                    time.sleep(sl)
+                else:
+                    next_wall = time.perf_counter()
+        if self.scenario:
+            self.get_logger().info(f'scenario summary: {self.scenario.summary()}')
+
+    def cleanup(self):
+        try:
+            for s in self.sensors:
+                s.stop()
+                s.destroy()
+            if self.scenario:
+                self.scenario.destroy()
+            if self.ego is not None:
+                self.ego.destroy()
+            self.world.tick()
+        finally:
+            self.world.apply_settings(self.original_settings)
+            self.get_logger().info('settings restored, actors destroyed')
+
+
+def main():
+    rclpy.init()
+    node = None
+    try:
+        node = CarlaBridge()
+        node.setup()
+        node.run()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if node is not None:
+            node.cleanup()
+            node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

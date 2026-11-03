@@ -1,0 +1,27 @@
+# Sensor settings — single source for the bridge and /tf_static (docs/interfaces.md §5, §8).
+# Mount positions are in base_link (ROS: x forward, y left, z up), meters / degrees.
+# base_link = CARLA vehicle transform origin (vehicle center, ground height).
+carla_bridge:
+  ros__parameters:
+    camera_front:
+      width: 1280
+      height: 720
+      fov: 90.0          # deg, horizontal
+      x: 1.5
+      y: 0.0
+      z: 1.6
+      roll: 0.0
+      pitch: 0.0
+      yaw: 0.0
+    lidar_top:
+      channels: 32
+      range: 50.0        # m
+      points_per_second: 640000
+      upper_fov: 10.0    # deg
+      lower_fov: -30.0   # deg
+      x: 0.0
+      y: 0.0
+      z: 2.0
+      roll: 0.0
+      pitch: 0.0
+      yaw: 0.0
