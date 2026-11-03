@@ -24,6 +24,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/RiskState.msg"
   "msg/SensorHealth.msg"
   "msg/SensorStatus.msg"
+  "msg/SimEvent.msg"
   "msg/SpeedRequest.msg"
   "msg/TargetSpeed.msg"
   "msg/TrafficLight.msg"

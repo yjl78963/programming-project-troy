@@ -28,7 +28,7 @@ from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 from pp_msgs.msg import (Actor, ActorArray, ControlCmd, DrivingMode, EgoState, Obstacle,
-                         ObstacleArray, TargetSpeed, Zone, ZoneMap)
+                         ObstacleArray, SimEvent, TargetSpeed, Zone, ZoneMap)
 
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
@@ -38,6 +38,8 @@ from .scenario import ParkedCrossing
 DT = 0.05
 QOS_TICK = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
                       history=HistoryPolicy.KEEP_LAST)
+QOS_EVENT = QoSProfile(depth=50, reliability=ReliabilityPolicy.RELIABLE,
+                       history=HistoryPolicy.KEEP_LAST)
 QOS_LATCH = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                        history=HistoryPolicy.KEEP_LAST, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 ZONE_TYPES = {'GENERAL': Zone.GENERAL, 'SCHOOL_ZONE': Zone.SCHOOL_ZONE,
@@ -104,6 +106,8 @@ class CarlaBridge(Node):
         self.pub_state = self.create_publisher(EgoState, '/ego/state', QOS_TICK)
         self.pub_cmd = self.create_publisher(ControlCmd, '/control/cmd', QOS_TICK)
         self.pub_gt = self.create_publisher(ActorArray, '/sim/gt/actors', QOS_TICK)
+        self.pub_event = self.create_publisher(SimEvent, '/sim/events', QOS_EVENT)
+        self.collisions = queue.Queue()
         self.pub_route = self.create_publisher(Path, '/map/route', QOS_LATCH)
         self.pub_zones = self.create_publisher(ZoneMap, '/map/zones', QOS_LATCH)
         self.pub_obst = self.create_publisher(ObstacleArray, '/map/static_obstacles', QOS_LATCH)
@@ -225,6 +229,11 @@ class CarlaBridge(Node):
             self.sensors.append(sen)
             self.queues[name] = q
 
+        col = self.world.spawn_actor(lib.find('sensor.other.collision'), carla.Transform(),
+                                     attach_to=self.ego)
+        col.listen(self.collisions.put)
+        self.sensors.append(col)
+
         w, h, fov = p('camera_front.width'), p('camera_front.height'), p('camera_front.fov')
         f = w / (2.0 * math.tan(math.radians(fov) / 2.0))
         ci = CameraInfo()
@@ -276,6 +285,29 @@ class CarlaBridge(Node):
                 o.size.x, o.size.y, o.size.z = 2 * ext.x, 2 * ext.y, 2 * ext.z
                 oa.obstacles.append(o)
         self.pub_obst.publish(oa)
+
+    # ── events ────────────────────────────────────────────
+    def _event(self, stamp, frame, event, actor_id=0, value=0.0, detail=''):
+        m = SimEvent()
+        m.header.stamp = stamp
+        m.header.frame_id = 'map'
+        m.tick = frame
+        m.event, m.actor_id, m.value, m.detail = event, int(actor_id), float(value), detail
+        self.pub_event.publish(m)
+        self.get_logger().info(f'[event] tick {frame} {event} {detail}')
+
+    def _drain_collisions(self, stamp, frame):
+        while not self.collisions.empty():
+            c = self.collisions.get_nowait()
+            if c.other_actor is not None and c.other_actor.id in self.reported_collisions:
+                continue
+            other = c.other_actor
+            oid = other.id if other is not None else 0
+            self.reported_collisions.add(oid)  # report each partner once
+            imp = c.normal_impulse
+            self._event(stamp, frame, 'collision', oid,
+                        (imp.x ** 2 + imp.y ** 2 + imp.z ** 2) ** 0.5,
+                        f'ego hit {other.type_id if other is not None else "unknown"}')
 
     # ── per-tick messages ─────────────────────────────────
     def _image_msg(self, data, stamp):
@@ -397,6 +429,8 @@ class CarlaBridge(Node):
         p = self.p
         n, misses, self.timeouts, self.hazard_on = 0, 0, 0, False
         self.route_s = 0.0
+        self.reported_collisions = set()
+        started = False
         t0 = next_wall = time.perf_counter()
         spectator = self.world.get_spectator()
         while rclpy.ok():
@@ -431,8 +465,18 @@ class CarlaBridge(Node):
             self.pub_state.publish(self._ego_state(stamp, frame, tf))
             self.pub_gt.publish(self._gt_actors(stamp, frame))
 
+            if not started:
+                started = True
+                self._event(stamp, frame, 'scenario_start', 0, 0.0,
+                            f'{self.scn.get("id")} seed {self.scn.get("seed", 0)}')
+            self._drain_collisions(stamp, frame)
             if self.scenario:
+                was = self.scenario.triggered
                 self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len)
+                if self.scenario.triggered and not was:
+                    gap = self.scenario.cross_s - (self.route_s + self.ego_half_len)
+                    self._event(stamp, frame, 'pedestrian_trigger', self.scenario.walker.id, gap,
+                                f'gap {gap:.2f} m')
 
             self._apply(self._wait_command(frame), frame, stamp)
 
@@ -452,7 +496,8 @@ class CarlaBridge(Node):
                 break
             if p('exit_on_finish') and self.lp.done() and \
                     self.ego.get_velocity().length() < 0.1:
-                self.get_logger().info('route finished')
+                self._event(stamp, frame, 'route_finished', 0, self.route_s, 'route finished')
+                time.sleep(0.2)  # let late subscribers (rosbag) receive the last messages
                 break
             if p('realtime'):
                 next_wall += DT
