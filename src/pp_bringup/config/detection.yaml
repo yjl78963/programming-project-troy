@@ -1,0 +1,12 @@
+# YOLO detector (pp_detection). Weights are not in git: downloaded to `model` on first run.
+yolo_detector:
+  ros__parameters:
+    model: ~/pp_models/yolo11n.pt
+    device: cuda:0
+    half: true
+    imgsz: 1280
+    conf: 0.25
+    iou: 0.5
+    classes: [person]
+    publish_debug_image: true
+    log_every: 100

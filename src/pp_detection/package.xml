@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pp_detection</name>
+  <version>0.1.0</version>
+  <description>YOLO pedestrian detection (Ultralytics, AGPL-3.0)</description>
+  <maintainer email="kkjjww62@gmail.com">Kim Jaewon</maintainer>
+  <license>AGPL-3.0</license>
+
+  <depend>rclpy</depend>
+  <depend>pp_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
