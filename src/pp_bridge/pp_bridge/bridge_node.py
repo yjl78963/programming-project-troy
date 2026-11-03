@@ -39,7 +39,8 @@ DT = 0.05
 QOS_TICK = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
                       history=HistoryPolicy.KEEP_LAST)
 QOS_EVENT = QoSProfile(depth=50, reliability=ReliabilityPolicy.RELIABLE,
-                       history=HistoryPolicy.KEEP_LAST)
+                       history=HistoryPolicy.KEEP_LAST,
+                       durability=DurabilityPolicy.TRANSIENT_LOCAL)  # late joiners (rosbag) get past events
 QOS_LATCH = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                        history=HistoryPolicy.KEEP_LAST, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 # CARLA 0.9.15 semantic tags (CityScapes palette): pedestrian 12, rider 13, car 14, truck 15, bus 16,
@@ -75,6 +76,7 @@ class CarlaBridge(Node):
         P('exit_on_finish', True)
         P('max_ticks', 0)                 # 0 = until route end
         P('max_brake_pid', 0.5)           # LocalPlanner PID brake limit (emergency uses 1.0)
+        P('start_delay', 2.0)             # s (wall) before the first tick: lets rosbag/nodes discover topics
         P('gt_visibility', False)         # instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
         # sensors (sensors.yaml) — mount in base_link, ROS convention, degrees
         for s, d in (('camera_front', dict(x=1.5, y=0.0, z=1.6)),
@@ -519,6 +521,11 @@ class CarlaBridge(Node):
         self.n_walkers = len(self.world.get_actors().filter('walker.*'))
         t0 = next_wall = time.perf_counter()
         spectator = self.world.get_spectator()
+        if p('start_delay') > 0:
+            self.get_logger().info(f'waiting {p("start_delay"):.1f} s for subscribers ...')
+            end = time.monotonic() + p('start_delay')
+            while time.monotonic() < end:
+                rclpy.spin_once(self, timeout_sec=0.05)
         while rclpy.ok():
             frame = self.world.tick()
             snap = self.world.get_snapshot()
