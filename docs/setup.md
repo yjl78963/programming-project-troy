@@ -76,11 +76,27 @@ python3 scripts/record_bag.py --scenario scenarios/s5_night_rain.yaml   # -> YYY
 - `s2.launch.py`는 브리지가 끝나면 launch 전체를 종료한다(`exit_with_bridge:=true` 기본값). 그래서 여러 실행을 `;`로 이어 붙이거나 스크립트로 반복할 수 있다. 판단 노드 등을 계속 띄워 두려면 `exit_with_bridge:=false`.
 
 ## 자동 라벨링 (scripts/export_yolo_labels.py)
-녹화본(mcap, `gt:=true`로 녹화) → YOLO 데이터셋. 정답 박스는 `/sim/gt/actors`의 `visible_bbox`(보이는 부분), 같은 틱의 카메라 이미지와 짝짓는다.
+녹화본(mcap, `gt:=true`로 녹화) → YOLO 데이터셋. 같은 틱의 카메라 이미지와 정답 박스(보이는 부분)를 짝짓는다.
 ```bash
-python3 scripts/export_yolo_labels.py ~/pp_bags/20261103_S2_samples/* --out ~/pp_datasets/test --preview 10
-# 분할은 녹화본 단위: --val <이름 일부>  예) --val S5_night_rain
+python3 scripts/export_yolo_labels.py ~/pp_bags/20261103_epic --out ~/pp_datasets/test --preview 10
+# 분할은 녹화본 단위: --val <이름 일부>  예) --val S5_night_rain     클래스 고르기: --classes person car
 ```
-- 클래스: 지금은 사람만. 차량은 정답 매칭(투영, TODO) 후 녹화본에서 다시 내보낸다.
-- 사람이 보이지만 작은 프레임(`--min-px` 40, `--min-h` 10 px 미만)과 보행자 2명 이상 프레임은 버린다. 사람 없는 프레임은 `--neg-every` 5개 중 1개만 넣는다.
-- 결과: `images/{train,val}`, `labels/{train,val}`, `data.yaml`, `export_meta.yaml`(녹화본별 개수·설정·커밋), `preview/`(박스 그린 확인용 이미지).
+- 정답 출처는 녹화본마다 자동 선택:
+  - `/sim/gt/segments`가 있으면(11/03 투영 매칭 이후 녹화): 보이는 모든 물체, 클래스 person·bicycle·car·motorcycle·bus·truck. 맵에 원래 세워진 주차 차량도 포함. `--min-px` 40·`--min-h` 10 px 미만 물체는 회색(114)으로 칠한다(라벨 없는 물체를 배경으로 배우지 않게).
+  - 없으면(예전 녹화본): 사람만. 작은 보행자 프레임과 보행자 2명 이상 프레임은 버린다.
+- 사람 없는 프레임은 `--neg-every`(기본 5)개 중 1개. 사람 프레임이 적은 녹화본은 20 정도로.
+- 결과: `images/{train,val}`, `labels/{train,val}`, `data.yaml`, `export_meta.yaml`(녹화본별 개수·클래스별 박스 수·설정·커밋), `preview/`(클래스별 색 박스).
+
+## GT 투영 매칭 (bridge, `gt:=true`)
+- CARLA 0.9.15 인스턴스 분할 ID ≠ 액터 ID → 각 액터의 3D 박스를 카메라에 투영해, 분할 조각의 픽셀이 가장 많이 들어가는 같은 종류(보행자/차량) 액터와 1:1로 짝짓는다(`pp_bridge/gt_vis.py`).
+- `/sim/gt/actors`의 `visible_pixels`·`visible_bbox`가 보행자 여러 명·차량에도 채워진다. 새 토픽 `/sim/gt/segments`(`VisibleSegmentArray`): 보이는 조각 전부(태그, 픽셀 수, 박스, 짝지은 액터 ID, 없으면 0).
+- 로그: 처음 보행자 1명이 보일 때 예전 규칙과 같은지 한 번 확인(`agrees with` / `DIFFERS from`), 100틱마다 틱당 조각 수·매칭 수.
+
+## 일괄 녹화 (scripts/record_batch.sh)
+CARLA를 켜 둔 상태(S5는 Epic)에서 여러 시나리오를 녹화 + YOLO + GT + 검출 프로브로 연달아 돌린다.
+```bash
+scripts/record_batch.sh                      # S2, S5 3종, S6 van·bus -> ~/pp_bags/<오늘>_epic
+OUT=~/pp_bags/test scripts/record_batch.sh scenarios/s6_bus.yaml
+```
+- 트리거 거리에 `TRIGGER_ADD`(기본 17 m)를 더한다: 아이가 오래 보여야 검출을 잴 수 있음 (S2 8 → 25 m = 예전 d25m). `TRIGGER_ADD=0`이면 YAML 값 그대로.
+- 실행별 로그 `<OUT>/logs/`, 끝에 녹화본별 재현율·첫 검출·배경 오검출 표.

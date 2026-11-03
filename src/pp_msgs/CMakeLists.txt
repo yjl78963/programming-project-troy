@@ -29,6 +29,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/TargetSpeed.msg"
   "msg/TrafficLight.msg"
   "msg/TrafficLightArray.msg"
+  "msg/VisibleSegment.msg"
+  "msg/VisibleSegmentArray.msg"
   "msg/Zone.msg"
   "msg/ZoneInfo.msg"
   "msg/ZoneMap.msg"
