@@ -39,6 +39,8 @@ class YoloDetector(Node):
         P('conf', 0.25)
         P('iou', 0.5)
         P('classes', ['person'])
+        P('min_box_height', 15.0)        # px; a child at 30 m is ~23 px tall
+        P('contain_thresh', 0.7)         # drop a box mostly inside a higher-score box of the same class
         P('publish_debug_image', False)
         P('log_every', 100)
         p = lambda n: self.get_parameter(n).value  # noqa: E731
@@ -109,9 +111,10 @@ class YoloDetector(Node):
             xyxy = boxes.xyxy.cpu().numpy()
             confs = boxes.conf.cpu().numpy()
             cls = boxes.cls.cpu().numpy().astype(int)
-            for (x1, y1, x2, y2), c, k in zip(xyxy, confs, cls):
+            for i in self.filter_boxes(xyxy, confs, cls):
+                x1, y1, x2, y2 = xyxy[i]
                 out.detections.append(Detection2D(
-                    class_name=self.model.names[k], score=float(c),
+                    class_name=self.model.names[cls[i]], score=float(confs[i]),
                     x_min=float(x1), y_min=float(y1), x_max=float(x2), y_max=float(y2)))
         self.pub.publish(out)
         dt = (time.monotonic() - t0) * 1000.0
@@ -127,6 +130,30 @@ class YoloDetector(Node):
                                    f'p95 {np.percentile(a, 95):.1f} ms, max {a.max():.1f} ms '
                                    f'(target <= 50 ms incl. tracking/planning)')
             self.times.clear()
+
+    def filter_boxes(self, xyxy, confs, cls):
+        """Indices to keep: drop tiny boxes (far background false positives) and boxes mostly
+        contained in a higher-score box of the same class (partial duplicates of one person)."""
+        h = xyxy[:, 3] - xyxy[:, 1]
+        cand = [i for i in np.argsort(-confs) if h[i] >= self.p('min_box_height')]
+        keep = []
+        thr = self.p('contain_thresh')
+        for i in cand:
+            x1, y1, x2, y2 = xyxy[i]
+            area = max(1e-6, (x2 - x1) * (y2 - y1))
+            dup = False
+            for j in keep:
+                if cls[j] != cls[i]:
+                    continue
+                X1, Y1, X2, Y2 = xyxy[j]
+                iw = max(0.0, min(x2, X2) - max(x1, X1))
+                ih = max(0.0, min(y2, Y2) - max(y1, Y1))
+                if iw * ih / area >= thr:
+                    dup = True
+                    break
+            if not dup:
+                keep.append(i)
+        return keep
 
     def debug_image(self, msg, res):
         drawn = np.ascontiguousarray(res.plot())  # BGR
