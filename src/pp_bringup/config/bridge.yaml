@@ -1,0 +1,19 @@
+# Bridge run settings (docs/interfaces.md §1 "tick progression").
+carla_bridge:
+  ros__parameters:
+    host: 127.0.0.1
+    port: 2000
+    carla_pythonapi: ~/carla/PythonAPI/carla   # for agents.navigation (LocalPlanner)
+    ego_blueprint: vehicle.lincoln.mkz_2020
+    wait_for_command: true     # lockstep; false only for demos
+    command_timeout: 1.0       # s (real time) -> max brake + warning
+    command_delay_ticks: 0     # apply command k ticks late (reaction-delay experiments)
+    sensor_timeout: 1.0        # s (real time)
+    start_delay: 2.0           # s before the first tick, so rosbag/other nodes can subscribe
+    realtime: false            # true = pace to 20 Hz wall clock (watching / demo)
+    follow_spectator: true
+    exit_on_finish: true
+    max_ticks: 0               # 0 = until route end
+    max_brake_pid: 0.5         # PID brake limit; emergency target uses 1.0
+    gt_visibility: false       # true = instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
+                               # (evaluation / auto-labeling runs only: extra rendering cost)

@@ -1,0 +1,14 @@
+# YOLO detector (pp_detection). Weights are not in git: downloaded to `model` on first run.
+yolo_detector:
+  ros__parameters:
+    model: ~/pp_models/yolo11n.pt
+    device: cuda:0
+    half: true
+    imgsz: 1280
+    conf: 0.25
+    iou: 0.5
+    classes: [person]
+    min_box_height: 15.0   # px, drop far background false positives (child at 30 m ~ 23 px)
+    contain_thresh: 0.7    # drop a box mostly inside a higher-score box (partial duplicate)
+    publish_debug_image: true
+    log_every: 100

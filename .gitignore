@@ -1,0 +1,14 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+# large files (share via pp_bags/, see docs/interfaces.md §7)
+*.mcap
+*.db3
+*.pt
+*.onnx
+*.engine
+runs/
