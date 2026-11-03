@@ -46,6 +46,9 @@ def main():
         cond = f'd{ped["trigger_distance"]:g}m_vp{ped["speed"]:g}'
     else:
         cond = 'noped'
+    if not args.cond:
+        for f in scn.get('faults') or []:
+            cond += f'_{f["id"]}'
     name = f'{datetime.date.today():%Y%m%d}_{scn["id"]}_{cond}_seed{seed}'
     out_dir = os.path.expanduser(args.out)
     os.makedirs(out_dir, exist_ok=True)

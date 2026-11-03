@@ -1,0 +1,38 @@
+# S2 + F1: same scene as s2_parked_crossing.yaml, camera data stops at route s = 30 m.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+# S3 (occlusion, no pedestrian): copy this file and set pedestrian.enabled: false
+id: S2
+road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on the right
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 8.0
+  speed: 2.0
+  cross_distance: 7.0
+
+faults:                   # F1: camera data stops (bridge stops publishing; CARLA sensor keeps running)
+  - id: F1
+    target: camera_front  # camera_front | lidar_top (F3)
+    start_s: 30.0         # m along the route (inside the school zone, before the occluder)
+    # start_time: 5.0     # or: s of simulation time since the run started
+    duration: null        # null = until the end of the run; or seconds
