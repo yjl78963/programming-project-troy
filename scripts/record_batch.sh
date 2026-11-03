@@ -5,6 +5,8 @@
 #   scripts/record_batch.sh                                  # default set below -> ~/pp_bags/<today>_epic
 #   OUT=~/pp_bags/20261104_epic scripts/record_batch.sh scenarios/s2_parked_crossing.yaml
 #   TRIGGER_ADD=0 scripts/record_batch.sh ...                # keep the YAML trigger distances
+#   DETECT=false OUT=~/pp_bags/<date>_collect scripts/record_batch.sh scenarios/c1_collect_*.yaml
+#                                                            # data collection: no YOLO / probe
 #
 # TRIGGER_ADD (default 17 m) is added to every pedestrian trigger_distance so the child is in
 # view long enough to measure detection (S2 8 m -> 25 m = the old d25m run; S6 van 12 -> 29,
@@ -16,6 +18,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 OUT="${OUT:-$HOME/pp_bags/$(date +%Y%m%d)_epic}"
 ADD="${TRIGGER_ADD:-17}"
+DETECT="${DETECT:-true}"
 if [ $# -gt 0 ]; then
   SCENS=("$@")
 else
@@ -54,15 +57,22 @@ EOF
   L="$OUT/logs/$name"
   setsid python3 scripts/record_bag.py --scenario "$t" --out "$OUT" --all > "$L.record.log" 2>&1 &
   REC=$!
-  setsid python3 scripts/probe_detection.py > "$L.probe.log" 2>&1 &
-  PROBE=$!
+  PROBE=""
+  if [ "$DETECT" = true ] && grep -q "^pedestrian:" "$t"; then
+    setsid python3 scripts/probe_detection.py > "$L.probe.log" 2>&1 &
+    PROBE=$!
+  fi
   sleep 3
-  if ! kill -0 "$REC" 2>/dev/null; then echo "  recorder failed:"; cat "$L.record.log"; kill -INT -- -"$PROBE"; exit 1; fi
-  ros2 launch pp_bringup s2.launch.py scenario:="$t" detection:=true gt:=true > "$L.launch.log" 2>&1
-  grep -E "\[event\]|WARN|ERROR|Fatal|died" "$L.launch.log" | sed 's/^.*\]: /  /' | grep -v "sensor timeout" | head -20
+  if ! kill -0 "$REC" 2>/dev/null; then
+    echo "  recorder failed:"; cat "$L.record.log"; [ -n "$PROBE" ] && kill -INT -- -"$PROBE"; exit 1
+  fi
+  ros2 launch pp_bringup s2.launch.py scenario:="$t" detection:="$DETECT" gt:=true > "$L.launch.log" 2>&1
+  grep -E "\[event\]|traffic|route [0-9]|WARN|ERROR|Fatal|died" "$L.launch.log" | sed 's/^.*\]: /  /' \
+    | grep -v "sensor timeout" | head -20
   sleep 1
-  kill -INT -- -"$PROBE" 2>/dev/null; kill -INT -- -"$REC" 2>/dev/null
-  wait "$PROBE" "$REC" 2>/dev/null
+  [ -n "$PROBE" ] && kill -INT -- -"$PROBE" 2>/dev/null
+  kill -INT -- -"$REC" 2>/dev/null
+  wait $PROBE "$REC" 2>/dev/null
   names+=("$name")
 done
 
@@ -70,6 +80,7 @@ echo; echo "===== summary ($OUT) ====="
 printf '%-48s %s\n' bag "recall (visible, <=30 m) | first detection | background FP"
 for n in "${names[@]}"; do
   P="$OUT/logs/$n.probe.log"
+  [ -f "$P" ] || { printf '%-48s %s\n' "$n" "(no probe)"; continue; }
   r=$(grep -o "recall (visible.*%" "$P" | sed 's/recall (visible, <= 30 m): //')
   f=$(grep -o "first detection while visible: .*" "$P" | sed 's/first detection while visible: //')
   b=$(grep -o "background: [0-9]*" "$P")

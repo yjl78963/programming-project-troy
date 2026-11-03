@@ -38,6 +38,7 @@ from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
 from .scenario import ParkedCrossing
+from .traffic import Traffic
 from .weather import SceneWeather
 
 DT = 0.05
@@ -151,6 +152,7 @@ class CarlaBridge(Node):
         self.scenario = None
         self.weather = None
         self.base_lights = 0
+        self.traffic = None
 
     # ── callbacks ─────────────────────────────────────────
     def _on_cmd(self, msg):
@@ -202,6 +204,10 @@ class CarlaBridge(Node):
         if self.scn.get('occluder'):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
+        if self.scn.get('traffic'):  # data-collection scenes: background vehicles + walkers
+            self.traffic = Traffic(carla, self.client, self.world, self.scn['traffic'],
+                                   seed, self.get_logger())
+            self.traffic.spawn(self.ego, self.route)
 
         # sensors
         self._spawn_sensors()
@@ -519,6 +525,14 @@ class CarlaBridge(Node):
         carla = self.carla
         self.cmd_hist.append(cmd)
         use = self.cmd_hist[0] if len(self.cmd_hist) == self.cmd_hist.maxlen else None
+        if self.traffic is not None and self.traffic.ego_autopilot:
+            ctrl = self.ego.get_control()   # Traffic Manager drives; commands are not applied
+            m = ControlCmd()
+            m.header.stamp = stamp
+            m.tick = frame
+            m.throttle, m.brake, m.steer = float(ctrl.throttle), float(ctrl.brake), float(ctrl.steer)
+            self.pub_cmd.publish(m)
+            return
         if cmd is None and self.p('wait_for_command'):
             self.timeouts += 1
             self.get_logger().warn(f'tick {frame}: no /control/target_speed within '
@@ -637,7 +651,8 @@ class CarlaBridge(Node):
                     + (f', GT segments/tick {self.vis_stats[0] / self.vis_stats[2]:.1f} '
                        f'(matched to actors {self.vis_stats[1] / self.vis_stats[2]:.1f})'
                        if self.vis_stats[2] else ''))
-            if p('max_ticks') and n >= p('max_ticks'):
+            max_ticks = int(self.scn.get('max_ticks') or p('max_ticks') or 0)
+            if max_ticks and n >= max_ticks:
                 self.get_logger().info('max_ticks reached')
                 break
             if p('exit_on_finish') and self.lp.done() and \
@@ -657,6 +672,8 @@ class CarlaBridge(Node):
 
     def cleanup(self):
         try:
+            if self.traffic is not None:
+                self.traffic.destroy()
             for s in self.sensors:
                 s.stop()
                 s.destroy()
