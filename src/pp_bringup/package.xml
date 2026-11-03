@@ -10,6 +10,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>pp_bridge</exec_depend>
+  <exec_depend>pp_detection</exec_depend>
   <exec_depend>rviz2</exec_depend>
 
   <export>
