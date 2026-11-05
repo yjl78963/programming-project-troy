@@ -98,6 +98,20 @@
 않음. 평가에서는 사전 정보 기반 가림 결과와 센서 기반 결과를 구분해
 기록.
 
+### ROS 네트워크 설정 (제안, 11/5, 김재원, 이용재 확인 전)
+
+ROS 2(DDS)는 같은 망의 모든 ROS 노드를 자동으로 찾아 연결한다. 연구실 망에서
+다른 기기의 노드와 섞이면 정의가 다른 메시지를 받아 `sequence size exceeds
+remaining buffer` 경고가 나고(11/5 확인), 녹화본에 남의 메시지가 들어갈 수 있다.
+
+- **혼자 실험·녹화할 때:** `export ROS_LOCALHOST_ONLY=1` (PC 안에서만 통신).
+  연구실 PC는 `~/.bashrc`에 넣어 둠.
+- **두 기기를 연결할 때(통합·같이 디버깅):** 두 기기 모두
+  `export ROS_LOCALHOST_ONLY=0` + `export ROS_DOMAIN_ID=42`. 연구실 다른
+  사람들은 기본값 0을 쓰므로 섞이지 않음. 연결 확인은 한쪽에서
+  `ros2 topic list`로 상대 토픽이 보이는지.
+- 녹화본을 만들 때는 항상 `ROS_LOCALHOST_ONLY=1`(재현성).
+
 ## 2. 전체 구조
 
 ![노드 구성과 주요 데이터 흐름 · 색 = 담당](interface_structure.png)
