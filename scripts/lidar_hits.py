@@ -80,7 +80,7 @@ class LidarHits(Node):
                   (pz > wz + 0.15) & (pz < wz + w.size.z + 0.1)
         nhit = int(on_body.sum())
         dist = math.hypot(lx, ly)
-        self.rows.append((tick, round(dist, 2), nhit, int(w.visible_pixels), len(pts)))
+        self.rows.append((tick, round(dist, 2), nhit, int(w.visible_pixels), len(pts), round(lx, 2)))
         if dist < 32 and lx > 0:
             self.get_logger().info(f'tick {tick}: GT {dist:5.1f} m  lidar_hits={nhit:3d}  '
                                    f'vis_px={w.visible_pixels:5d}  scan_pts={len(pts)}')
@@ -90,19 +90,20 @@ class LidarHits(Node):
             os.makedirs(os.path.dirname(os.path.abspath(self.csv_path)), exist_ok=True)
             with open(self.csv_path, 'w', newline='') as f:
                 wr = csv.writer(f)
-                wr.writerow(['tick', 'dist_m', 'lidar_hits', 'visible_pixels', 'scan_points'])
+                wr.writerow(['tick', 'dist_m', 'lidar_hits', 'visible_pixels', 'scan_points', 'ahead_x_m'])
                 wr.writerows(self.rows)
         print('\n===== LiDAR hits on the pedestrian =====')
         print(f'ticks: {len(self.rows)}, mean scan points: '
               f'{np.mean([r[4] for r in self.rows]) if self.rows else 0:.0f}')
-        print('distance bin   ticks  hits min / mean / max')
+        ahead = [r for r in self.rows if r[5] > 0]     # pedestrian in front of the ego only
+        print('distance bin (ahead)   ticks  hits min / mean / max')
         for far, near in zip(BINS[:-1], BINS[1:]):
-            hs = [r[2] for r in self.rows if near <= r[1] < far]
+            hs = [r[2] for r in ahead if near <= r[1] < far]
             if hs:
-                print(f'  {near:2d}-{far:2d} m   {len(hs):5d}   {min(hs):4d} / {np.mean(hs):5.1f} / {max(hs):4d}')
-        first = next((r for r in sorted(self.rows, key=lambda r: -r[1]) if r[2] >= 5), None)
+                print(f'  {near:2d}-{far:2d} m           {len(hs):5d}   {min(hs):4d} / {np.mean(hs):5.1f} / {max(hs):4d}')
+        first = next((r for r in sorted(ahead, key=lambda r: -r[1]) if r[2] >= 5), None)
         if first:
-            print(f'farthest tick with >= 5 hits: {first[1]:.1f} m')
+            print(f'farthest tick ahead with >= 5 hits: {first[1]:.1f} m')
         if self.csv_path:
             print(f'csv: {self.csv_path}')
 
