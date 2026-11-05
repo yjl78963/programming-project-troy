@@ -1,0 +1,33 @@
+# C2 data collection (Town02, night, rain): more detector training data (not an evaluation scenario).
+# Batch c2 (11/05): other Town10 starts, scenes without pedestrians at night (dark poles were the
+# main false positives), and first scenes in Town01/02 (train/eval were Town10 only).
+# Routes avoid spawn point 10 in Town10 (S2/S5/S6 evaluation street).
+# Record with gt:=true (record_batch.sh DETECT=false); export with --every 5.
+id: C2
+variant: t02_night_rain
+# road_env: Town01/02 R1/R2 classification later
+town: Town02
+seed: 40
+settle_ticks: 20
+max_ticks: 1200           # 60 s of simulation
+
+route:
+  start_spawn_index: 60   # check the logged route length; change if it is short
+  length: 400.0
+  step: 2.0
+
+weather:
+  label: t02_night_rain
+  preset: HardRainNight
+  fog_density: 2.0
+  wetness: 100.0
+
+traffic:
+  vehicles: 30
+  vehicle_radius: 120.0
+  vehicle_types: [car, van, truck, bus, motorcycle, bicycle]
+  walkers: 60
+  walker_radius: 40.0
+  child_ratio: 0.3
+  cross_factor: 0.3
+  ego_autopilot: true
