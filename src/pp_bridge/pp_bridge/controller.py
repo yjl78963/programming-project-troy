@@ -39,9 +39,11 @@ class Gains:
     prof_lead: float = 1.0        # m/s, profile may lead the measured speed by at most this
     decel_lead: float = 0.2       # m/s, while slowing down the profile stays at most this above v
     # PI on speed -> acceleration command (m/s^2), then the measured throttle map
-    kp_a: float = 1.0             # (m/s^2) per (m/s)
+    kp_a: float = 1.5             # (m/s^2) per (m/s)
     ki_a: float = 0.3             # (m/s^2) per (m/s * s)
-    i_max_a: float = 1.0          # m/s^2, integral clamp
+    i_max_a: float = 1.5          # m/s^2, integral clamp (cruise only, so a wide clamp is safe)
+    i_cruise_a: float = 0.2       # m/s^2, integrate only while |profile accel| is below this (cruise);
+                                  # 11/05 own_v4: integral built up during gear-shift lag overshot 0.47 m/s
     # actuators (outside emergencies). 11/05 CARLA calibration: coast -1.8..-4.7 m/s^2,
     # brake 0.02 already -4.6 (3 m/s) .. -21 (5.5..8.3 m/s, peak)
     thr_rate: float = 0.8         # throttle increase per second
@@ -202,7 +204,7 @@ class OwnController:
             # anti-windup: no integration toward a side that cannot follow
             at_floor = throttle <= 0.0 and err < 0
             at_ceiling = err > 0 and (self._thr_limited or throttle >= 1.0)
-            if not (at_floor or at_ceiling):
+            if not (at_floor or at_ceiling) and abs(self.a_prof) < g.i_cruise_a:
                 self.i_err = max(-g.i_max_a, min(g.i_max_a, self.i_err + g.ki_a * err * dt))
         if brake > 0.0:
             throttle = 0.0
