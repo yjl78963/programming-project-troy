@@ -665,12 +665,12 @@ class CarlaBridge(Node):
                             f'headlights {"on" if self.base_lights else "off"}')
             self._drain_collisions(stamp, frame)
             if self.scenario:
-                was = self.scenario.triggered
-                self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len)
-                if self.scenario.triggered and not was:
-                    gap = self.scenario.cross_s - (self.route_s + self.ego_half_len)
-                    self._event(stamp, frame, 'pedestrian_trigger', self.scenario.walker.id, gap,
-                                f'gap {gap:.2f} m')
+                v_ego = self.ego.get_velocity()
+                fwd = tf.get_forward_vector()
+                v_fwd = v_ego.x * fwd.x + v_ego.y * fwd.y + v_ego.z * fwd.z
+                for wid, gap in self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len, v_fwd):
+                    self._event(stamp, frame, 'pedestrian_trigger', wid, gap,
+                                f'gap {gap:.2f} m, ego {v_fwd:.2f} m/s')
 
             self._apply(self._wait_command(frame), frame, stamp)
 

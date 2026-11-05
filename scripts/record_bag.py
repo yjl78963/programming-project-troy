@@ -40,11 +40,13 @@ def main():
     with open(args.scenario) as f:
         scn = yaml.safe_load(f)
     seed = args.seed if args.seed is not None else scn.get('seed', 0)
-    ped = scn.get('pedestrian') or {}
+    ped = scn.get('pedestrian') or (scn.get('pedestrians') or [{}])[0] or {}
     if args.cond:
         cond = args.cond
     elif ped.get('enabled', True) and ped:
         cond = f'd{ped["trigger_distance"]:g}m_vp{ped["speed"]:g}'
+        if len(scn.get('pedestrians') or []) > 1:
+            cond += f'_n{len(scn["pedestrians"])}'
     else:
         cond = 'noped'
     if not args.cond:
