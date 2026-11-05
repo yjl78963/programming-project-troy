@@ -1,0 +1,18 @@
+# Controller test route (not a safety scenario): no occluder, pedestrian or traffic.
+# Town10 spawn 15: ~400 m with curves (C2 collection start, checked 11/05), so the lateral
+# controller sees straights and turns. Run with a stub target profile, e.g.
+#   ros2 launch pp_bringup s2.launch.py scenario:=$PWD/scenarios/ctl_route.yaml controller:=own \
+#     stub_profile:="0:8.33,18:0,24:5.56,32:8.33,40:0e"
+# and compare controller:=lp vs own with scripts/control_metrics.py on the recorded bags.
+id: CTL
+variant: route
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1000           # 50 s of simulation (the profile ends with a stop)
+
+route:
+  start_spawn_index: 15
+  length: 400.0
+  step: 2.0

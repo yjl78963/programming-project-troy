@@ -15,5 +15,7 @@ carla_bridge:
     exit_on_finish: true
     max_ticks: 0               # 0 = until route end
     max_brake_pid: 0.5         # PID brake limit; emergency target uses 1.0
+    # controller: lp | own (set by the launch arg controller:=..., default lp).
+    # own.* gains: defaults in pp_bridge/controller.py Gains; override here, e.g. own.k_stanley: 2.0
     gt_visibility: false       # true = instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
                                # (evaluation / auto-labeling runs only: extra rendering cost)

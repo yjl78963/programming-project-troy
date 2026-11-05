@@ -33,6 +33,7 @@ from pp_msgs.msg import (Actor, ActorArray, ControlCmd, DrivingMode, EgoState, F
                          Zone, ZoneMap)
 
 from . import gt_vis
+from .controller import Gains, OwnController
 
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
@@ -79,6 +80,9 @@ class CarlaBridge(Node):
         P('exit_on_finish', True)
         P('max_ticks', 0)                 # 0 = until route end
         P('max_brake_pid', 0.5)           # LocalPlanner PID brake limit (emergency uses 1.0)
+        P('controller', 'lp')             # lp = CARLA LocalPlanner + PID, own = pp_bridge/controller.py
+        for k, v in vars(Gains()).items():  # own.* gains (defaults in controller.Gains)
+            P(f'own.{k}', float(v))
         P('start_delay', 2.0)             # s (wall) before the first tick: lets rosbag/nodes discover topics
         P('gt_visibility', False)         # instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
         # sensors (sensors.yaml) — mount in base_link, ROS convention, degrees
@@ -219,12 +223,30 @@ class CarlaBridge(Node):
             while not q.empty():
                 q.get_nowait()
 
-        # controller (LocalPlanner + PID), runs inside the bridge
-        self.lp = self.LocalPlanner(self.ego, opt_dict={
-            'dt': DT, 'target_speed': 0.0, 'sampling_radius': 2.0,
-            'max_brake': float(p('max_brake_pid'))})
-        self.lp.set_global_plan(self.route.global_plan(self.RoadOption),
-                                stop_waypoint_creation=True, clean_queue=True)
+        # controller, runs inside the bridge: LocalPlanner + PID (lp) or our own (own)
+        self.own = None
+        self.lp = None
+        if p('controller') == 'own':
+            phys = self.ego.get_physics_control()
+            w = phys.wheels  # positions in cm, world frame: front pair first
+            front = ((w[0].position.x + w[1].position.x) / 2, (w[0].position.y + w[1].position.y) / 2)
+            rear = ((w[2].position.x + w[3].position.x) / 2, (w[2].position.y + w[3].position.y) / 2)
+            wheelbase = math.hypot(front[0] - rear[0], front[1] - rear[1]) / 100.0
+            max_steer = float(w[0].max_steer_angle)
+            gains = Gains(**{k: float(p(f'own.{k}')) for k in vars(Gains())})
+            self.own = OwnController(self.route.xy, DT, wheelbase, max_steer, gains)
+            self.own.reset(0.0)
+            self.get_logger().info(f'controller: own (Stanley + speed profile + PID), wheelbase '
+                                   f'{wheelbase:.2f} m, max steer {max_steer:.0f} deg, gains {vars(gains)}')
+        elif p('controller') == 'lp':
+            self.lp = self.LocalPlanner(self.ego, opt_dict={
+                'dt': DT, 'target_speed': 0.0, 'sampling_radius': 2.0,
+                'max_brake': float(p('max_brake_pid'))})
+            self.lp.set_global_plan(self.route.global_plan(self.RoadOption),
+                                    stop_waypoint_creation=True, clean_queue=True)
+            self.get_logger().info('controller: lp (CARLA LocalPlanner + PID)')
+        else:
+            raise RuntimeError(f'controller must be lp or own, got "{p("controller")}"')
         self.cmd_hist = deque(maxlen=int(p('command_delay_ticks')) + 1)
 
         stamp = to_time_msg(self.world.get_snapshot().timestamp.elapsed_seconds)
@@ -540,6 +562,15 @@ class CarlaBridge(Node):
             ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
         elif use is None:
             ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
+        elif self.own is not None:
+            tf = self.ego.get_transform()
+            fwd = tf.get_forward_vector()
+            vel = self.ego.get_velocity()
+            v = vel.x * fwd.x + vel.y * fwd.y + vel.z * fwd.z
+            yaw_rate = math.radians(self.ego.get_angular_velocity().z)  # CARLA sign (clockwise +)
+            thr, brk, st = self.own.step(tf.location.x, tf.location.y, tf.rotation.yaw, v, yaw_rate,
+                                         use.speed, bool(use.emergency))
+            ctrl = carla.VehicleControl(throttle=float(thr), brake=float(brk), steer=float(st))
         elif use.emergency:
             self.lp.set_speed(0.0)
             ctrl = self.lp.run_step()
@@ -560,6 +591,12 @@ class CarlaBridge(Node):
         m.throttle, m.brake, m.steer = float(ctrl.throttle), float(ctrl.brake), float(ctrl.steer)
         m.hazard_lights = hazard
         self.pub_cmd.publish(m)
+
+    def _route_done(self):
+        if self.own is not None:
+            tf = self.ego.get_transform()
+            return self.own.done(tf.location.x, tf.location.y, tf.rotation.yaw)
+        return self.lp.done()
 
     # ── main loop ─────────────────────────────────────────
     def run(self):
@@ -648,6 +685,8 @@ class CarlaBridge(Node):
                 self.get_logger().info(
                     f'{n} ticks, route_s {self.route_s:.1f}/{self.route.length:.1f} m, '
                     f'{n / el:.1f} ticks/s, sensor misses {misses}, cmd timeouts {self.timeouts}'
+                    + (f', own: cross-track {self.own.last.get("cross_track", 0.0):+.2f} m, '
+                       f'profile {self.own.last.get("v_prof", 0.0):.2f} m/s' if self.own is not None else '')
                     + (f', GT segments/tick {self.vis_stats[0] / self.vis_stats[2]:.1f} '
                        f'(matched to actors {self.vis_stats[1] / self.vis_stats[2]:.1f})'
                        if self.vis_stats[2] else ''))
@@ -655,7 +694,7 @@ class CarlaBridge(Node):
             if max_ticks and n >= max_ticks:
                 self.get_logger().info('max_ticks reached')
                 break
-            if p('exit_on_finish') and self.lp.done() and \
+            if p('exit_on_finish') and self._route_done() and \
                     self.ego.get_velocity().length() < 0.1:
                 self._event(stamp, frame, 'route_finished', 0, self.route_s, 'route finished')
                 time.sleep(0.2)  # let late subscribers (rosbag) receive the last messages

@@ -5,6 +5,7 @@
     ros2 launch pp_bringup s2.launch.py use_stub:=false      # when the real supervisor runs
     ros2 launch pp_bringup s2.launch.py detection:=true      # also run the YOLO detector
     ros2 launch pp_bringup s2.launch.py gt:=true             # GT visibility camera (evaluation runs)
+    ros2 launch pp_bringup s2.launch.py controller:=own      # our controller instead of the LocalPlanner
     ros2 launch pp_bringup s2.launch.py scenario:=$PWD/scenarios/s6_bus.yaml   # S5 / S6: pass the yaml
     ros2 launch pp_bringup s2.launch.py exit_with_bridge:=false  # keep other nodes running after the bridge ends
 By default the whole launch shuts down when the bridge exits (route finished / error), so runs can be
@@ -36,14 +37,19 @@ def generate_launch_description():
                               {'scenario_file': LaunchConfiguration('scenario'),
                                'realtime': LaunchConfiguration('realtime'),
                                'gt_visibility': LaunchConfiguration('gt'),
+                               'controller': LaunchConfiguration('controller'),
                                'use_sim_time': False}])
     return LaunchDescription([
         DeclareLaunchArgument('scenario', default_value=default_scn),
         DeclareLaunchArgument('stub_speed', default_value='8.33', description='m/s'),
         DeclareLaunchArgument('use_stub', default_value='true'),
+        DeclareLaunchArgument('stub_profile', default_value='none',
+                              description='"t:v,..." target steps for controller tests (stub_supervisor.py)'),
         DeclareLaunchArgument('realtime', default_value='false'),
         DeclareLaunchArgument('detection', default_value='false'),
         DeclareLaunchArgument('gt', default_value='false'),
+        DeclareLaunchArgument('controller', default_value='lp',
+                              description='lp = CARLA LocalPlanner, own = Stanley + speed profile + PID'),
         DeclareLaunchArgument('exit_with_bridge', default_value='true',
                               description='shut down all nodes when the bridge exits'),
         bridge,
@@ -53,7 +59,8 @@ def generate_launch_description():
             condition=IfCondition(LaunchConfiguration('exit_with_bridge'))),
         Node(package='pp_bridge', executable='stub_supervisor', name='stub_supervisor',
              output='screen', condition=IfCondition(LaunchConfiguration('use_stub')),
-             parameters=[{'speed': LaunchConfiguration('stub_speed'), 'use_sim_time': True}]),
+             parameters=[{'speed': LaunchConfiguration('stub_speed'),
+                          'profile': LaunchConfiguration('stub_profile'), 'use_sim_time': True}]),
         Node(package='pp_detection', executable='yolo_detector', name='yolo_detector',
              output='screen', condition=IfCondition(LaunchConfiguration('detection')),
              parameters=[os.path.join(cfg, 'detection.yaml'), {'use_sim_time': True}]),
