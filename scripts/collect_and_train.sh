@@ -5,6 +5,8 @@
 #   scripts/collect_and_train.sh                      # defaults below, ~1.5-2 h
 #   SKIP_RECORD=1 scripts/collect_and_train.sh        # bags already recorded: export + train only
 #   EPOCHS=40 RUN=c2_test scripts/collect_and_train.sh
+#   SCENES="scenarios/c2_36_*.yaml" VAL="seed24 seed31" DS=~/pp_datasets/c3_coco RUN=c3_coco EPOCHS=40 \
+#      scripts/collect_and_train.sh
 #
 # Steps (each logged to $LOG; a failed step stops the script):
 #   1. record_batch.sh DETECT=false on scenarios/c2_*.yaml -> $OUT  (failed scenes are skipped)
@@ -21,20 +23,22 @@ DS="${DS:-$HOME/pp_datasets/c2_coco}"
 RUN="${RUN:-c2_coco}"
 EPOCHS="${EPOCHS:-60}"
 MODEL="${MODEL:-$HOME/pp_models/yolo11n.pt}"
+SCENES="${SCENES:-scenarios/c2_*.yaml}"
+VAL="${VAL:-seed24}"   # bag-name parts that go to val (space separated)
 MIN_FREE_GB="${MIN_FREE_GB:-60}"
 mkdir -p "$HOME/pp_runs"
 LOG="$HOME/pp_runs/${RUN}_pipeline.log"
 exec > >(tee -a "$LOG") 2>&1
 step() { echo; echo "===== $(date '+%H:%M:%S') $* ====="; }
 
-step "start: out=$OUT dataset=$DS run=$RUN epochs=$EPOCHS"
+step "start: out=$OUT dataset=$DS run=$RUN epochs=$EPOCHS scenes=$SCENES val=$VAL"
 free_gb=$(df -BG --output=avail "$HOME" | tail -1 | tr -dc 0-9)
 echo "free disk: ${free_gb} GB (need ${MIN_FREE_GB})"
 if [ "$free_gb" -lt "$MIN_FREE_GB" ]; then echo "not enough disk, stop"; exit 1; fi
 
 if [ "${SKIP_RECORD:-0}" != 1 ]; then
   step "1/4 record C2 collection scenes"
-  DETECT=false OUT="$OUT" scripts/record_batch.sh scenarios/c2_*.yaml
+  DETECT=false OUT="$OUT" scripts/record_batch.sh $SCENES
   ls -d "$OUT"/2* 2>/dev/null | sed 's/^/  bag: /'
 fi
 
@@ -48,7 +52,7 @@ echo "collection folders:"; echo "$BAGS" | sed 's/^/  /'
 [ -n "$BAGS" ] || { echo "no *_collect folders"; exit 1; }
 rm -rf "$DS"
 python3 scripts/export_yolo_labels.py $BAGS --out "$DS" --coco-ids --min-contrast 8 --fill mean \
-  --every 5 --neg-every 20 --val seed24 --preview 20 || { echo "export failed"; exit 1; }
+  --every 5 --neg-every 20 --val $VAL --preview 20 || { echo "export failed"; exit 1; }
 grep -E "train|val|images|boxes" "$DS/export_meta.yaml" | head -20 || true
 
 step "4/4 train"

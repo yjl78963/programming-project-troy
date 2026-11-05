@@ -77,10 +77,21 @@ class Traffic:
         world.set_pedestrians_cross_factor(float(cfg.get('cross_factor', 0.3)))
         wr = float(cfg.get('walker_radius', 40.0))
         n_w = int(cfg.get('walkers', 60))
-        locs, tries = [], 0
+        locs, tries, misses, waits = [], 0, 0, 0
         while len(locs) < n_w and tries < n_w * 200:
             tries += 1
             loc = world.get_random_location_from_navigation()
+            if loc is None:
+                # right after load_world the navigation mesh can be not ready yet (11/05: first
+                # Town01 scene got 0 locations) -> let the server run a few frames and retry
+                misses += 1
+                if not locs and misses % 200 == 0 and waits < 40:
+                    waits += 1
+                    if world.get_settings().synchronous_mode:
+                        world.tick()
+                    else:
+                        world.wait_for_tick()
+                continue
             if loc is not None and self._near(loc, pts, wr) and loc.distance(ego_loc) > 5.0:
                 locs.append(loc)
         adults, kids = [], []
@@ -118,6 +129,10 @@ class Traffic:
                     break
             c.go_to_location(dest or world.get_random_location_from_navigation())
             c.set_max_speed(sp)
+        if n_w and len(self.walkers) < n_w:
+            self.log.warning(f'traffic: only {len(self.walkers)} of {n_w} walkers '
+                             f'({len(locs)} locations, {misses} empty navigation queries, '
+                             f'{waits} wait ticks)')
         self.log.info(f'traffic: {len(self.vehicles)} vehicles (of {n_v} tried, {len(sps)} spawn points '
                       f'near the route), {len(self.walkers)} walkers (of {len(locs)} locations found)')
 
