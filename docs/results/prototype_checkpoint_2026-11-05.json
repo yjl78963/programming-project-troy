@@ -680,7 +680,6 @@
     ],
     "latest_sensor_settings": "upstream 64-channel sensors.yaml preserved; no raw sensor run performed"
   },
-  "historical_cloud_json_files_preserved": 26,
   "not_run": [
     {
       "task": "external MCAP basic read and full sensor input audit",
@@ -714,5 +713,6 @@
     "feature": "de55cd482d632b955df9faee9eb02e0b4fbb56cd",
     "tools": "99f3ba7dc619af6447d45b83bc66403207d9f08e"
   },
-  "tested_source_content_matches_committed_files": true
+  "tested_source_content_matches_committed_files": true,
+  "historical_validation_and_user_report_json_files_preserved": 26
 }
