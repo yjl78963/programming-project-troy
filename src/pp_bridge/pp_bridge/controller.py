@@ -203,9 +203,6 @@ class OwnController:
             cap = g.hold_brake if v < g.stand_speed else max(g.hold_brake, g.roll_brake)
             throttle, brake = 0.0, max(g.hold_brake, min(cap, -u * g.brake_gain))
             self.i_err = 0.0
-        elif u > g.coast_band and slowing:
-            throttle, brake = 0.0, 0.0
-            self.i_err = min(self.i_err, 0.0)
         elif u > g.coast_band:
             throttle, brake = min(1.0, u), 0.0
         elif u < -g.coast_band:
