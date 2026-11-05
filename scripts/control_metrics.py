@@ -66,7 +66,7 @@ def lateral(route, x, y):
     return best[1]
 
 
-def metrics(path):
+def metrics(path, series_dir=''):
     route, ego, tgt, cmd = read(path)
     ticks = sorted(t for t in ego if t in tgt)
     v = np.array([ego[t].speed for t in ticks])
@@ -114,6 +114,20 @@ def metrics(path):
         return float(sign * x[k]), float(t_s[k])
     pk = dict(acc=peak(a, ok), dec=peak(a, ok, -1.0), jerk=peak(np.abs(jerk), ~near_em),
               acc_v=peak(av, ok), dec_v=peak(av, ok, -1.0), jerk_v=peak(np.abs(jv), ~near_em))
+    if series_dir:  # per-tick values, for plots and for finding what caused a peak
+        thr = np.array([cmd[t].throttle if t in cmd else 0.0 for t in ticks])
+        brk = np.array([cmd[t].brake if t in cmd else 0.0 for t in ticks])
+        os.makedirs(series_dir, exist_ok=True)
+        fn = os.path.join(series_dir, os.path.basename(path.rstrip('/')) + '.csv')
+        with open(fn, 'w', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['t', 'target', 'emergency', 'v', 'a_state', 'a_speed', 'throttle', 'brake',
+                        'steer', 'lateral'])
+            for k in range(len(ticks)):
+                w.writerow([round(t_s[k], 2), round(ref[k], 3), int(em[k]), round(v[k], 3), round(a[k], 3),
+                            round(av[k], 3), round(thr[k], 3), round(brk[k], 3), round(steer[k], 3),
+                            round(e[k], 3)])
+        print('series:', fn)
     out = dict(
         bag=os.path.basename(path.rstrip('/')),
         ticks=len(ticks),
@@ -135,8 +149,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('bags', nargs='+')
     ap.add_argument('--csv', default='')
+    ap.add_argument('--series', default='', help='folder: per-tick CSV per bag (t, target, v, accel, cmd)')
     args = ap.parse_args()
-    rows = [metrics(os.path.expanduser(b)) for b in args.bags]
+    rows = [metrics(os.path.expanduser(b), os.path.expanduser(args.series)) for b in args.bags]
     hdr = ('lat_rms', 'lat_max', 'v_rms', 'overshoot', 'acc_max', 'dec_max', 'jerk_max', 'jerk_rms', 'steer_rate_rms')
     print(f'{"bag":44s} ' + ' '.join(f'{h:>9s}' for h in hdr))
     for r in rows:

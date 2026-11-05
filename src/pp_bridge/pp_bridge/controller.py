@@ -41,6 +41,13 @@ class Gains:
     max_brake: float = 0.6        # brake limit outside emergencies
     hold_brake: float = 0.3       # brake while standing with target 0
     coast_band: float = 0.03      # |u| below this -> neither throttle nor brake
+    # actuator rate limits (outside emergencies). 11/05 CARLA run: full throttle at the start
+    # (+5.4 m/s^2 at 4.2 s) and a 0.6 brake step at the end of a stop (-6.3 m/s^2, 47 m/s^3)
+    thr_rate: float = 0.8         # throttle increase per second (release is free)
+    brk_rate: float = 1.0         # brake increase per second (release is free)
+    prof_lead: float = 1.0        # m/s, profile may lead the measured speed by at most this
+    roll_brake: float = 0.36      # brake cap while still rolling after the profile reached 0 (~d_max)
+    stand_speed: float = 0.3      # m/s, below this the vehicle counts as standing (hold_brake)
 
 
 def _wrap(a):
@@ -66,6 +73,8 @@ class OwnController:
         self.i_err = 0.0
         self.prev_err = 0.0
         self.steer = 0.0
+        self.thr, self.brk = 0.0, 0.0     # last applied commands (rate limits)
+        self._thr_limited = self._brk_limited = False
         self._hint = 0
         self.last = {}            # diagnostics of the last step (cross-track, heading error, ...)
 
@@ -150,8 +159,8 @@ class OwnController:
         if self.v_prof <= 0.0:
             self.v_prof, self.a_prof = 0.0, max(0.0, self.a_prof)
         # do not run away from a vehicle that cannot follow (e.g. braking harder than planned)
-        if self.v_prof > v_meas + 2.0:
-            self.v_prof = v_meas + 2.0
+        if self.v_prof > v_meas + g.prof_lead:
+            self.v_prof = v_meas + g.prof_lead
 
     def reset(self, v_meas):
         self.v_prof, self.a_prof = max(0.0, v_meas), 0.0
@@ -163,12 +172,17 @@ class OwnController:
         steer = self._steer(x, y, yaw_deg, v, yaw_rate)
         if emergency:
             self.reset(v)
+            self.thr, self.brk = 0.0, 1.0
             self.last.update(v_prof=self.v_prof, a_prof=0.0, u=-1.0)
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
         self._profile(v_ref, v)
         err = self.v_prof - v
-        self.i_err = max(-g.i_max, min(g.i_max, self.i_err + g.ki * err * self.dt))
+        # anti-windup: no integration toward a side whose actuator was limited last tick
+        limited_up = err > 0 and self.thr > 0 and self._thr_limited
+        limited_dn = err < 0 and self.brk > 0 and self._brk_limited
+        if not (limited_up or limited_dn):
+            self.i_err = max(-g.i_max, min(g.i_max, self.i_err + g.ki * err * self.dt))
         d = (err - self.prev_err) / self.dt
         self.prev_err = err
         ff = g.kff_thr * self.a_prof if self.a_prof > 0 else g.kff_brk * self.a_prof
@@ -177,7 +191,9 @@ class OwnController:
         u = ff + g.kp * err + self.i_err + g.kd * d
         if v_ref == 0.0 and self.v_prof == 0.0:
             # profile has stopped: brake to a stand and hold (more brake while still rolling)
-            throttle, brake = 0.0, max(g.hold_brake, min(g.max_brake, -u * g.brake_gain))
+            # rolling: no harder than about d_max (rate limit below makes it a ramp); standing: hold
+            cap = g.hold_brake if v < g.stand_speed else max(g.hold_brake, g.roll_brake)
+            throttle, brake = 0.0, max(g.hold_brake, min(cap, -u * g.brake_gain))
             self.i_err = 0.0
         elif u > g.coast_band:
             throttle, brake = min(1.0, u), 0.0
@@ -185,5 +201,10 @@ class OwnController:
             throttle, brake = 0.0, min(g.max_brake, -u * g.brake_gain)
         else:
             throttle, brake = 0.0, 0.0
-        self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, u=u)
-        return throttle, brake, steer
+        thr_lim = min(throttle, self.thr + g.thr_rate * self.dt)
+        brk_lim = min(brake, self.brk + g.brk_rate * self.dt)
+        self._thr_limited = thr_lim < throttle - 1e-9 or thr_lim >= 1.0
+        self._brk_limited = brk_lim < brake - 1e-9 or brk_lim >= g.max_brake
+        self.thr, self.brk = thr_lim, brk_lim
+        self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, u=u, throttle=thr_lim, brake=brk_lim)
+        return thr_lim, brk_lim, steer
