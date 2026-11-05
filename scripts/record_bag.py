@@ -16,7 +16,7 @@ import sys
 
 import yaml
 
-DEV_TOPICS = r'^(/clock|/tf|/tf_static|/ego/.*|/map/.*|/sim/.*)$'
+DEV_TOPICS = r'^(/clock|/tf|/tf_static|/ego/.*|/map/.*|/sim/.*|/control/.*)$'
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
