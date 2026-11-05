@@ -1,0 +1,10 @@
+supervisor:
+  ros__parameters:
+    use_sim_time: true
+    method: proposed
+    reply_timeout: 0.8
+    fixed_speed: 2.0
+    v_stop: 0.1
+    t_hold: 0.5
+    max_sample_gap: 0.25
+    required_sensors: [camera_front, lidar_top]

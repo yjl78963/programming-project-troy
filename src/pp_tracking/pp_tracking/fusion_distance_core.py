@@ -1,0 +1,195 @@
+"""Pinhole/LiDAR support estimates, not object centers, tracks or ROS messages."""
+
+from dataclasses import dataclass
+import math
+from statistics import median
+from typing import Optional, Tuple
+
+
+def finite(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+@dataclass(frozen=True)
+class Camera:
+    width: int
+    height: int
+    fx: float
+    fy: float
+    cx: float
+    cy: float
+    distortion: tuple
+
+
+@dataclass(frozen=True)
+class Transform:
+    source: str
+    target: str
+    rotation: tuple
+    translation: tuple
+
+    def apply(self, point):
+        return tuple(sum(a*b for a, b in zip(row, point)) + t
+                     for row, t in zip(self.rotation, self.translation))
+
+
+@dataclass(frozen=True)
+class Plane:
+    normal: tuple
+    offset: float
+
+
+@dataclass(frozen=True)
+class Detection:
+    class_name: str
+    score: float
+    xmin: float
+    ymin: float
+    xmax: float
+    ymax: float
+
+
+@dataclass(frozen=True)
+class Policy:
+    min_range: float
+    max_range: float
+    min_height: float
+    max_height: float
+    min_points: int
+    cluster_gap: float
+    max_depth_span: float
+    min_depth: float
+
+
+@dataclass(frozen=True)
+class Estimate:
+    detection_index: int
+    class_name: str
+    score: float
+    num_points: int
+    depth_optical: Optional[float]
+    range_base: Optional[float]
+    support_base: Optional[Tuple[float, float, float]]
+    depth_span: Optional[float]
+    reason: str
+
+
+@dataclass(frozen=True)
+class Result:
+    valid: bool
+    complete: bool
+    estimates: tuple
+    reason: str
+
+
+def validate_transform(tf, source, target):
+    if (not isinstance(tf, Transform) or (tf.source, tf.target) != (source, target)
+            or len(tf.rotation) != 3 or any(len(row) != 3 for row in tf.rotation)
+            or len(tf.translation) != 3
+            or not all(finite(v) for row in tf.rotation for v in row)
+            or not all(finite(v) for v in tf.translation)):
+        raise ValueError('INVALID_TRANSFORM')
+    r = tf.rotation
+    if any(abs(sum(a*b for a, b in zip(r[i], r[j])) - (1 if i == j else 0)) > 1e-6
+           for i in range(3) for j in range(3)):
+        raise ValueError('NON_ORTHONORMAL_ROTATION')
+    determinant = (r[0][0]*(r[1][1]*r[2][2]-r[1][2]*r[2][1])
+                   - r[0][1]*(r[1][0]*r[2][2]-r[1][2]*r[2][0])
+                   + r[0][2]*(r[1][0]*r[2][1]-r[1][1]*r[2][0]))
+    if abs(determinant-1.0) > 1e-6:
+        raise ValueError('REFLECTION_NOT_ROTATION')
+
+
+def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, policy):
+    """Inputs must already be synchronized; points are unique XYZ in ROS lidar_top.
+
+    A valid but incomplete result contains an unresolved entry for every failed box.
+    It must not be published as a successfully empty ObjectArray.
+    """
+    p = policy
+    if (not isinstance(p, Policy)
+            or not all(finite(v) and v > 0 for v in (p.min_range, p.max_range,
+                p.min_height, p.max_height, p.cluster_gap, p.max_depth_span, p.min_depth))
+            or p.max_range <= p.min_range or p.max_height <= p.min_height
+            or type(p.min_points) is not int or p.min_points < 1):
+        raise ValueError('INVALID_POLICY')
+
+    def invalid(reason):
+        return Result(False, False, (), reason)
+
+    if any(value is None for value in (detections, points, camera, lidar_to_base, base_to_optical, ground)):
+        return invalid('INPUT_NOT_RECEIVED')
+    try:
+        if (not isinstance(camera, Camera)
+                or any(type(v) is not int or v <= 0 for v in (camera.width, camera.height))
+                or not all(finite(v) for v in (camera.fx, camera.fy, camera.cx, camera.cy))
+                or min(camera.fx, camera.fy) <= 0
+                or len(camera.distortion) not in (4, 5, 8)
+                or any(not finite(v) or v != 0 for v in camera.distortion)):
+            return invalid('UNSUPPORTED_CAMERA')
+        validate_transform(lidar_to_base, 'lidar_top', 'base_link')
+        validate_transform(base_to_optical, 'base_link', 'camera_front_optical')
+        if (not isinstance(ground, Plane) or len(ground.normal) != 3
+                or not all(finite(v) for v in ground.normal) or not finite(ground.offset)
+                or ground.normal[2] <= 0 or abs(math.hypot(*ground.normal)-1.0) > 1e-6):
+            return invalid('INVALID_GROUND_PLANE')
+        boxes, cloud = tuple(detections), tuple(tuple(point) for point in points)
+        if any(not isinstance(b, Detection) or not isinstance(b.class_name, str) or not b.class_name
+               or not all(finite(v) for v in (b.score, b.xmin, b.ymin, b.xmax, b.ymax))
+               or not 0 <= b.score <= 1
+               or not 0 <= b.xmin < b.xmax <= camera.width
+               or not 0 <= b.ymin < b.ymax <= camera.height for b in boxes):
+            return invalid('INVALID_DETECTION')
+        if any(len(point) != 3 for point in cloud):
+            return invalid('INVALID_POINT_LAYOUT')
+    except (TypeError, ValueError, AttributeError) as error:
+        return invalid(str(error))
+    hits, shared, seen = [[] for _ in boxes], [0 for _ in boxes], set()
+    for point in cloud:
+        if not all(finite(v) for v in point) or point in seen:
+            continue
+        seen.add(point)
+        base = lidar_to_base.apply(point)
+        height = sum(a*b for a, b in zip(ground.normal, base)) + ground.offset
+        distance = math.hypot(*base)
+        optical = base_to_optical.apply(base)
+        if (not all(finite(v) for v in base + optical) or not finite(height)
+                or not p.min_height < height <= p.max_height
+                or not p.min_range <= distance <= p.max_range or optical[2] <= p.min_depth):
+            continue
+        u = camera.fx*optical[0]/optical[2] + camera.cx
+        v = camera.fy*optical[1]/optical[2] + camera.cy
+        if not 0 <= u < camera.width or not 0 <= v < camera.height:
+            continue
+        owners = [i for i, b in enumerate(boxes) if b.xmin <= u < b.xmax and b.ymin <= v < b.ymax]
+        if len(owners) == 1:
+            hits[owners[0]].append((optical[2], base, distance))
+        elif len(owners) > 1:
+            for i in owners:
+                shared[i] += 1
+    estimates = []
+    for i, box in enumerate(boxes):
+        groups = []
+        for hit in sorted(hits[i]):
+            if not groups or hit[0]-groups[-1][-1][0] > p.cluster_gap:
+                groups.append([])
+            groups[-1].append(hit)
+        supported = [g for g in groups if len(g) >= p.min_points]
+        reason = ('AMBIGUOUS_DEPTH' if len(supported) > 1 else
+                  'OVERLAPPING_BOXES' if not supported and shared[i] else 'INSUFFICIENT_POINTS')
+        if len(supported) == 1:
+            group = supported[0]
+            span = group[-1][0]-group[0][0]
+            if span <= p.max_depth_span:
+                depth = median(h[0] for h in group)
+                representative = min(group, key=lambda h: (abs(h[0]-depth), h))
+                estimates.append(Estimate(i, box.class_name, box.score, len(group), depth,
+                    median(h[2] for h in group), representative[1], span, 'SUPPORTED'))
+                continue
+            reason = 'DEPTH_SPREAD_TOO_LARGE'
+        estimates.append(Estimate(i, box.class_name, box.score, 0, None, None, None, None, reason))
+    complete = all(e.reason == 'SUPPORTED' for e in estimates)
+    return Result(True, complete, tuple(estimates), 'COMPLETE' if complete else 'UNRESOLVED_DETECTIONS')

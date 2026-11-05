@@ -1,0 +1,27 @@
+risk_evaluator:
+  ros__parameters:
+    use_sim_time: true
+    # Unmeasured development values; context providers are separate from parameters.
+    a_brake: 4.0
+    reaction_time: 1.0
+    stop_margin: 2.0
+    front_offset: 2.0
+    rear_offset: 2.0
+    pedestrian_speed: 2.0
+    pass_margin: 1.0
+    ego_half_width: 1.0
+    pedestrian_radius: 0.3
+    lateral_margin: 0.2
+    prediction_horizon: 3.0
+    yield_distance: 50.0
+    release_margin: 0.5
+    clear_speed: 0.1
+    clear_frames: 2
+    intent_distance: 1.5
+    intent_speed: 0.3
+    reply_timeout: 0.6
+    min_confidence: 0.5
+    min_points: 3
+    min_track_age: 2
+    route_s_tolerance: 0.5
+    ttc_unknown: 1000000.0
