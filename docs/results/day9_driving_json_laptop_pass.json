@@ -1,0 +1,10 @@
+{
+  "stage": "D9-4 driving JSON evaluation",
+  "evidence_type": "user_provided_terminal_screenshot",
+  "reported_tests": 18,
+  "reported_marker": "DRIVING_JSON_CHECK_PASS",
+  "reported_evaluation_marker": "DRIVING_JSON_EVALUATION_COMPLETE",
+  "declared_origin": "synthetic",
+  "closed_loop_provenance_verified": false,
+  "raw_laptop_report_reviewed": false
+}

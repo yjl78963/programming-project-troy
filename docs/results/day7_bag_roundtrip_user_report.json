@@ -1,0 +1,8 @@
+{
+  "stage": "D7-2",
+  "status": "user_reported_pass",
+  "marker": "BAG_ROUNDTRIP_CHECK_PASS",
+  "evidence": "User supplied laptop screenshot with five PASS lines",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_sensor_accuracy_verified": false
+}

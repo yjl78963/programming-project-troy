@@ -1,0 +1,9 @@
+{
+  "stage": "D7-1",
+  "status": "user_reported_pass",
+  "marker": "PIPELINE_ROS_CHECK_PASS",
+  "checker_expected_scenarios": 12,
+  "evidence": "User supplied laptop screenshot",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_sensor_accuracy_verified": false
+}

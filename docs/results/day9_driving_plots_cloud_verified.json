@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "scope": "plot export and integrity checks; no algorithm or vehicle execution",
+  "source_report": "/tmp/troy_driving_plots_installer/driving_json_previous/evaluations/driving_report_previous",
+  "cli_exit_code": 0,
+  "verification_environment": "Ubuntu 22.04 / Python 3.10.12 / Matplotlib 3.10.9; clean installer and automatic prior-report selection"
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "D5-4",
+  "status": "user_reported_pass",
+  "marker": "RISK_ROS_CHECK_PASS",
+  "evidence": "User supplied laptop screenshot",
+  "scope": "Synthetic Risk/ZoneInfo/Health/Supervisor ROS integration",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_sensor_or_vehicle_performance_verified": false
+}

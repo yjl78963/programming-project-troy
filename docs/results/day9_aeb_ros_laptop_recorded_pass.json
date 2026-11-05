@@ -1,0 +1,11 @@
+{
+  "stage": "D9-2 AEB ROS",
+  "evidence_type": "user_provided_terminal_screenshot_of_saved_report_check",
+  "reported_saved_result": "/home/jaey/pp_notes/day9/aeb_ros_0ywciovt/summary.json",
+  "reported_cases_passed": 18,
+  "reported_cases_total": 18,
+  "reported_marker": "AEB_ROS_RECORDED_PASS",
+  "new_ros_execution_in_screenshot": false,
+  "raw_laptop_report_reviewed": false,
+  "actual_driving_performance_evaluated": false
+}
