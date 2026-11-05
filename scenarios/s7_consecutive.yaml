@@ -8,6 +8,7 @@ road_env: R3
 town: Town10HD_Opt
 seed: 1
 settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
 
 route:
   start_spawn_index: 10

@@ -71,6 +71,19 @@ class Route:
                                   z=tf.location.z + dz)
         return loc, wp
 
+    def drive_xy(self, offset_left=0.0):
+        """Route points shifted `offset_left` m to the left of the lane centre (+ = left).
+        Used as the ego's driving line (route.ego_offset, R1: pass a van that sticks into the
+        lane). Scenario placement and route_s still use the lane centre."""
+        if not offset_left:
+            return list(self.xy)
+        out = []
+        for w in self.wps:
+            tf = w.transform
+            r = tf.get_right_vector()
+            out.append((tf.location.x - r.x * offset_left, tf.location.y - r.y * offset_left))
+        return out
+
     def project(self, x, y):
         """Route distance s of point (x, y) in CARLA coords (searches near the last result)."""
         n = len(self.xy)

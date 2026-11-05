@@ -189,8 +189,13 @@ class CarlaBridge(Node):
         self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0),
                            lane_shift=int(rc.get('lane_shift', 0)))
         start_wp = self.route.wps[0]
-        ego_tf = carla.Transform(start_wp.transform.location + carla.Location(z=0.5),
-                                 start_wp.transform.rotation)
+        # route.ego_offset: ego drives this many m left (+) of the lane centre (R1, own only)
+        self.ego_offset = float(rc.get('ego_offset', 0.0))
+        if self.ego_offset and p('controller') != 'own':
+            raise RuntimeError('route.ego_offset needs controller:=own '
+                               '(LocalPlanner follows the lane centre)')
+        start_loc, _ = self.route.offset_location(0.0, -self.ego_offset, dz=0.5)
+        ego_tf = carla.Transform(start_loc, start_wp.transform.rotation)
         bp = self.world.get_blueprint_library().find(p('ego_blueprint'))
         bp.set_attribute('role_name', 'ego_vehicle')
         self.ego = self.world.spawn_actor(bp, ego_tf)
@@ -202,12 +207,23 @@ class CarlaBridge(Node):
             self.get_logger().info('ego headlights ON (low beam)')
         self.get_logger().info(f'route {self.route.length:.1f} m from spawn point '
                                f'{rc["start_spawn_index"]} ({len(self.route.wps)} waypoints), '
-                               f'road {self.route.start_lane[0]} lane {self.route.start_lane[1]}')
+                               f'road {self.route.start_lane[0]} lane {self.route.start_lane[1]}'
+                               + (f', ego line {self.ego_offset:+.2f} m left of lane centre'
+                                  if self.ego_offset else ''))
 
         # scenario actors
         if self.scn.get('occluder'):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
+            # side clearance ego <-> occluder on the driving line (bounding boxes; mirrors stick
+            # out ~0.2 m more on each car, so keep this >= ~0.5 m)
+            ego_w = 2.0 * self.ego.bounding_box.extent.y
+            clear = (self.scenario.occluder_lateral - self.scenario.occluder_width / 2.0
+                     - (ego_w / 2.0 - self.ego_offset))
+            msg = (f'side clearance to occluder {clear:.2f} m (boxes, ego width {ego_w:.2f} m, '
+                   f'ego line {self.ego_offset:+.2f} m)')
+            (self.get_logger().warn if clear < 0.5 else self.get_logger().info)(
+                msg + (' < 0.5 m: mirrors may touch' if clear < 0.5 else ''))
         if self.scn.get('traffic'):  # data-collection scenes: background vehicles + walkers
             self.traffic = Traffic(carla, self.client, self.world, self.scn['traffic'],
                                    seed, self.get_logger())
@@ -234,7 +250,8 @@ class CarlaBridge(Node):
             wheelbase = math.hypot(front[0] - rear[0], front[1] - rear[1]) / 100.0
             max_steer = float(w[0].max_steer_angle)
             gains = Gains(**{k: float(p(f'own.{k}')) for k in vars(Gains())})
-            self.own = OwnController(self.route.xy, DT, wheelbase, max_steer, gains)
+            self.own = OwnController(self.route.drive_xy(self.ego_offset), DT, wheelbase,
+                                     max_steer, gains)
             self.own.reset(0.0)
             self.get_logger().info(f'controller: own (Stanley + speed profile + PID), wheelbase '
                                    f'{wheelbase:.2f} m, max steer {max_steer:.0f} deg, gains {vars(gains)}')

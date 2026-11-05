@@ -94,6 +94,7 @@ class ParkedCrossing:
             self.occluder.set_simulate_physics(True)
             self.occluder.apply_control(carla.VehicleControl(hand_brake=True, brake=1.0))
         self.occluder_lateral = lateral
+        self.occluder_width = width
         self.log.info(f'occluder {bp.id} center s={center_s:.2f} m, front s={self.occluder_front_s:.2f} m, '
                       f'{length:.2f}x{width:.2f}x{height:.2f} m (LxWxH), '
                       f'bbox offset ({bx:.2f}, {by:.2f}) m, lateral {lateral:.2f} m right of lane '

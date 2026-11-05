@@ -8,6 +8,7 @@ road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on
 town: Town10HD_Opt
 seed: 1
 settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
 
 weather:                  # bridge restores the original weather on exit
   label: night_rain

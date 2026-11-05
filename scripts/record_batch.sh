@@ -7,6 +7,8 @@
 #   TRIGGER_ADD=0 scripts/record_batch.sh ...                # keep the YAML trigger distances
 #   DETECT=false OUT=~/pp_bags/<date>_collect scripts/record_batch.sh scenarios/c1_collect_*.yaml
 #                                                            # data collection: no YOLO / probe
+#   CONTROLLER=own scripts/record_batch.sh ...               # controller (default lp); a YAML with
+#                                                            # route.ego_offset (R1) always uses own
 #
 # TRIGGER_ADD (default 17 m) is added to every pedestrian trigger_distance so the child is in
 # view long enough to measure detection (S2 8 m -> 25 m = the old d25m run; S6 van 12 -> 29,
@@ -19,6 +21,7 @@ cd "$REPO"
 OUT="${OUT:-$HOME/pp_bags/$(date +%Y%m%d)_epic}"
 ADD="${TRIGGER_ADD:-17}"
 DETECT="${DETECT:-true}"
+CONTROLLER="${CONTROLLER:-lp}"
 if [ $# -gt 0 ]; then
   SCENS=("$@")
 else
@@ -66,8 +69,11 @@ EOF
   if ! kill -0 "$REC" 2>/dev/null; then
     echo "  recorder failed:"; cat "$L.record.log"; [ -n "$PROBE" ] && kill -INT -- -"$PROBE"; exit 1
   fi
-  ros2 launch pp_bringup s2.launch.py scenario:="$t" detection:="$DETECT" gt:=true > "$L.launch.log" 2>&1
-  grep -E "\[event\]|traffic|route [0-9]|WARN|ERROR|Fatal|died" "$L.launch.log" | sed 's/^.*\]: /  /' \
+  ctl="$CONTROLLER"
+  grep -qE "^\s*ego_offset:\s*[-0-9.]*[1-9]" "$t" && ctl=own   # offset driving line needs own
+  ros2 launch pp_bringup s2.launch.py scenario:="$t" detection:="$DETECT" gt:=true controller:="$ctl" \
+    > "$L.launch.log" 2>&1
+  grep -E "\[event\]|traffic|route [0-9]|clearance|controller:|max_ticks|WARN|ERROR|Fatal|died" "$L.launch.log" | sed 's/^.*\]: /  /' \
     | grep -v "sensor timeout" | head -20
   sleep 1
   [ -n "$PROBE" ] && kill -INT -- -"$PROBE" 2>/dev/null
