@@ -54,6 +54,9 @@ class Gains:
     brake_min: float = 0.05       # brake used for that rare case
     hold_brake: float = 0.3       # brake while finishing the stop / standing with target 0
     stand_speed: float = 0.3      # m/s, below this the vehicle counts as standing
+    # end of route: stop there like the LocalPlanner does (11/05 S2 run drove past the end at 30 km/h)
+    end_margin: float = 2.0       # m before the last route point where the speed cap reaches 0
+    end_decel: float = 2.0        # m/s^2 used for the cap (below d_max so the jerk-limited profile keeps up)
 
 
 def _wrap(a):
@@ -184,6 +187,10 @@ class OwnController:
             self.last.update(v_prof=self.v_prof, a_prof=0.0, a_cmd=float('nan'), throttle=0.0, brake=1.0)
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
+        remaining = self.cum[-1] - self.progress(x, y, yaw_deg) - g.end_margin
+        v_end = math.sqrt(2.0 * g.end_decel * remaining) if remaining > 0.0 else 0.0
+        if v_end < v_ref:
+            v_ref = v_end if v_end > 0.3 else 0.0
         self._profile(v_ref, v)
         # slowing down: if the car loses speed faster than planned (downshifts), the profile follows
         slowing = v_ref < self.v_prof - 0.05
@@ -217,5 +224,5 @@ class OwnController:
         self._thr_limited = thr_lim < throttle - 1e-9
         self.thr, self.brk = thr_lim, brk_lim
         self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, a_cmd=a_cmd, throttle=thr_lim,
-                         brake=brk_lim)
+                         brake=brk_lim, v_end_cap=v_end)
         return thr_lim, brk_lim, steer
