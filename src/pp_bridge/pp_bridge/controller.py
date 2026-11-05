@@ -48,6 +48,7 @@ class Gains:
     prof_lead: float = 1.0        # m/s, profile may lead the measured speed by at most this
     roll_brake: float = 0.36      # brake cap while still rolling after the profile reached 0 (~d_max)
     stand_speed: float = 0.3      # m/s, below this the vehicle counts as standing (hold_brake)
+    decel_lead: float = 0.2       # m/s, while slowing down the profile stays at most this above v
 
 
 def _wrap(a):
@@ -177,6 +178,13 @@ class OwnController:
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
         self._profile(v_ref, v)
+        # slowing down (target below the profile): never accelerate again. If the car loses speed
+        # faster than planned (CARLA downshifts gave -6 m/s^2 with no brake, 11/05), the profile
+        # follows it down instead of asking for throttle.
+        slowing = v_ref < self.v_prof - 0.05
+        if slowing and self.v_prof > v + g.decel_lead:
+            self.v_prof = max(0.0, v + g.decel_lead)
+            self.a_prof = min(self.a_prof, 0.0)
         err = self.v_prof - v
         # anti-windup: no integration toward a side whose actuator was limited last tick
         limited_up = err > 0 and self.thr > 0 and self._thr_limited
@@ -195,6 +203,9 @@ class OwnController:
             cap = g.hold_brake if v < g.stand_speed else max(g.hold_brake, g.roll_brake)
             throttle, brake = 0.0, max(g.hold_brake, min(cap, -u * g.brake_gain))
             self.i_err = 0.0
+        elif u > g.coast_band and slowing:
+            throttle, brake = 0.0, 0.0
+            self.i_err = min(self.i_err, 0.0)
         elif u > g.coast_band:
             throttle, brake = min(1.0, u), 0.0
         elif u < -g.coast_band:
