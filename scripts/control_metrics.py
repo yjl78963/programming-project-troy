@@ -101,6 +101,19 @@ def metrics(path):
                 dist += v[j] * DT
                 j += 1
             stops.append(('E' if em[i] else 'N', (j - i) * DT, dist, v[i]))
+    # second estimate from the speed signal (CARLA get_acceleration is noisy at stops / gear shifts)
+    av = np.convolve(np.gradient(v, DT), np.ones(5) / 5, mode='same')
+    jv = np.gradient(av, DT)
+    t_s = np.arange(len(ticks)) * DT
+
+    def peak(x, mask, sign=1.0):
+        idx = np.flatnonzero(mask)
+        if not len(idx):
+            return float('nan'), float('nan')
+        k = idx[np.argmax(sign * x[idx])]
+        return float(sign * x[k]), float(t_s[k])
+    pk = dict(acc=peak(a, ok), dec=peak(a, ok, -1.0), jerk=peak(np.abs(jerk), ~near_em),
+              acc_v=peak(av, ok), dec_v=peak(av, ok, -1.0), jerk_v=peak(np.abs(jv), ~near_em))
     out = dict(
         bag=os.path.basename(path.rstrip('/')),
         ticks=len(ticks),
@@ -111,6 +124,9 @@ def metrics(path):
         acc_max=float(np.max(a[ok])), dec_max=float(-np.min(a[ok])),
         jerk_max=float(np.max(np.abs(jerk[~near_em]))), jerk_rms=float(np.sqrt(np.mean(jerk[~near_em] ** 2))),
         steer_rate_rms=float(np.sqrt(np.mean((np.diff(steer) / DT) ** 2))),
+        acc_max_v=pk['acc_v'][0], dec_max_v=pk['dec_v'][0], jerk_max_v=pk['jerk_v'][0],
+        jerk_rms_v=float(np.sqrt(np.mean(jv[~near_em] ** 2))),
+        peaks=' '.join(f'{k} {val:.2f}@{tt:.1f}s' for k, (val, tt) in pk.items()),
         stops='; '.join(f'{k} {tt:.1f} s {d:.1f} m from {v0:.1f} m/s' for k, tt, d, v0 in stops))
     return out
 
@@ -125,8 +141,12 @@ def main():
     print(f'{"bag":44s} ' + ' '.join(f'{h:>9s}' for h in hdr))
     for r in rows:
         print(f'{r["bag"][:44]:44s} ' + ' '.join(f'{r[h]:9.3f}' for h in hdr))
+        print(f'{"":44s} from speed: acc_max {r["acc_max_v"]:.3f} dec_max {r["dec_max_v"]:.3f} '
+              f'jerk_max {r["jerk_max_v"]:.3f} jerk_rms {r["jerk_rms_v"]:.3f}')
+        print(f'{"":44s} peaks (value@time since first tick): {r["peaks"]}')
         print(f'{"":44s} stops: {r["stops"] or "-"}')
-    print('units: m, m/s, m/s^2, m/s^3, 1/s.  jerk excludes 0.25 s around emergency onsets')
+    print('units: m, m/s, m/s^2, m/s^3, 1/s.  jerk excludes 0.25 s around emergency onsets.\n'
+          'acc/dec/jerk columns use /ego/state accel (CARLA get_acceleration); "from speed" = d(speed)/dt')
     if args.csv:
         with open(os.path.expanduser(args.csv), 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
