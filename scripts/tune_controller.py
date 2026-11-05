@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Offline check of pp_bridge/controller.py on a simple vehicle model (no CARLA, no ROS).
 
-Model: kinematic bicycle, steering and drivetrain first-order lags, throttle/brake -> accel maps
-roughly like CARLA's Lincoln MKZ (full throttle ~3.5 m/s^2 at low speed, full brake ~8 m/s^2,
-drag + rolling ~0.02*v^2/8 + 0.15). The model is only for picking gains and catching sign errors;
-final numbers come from CARLA runs.
+Model: kinematic bicycle, steering and drivetrain first-order lags, throttle/brake -> accel from
+the measured CARLA map (pp_bridge/longitudinal_map.py, scripts/calib_longitudinal.py 11/05:
+coasting -1.8..-4.7 m/s^2, brake nearly on/off). Below 3 m/s the coasting deceleration is scaled
+down with speed. The model is only for picking gains and catching sign errors; final numbers come
+from CARLA runs.
 
     python3 scripts/tune_controller.py              # all cases, summary table
     python3 scripts/tune_controller.py --plot out.png
@@ -17,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'pp_bridge'))
 from pp_bridge.controller import Gains, OwnController  # noqa: E402
+from pp_bridge.longitudinal_map import accel_brake, accel_throttle  # noqa: E402
 
 DT = 0.05
 L = 2.9
@@ -32,8 +34,16 @@ class Car:
     def step(self, thr, brk, steer):
         tgt = steer * math.radians(MAX_STEER)
         self.delta += (tgt - self.delta) * min(1.0, DT / 0.10)
-        a_cmd = self.scale * 3.5 * thr * max(0.3, 1.0 - self.v / 25.0) - 8.0 * brk
-        a_cmd -= 0.15 + 0.02 * self.v ** 2 / 8.0 if self.v > 0.05 else 0.0
+        if brk > 0.0:
+            a_cmd = accel_brake(brk, self.v)
+        else:
+            a_cmd = accel_throttle(thr, self.v)
+            a0 = accel_throttle(0.0, self.v)
+            a_cmd = a0 + self.scale * (a_cmd - a0)        # --scale: throttle effect stronger/weaker
+        if self.v < 3.0 and a_cmd < 0:
+            a_cmd *= max(0.2, self.v / 3.0) if brk == 0.0 else 1.0   # coasting fades at walking speed
+        if self.v <= 0.05 and a_cmd < 0:
+            a_cmd = 0.0
         self.a += (a_cmd - self.a) * min(1.0, DT / 0.20)
         prev = self.v
         self.v = max(0.0, self.v + self.a * DT)

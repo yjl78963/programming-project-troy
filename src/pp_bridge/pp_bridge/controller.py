@@ -2,8 +2,11 @@
 
 Lateral:      Stanley at the front axle, with a steering-rate limit.
 Longitudinal: jerk- and acceleration-limited speed profile toward the Supervisor target,
-              then PID on (profile speed - measured speed) + feed-forward of the profile accel,
-              mapped to throttle / brake.
+              then PI on (profile speed - measured speed) added to the profile acceleration, and
+              the measured CARLA map (longitudinal_map.py) turns that acceleration into throttle.
+              Deceleration is made by lowering the throttle (engine braking); the brake, which is
+              nearly on/off in CARLA, only finishes a stop below brake_speed, holds, and acts in
+              emergencies or when coasting is far too weak.
 Emergency:    full brake, profile reset to the measured speed (same as the LocalPlanner path).
 
 Pure Python on plain floats (CARLA world frame: x forward-east, y right/south, yaw deg clockwise
@@ -12,6 +15,10 @@ All gains are parameters (bridge.yaml `own.*`).
 """
 import math
 from dataclasses import dataclass
+
+from .longitudinal_map import coast_accel, throttle_for
+
+BRAKE_START = 0.05   # first brake value when the brake comes on (below that CARLA barely differs)
 
 
 @dataclass
@@ -29,26 +36,22 @@ class Gains:
     j_max: float = 3.0            # m/s^3, jerk limit
     k_v: float = 2.0              # 1/s, profile acceleration demand per m/s of speed gap
     a_min: float = 0.5            # m/s^2, least profile accel while |gap| > 0.05 m/s (no slow tail)
-    # PID on speed
-    kp: float = 0.40
-    ki: float = 0.10
-    kd: float = 0.0
-    kff_thr: float = 0.25         # throttle per m/s^2 of positive profile accel (~1/3.5 for the MKZ)
-    kff_brk: float = 0.12         # brake per m/s^2 of profile decel (~1/8)
-    kff_drag: float = 0.015       # throttle per m/s of speed (rolling + drag at cruise)
-    i_max: float = 0.3            # integral clamp (throttle units)
-    brake_gain: float = 1.0       # brake per unit of negative command
-    max_brake: float = 0.6        # brake limit outside emergencies
-    hold_brake: float = 0.3       # brake while standing with target 0
-    coast_band: float = 0.03      # |u| below this -> neither throttle nor brake
-    # actuator rate limits (outside emergencies). 11/05 CARLA run: full throttle at the start
-    # (+5.4 m/s^2 at 4.2 s) and a 0.6 brake step at the end of a stop (-6.3 m/s^2, 47 m/s^3)
-    thr_rate: float = 0.8         # throttle increase per second (release is free)
-    brk_rate: float = 1.0         # brake increase per second (release is free)
     prof_lead: float = 1.0        # m/s, profile may lead the measured speed by at most this
-    roll_brake: float = 0.36      # brake cap while still rolling after the profile reached 0 (~d_max)
-    stand_speed: float = 0.3      # m/s, below this the vehicle counts as standing (hold_brake)
     decel_lead: float = 0.2       # m/s, while slowing down the profile stays at most this above v
+    # PI on speed -> acceleration command (m/s^2), then the measured throttle map
+    kp_a: float = 1.0             # (m/s^2) per (m/s)
+    ki_a: float = 0.3             # (m/s^2) per (m/s * s)
+    i_max_a: float = 1.0          # m/s^2, integral clamp
+    # actuators (outside emergencies). 11/05 CARLA calibration: coast -1.8..-4.7 m/s^2,
+    # brake 0.02 already -4.6 (3 m/s) .. -21 (5.5..8.3 m/s, peak)
+    thr_rate: float = 0.8         # throttle increase per second
+    thr_rate_down: float = 1.5    # throttle decrease per second (engine braking comes in smoothly)
+    brk_rate: float = 1.0         # brake increase per second (release is free)
+    brake_speed: float = 1.0      # m/s, below this the brake finishes a stop (profile at 0)
+    brake_margin: float = 2.5     # m/s^2, brake while moving only if the command is this far below coasting
+    brake_min: float = 0.05       # brake used for that rare case
+    hold_brake: float = 0.3       # brake while finishing the stop / standing with target 0
+    stand_speed: float = 0.3      # m/s, below this the vehicle counts as standing
 
 
 def _wrap(a):
@@ -75,7 +78,7 @@ class OwnController:
         self.prev_err = 0.0
         self.steer = 0.0
         self.thr, self.brk = 0.0, 0.0     # last applied commands (rate limits)
-        self._thr_limited = self._brk_limited = False
+        self._thr_limited = False
         self._hint = 0
         self.last = {}            # diagnostics of the last step (cross-track, heading error, ...)
 
@@ -166,53 +169,51 @@ class OwnController:
     def reset(self, v_meas):
         self.v_prof, self.a_prof = max(0.0, v_meas), 0.0
         self.i_err, self.prev_err = 0.0, 0.0
+        # start from the steady throttle at this speed (matters only when starting while moving)
+        self.thr, self.brk = (throttle_for(0.0, v_meas) if v_meas > 0.5 else 0.0), 0.0
 
     def step(self, x, y, yaw_deg, v, yaw_rate, v_ref, emergency=False):
         """Returns (throttle, brake, steer) for this tick. yaw_rate in rad/s, CARLA sign (clockwise +)."""
-        g = self.g
+        g, dt = self.g, self.dt
         steer = self._steer(x, y, yaw_deg, v, yaw_rate)
         if emergency:
             self.reset(v)
             self.thr, self.brk = 0.0, 1.0
-            self.last.update(v_prof=self.v_prof, a_prof=0.0, u=-1.0)
+            self.last.update(v_prof=self.v_prof, a_prof=0.0, a_cmd=float('nan'), throttle=0.0, brake=1.0)
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
         self._profile(v_ref, v)
-        # slowing down (target below the profile): never accelerate again. If the car loses speed
-        # faster than planned (CARLA downshifts gave -6 m/s^2 with no brake, 11/05), the profile
-        # follows it down instead of asking for throttle.
+        # slowing down: if the car loses speed faster than planned (downshifts), the profile follows
         slowing = v_ref < self.v_prof - 0.05
         if slowing and self.v_prof > v + g.decel_lead:
             self.v_prof = max(0.0, v + g.decel_lead)
             self.a_prof = min(self.a_prof, 0.0)
         err = self.v_prof - v
-        # anti-windup: no integration toward a side whose actuator was limited last tick
-        limited_up = err > 0 and self.thr > 0 and self._thr_limited
-        limited_dn = err < 0 and self.brk > 0 and self._brk_limited
-        if not (limited_up or limited_dn):
-            self.i_err = max(-g.i_max, min(g.i_max, self.i_err + g.ki * err * self.dt))
-        d = (err - self.prev_err) / self.dt
-        self.prev_err = err
-        ff = g.kff_thr * self.a_prof if self.a_prof > 0 else g.kff_brk * self.a_prof
-        if self.v_prof > 0.5:
-            ff += g.kff_drag * self.v_prof
-        u = ff + g.kp * err + self.i_err + g.kd * d
+        a_cmd = self.a_prof + g.kp_a * err + self.i_err
+        coast = coast_accel(v)
         if v_ref == 0.0 and self.v_prof == 0.0:
-            # profile has stopped: brake to a stand and hold (more brake while still rolling)
-            # rolling: no harder than about d_max (rate limit below makes it a ramp); standing: hold
-            cap = g.hold_brake if v < g.stand_speed else max(g.hold_brake, g.roll_brake)
-            throttle, brake = 0.0, max(g.hold_brake, min(cap, -u * g.brake_gain))
+            # profile has stopped: coast (engine braking) while fast, finish with the brake, hold
+            throttle = 0.0
+            brake = g.hold_brake if v < g.brake_speed else 0.0
             self.i_err = 0.0
-        elif u > g.coast_band:
-            throttle, brake = min(1.0, u), 0.0
-        elif u < -g.coast_band:
-            throttle, brake = 0.0, min(g.max_brake, -u * g.brake_gain)
         else:
-            throttle, brake = 0.0, 0.0
-        thr_lim = min(throttle, self.thr + g.thr_rate * self.dt)
-        brk_lim = min(brake, self.brk + g.brk_rate * self.dt)
-        self._thr_limited = thr_lim < throttle - 1e-9 or thr_lim >= 1.0
-        self._brk_limited = brk_lim < brake - 1e-9 or brk_lim >= g.max_brake
+            throttle = throttle_for(a_cmd, v)
+            brake = g.brake_min if (a_cmd < coast - g.brake_margin and v > g.brake_speed) else 0.0
+            # anti-windup: no integration toward a side that cannot follow
+            at_floor = throttle <= 0.0 and err < 0
+            at_ceiling = err > 0 and (self._thr_limited or throttle >= 1.0)
+            if not (at_floor or at_ceiling):
+                self.i_err = max(-g.i_max_a, min(g.i_max_a, self.i_err + g.ki_a * err * dt))
+        if brake > 0.0:
+            throttle = 0.0
+        thr_lim = max(self.thr - g.thr_rate_down * dt, min(throttle, self.thr + g.thr_rate * dt))
+        if brake > 0.0:
+            thr_lim = 0.0
+        brk_lim = min(brake, self.brk + g.brk_rate * dt) if brake > 0.0 else 0.0
+        if brake > 0.0 and self.brk == 0.0:
+            brk_lim = min(brake, max(brk_lim, BRAKE_START))
+        self._thr_limited = thr_lim < throttle - 1e-9
         self.thr, self.brk = thr_lim, brk_lim
-        self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, u=u, throttle=thr_lim, brake=brk_lim)
+        self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, a_cmd=a_cmd, throttle=thr_lim,
+                         brake=brk_lim)
         return thr_lim, brk_lim, steer
