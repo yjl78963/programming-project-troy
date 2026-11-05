@@ -1,0 +1,10 @@
+{
+  "stage": "D6-2",
+  "status": "user_reported_pass",
+  "marker": "TRACKING_CORE_CHECK_PASS",
+  "reported_tests": 200,
+  "reported_velocity_map_mps": [2.0, 1.0, 0.0],
+  "sample_is_synthetic": true,
+  "evidence": "User supplied laptop screenshot",
+  "real_sensor_tracking_accuracy_verified": false
+}

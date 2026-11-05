@@ -1,0 +1,928 @@
+{
+  "execution_label": "clean_installer_humble",
+  "observed_at_utc": "2026-11-05T10:51:47.842133+00:00",
+  "scope": "synthetic AEB ROS protocol; NOT real sensor accuracy or braking performance",
+  "cases": [
+    {
+      "name": "empty_and_configuration",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          }
+        ]
+      }
+    },
+    {
+      "name": "person_ttc",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "AEB_TTC",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "AEB_TTC",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "0.9999999999999994",
+            "critical_track_id": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "map_rotation_and_absolute_velocity",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "NO_TTC_TRIGGER",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "AEB_TTC",
+            "frame": "map",
+            "stamp_ns": 100250000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "NO_TTC_TRIGGER",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "1.666666666666667",
+            "critical_track_id": "1"
+          },
+          {
+            "tick": "2",
+            "reason": "AEB_TTC",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "1.0000000000000002",
+            "critical_track_id": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "crossing_time_overlap",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "NO_TTC_TRIGGER",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "AEB_TTC",
+            "frame": "map",
+            "stamp_ns": 100250000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "NO_TTC_TRIGGER",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "2",
+            "reason": "AEB_TTC",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "1.1400000000000001",
+            "critical_track_id": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_objects",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:OBJECTS",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_zone_info",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:ZONE_INFO",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "within_deadline",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expired_and_duplicate",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:OBJECTS",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_frame",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "INPUT_HEADER_MISMATCH",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid_quaternion",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "INVALID_EGO_POSE_OR_SPEED",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "low_track_age",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "PERSON_OBSERVATION_UNCONFIRMED",
+            "request_ready": "False",
+            "inputs_complete": "False",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          }
+        ]
+      }
+    },
+    {
+      "name": "known_urgent_with_uncertain",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "AEB_TTC_WITH_UNCONFIRMED_INPUTS",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "AEB_TTC_WITH_UNCONFIRMED_INPUTS",
+            "request_ready": "True",
+            "inputs_complete": "False",
+            "min_ttc": "0.9999999999999994",
+            "critical_track_id": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "turning_rejected",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_clock",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:CLOCK_OR_INPUT",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "frozen_clock",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 2,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "2",
+            "reason": "EGO_CLOCK_NOT_ADVANCED",
+            "request_ready": "False"
+          }
+        ]
+      }
+    },
+    {
+      "name": "recovery_requires_reset",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 8,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 2,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 3,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 4,
+            "mode": 2,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "mode": 3,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 6,
+            "mode": 3,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "mode": 3,
+            "reason": "INPUT_MISSING:aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "RESET_ACCEPTED_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100250000000
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100375000000
+          },
+          {
+            "tick": 4,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100500000000
+          },
+          {
+            "tick": 5,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100625000000
+          },
+          {
+            "tick": 6,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100750000000
+          },
+          {
+            "tick": 7,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 100875000000
+          },
+          {
+            "tick": 8,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 101000000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:OBJECTS",
+            "request_ready": "False"
+          },
+          {
+            "tick": "2",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "3",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "4",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "5",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "6",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "7",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "8",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          }
+        ]
+      }
+    },
+    {
+      "name": "proposed_aeb_separation",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "READY"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "AEB_TTC",
+            "frame": "map",
+            "stamp_ns": 100125000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "1",
+            "reason": "AEB_TTC",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "0.9999999999999994",
+            "critical_track_id": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "session_restart",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 10,
+            "speed": 8.0,
+            "emergency": false,
+            "source": "zone"
+          },
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 1,
+            "mode": 2,
+            "reason": "TIME_REVERSED"
+          }
+        ],
+        "aeb_requests": [
+          {
+            "tick": 10,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "RECEIVED_EMPTY",
+            "frame": "map",
+            "stamp_ns": 101250000000
+          }
+        ],
+        "diagnostics": [
+          {
+            "tick": "10",
+            "reason": "RECEIVED_EMPTY",
+            "request_ready": "True",
+            "inputs_complete": "True",
+            "min_ttc": "None",
+            "critical_track_id": "None"
+          },
+          {
+            "tick": "1",
+            "reason": "REPLY_DEADLINE:OBJECTS",
+            "request_ready": "False"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "passed"
+}

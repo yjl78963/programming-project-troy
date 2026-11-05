@@ -1,0 +1,10 @@
+{
+  "stage": "D8-1",
+  "status": "user_reported_pass",
+  "markers": ["BAG_AUDIT_TOOL_CHECK_PASS", "BAG_INPUT_AUDIT_PASS"],
+  "ego_ticks": 21,
+  "origin": "synthetic_declared_by_sidecar",
+  "evidence": "User supplied laptop screenshot",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_sensor_accuracy_verified": false
+}

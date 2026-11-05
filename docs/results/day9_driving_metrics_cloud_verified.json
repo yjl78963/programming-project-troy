@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "scope": "hand-calculated synthetic numbers; algorithms were NOT executed",
+  "actual_driving_performance_evaluated": false,
+  "example": {
+    "scope": "synthetic_arithmetic_only",
+    "closed_loop_provenance_verified": false,
+    "scenario_id": "synthetic_stop",
+    "condition_id": "fixture_conditions_v1",
+    "seed": 7,
+    "origin": "synthetic",
+    "rows": [
+      {
+        "run_id": "synthetic_proposed",
+        "method": "proposed",
+        "origin": "synthetic",
+        "completed": true,
+        "metrics": {
+          "recorded_duration_s": 2.4,
+          "traversal_time_s": 2.4,
+          "collision_event_count": 0,
+          "collision_observed": false,
+          "sampled_stop_clearance_m": 2.0,
+          "sampled_max_decel_mps2": 3.3333333333333335,
+          "sampled_max_abs_jerk_mps3": 5.555555555555556,
+          "processing_mean_ms": 30.0,
+          "processing_p95_ms": 50.0
+        },
+        "coverage": {
+          "samples": 5,
+          "observed_collision_records": 0,
+          "collision_log_complete": true,
+          "qualified_stop_samples": 3,
+          "missing_stop_clearance_samples": 0,
+          "processing_samples": 5,
+          "missing_processing_samples": 0
+        },
+        "policy": {
+          "v_stop_mps": 0.1,
+          "stop_hold_s": 0.5,
+          "max_sample_gap_s": 1.0
+        },
+        "traversal_increase_vs_aeb_pct": 19.999999999999996
+      },
+      {
+        "run_id": "synthetic_aeb",
+        "method": "aeb",
+        "origin": "synthetic",
+        "completed": true,
+        "metrics": {
+          "recorded_duration_s": 2.0,
+          "traversal_time_s": 2.0,
+          "collision_event_count": 0,
+          "collision_observed": false,
+          "sampled_stop_clearance_m": 2.0,
+          "sampled_max_decel_mps2": 4.0,
+          "sampled_max_abs_jerk_mps3": 8.0,
+          "processing_mean_ms": 30.0,
+          "processing_p95_ms": 50.0
+        },
+        "coverage": {
+          "samples": 5,
+          "observed_collision_records": 0,
+          "collision_log_complete": true,
+          "qualified_stop_samples": 3,
+          "missing_stop_clearance_samples": 0,
+          "processing_samples": 5,
+          "missing_processing_samples": 0
+        },
+        "policy": {
+          "v_stop_mps": 0.1,
+          "stop_hold_s": 0.5,
+          "max_sample_gap_s": 1.0
+        },
+        "traversal_increase_vs_aeb_pct": 0.0
+      },
+      {
+        "run_id": "synthetic_fixed_slow",
+        "method": "fixed_slow",
+        "origin": "synthetic",
+        "completed": true,
+        "metrics": {
+          "recorded_duration_s": 3.0,
+          "traversal_time_s": 3.0,
+          "collision_event_count": 0,
+          "collision_observed": false,
+          "sampled_stop_clearance_m": 2.0,
+          "sampled_max_decel_mps2": 2.6666666666666665,
+          "sampled_max_abs_jerk_mps3": 3.5555555555555554,
+          "processing_mean_ms": 30.0,
+          "processing_p95_ms": 50.0
+        },
+        "coverage": {
+          "samples": 5,
+          "observed_collision_records": 0,
+          "collision_log_complete": true,
+          "qualified_stop_samples": 3,
+          "missing_stop_clearance_samples": 0,
+          "processing_samples": 5,
+          "missing_processing_samples": 0
+        },
+        "policy": {
+          "v_stop_mps": 0.1,
+          "stop_hold_s": 0.5,
+          "max_sample_gap_s": 1.0
+        },
+        "traversal_increase_vs_aeb_pct": 50.0
+      }
+    ]
+  },
+  "verification_environment": "Ubuntu 22.04 / Python 3.10.12; clean installer fixture"
+}

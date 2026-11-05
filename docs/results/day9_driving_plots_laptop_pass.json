@@ -1,0 +1,10 @@
+{
+  "stage": "D9-5 driving plots",
+  "evidence_type": "user_provided_terminal_and_png_screenshots",
+  "reported_tests": 10,
+  "reported_marker": "DRIVING_PLOTS_CHECK_PASS",
+  "png_display_confirmed": true,
+  "declared_origin": "synthetic",
+  "actual_driving_performance_evaluated": false,
+  "carla_bag_available_user_reply": false
+}

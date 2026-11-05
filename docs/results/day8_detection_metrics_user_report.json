@@ -1,0 +1,9 @@
+{
+  "stage": "D8-2",
+  "status": "user_reported_pass",
+  "marker": "DETECTION_METRICS_CORE_CHECK_PASS",
+  "tests_run": 20,
+  "evidence": "User supplied laptop screenshot",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_model_performance_evaluated": false
+}

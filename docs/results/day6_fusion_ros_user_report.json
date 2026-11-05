@@ -1,0 +1,9 @@
+{
+  "stage": "D6-4",
+  "status": "user_reported_pass",
+  "marker": "FUSION_ROS_CHECK_PASS",
+  "checker_expected_scenarios": 15,
+  "evidence": "User supplied laptop screenshot",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_sensor_accuracy_verified": false
+}

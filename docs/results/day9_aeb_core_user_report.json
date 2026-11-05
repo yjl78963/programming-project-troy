@@ -1,0 +1,9 @@
+{
+  "stage": "D9-1 AEB core",
+  "evidence_type": "user_provided_terminal_screenshot",
+  "recorded_date_kst": "2026-11-05",
+  "reported_tests": 25,
+  "reported_result": "AEB_CORE_CHECK_PASS",
+  "raw_laptop_log_reviewed": false,
+  "physical_braking_performance_evaluated": false
+}

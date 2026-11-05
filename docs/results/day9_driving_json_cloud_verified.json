@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "scope": "synthetic JSON file and CLI checks; no algorithm or vehicle execution",
+  "cli_exit_code": 0,
+  "verification_environment": "Ubuntu 22.04 / Python 3.10.12; final clean installer fixture"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "checkpoint wrapper control flow; not a new ROS or laptop run",
+  "cases": [
+    {
+      "case": "accepts_existing_18_case_pass",
+      "status": "passed"
+    },
+    {
+      "case": "rejects_latest_failure_despite_older_pass",
+      "status": "passed"
+    },
+    {
+      "case": "rejects_corrupt_latest_report",
+      "status": "passed"
+    },
+    {
+      "case": "missing_report_requests_ros_execution",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

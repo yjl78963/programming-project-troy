@@ -9,7 +9,7 @@
 | 과목 | 2026학년도 2학기 프로그래밍 프로젝트 (충북대학교 지능로봇공학과) |
 | 팀 | 김재원(팀장), 이용재 |
 | 기간 | 2026년 9월 ~ 12월 |
-| 현재 상태 | 개별 개발 단계 (2026-11-05). 브리지·시나리오(S2·S5·S6·F1)·검출·자동 라벨링 동작, 판단·제어 개발 중, 첫 통합 11/11. 7절 목표 수치는 아직 계획값이다 |
+| 현재 상태 | 개별 개발 단계 (2026-11-05). 브리지·시나리오(S2·S5·S6·F1)·검출·자동 라벨링 동작, 판단·제어 개발 중, 첫 통합 11/11. 이용재 코어·ROS 합성 검증과 MCAP 읽기 준비 체크포인트 추가, 원본 평가 대기. 7절 목표 수치는 아직 계획값이다 |
 
 ---
 
@@ -243,7 +243,25 @@ scripts/record_batch.sh scenarios/s2_parked_crossing_dev.yaml scenarios/s6_bus.y
 python3 scripts/eval_detector.py ~/pp_bags/<묶음> --models <a.pt> <b.pt> --sweep 0.3 0.4 0.5 0.6
 ```
 
-녹화본 재생은 `ros2 bag play <폴더>` (녹화본에 `/clock`이 있으므로 `--clock`은 붙이지 않는다). 판단 노드 통합 뒤 실행 명령을 추가한다.
+녹화본 재생은 `ros2 bag play <폴더>` (녹화본에 `/clock`이 있으므로 `--clock`은 붙이지 않는다).
+
+### 이용재 개발 체크포인트 재현
+
+거리·추적, 구역·가림·위험 판단, Supervisor, HealthMonitor/AEB와 평가 코드를 공유한다.
+[환경·빌드·노드별 기동·검사·평가 절차](docs/prototype_checkpoint.md)를 따른다.
+현재 pp_eval은 소스 라이브러리와 scripts 방식이며 ROS 패키지화는 후속 작업이다.
+
+```bash
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --packages-up-to pp_bringup pp_tracking pp_planning pp_safety
+source install/setup.bash
+bash scripts/check_prototype_checkpoint.sh
+```
+
+기본 s2.launch.py는 위 설명대로 스텁 실행이며 새 판단 노드 전체를 기동하지 않는다.
+Fusion의 지면·발 조건, Risk의 법규·도로 문맥 입력은 일반 실행에서 미연결이다.
+이번 공유의 검증 범위는 합성 코어·ROS 경로·bag 도구·MCAP 준비이며, 실제 CARLA 폐루프 통합과 원본 정확도 평가는 대기다.
+공동 계약은 [인터페이스 합의서](docs/interface_agreement.md), 구현 대조와 미해결 제안은 [interfaces.md](docs/interfaces.md)에 구분한다.
 
 ## 10. 저장소 구조
 
@@ -301,6 +319,10 @@ python3 scripts/eval_detector.py ~/pp_bags/<묶음> --models <a.pt> <b.pt> --swe
 
 - 기존 YOLO11n(신뢰도 0.25), 가려진 어린이가 40 px 이상·30 m 이내로 보이는 틱 기준 재현율(각 1회): S2 94%, 밤 91%, 비 76%, 밤+비 76%, S6 승합차 88%, 버스 87%. 비가 주된 저하 요인.
 - CARLA 자동 라벨 데이터로 미세조정한 모델(신뢰도 0.6): 6개 조건 합계 재현율 85.5%를 유지하면서 배경 오검출 139 → 24개, 차로 위 위험 구역 오검출 0개.
+
+이용재 체크포인트의 새 재현 결과와 실행 조건은 [검증 기록](docs/results/prototype_checkpoint_2026-11-05.json)에 별도로 기록한다.
+위 인지 중간 결과는 팀원의 기존 기록을 보존한 것이며, 이번 합성 검사에서 재측정한 값이 아니다.
+원본 MCAP 검출·거리·속도 정확도 및 제동 비교 성능은 이번 검증에 포함하지 않는다.
 
 ## 14. 라이선스
 

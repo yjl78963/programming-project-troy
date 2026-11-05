@@ -1,0 +1,718 @@
+{
+  "recorded_at_utc": "2026-11-05T14:46:49.648859+00:00",
+  "scope": "new cloud verification of existing synthetic prototype on latest main; no external MCAP or CARLA run",
+  "origin": "executed_in_cloud_not_user_report",
+  "base_commit": "b3a2a26ced008de8293b4f203c18ac5be7f9274e",
+  "branch": "feat/yongjae-prototype-checkpoint",
+  "code_state_when_tested": "uncommitted additions and checkpoint runner on the stated base commit; source hashes below verified unchanged after tests",
+  "environment": {
+    "os": "Ubuntu 22.04",
+    "ros": "ROS 2 Humble",
+    "python": "3.10.12",
+    "container": "troy-checkpoint-validation",
+    "mcap_plugin": "ros-humble-rosbag2-storage-mcap 0.15.17",
+    "carla_server": false,
+    "gpu_or_model_weights": false
+  },
+  "build_attempts": [
+    {
+      "command": "source /opt/ros/humble/setup.bash && colcon build --symlink-install --packages-select pp_msgs pp_tracking pp_planning pp_safety pp_bringup",
+      "status": "failed",
+      "exit_code": 1,
+      "reason": "fresh workspace missing pp_bridge/pp_detection build dependencies of pp_bringup",
+      "log_sha256": "8b9449f726e0931d937b087f1f22a4e60281dce19898a9c22cb75d6326201d80"
+    },
+    {
+      "command": "source /opt/ros/humble/setup.bash && colcon build --symlink-install --packages-up-to pp_bringup pp_tracking pp_planning pp_safety",
+      "status": "passed",
+      "exit_code": 0,
+      "packages": [
+        "pp_msgs",
+        "pp_bridge",
+        "pp_detection",
+        "pp_planning",
+        "pp_safety",
+        "pp_tracking",
+        "pp_bringup"
+      ],
+      "log_sha256": "cdff470e351c4e8cc3140a85e71fb08d6dad2030b5d266864d23b2ba6fd670d9"
+    }
+  ],
+  "suite_command": "bash scripts/check_prototype_checkpoint.sh --output-root /tmp/checkpoint_validation",
+  "suite": {
+    "scope": "synthetic prototype reproducibility; no CARLA or external recording",
+    "environment": {
+      "python": "3.10.12",
+      "os": "Linux-6.18.57-x86_64-with-glibc2.35",
+      "ros_distro": "humble",
+      "cwd": "/workspace/programming-project-troy"
+    },
+    "code_commit": null,
+    "git_status": null,
+    "host_code_commit": "b3a2a26ced008de8293b4f203c18ac5be7f9274e",
+    "host_worktree_uncommitted": "true",
+    "source_sha256": {
+      "src/pp_bridge/package.xml": "dfcb6997e9a49281e6ae2071d3e21c140612a436e773f29511a15bc3425f1284",
+      "src/pp_bridge/pp_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_bridge/pp_bridge/bridge_node.py": "e5bcd6cc5bf3a3131654e11cdadea571059a6bb8eb47a3f5486c15d138e36477",
+      "src/pp_bridge/pp_bridge/conversions.py": "1f12ec0dafa80057030c0fa34b2514abe4ec870344179a8e46bed76a48f77b3d",
+      "src/pp_bridge/pp_bridge/gt_vis.py": "51d8799f7e7a0e6bb63d6021bd57980ecdad2dfe2103e63de7e6fcc752b6df04",
+      "src/pp_bridge/pp_bridge/route.py": "f340b5a655d82caf650c0eb507d76382dcdf90ce2d2593afeb895c7a2f7347e4",
+      "src/pp_bridge/pp_bridge/scenario.py": "31d1b8044081b62d201049766f3120577bb18ecff84c43db1771b3254c175715",
+      "src/pp_bridge/pp_bridge/stub_supervisor.py": "ae59f9a8fa40798277a787a097869ce49b56dacf6a5eb9e1a86f963eb9d4f3f8",
+      "src/pp_bridge/pp_bridge/traffic.py": "d4a25f1d09c987538494e531c392e364aa4925a8322c1dfeb029712ccfc6c4ce",
+      "src/pp_bridge/pp_bridge/weather.py": "ae967255d20fe377edf53999ed145b19669d5ed2ba92cde6cbac1334304f3b09",
+      "src/pp_bridge/resource/pp_bridge": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_bridge/setup.cfg": "00d0f5667d84dc510929ef0a4ce974eb43c427807a85eb27db307d4604c49e33",
+      "src/pp_bridge/setup.py": "8534893089ad0b9f3d1e5a593d51ca3f797223ccf4203b52db83dacff66a6ffe",
+      "src/pp_bringup/config/aeb_baseline.yaml": "26889251f1843bdb364fdd3ab23efe3fc3f65129bfaddaddaeb07c07e69efd20",
+      "src/pp_bringup/config/bridge.yaml": "bec9a26e4d638753048900e4de828c043cde1ba0b6796c7c1d7f977be2f99fa9",
+      "src/pp_bringup/config/detection.yaml": "d5e43bf8c3cbc8108fec53b926d83db3c0340ca3c4598b6aeed73e62c7023b72",
+      "src/pp_bringup/config/fusion_tracker.yaml": "8781394ef361290ad16084778372f50eeba1e053e8ca6e3ea70b4819634623dc",
+      "src/pp_bringup/config/risk_evaluator.yaml": "5b7fc3a4c26b5fa292a9a21127cdf65fe84fe40cccb9a104874ff53e708b5cd2",
+      "src/pp_bringup/config/sensors.yaml": "68f37663da4940417127080c5a4e296b762b0919c9928a19d53e32a0b8b32c4e",
+      "src/pp_bringup/config/supervisor.yaml": "d81f27377bc1833dfcb8fb06f7ec65060e09327a3951a3a5c13fa5370f71c01e",
+      "src/pp_bringup/config/zone_manager.yaml": "8b899414df1c17a834834b0f7fd05198028c2f834d0eb911f4d40894400581ff",
+      "src/pp_bringup/launch/detection.launch.py": "9b079e6ed0c5194348945044b9815969aabbcef3586b184d614c37efe7d9642c",
+      "src/pp_bringup/launch/s2.launch.py": "b8b346007cfb60fafb8e3b2de7ade4daf1df4c59bfe0b4763b32e21b97436501",
+      "src/pp_bringup/package.xml": "e28d5250f731de6241c0c7f53faaad683918609f563d1cd4bf60dbce5b775f10",
+      "src/pp_bringup/resource/pp_bringup": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_bringup/rviz/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_bringup/rviz/pp.rviz": "747f5fff7119e94e489127b8f856d8e3b318a16340f1747ba698def15c203fa0",
+      "src/pp_bringup/setup.cfg": "e232177f895ed7addbaf9b39f3683052f1e45123d0ed51369ee89da8944661ae",
+      "src/pp_bringup/setup.py": "745ba79a7d6be070df15d5511e62ddc5802d769ab190ed08ea2d1b354c152ba8",
+      "src/pp_detection/package.xml": "265b1390eef26e96e38e6f772f4f396eb3025b482c5e7b78a67955e8ca899128",
+      "src/pp_detection/pp_detection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_detection/pp_detection/yolo_detector.py": "4b737ad85805066ab1f88cc252cc8f6c5edf009c1d77fe2172c4932af54fc179",
+      "src/pp_detection/resource/pp_detection": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_detection/setup.cfg": "05dde5c12eed694bacb9971d78fc0e8a7efc29615a51d9cd6ae7c33dcdfae10e",
+      "src/pp_detection/setup.py": "19c140b6eee899d17bcc7d638e11b5b70bb2d99175674f1715c116735eb710b9",
+      "src/pp_eval/pp_eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_eval/pp_eval/detection_bag.py": "08da2bf376300f175ed788aa211b5e4e4e051ad801377ebc06b4aa763b858a11",
+      "src/pp_eval/pp_eval/detection_metrics_core.py": "2fc90259923c3f3476aa1fdf4cfa62b54d6c50a19ced3f095d6feaa3bb123112",
+      "src/pp_eval/pp_eval/driving_bag.py": "09388a0522cce523fabf6ce4fcb3a3b3f17b415b971203684c343ceb96eb60fb",
+      "src/pp_eval/pp_eval/driving_json.py": "cc3533a59e9b6f4aca0ac50602ebdfac8361ec3f8445bf69783e9ec52ba53427",
+      "src/pp_eval/pp_eval/driving_metrics_core.py": "d2bd386b39e3cc1250846a0ee44c3d198f7f0b942cde5e86634b9af561547d97",
+      "src/pp_eval/pp_eval/driving_plots.py": "816cbe9286f9cceab1539f586a3d7b18b7220046a42da60e85f560a18eab2143",
+      "src/pp_msgs/CMakeLists.txt": "4402ee6223efee91e40ba4700967031b30c3fe3500acb22fb9211ff2f5d2b9c1",
+      "src/pp_msgs/msg/Actor.msg": "47773cce2eaab4f9efa8b606c81eb417802381d5b31bb2dc23cbb09d230fd54a",
+      "src/pp_msgs/msg/ActorArray.msg": "515f38fbd6db8ee17bf5db2cd6fe1ce40b3e685dd2dbd42571b803df248b32c2",
+      "src/pp_msgs/msg/ControlCmd.msg": "78177aa90965934c2c8e11986fe5b80d1fb6bc431c15bbaaeb9436134e23701b",
+      "src/pp_msgs/msg/Detection2D.msg": "d1452ea4e5935ea7060dc4a168c3a76562c73ff5774220143f804ae884576604",
+      "src/pp_msgs/msg/Detection2DArray.msg": "06a80226b8e3c815ce8ce4aac7151fa835162c83fb38a51a3095de56d7e6ea8b",
+      "src/pp_msgs/msg/DrivingMode.msg": "0e102d1a1967823ff58280380adc1bfe5da7a13ca83214152801e0935f4c1ee8",
+      "src/pp_msgs/msg/EgoState.msg": "6cf404a85b4d1293593f38fcaeb528fd57ec3f7e0d194400ae83a9ad2e544e47",
+      "src/pp_msgs/msg/FaultEvent.msg": "874e4b61f7839ddf2384b50648ac402b300682dc9f80e01876effea3bab9e447",
+      "src/pp_msgs/msg/LeadVehicle.msg": "dd5e68c6339092ccb48da307e5118ec9066517ee3b0a029797147c9791f544b1",
+      "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc",
+      "src/pp_msgs/msg/ObjectArray.msg": "752478a511080b54ef243663e57c917defd2375bcf2149c1f27bb6eedcbd0234",
+      "src/pp_msgs/msg/Obstacle.msg": "12c37b7b2dfb332a24e68c147d2eb5fb4dfa4741d0a6d474b63f00229e520fdd",
+      "src/pp_msgs/msg/ObstacleArray.msg": "04845b1fd20284e2a90946398beafd9b3115d7db25597cf8843b8b8cc9ab8ab5",
+      "src/pp_msgs/msg/Occlusion.msg": "9442a2b96b149cc611de61061de506ed392dc05d34c6aab022467a8e50dd2e59",
+      "src/pp_msgs/msg/RiskState.msg": "84100188dcbf2083b11542b970ba3993d55ad916d5eca2f9e2741090366cf42f",
+      "src/pp_msgs/msg/SensorHealth.msg": "f76503a648f2d2a783025ed09b93f149e99b2fb358fa95cd65ec0a8b03c92bed",
+      "src/pp_msgs/msg/SensorStatus.msg": "c7ce304f151b6c03a73aaec7a5e6cfbce4a4ff701eefe42d7add060d7c7a379e",
+      "src/pp_msgs/msg/SimEvent.msg": "99b995177eef99b9f239ecb74537ce80e19a9d7acb8d9966fa628bb7705fbf96",
+      "src/pp_msgs/msg/SpeedRequest.msg": "e842288a9b34c1b2def1c2ca72c71c62bfe50eda7d2b5b1294251aae8b4e1578",
+      "src/pp_msgs/msg/TargetSpeed.msg": "5f7cc9523f1ca7b4a4938bf946dc0aa4d0c7dc484188d8968ecafbc1587cc426",
+      "src/pp_msgs/msg/TrafficLight.msg": "3e22c82d8ed4e3e425274e7c446c8a29a8a4ad78b9ecbb2e5696dee50ca9920e",
+      "src/pp_msgs/msg/TrafficLightArray.msg": "259f19b72f22a1a55defe5efa2e13056667e5501e405a0501ca6acc4a83d4a81",
+      "src/pp_msgs/msg/VisibleSegment.msg": "9a40af44ab917da96fb97e45f066563ac6d503556f91b8bdf307e347d56afb72",
+      "src/pp_msgs/msg/VisibleSegmentArray.msg": "8993e76de767112288659c62e21f39966809937739d01334d75c74ebe9dd143e",
+      "src/pp_msgs/msg/Zone.msg": "0598bd15e351518b686d428dc625f9fab4917619991530ffd13087ec455c329e",
+      "src/pp_msgs/msg/ZoneInfo.msg": "d2b398a3d2180444adf512034254e9bc97e6684798edce9cf425274798e02eab",
+      "src/pp_msgs/msg/ZoneMap.msg": "522914ee785c1256e3f783308121e2a17514cb792863b3ab61e7c4aaa8f404f8",
+      "src/pp_msgs/package.xml": "41e476fd834966abfda9fc007c71c79100e7d430d83f848929182535092d7f81",
+      "src/pp_planning/package.xml": "86928576dddef62d7eba9fe3864fd8fbab5564d103262569e713ca3d1a0fbfe8",
+      "src/pp_planning/pp_planning/__init__.py": "9f8ad3f41d7aa9aab451ceaa9ecd3ff829fdc5fadf6c31c30929a4873f4ad8a2",
+      "src/pp_planning/pp_planning/occlusion_core.py": "d1ddcc31310e6f3a12bed82b7cc1368ca0c9283a2d0c27c083bec887719297bb",
+      "src/pp_planning/pp_planning/pedestrian_core.py": "864302b292cc65ac2f5312d1e5e52fe0109142c70912458fbcd4bb26383ea6a2",
+      "src/pp_planning/pp_planning/risk_core.py": "8751f851ab305de73a4e31bdf62c1a6e0d169631bd36cf1eeb31bf0246e0b70a",
+      "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+      "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+      "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+      "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+      "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+      "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+      "src/pp_planning/pp_planning/zone_core.py": "ad50b3a0e560c37a39e1c18f96477f78fd60be833954ec5b03bc964aa177b994",
+      "src/pp_planning/pp_planning/zone_info_node.py": "244ba4714be1c370f6f8a02246ccb19dc00da0be2fcec56afff9039d665c5521",
+      "src/pp_planning/pp_planning/zone_node.py": "1d27843aa1fb6b7415d55dda31223c8cf42241bcf32a5c5e6b97fab41fa12ff3",
+      "src/pp_planning/resource/pp_planning": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_planning/setup.cfg": "6caff5392f12d07219eafce5d060ef87bf2089f41873724ae770e98417004b27",
+      "src/pp_planning/setup.py": "f25bf074553d0e226d8c997be8bbf9e4d013bcdf657f7d3a00de0831b618a67f",
+      "src/pp_planning/test/test_occlusion_core.py": "93f67fe1ccfd34aa9479c0190abde25a6577b668645bf4b8fc0a8f9be0598bd1",
+      "src/pp_planning/test/test_pedestrian_core.py": "c792a5f20170c5481aa3027edb629eda50d670699c979bc4c145cee418a648b6",
+      "src/pp_planning/test/test_risk_core.py": "6c9ac25c6063a995fe5f973594c1230ccc4146aa7eeaec838050136e8ecc7d7c",
+      "src/pp_planning/test/test_risk_integration.py": "6d1e0a081f2a878ddef6ac43b9466ddddd8e69b4651e873a83679225a0343a25",
+      "src/pp_planning/test/test_supervisor_core.py": "4a105c465bdf3b4d1f5e99cfbdb02e7c89562902e5fbfb421f57fad6d02ad495",
+      "src/pp_planning/test/test_supervisor_state.py": "560ad37a6f9678d876e3e5ce30f7f0c648dbc27d447479ef9c6f141d7aa65b38",
+      "src/pp_planning/test/test_zone_core.py": "5a9ff17afca5658df9a8a024243c3acaa6a1ded99d04217f5b524d29f9fdaa0b",
+      "src/pp_safety/package.xml": "f288cabc400a8e7be9fc2adbe4a2a9eb6db4f6c622f12c40c8dfae6eaaa83216",
+      "src/pp_safety/pp_safety/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+      "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+      "src/pp_safety/pp_safety/health_core.py": "805384fe044d31090f92fb246522a115155c35b0117ddd841a7e88305c403b41",
+      "src/pp_safety/pp_safety/health_node.py": "6a3c2bd1f24e91e46d8d27fe8d712362cde63e1687071cd2218cb56a7b6ebf8a",
+      "src/pp_safety/resource/pp_safety": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_safety/setup.cfg": "12d0c489473065a372cab8590271bc5e96bc3abb4c7caed536ae5a59698d9112",
+      "src/pp_safety/setup.py": "961da2791731798ba86a20d255d4fe26e581dc852f557e5f7d62907beda0fda8",
+      "src/pp_safety/test/test_health_core.py": "69d263209e66bae964f7c6164f4aad5ca7132bf1b6add8c19e3b21497d13dc9c",
+      "src/pp_tracking/package.xml": "66cb3ac638de7ecfb7948d1395a770c1a56c97d21a0f396082e93ca6d43bf882",
+      "src/pp_tracking/pp_tracking/__init__.py": "71636e5d49ba35ace80a53cf0dc8e11eb9b4dd75f04a73c32db6b2f8be4768f2",
+      "src/pp_tracking/pp_tracking/fusion_distance_core.py": "b8771b07b504d6c394ab77f72f9d6003791f2979a233c6cc7f9fdaaf39e3d25a",
+      "src/pp_tracking/pp_tracking/fusion_node.py": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+      "src/pp_tracking/pp_tracking/fusion_ros_adapter.py": "9dc0cf97c179bcb5ffdf41402620b3d5136c75389eb4091729a5056dc53b601c",
+      "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "51ec23171f2c57745862a6f4885b638c3dad05cb22281c3a4a9fc5859199b3c0",
+      "src/pp_tracking/pp_tracking/tracking_core.py": "96a858e7b838c23140e465618756d1c091e4eac9a9ed87eabf8c4f539c1d928f",
+      "src/pp_tracking/resource/pp_tracking": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/pp_tracking/setup.cfg": "bd3924dfca3a0f5e6ade84692e00e63e0d99c3ab8ff1272a90a8a68af82f4b49",
+      "src/pp_tracking/setup.py": "32a2382361aaf604975f6adb78671da6536eae35e0eea72198b2c98b57a77ec8",
+      "src/pp_tracking/test/test_fusion_distance_core.py": "e3ba103af68767142bd34f3272a59b1e8bdbcd41057de7044f3ba0f5279dac4a",
+      "src/pp_tracking/test/test_fusion_tracking_core.py": "c1c11292e1fc1d7dd3b1dfabbfc1da32e8812a0ade5a325e5e8b21e752f432af",
+      "src/pp_tracking/test/test_tracking_core.py": "89c3e134e05d9517da15a3fcec42083e8406cd5dc3017329244562e239e7078c",
+      "scripts/audit_sensor_bag.py": "e94d321bde886dae8dd2c7524791475257d09d1e897aec5f405053d7b82996aa",
+      "scripts/check_aeb_core.py": "7bb0c75087dd81c1eb1b7a7606a5d961bd4a4f64ba3e66a502a2cf15822f96cb",
+      "scripts/check_aeb_core.sh": "ac178a902b437ada382ce5b4af2324b6549f17f2954709e7e7bd92dfc8d62125",
+      "scripts/check_aeb_ros.py": "ab15dd377b7696cc08781091a479e7bbcf591e288fe876693df9908edf069671",
+      "scripts/check_aeb_ros.sh": "6007532c02502ae3f4c168deae1820c72af7c3d297161b6d73fe33ad024c9a74",
+      "scripts/check_bag_input_audit.sh": "5cda9b3e91ee4c85c93c2efe21a9debf7b3a14aef7ccc99a6e625f03e39fd2d0",
+      "scripts/check_bag_recompute.py": "83d96822852eaf52abe5fc20667b2ee064801982ae6172894daf103a9bdf3c27",
+      "scripts/check_bag_recompute.sh": "2e73694e5817358cb2aca40f0dc060f75aa88d29b2f10169e17541f7524f6e40",
+      "scripts/check_bag_roundtrip.py": "4065ad3c5db32b2dee43b081a72272dee3e890f079a717d883d1e6c0f3db173e",
+      "scripts/check_bag_roundtrip.sh": "9da37742117762d86067a9590759ab86dec28b0832d9ed2337ff88679e234cf0",
+      "scripts/check_detection_bag.py": "ee9a8bb8808f5faf792520d1c97ee3b32ba07bc83377fdc52cf0a104ae61d502",
+      "scripts/check_detection_bag.sh": "3af754ec383dbcb024384f50549677ce57a807980978c7a067a2d19ffb6569a2",
+      "scripts/check_detection_metrics.py": "86d4600a3f692ef0b21607c05b82864483ff5a71bdb678ab478155bf1ac17929",
+      "scripts/check_detection_metrics.sh": "5229fa225335a64d15fec30ade142f8dab7c5e28d61a3b8685785d67f47311d1",
+      "scripts/check_driving_bags.py": "36490b85e3a845ff34b8ca9641f4f57dcc1ca16cf6d9ed3436bee0bd6c8f8de2",
+      "scripts/check_driving_bags.sh": "46da7e5aa89ae8694dc4c4e3a788fe210f2aeebf24773017317119173698ae0f",
+      "scripts/check_driving_json.py": "1a3979ee350b2c9fab23487f3c7da29ea0b05a8e12698bdbdd03a2650f4efa28",
+      "scripts/check_driving_json.sh": "253100833a39d954981884b9c87e600c36991d4f28f846df0718dbbe9e12c6e5",
+      "scripts/check_driving_metrics.py": "d341d66f8dc3349c6387b6432ad319ed80bb0ee4da3d3913ada8a44f89b43a9a",
+      "scripts/check_driving_metrics.sh": "c7d388d6f2c5e64f3359284ab3e80ff25264b2d33e9af286fcc4abfaca4f6bd7",
+      "scripts/check_driving_plots.py": "60ebde474c183aba021faaa2e8c7a2e476a079717e35af0afec0134308b186bc",
+      "scripts/check_driving_plots.sh": "c614b1971f65f2381a56c251416ccc9e0f63c0812aefad9109b3736dcff5c3f9",
+      "scripts/check_fusion_distance_core.sh": "61eb52587aa43caf90aec7f080ed9b0927dfec55554bf47f62ce9d704ab9ab1d",
+      "scripts/check_fusion_ros.py": "d13866f25f2400c460c35311012fb75d4935a28aa0e9c36310344c069501c481",
+      "scripts/check_fusion_ros.sh": "043aee26f8fa6eea2757d99add8f7b6a15e3fde43acd1accef4efd9c2f844e6e",
+      "scripts/check_fusion_tracking_core.sh": "bb07393cf122ea934414b348db868761cb31029c7e2c311fa38208ac5aeb86c7",
+      "scripts/check_health_core.sh": "af0a0e27a39f0c677238738abf3df51389b7ff01cb8d1818976642777ca0393f",
+      "scripts/check_health_ros.py": "19ac62d938d87565a3d141a819724b6222401966c36bf9693626f1fe0ca919c5",
+      "scripts/check_mcap_reader.py": "bc92b976c0d20bd15840cd1aa3c74ace9b4e6c97a983849ad7f1a60587812105",
+      "scripts/check_mcap_reader.sh": "562faad46cc0e321b8a58418f38dad084ffc100b7ce9381d066e3f77e5081752",
+      "scripts/check_multiprocess.py": "89152691e8bceb32d447121fd7969b6f75bfe19b3468a53ad9a4866e32845273",
+      "scripts/check_multiprocess.sh": "f6787d3e71b098332ae7b68f842419951aaaff76fb9d0eb53e01fbe7f9ae97aa",
+      "scripts/check_occlusion_core.sh": "e811bfda4052177c622ef3a426be8a2a78b147f37c6eb6b19227f4a4e765a63d",
+      "scripts/check_pedestrian_core.sh": "77d395d2990ab4b67e8e506a64b7b0ee889bcff24da645bd1b937d161faa6902",
+      "scripts/check_pipeline_ros.py": "7c1650c69f5d8814097beb0f00e76c8424da02865ae74d10df02ce69f8961cc6",
+      "scripts/check_pipeline_ros.sh": "79e9cdc66dc0563d2dc07e1254b999c1bac7e39ff8226fb81714efab60984592",
+      "scripts/check_prototype_checkpoint.py": "d837ba67711974a40258e3ac51cab4cf5bd6813d0c8a7458057fdd2277779a95",
+      "scripts/check_prototype_checkpoint.sh": "9b0b3cfd41958f97acd66ef53f3d1da4032c288091a233dae415b306ba23483f",
+      "scripts/check_risk_core.sh": "7924dde2724c07ca95e9713310bc3eafdd28d890896855765666f7807fdcf6d9",
+      "scripts/check_risk_integration.sh": "ef0344973ff90a9dd35f04ce70db2c4ecdb5736339b747a1011286d8229f7bde",
+      "scripts/check_risk_ros.py": "ae283cfe8c9be1749fe32188bc681ebaa68103a43c59018f312a31d390de1af2",
+      "scripts/check_risk_ros.sh": "97a527b7aa4f68b3434397654ef3be602a86135e6220c5e684892f6e6c19709a",
+      "scripts/check_stub_roundtrip.py": "30472d6a702780d6aa4077eae2df2714b9de88c6220e967fa62a79d13c212920",
+      "scripts/check_supervisor_ros.py": "532b15413d7abd9894acdaeab96d53639bb39bb0211bd206b136ff6bd40b822b",
+      "scripts/check_synthetic_inputs.py": "9369d092c26d9bfe34b83ec23f8e0034573a207daa43aeceda65458dc9ea6b97",
+      "scripts/check_tracking_core.sh": "8efc7bb34bae3920675e8551a2613f31e1653b17f54735fa602736978ff2117f",
+      "scripts/check_zone_core.sh": "aeb033894042172a164b5b6d5a540161b99cc06cda30547b09dee64d2200d897",
+      "scripts/check_zone_info_ros.py": "04b2e7e26f0255deeea1bfec2a387fc844c4eff283cda4010c744509616daa57",
+      "scripts/check_zone_ros.py": "6bfa5d1bee7ff3223ab9ade28758368ec96399e6678a948ceebb594112912fec",
+      "scripts/convert_driving_bags.py": "3063d76bb7191fb892d06ee4d8d076ae446e8c9528962ff0ca194e059b7f0940",
+      "scripts/eval_detector.py": "a711f7548abdde900cf36e2cc9ee5d18bcaa7583ef35d713603f008c81e87ab4",
+      "scripts/evaluate_detection_bag.py": "dd61ff81a06c515186b745bd774e350c7ea38cb43a1c838b05e73a90a52e19dd",
+      "scripts/evaluate_driving_json.py": "5fe037ded3133e6663bbbabbd1dec2b3569d048736e1eff62d95f52eea05426c",
+      "scripts/export_yolo_labels.py": "61d33d1eb4026677c9da08518f402d1d6bbffb022d2c1f52b337e98698353506",
+      "scripts/fastdds_local.xml": "038e757366865cf0f3ad12311c1d696da67e2dc12dc4c77306a6c9273efdfef1",
+      "scripts/list_spawn_points.py": "8530a62c36ee17086f463fb6660a932b2bb6e45f1bd2cf1012d84ee5bc530d1c",
+      "scripts/plot_driving_report.py": "2f88f4dcdcb4d7c863fefd4c57cca474843c52e45da69d5669a8be6428959388",
+      "scripts/probe_detection.py": "10f8ff8a62bb8e4ed83f19db7730ee7a0dd7309ec7df78d660799f061ccd902f",
+      "scripts/publish_test_inputs.py": "a5238448fe1ee59fddaf33d59425ef004958b3bd3ea3013fef61b3f04fc72afe",
+      "scripts/record_bag.py": "c0f0455b393c2f4c7d2516da546a991f9835d50af49720900b69f651c7466eec",
+      "scripts/record_batch.sh": "2e42e06dd5a24dbb467e6d2a2f9643d7c60811e599572370b56507f2b9e0e378",
+      "scripts/sync_tick_test.py": "7579557d510cbff0b43d6e419cc7786ccbfb5e415a120b333d22f017f7e20fdf"
+    },
+    "data": "generated synthetic fixtures only",
+    "checks": [
+      {
+        "name": "fusion_tracking_core",
+        "command": [
+          "bash",
+          "scripts/check_fusion_tracking_core.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "FUSION_TRACKING_CORE_CHECK_PASS",
+        "test_counts": [
+          "220"
+        ],
+        "duration_s": 0.087,
+        "log": "fusion_tracking_core.log"
+      },
+      {
+        "name": "aeb_core",
+        "command": [
+          "bash",
+          "scripts/check_aeb_core.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "AEB_CORE_CHECK_PASS",
+        "test_counts": [
+          "25"
+        ],
+        "duration_s": 0.044,
+        "log": "aeb_core.log"
+      },
+      {
+        "name": "detection_metrics",
+        "command": [
+          "bash",
+          "scripts/check_detection_metrics.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DETECTION_METRICS_CORE_CHECK_PASS",
+        "test_counts": [
+          "20"
+        ],
+        "duration_s": 0.039,
+        "log": "detection_metrics.log"
+      },
+      {
+        "name": "driving_metrics",
+        "command": [
+          "bash",
+          "scripts/check_driving_metrics.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DRIVING_METRICS_CORE_CHECK_PASS",
+        "test_counts": [
+          "18"
+        ],
+        "duration_s": 0.038,
+        "log": "driving_metrics.log"
+      },
+      {
+        "name": "driving_json",
+        "command": [
+          "bash",
+          "scripts/check_driving_json.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DRIVING_JSON_CHECK_PASS",
+        "test_counts": [
+          "18"
+        ],
+        "duration_s": 0.191,
+        "log": "driving_json.log"
+      },
+      {
+        "name": "driving_plots",
+        "command": [
+          "bash",
+          "scripts/check_driving_plots.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DRIVING_PLOTS_CHECK_PASS",
+        "test_counts": [
+          "10"
+        ],
+        "duration_s": 3.278,
+        "log": "driving_plots.log"
+      },
+      {
+        "name": "supervisor_ros",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_supervisor_ros.py",
+          "--output-root",
+          "/tmp/checkpoint_validation/prototype_a43k3k5l/notes"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "SUPERVISOR_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 2.453,
+        "log": "supervisor_ros.log"
+      },
+      {
+        "name": "health_ros",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_health_ros.py",
+          "--output-root",
+          "/tmp/checkpoint_validation/prototype_a43k3k5l/notes"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "HEALTH_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 3.181,
+        "log": "health_ros.log"
+      },
+      {
+        "name": "zone_ros",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_zone_ros.py",
+          "--output-root",
+          "/tmp/checkpoint_validation/prototype_a43k3k5l/notes"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "ZONE_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 3.739,
+        "log": "zone_ros.log"
+      },
+      {
+        "name": "zone_info_ros",
+        "command": [
+          "/usr/bin/python3",
+          "scripts/check_zone_info_ros.py",
+          "--output-root",
+          "/tmp/checkpoint_validation/prototype_a43k3k5l/notes"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "ZONE_INFO_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 5.862,
+        "log": "zone_info_ros.log"
+      },
+      {
+        "name": "risk_ros",
+        "command": [
+          "bash",
+          "scripts/check_risk_ros.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "RISK_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 11.928,
+        "log": "risk_ros.log"
+      },
+      {
+        "name": "fusion_ros",
+        "command": [
+          "bash",
+          "scripts/check_fusion_ros.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "FUSION_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 6.488,
+        "log": "fusion_ros.log"
+      },
+      {
+        "name": "aeb_ros",
+        "command": [
+          "bash",
+          "scripts/check_aeb_ros.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "AEB_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 10.862,
+        "log": "aeb_ros.log"
+      },
+      {
+        "name": "pipeline_ros",
+        "command": [
+          "bash",
+          "scripts/check_pipeline_ros.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "PIPELINE_ROS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 12.648,
+        "log": "pipeline_ros.log"
+      },
+      {
+        "name": "bag_roundtrip",
+        "command": [
+          "bash",
+          "scripts/check_bag_roundtrip.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "BAG_ROUNDTRIP_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 9.524,
+        "log": "bag_roundtrip.log"
+      },
+      {
+        "name": "bag_recompute",
+        "command": [
+          "bash",
+          "scripts/check_bag_recompute.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "BAG_RECOMPUTE_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 1.652,
+        "log": "bag_recompute.log"
+      },
+      {
+        "name": "multiprocess",
+        "command": [
+          "bash",
+          "scripts/check_multiprocess.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "MULTIPROCESS_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 2.649,
+        "log": "multiprocess.log"
+      },
+      {
+        "name": "bag_input_audit",
+        "command": [
+          "bash",
+          "scripts/check_bag_input_audit.sh",
+          "--self-check",
+          "--source-notes",
+          "/tmp/checkpoint_validation/prototype_a43k3k5l/notes"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "BAG_INPUT_AUDIT_PASS",
+        "test_counts": [],
+        "duration_s": 0.38,
+        "log": "bag_input_audit.log"
+      },
+      {
+        "name": "detection_bag",
+        "command": [
+          "bash",
+          "scripts/check_detection_bag.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DETECTION_BAG_CHECK_PASS",
+        "test_counts": [
+          "15"
+        ],
+        "duration_s": 0.377,
+        "log": "detection_bag.log"
+      },
+      {
+        "name": "driving_bags",
+        "command": [
+          "bash",
+          "scripts/check_driving_bags.sh"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "DRIVING_BAG_CHECK_PASS",
+        "test_counts": [
+          "19"
+        ],
+        "duration_s": 1.349,
+        "log": "driving_bags.log"
+      },
+      {
+        "name": "mcap_reader",
+        "command": [
+          "bash",
+          "scripts/check_mcap_reader.sh",
+          "--self-check"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "expected_marker": "MCAP_READER_SELF_CHECK_PASS",
+        "test_counts": [],
+        "duration_s": 0.329,
+        "log": "mcap_reader.log"
+      }
+    ],
+    "external_mcap_evaluated": false,
+    "real_sensor_accuracy_evaluated": false,
+    "carla_closed_loop_evaluated": false,
+    "status": "passed"
+  },
+  "raw_log_sha256": {
+    "aeb_core.log": "d92b160d4309f5c57f50d71b45227a1b6549caedfc463fe45ede188cb4f6689f",
+    "aeb_ros.log": "6a9e4c34c676a720be0cc8a77a52e211d16bf0840f202a44ae3cfd4ba8dd7147",
+    "bag_input_audit.log": "9c8097e4fb901978eb16088be1e02fce740dbc8dfd2b7706590714b8c077b72c",
+    "bag_recompute.log": "053d8033a96a0450c2592e09ccd538ac433a71355e92dc5901b0793584d98177",
+    "bag_roundtrip.log": "243b8ff8d67a17265a90f7e0720974fe30ca5b2cf12205e8174c81473d2ffafe",
+    "detection_bag.log": "fd54cb4d47bbb7457fdf7eff9520dcd64169bcf2057c132fea3eefe500b7a0fa",
+    "detection_metrics.log": "d9f747155d124c4e2c6aad3276b7dc89006991dc5ffce31857b9919c81c1c9ee",
+    "driving_bags.log": "1ce20461e95e84b36f8ee31adb9f336a6a8cbcc16e31480390f5805e020291d6",
+    "driving_json.log": "5fa9d27887d0496e6cf775ab8e697fa612aa6e31d38e8f35cee0e622354c29bd",
+    "driving_metrics.log": "9b9588154f4475ccea2a43d3afbfb3dcae5531677438490a88e7d07996a70504",
+    "driving_plots.log": "dc0b1f343cc3ac28a1d6d38e537a08fa7d372fe46bebac7ce2d3e7e961799f05",
+    "fusion_ros.log": "c0b8c601c5eb1f0cc09fa99b3a6a81419ca8427ef1d94d422ce0e4c420d72812",
+    "fusion_tracking_core.log": "2f81d473f6a9a3d2cf698b36f4d13660c1bdde9fc66210b8e6a8887fa6ebfbe4",
+    "health_ros.log": "6cbf2336058282d91819511b4418f4fc791411998b7b807f3caa6e9f7bd85a61",
+    "mcap_reader.log": "61ae2dc46207e382773952da09c081a2fd978b0509af450ec71e9756cf64c9c9",
+    "multiprocess.log": "25e5bfc2434c43035f30592e8270982c0f4372fdcd0c882875a6fe97b3749986",
+    "pipeline_ros.log": "12178b3b9e25c9d0e6f8fa3b337c9b9fc0af0a78bb84f27c228c1c77846e178d",
+    "risk_ros.log": "d51e5b6ced28681f7b5abeaf796b710eae075ffc0caa4682f09f083cc900782e",
+    "supervisor_ros.log": "bade617270c32a5d93bd1ac4f7d53985e8d59bd1c980ab4ccb41aaa3c6b3f3f7",
+    "zone_info_ros.log": "f62be029cc005bf2b7dd64940239f508f5c78fdbaad6899f7bac889057182802",
+    "zone_ros.log": "d067f9b331740ff46eb6ca54bc3a4e6061ee6b21319c94210ff731d00c0f3df3"
+  },
+  "installed_node_startup": [
+    {
+      "node": "fusion_tracker",
+      "command": [
+        "ros2",
+        "run",
+        "pp_tracking",
+        "fusion_tracker",
+        "--ros-args",
+        "--params-file",
+        "src/pp_bringup/config/fusion_tracker.yaml"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889871.389703417] [fusion_tracker]: waiting for ROS inputs; scope=unconfigured\n"
+    },
+    {
+      "node": "zone_manager",
+      "command": [
+        "ros2",
+        "run",
+        "pp_planning",
+        "zone_manager",
+        "--ros-args",
+        "--params-file",
+        "src/pp_bringup/config/zone_manager.yaml"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889873.513953905] [zone_manager]: waiting for /map/zones and /ego/state\n[INFO] [1793889873.516334300] [zone_manager]: map candidates enabled; waiting for route and obstacle map\n"
+    },
+    {
+      "node": "risk_evaluator",
+      "command": [
+        "ros2",
+        "run",
+        "pp_planning",
+        "risk_evaluator",
+        "--ros-args",
+        "--params-file",
+        "src/pp_bringup/config/risk_evaluator.yaml"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889875.701773192] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN\n"
+    },
+    {
+      "node": "health_monitor",
+      "command": [
+        "ros2",
+        "run",
+        "pp_safety",
+        "health_monitor",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889877.874370807] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional\n"
+    },
+    {
+      "node": "supervisor",
+      "command": [
+        "ros2",
+        "run",
+        "pp_planning",
+        "supervisor",
+        "--ros-args",
+        "--params-file",
+        "src/pp_bringup/config/supervisor.yaml"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889880.040565429] [supervisor]: method=proposed; waiting for /ego/state\n"
+    },
+    {
+      "node": "aeb_baseline",
+      "command": [
+        "ros2",
+        "run",
+        "pp_safety",
+        "aeb_baseline",
+        "--ros-args",
+        "--params-file",
+        "src/pp_bringup/config/aeb_baseline.yaml"
+      ],
+      "status": "passed",
+      "exit_code": 124,
+      "expected_exit_code": 124,
+      "scope": "installed executable startup/input wait only",
+      "output": "[INFO] [1793889882.214074457] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info\n"
+    }
+  ],
+  "data_settings": {
+    "data": "new synthetic fixtures created per check, not teammate recordings",
+    "new_yaml_files": [
+      "src/pp_bringup/config/aeb_baseline.yaml",
+      "src/pp_bringup/config/fusion_tracker.yaml",
+      "src/pp_bringup/config/risk_evaluator.yaml",
+      "src/pp_bringup/config/supervisor.yaml",
+      "src/pp_bringup/config/zone_manager.yaml"
+    ],
+    "latest_sensor_settings": "upstream 64-channel sensors.yaml preserved; no raw sensor run performed"
+  },
+  "historical_cloud_json_files_preserved": 26,
+  "not_run": [
+    {
+      "task": "external MCAP basic read and full sensor input audit",
+      "status": "not_run",
+      "reason": "only YAML metadata received; original MCAP not supplied"
+    },
+    {
+      "task": "real detector/range/velocity accuracy and host processing latency",
+      "status": "not_run",
+      "reason": "requires original sensor inputs, inference output and GT correspondence"
+    },
+    {
+      "task": "CARLA closed-loop braking and matched baseline comparison",
+      "status": "not_run",
+      "reason": "CARLA runtime and operational providers not connected in this checkpoint"
+    },
+    {
+      "task": "two-device ROS network proposal",
+      "status": "not_run",
+      "reason": "single-container synthetic validation; proposal remains unconfirmed"
+    }
+  ],
+  "retained_shared_interface_and_peer_files": [
+    "docs/interface_agreement.md",
+    "docs/carla_bag_handoff.md",
+    "docs/interface_structure.png",
+    "src/pp_bringup/config/sensors.yaml"
+  ],
+  "status": "passed_with_explicit_scope_limits",
+  "subsequent_commits_with_identical_tested_content": {
+    "feature": "de55cd482d632b955df9faee9eb02e0b4fbb56cd",
+    "tools": "99f3ba7dc619af6447d45b83bc66403207d9f08e"
+  },
+  "tested_source_content_matches_committed_files": true
+}

@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-11-05",
+  "environment": "Ubuntu 22.04 / ROS 2 Humble / Python 3.10.12",
+  "storage": "native MCAP (ros-humble-rosbag2-storage-mcap)",
+  "scope": "cloud delivery and synthetic reader readiness only",
+  "self_check_cases_passed": 5,
+  "clean_installer_and_cli": "PASS",
+  "self_check_marker": "MCAP_READER_SELF_CHECK_PASS",
+  "positive_cli": "MCAP_SAMPLE_READ_PASS (generated synthetic fixture only)",
+  "negative_cli": {
+    "input": "copy of user-uploaded d25m metadata.yaml without MCAP",
+    "marker": "BAG_DATA_NOT_RECEIVED",
+    "exit_code": 2
+  },
+  "actor_fields_roundtrip": {
+    "visible_pixels": 12,
+    "visible_bbox": [
+      1.0,
+      2.0,
+      4.0,
+      6.0
+    ]
+  },
+  "external_recording_read": false,
+  "laptop_mcap_readiness_executed": false,
+  "full_sensor_audit_completed": false,
+  "real_sensor_accuracy_verified": false,
+  "algorithm_performance_verified": false,
+  "mcap_plugin_version": "0.15.17-1jammy.20260908.085225"
+}

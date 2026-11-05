@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "plan_day": "D1",
+  "plan_date_kst": "2026-11-04",
+  "actual_execution_time": null,
+  "evidence_type": "user_reported",
+  "reported_status": "success",
+  "reported_scope": "첫날 4단계까지 전부 완료했고 실행 결과 성공",
+  "interpretation": "앞선 계획의 4. 정상 완료 확인까지 완료로 해석. 세부 순서 ④ 빌드만 뜻했다면 통신 완료 상태는 정정 필요.",
+  "laptop_source_commit": null,
+  "laptop_python_version": null,
+  "raw_success_log_received": false,
+  "actual_received_values": null,
+  "previous_observed_failure": "pp_msgs symlink creation collided with an existing directory",
+  "resolution_advised": "Back up generated build/install directories and rebuild with --symlink-install",
+  "resolution_commands_verified_on_laptop_by_assistant": false,
+  "excluded_validation": [
+    "CARLA simulation",
+    "YOLO inference on the laptop",
+    "sensor fusion and tracking",
+    "risk planning and MRM",
+    "closed-loop vehicle control"
+  ]
+}

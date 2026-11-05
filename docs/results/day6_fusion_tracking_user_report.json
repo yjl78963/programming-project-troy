@@ -1,0 +1,11 @@
+{
+  "stage": "D6-3",
+  "status": "user_reported_pass",
+  "marker": "FUSION_TRACKING_CORE_CHECK_PASS",
+  "reported_tests": 220,
+  "reported_position_map_m": [110.2, 20.0, 0.0],
+  "reported_velocity_map_mps": [2.0, 0.0, 0.0],
+  "sample_is_synthetic": true,
+  "carla_and_rosbag_availability": "User reported neither available",
+  "real_sensor_accuracy_verified": false
+}

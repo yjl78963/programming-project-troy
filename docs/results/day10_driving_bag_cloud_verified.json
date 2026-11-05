@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "scope": "synthetic sqlite3 bags; CARLA and driving algorithms were NOT executed",
+  "cli_exit_code": 0,
+  "verification_environment": "ROS 2 Humble / Ubuntu 22.04 / Python 3.10.12; sqlite3 only, MCAP files not tested"
+}
