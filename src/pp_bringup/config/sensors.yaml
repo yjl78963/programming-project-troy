@@ -14,9 +14,9 @@ carla_bridge:
       pitch: 0.0
       yaw: 0.0
     lidar_top:
-      channels: 32
+      channels: 64  # 11/05: 32 -> 64 (child hits x2, same tick rate)
       range: 50.0        # m
-      points_per_second: 640000
+      points_per_second: 1280000  # 64 ch x 20 Hz x 1000
       upper_fov: 10.0    # deg
       lower_fov: -30.0   # deg
       x: 0.0
