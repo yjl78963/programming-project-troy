@@ -10,6 +10,10 @@ pedestrian | pedestrians (S7: a list, crossed in order). Per pedestrian:
   cross_distance  as in S2
   after_previous   true: armed only after the previous pedestrian finished crossing (S7)
   min_ego_speed    m/s, also require ego speed >= this (S7 "right after restarting"; 0 = off)
+  enter_after_previous  true: wait out of sight (behind the ego start) and step into the start spot
+                   only when the previous pedestrian has finished crossing (implies after_previous).
+                   11/05: a second child placed 1.2 m further out was visible from 58 m (up to 111 px)
+                   through the gap in front of the van; this keeps it exactly as hidden as the first.
   A pedestrian whose crossing line the ego front has already passed is never triggered.
   The trigger stays the same rule for every method (proposed / AEB / fixed slow); if the ego
   never gets there (stopped for good, collided), the pedestrian is simply never triggered.
@@ -115,7 +119,15 @@ class ParkedCrossing:
             ped_lat = lateral + width / 2.0 + pc.get('side_gap', 0.3)
             ploc, pwp = self.route.offset_location(cross_s, ped_lat, dz=1.0)
             prot = carla.Rotation(yaw=pwp.transform.rotation.yaw - 90.0)  # facing the road (left)
-            walker = world.try_spawn_actor(wbp, carla.Transform(ploc, prot))
+            target = carla.Transform(ploc, prot)
+            enter = bool(pc.get('enter_after_previous'))
+            if enter and i == 0:
+                raise RuntimeError('pedestrians[0].enter_after_previous: there is no previous pedestrian')
+            if enter:   # wait beside the ego start, behind the camera, until the previous one crossed
+                hold, _ = self.route.offset_location(0.0, ped_lat + 0.5 * i, dz=1.0)
+                walker = world.try_spawn_actor(wbp, carla.Transform(hold, prot))
+            else:
+                walker = world.try_spawn_actor(wbp, target)
             if walker is None:
                 raise RuntimeError(
                     f'pedestrian {i} spawn failed at s={cross_s:.1f}, lateral {ped_lat:.2f} m (blocked '
@@ -126,8 +138,9 @@ class ParkedCrossing:
                 cfg=pc, walker=walker, cross_s=cross_s,
                 cross_dir=carla.Vector3D(x=-r.x / n, y=-r.y / n, z=0.0),   # toward the left
                 walk_start=None, triggered=False, stopped=False, trigger_tick=None,
-                trigger_sim_time=None))
-            cond = (' after the previous one crossed' if pc.get('after_previous') else '') + \
+                trigger_sim_time=None, target=target, enter=enter, entered_tick=None))
+            cond = (' after the previous one crossed' if pc.get('after_previous') or enter else '') + \
+                (' (waits out of sight, enters then)' if enter else '') + \
                 (f', ego >= {pc["min_ego_speed"]:.1f} m/s' if pc.get('min_ego_speed') else '')
             self.log.info(f'pedestrian {i} {wbp.id} at s={cross_s:.1f} m, lateral {ped_lat:.2f} m; '
                           f'trigger at {pc["trigger_distance"]:.1f} m{cond}, speed {pc["speed"]:.2f} m/s')
@@ -190,7 +203,16 @@ class ParkedCrossing:
         for i, ped in enumerate(self.peds):
             pc = ped['cfg']
             gap = ped['cross_s'] - ego_front_s
-            armed = not pc.get('after_previous') or self.peds[i - 1]['stopped']
+            prev_done = i > 0 and self.peds[i - 1]['stopped']
+            if ped['enter'] and ped['entered_tick'] is None:
+                if prev_done:
+                    ped['walker'].set_transform(ped['target'])
+                    ped['entered_tick'] = frame
+                    self.log.info(f'{self.tag} pedestrian {i} entered its start spot at tick {frame}')
+                continue
+            armed = (not (pc.get('after_previous') or ped['enter']) or prev_done)
+            if ped['enter'] and frame - ped['entered_tick'] < 3:   # let it settle on the ground
+                armed = False
             if (not ped['triggered'] and armed and 0.0 < gap <= pc['trigger_distance']
                     and ego_speed >= pc.get('min_ego_speed', 0.0)):
                 ped.update(triggered=True, trigger_tick=frame, trigger_sim_time=sim_time,

@@ -1,5 +1,5 @@
 # S7: consecutive pedestrians. Same scene as S2 (parked van, child darts out). A second child,
-# hidden further behind the van, starts only after the first one has finished crossing AND the
+# waiting out of sight and stepping into the same hidden spot, starts only after the first one has finished crossing AND the
 # ego is moving again (>= 1 m/s) within 10 m of the crossing line -> "right after restarting".
 # The rule is the same for every method; if the ego never restarts, the second child never goes.
 # Needs a planner that stops for the first child (judgment node, or a stub_profile that stops).
@@ -31,10 +31,11 @@ pedestrians:
     speed: 2.0
     cross_distance: 7.0
   - blueprint: child
-    ahead_of_occluder: 0.6
-    side_gap: 1.2            # behind the first child, still hidden by the van (check in CARLA)
+    ahead_of_occluder: 0.6   # same hidden spot as the first child (11/05: side_gap 1.2 was visible
+    side_gap: 0.3            # from 58 m, up to 111 px, through the gap in front of the van)
     trigger_distance: 10.0
     after_previous: true
+    enter_after_previous: true   # waits out of sight, steps into the spot when the first has crossed
     min_ego_speed: 1.0
     speed: 2.0
     cross_distance: 8.0
