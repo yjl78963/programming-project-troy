@@ -9,6 +9,18 @@
 #                                                            # data collection: no YOLO / probe
 #   CONTROLLER=own scripts/record_batch.sh ...               # controller (default lp); a YAML with
 #                                                            # route.ego_offset (R1) always uses own
+#   CARLA_RESTART=town CARLA_QUALITY=Epic scripts/record_batch.sh ...
+#                                                            # the script starts CARLA itself and
+#                                                            # restarts it whenever the town changes
+#
+# CARLA_RESTART (default off = use the CARLA you started yourself):
+#   town    (re)start CARLA before the first scenario, then again before a scenario whose town differs
+#           from the previous one (11/06: Town02 <-> Town01 load_world crashed CARLA twice,
+#           fresh CARLA -> any town was fine)
+#   always  restart before every scenario
+#   CARLA_QUALITY Low|Epic (default Low; evaluation runs = Epic), CARLA_ROOT (default ~/carla).
+#   CARLA started by this script is killed at the end unless CARLA_KEEP=1. Its output goes to
+#   <OUT>/logs/carla_<bag>.log.
 #
 # TRIGGER_ADD (default 17 m) is added to every pedestrian trigger_distance so the child is in
 # view long enough to measure detection (S2 8 m -> 25 m = the old d25m run; S6 van 12 -> 29,
@@ -22,6 +34,12 @@ OUT="${OUT:-$HOME/pp_bags/$(date +%Y%m%d)_epic}"
 ADD="${TRIGGER_ADD:-17}"
 DETECT="${DETECT:-true}"
 CONTROLLER="${CONTROLLER:-lp}"
+RESTART="${CARLA_RESTART:-}"
+QUALITY="${CARLA_QUALITY:-Low}"
+CARLA_ROOT="${CARLA_ROOT:-$HOME/carla}"
+CARLA_KEEP="${CARLA_KEEP:-0}"
+case "$RESTART" in ""|0|off|town|always) ;; *) echo "CARLA_RESTART must be town|always (got $RESTART)"; exit 1;; esac
+[ "$RESTART" = 0 ] || [ "$RESTART" = off ] && RESTART=""
 if [ $# -gt 0 ]; then
   SCENS=("$@")
 else
@@ -32,6 +50,35 @@ fi
 TMP=/tmp/pp_batch
 mkdir -p "$OUT/logs" "$TMP"
 echo "out: $OUT   trigger +$ADD m   ${#SCENS[@]} scenario(s)"
+[ -n "$RESTART" ] && echo "CARLA: restart=$RESTART  quality=$QUALITY  root=$CARLA_ROOT"
+
+carla_up() {  # CARLA RPC port listening
+  if command -v ss > /dev/null; then ss -ltn | grep -q ':2000 '
+  else (exec 3<> /dev/tcp/127.0.0.1/2000) 2> /dev/null; fi
+}
+carla_stop() {
+  pkill -9 -f CarlaUE4 2>/dev/null
+  for _ in $(seq 20); do carla_up || break; sleep 1; done
+  sleep 2
+}
+# start CARLA (retry: it sometimes dies with signal 11 right at start, 11/06)
+carla_start() {  # $1 = log file
+  local try
+  for try in 1 2 3; do
+    echo "  CARLA start ($QUALITY, try $try) ..."
+    ( cd "$CARLA_ROOT" && setsid ./CarlaUE4.sh -RenderOffScreen -prefernvidia \
+        -quality-level="$QUALITY" >> "$1" 2>&1 & )
+    for _ in $(seq 60); do
+      sleep 1
+      if carla_up; then sleep 8; carla_up && pgrep -f CarlaUE4-Linux > /dev/null && return 0; fi
+      pgrep -f CarlaUE4 > /dev/null || break   # died
+    done
+    echo "  CARLA did not come up (see $1)"; carla_stop
+  done
+  echo "  CARLA failed to start 3 times, giving up"; exit 1
+}
+STARTED=0
+LAST_TOWN=""
 
 names=()
 for s in "${SCENS[@]}"; do
@@ -58,6 +105,16 @@ EOF
   echo; echo "=== $name ($s) ==="
   if [ -e "$OUT/$name" ]; then echo "  exists, skipped (delete it to re-record)"; continue; fi
   L="$OUT/logs/$name"
+  if [ -n "$RESTART" ]; then
+    town=$(python3 -c "import sys, yaml; print(yaml.safe_load(open(sys.argv[1])).get('town', ''))" "$t")
+    # first scenario: always a fresh CARLA (guarantees CARLA_QUALITY even if one is already running)
+    if [ "$STARTED" = 0 ] || ! carla_up || [ "$RESTART" = always ] || [ "$town" != "$LAST_TOWN" ]; then
+      carla_up && { echo "  CARLA restart (town ${LAST_TOWN:-?} -> $town)"; carla_stop; }
+      carla_start "$OUT/logs/carla_$name.log"
+      STARTED=1
+    fi
+    LAST_TOWN="$town"
+  fi
   setsid python3 scripts/record_bag.py --scenario "$t" --out "$OUT" --all > "$L.record.log" 2>&1 &
   REC=$!
   PROBE=""
@@ -81,6 +138,8 @@ EOF
   wait $PROBE "$REC" 2>/dev/null
   names+=("$name")
 done
+
+if [ "$STARTED" = 1 ] && [ "$CARLA_KEEP" != 1 ]; then echo; echo "CARLA stopped (CARLA_KEEP=1 keeps it)"; carla_stop; fi
 
 echo; echo "===== summary ($OUT) ====="
 printf '%-48s %s\n' bag "recall (visible, <=30 m) | first detection | background FP"
