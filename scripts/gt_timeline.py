@@ -5,6 +5,10 @@ For every walker in /sim/gt/actors: distance to the ego, visible pixels in camer
 scenario events (/sim/events: pedestrian_trigger, collision). Answers "was the child hidden until
 it stepped out?" (S2, S6, S7 second child) and gives the raw data for the detection-timeline plot.
 
+Contact timing (11/06): after each trigger, the time from "ego front reaches the child's line" to
+"child's near edge reaches the ego's side" (ego frame, ego box --ego-length x --ego-width around
+base_link). This is the S6/R1/R2 trigger-matching quantity (Town10 S2 = 0.34 s).
+
     python3 scripts/gt_timeline.py ~/pp_bags/20261105_s7/20261105_S7_d8m_vp2_n2_seed1
     python3 scripts/gt_timeline.py <bag> --csv ~/pp_runs/s7_timeline.csv --every 1
 """
@@ -43,12 +47,50 @@ def read(path):
     return actors, events, ego
 
 
+def ego_frame(a, es):
+    """(x forward, y left) of walker a in the ego frame."""
+    q = es.pose.orientation
+    yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+    dx, dy = a.pose.position.x - es.pose.position.x, a.pose.position.y - es.pose.position.y
+    c, s = math.cos(yaw), math.sin(yaw)
+    return c * dx + s * dy, -s * dx + c * dy
+
+
+def contact(args, wid, tt, t0, actors, ego):
+    hl, hw = args.ego_length / 2.0, args.ego_width / 2.0
+    t_front = t_side = None
+    x_side = None
+    for t in sorted(k for k in actors if k >= tt):
+        es = ego.get(t)
+        a = next((a for a in actors[t] if a.carla_id == wid), None)
+        if es is None or a is None:
+            continue
+        x, y = ego_frame(a, es)
+        if t_front is None and x <= hl:
+            t_front = t
+        if t_side is None and abs(y) - a.size.y / 2.0 <= hw:
+            t_side, x_side = t, x
+        if t_front is not None and t_side is not None:
+            break
+    if t_front is None or t_side is None:
+        print(f'   contact: ego front {"-" if t_front is None else "ok"}, '
+              f'child at ego side {"never" if t_side is None else "ok"} (within the bag)')
+        return
+    where = ('beside the ego' if -hl <= x_side <= hl else
+             'ahead of the ego' if x_side > hl else 'behind the ego (ego already passed)')
+    print(f'   contact: ego front at child line t={(t_front - t0) * 0.05:.2f} s, child at ego side '
+          f't={(t_side - t0) * 0.05:.2f} s -> {(t_side - t_front) * 0.05:+.2f} s '
+          f'(child x {x_side:+.2f} m in ego frame: {where}; Town10 S2 = +0.34 s)')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('bag')
     ap.add_argument('--csv', default='')
     ap.add_argument('--every', type=int, default=5, help='print every N-th tick (CSV has all)')
     ap.add_argument('--window', type=float, default=3.0, help='s printed before/after each trigger')
+    ap.add_argument('--ego-length', type=float, default=4.89, help='m (lincoln.mkz_2020 box)')
+    ap.add_argument('--ego-width', type=float, default=1.84, help='m (bridge log "ego width")')
     args = ap.parse_args()
     actors, events, ego = read(os.path.expanduser(args.bag))
     ticks = sorted(actors)
@@ -83,6 +125,8 @@ def main():
             for r in win[::args.every]:
                 print(f'   t={r["t"]:6.2f} (trig {r["since_trigger"]:+5.2f} s)  dist {r["dist"]:5.1f} m  '
                       f'visible {r["visible_px"]:5d} px  ego {r["ego_v"]} m/s')
+        if tt is not None:
+            contact(args, w, tt, t0, actors, ego)
     if args.csv:
         with open(os.path.expanduser(args.csv), 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))

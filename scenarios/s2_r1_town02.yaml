@@ -44,6 +44,7 @@ pedestrian:
   blueprint: child
   ahead_of_occluder: 0.6
   side_gap: 0.3
-  trigger_distance: 8.0
+  trigger_distance: 9.5    # 11/06: child reaches the ego side 0.34 s after the ego front passes the
+                           # crossing line, same as Town10 S2 (8 m here gave ~0.53 s: wider lane + ego offset)
   speed: 2.0
   cross_distance: 7.0

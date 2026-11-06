@@ -41,6 +41,6 @@ pedestrian:
   blueprint: child
   ahead_of_occluder: 0.6
   side_gap: 0.3
-  trigger_distance: 8.0
+  trigger_distance: 9.0    # 11/06: same 0.34 s contact timing as Town10 S2 (8 m here gave ~0.47 s: 4.0 m lane)
   speed: 2.0
   cross_distance: 7.0
