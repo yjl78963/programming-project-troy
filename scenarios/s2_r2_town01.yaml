@@ -9,6 +9,18 @@ seed: 1
 settle_ticks: 20
 max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
 
+weather:                  # 11/06: no block = map/server weather (fresh Town01 came up with rain 40, wetness 80)
+  label: clear            # same values as the Town10 S2 evaluation runs (11/03 log), so only the road differs
+  preset: ClearNoon
+  sun_altitude_angle: 45.0
+  cloudiness: 20.0
+  precipitation: 0.0
+  precipitation_deposits: 0.0
+  wetness: 0.0
+  fog_density: 2.0
+  street_lights: auto
+  ego_headlights: auto
+
 route:
   start_spawn_index: 88   # road 4 lane -1, straight ~220 m
   length: 100.0
