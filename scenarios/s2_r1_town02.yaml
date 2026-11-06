@@ -24,7 +24,8 @@ occluder:
   blueprint: vehicle.mercedes.sprinter
   s: 55.0
   lane_intrusion: 0.7   # 4.0 m lane -> 3.3 m left; bridge logs the box clearance on the ego line
-  spawn_dz: 0.3
+  spawn_dz: 0.05
+  physics: false        # 11/06: with physics the van slid 0.88 m on the shoulder and the ego hit it
 
 pedestrian:
   enabled: true

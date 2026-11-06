@@ -95,6 +95,7 @@ class ParkedCrossing:
             self.occluder.apply_control(carla.VehicleControl(hand_brake=True, brake=1.0))
         self.occluder_lateral = lateral
         self.occluder_width = width
+        self.occluder_settled_lateral = lateral
         self.log.info(f'occluder {bp.id} center s={center_s:.2f} m, front s={self.occluder_front_s:.2f} m, '
                       f'{length:.2f}x{width:.2f}x{height:.2f} m (LxWxH), '
                       f'bbox offset ({bx:.2f}, {by:.2f}) m, lateral {lateral:.2f} m right of lane '
@@ -179,9 +180,17 @@ class ParkedCrossing:
         f, r = tf.get_forward_vector(), tf.get_right_vector()
         cx = tf.location.x + f.x * bb.location.x + r.x * bb.location.y
         cy = tf.location.y + f.y * bb.location.x + r.y * bb.location.y
-        drift = math.hypot(cx - self.occluder_target[0], cy - self.occluder_target[1])
+        dx, dy = cx - self.occluder_target[0], cy - self.occluder_target[1]
+        drift = math.hypot(dx, dy)
+        # split along the route at the occluder: along (+ = forward), toward_ego (+ = into the lane)
+        wp = self.route.waypoint_at(self.occluder_front_s - bb.extent.x)
+        wf, wr = wp.transform.get_forward_vector(), wp.transform.get_right_vector()
+        along = dx * wf.x + dy * wf.y
+        toward_ego = -(dx * wr.x + dy * wr.y)
+        self.occluder_settled_lateral = self.occluder_lateral - toward_ego
         tilt = max(abs(tf.rotation.roll), abs(tf.rotation.pitch))
-        msg = f'occluder settled: drift {drift:.2f} m, roll {tf.rotation.roll:.1f}, pitch {tf.rotation.pitch:.1f} deg'
+        msg = (f'occluder settled: drift {drift:.2f} m (along {along:+.2f}, toward ego lane '
+               f'{toward_ego:+.2f}), roll {tf.rotation.roll:.1f}, pitch {tf.rotation.pitch:.1f} deg')
         if drift > max_drift or tilt > max_tilt:
             self.log.warn(msg + ' -> check placement (lane_intrusion / spawn_dz, or physics: false)')
         else:

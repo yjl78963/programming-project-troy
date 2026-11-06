@@ -215,15 +215,7 @@ class CarlaBridge(Node):
         if self.scn.get('occluder'):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
-            # side clearance ego <-> occluder on the driving line (bounding boxes; mirrors stick
-            # out ~0.2 m more on each car, so keep this >= ~0.5 m)
-            ego_w = 2.0 * self.ego.bounding_box.extent.y
-            clear = (self.scenario.occluder_lateral - self.scenario.occluder_width / 2.0
-                     - (ego_w / 2.0 - self.ego_offset))
-            msg = (f'side clearance to occluder {clear:.2f} m (boxes, ego width {ego_w:.2f} m, '
-                   f'ego line {self.ego_offset:+.2f} m)')
-            (self.get_logger().warn if clear < 0.5 else self.get_logger().info)(
-                msg + (' < 0.5 m: mirrors may touch' if clear < 0.5 else ''))
+            self._log_clearance('as placed', self.scenario.occluder_lateral)
         if self.scn.get('traffic'):  # data-collection scenes: background vehicles + walkers
             self.traffic = Traffic(carla, self.client, self.world, self.scn['traffic'],
                                    seed, self.get_logger())
@@ -235,6 +227,7 @@ class CarlaBridge(Node):
             self.world.tick()
         if self.scenario:
             self.scenario.check_settled()
+            self._log_clearance('after settle', self.scenario.occluder_settled_lateral)
         for q in self.queues.values():
             while not q.empty():
                 q.get_nowait()
@@ -344,6 +337,18 @@ class CarlaBridge(Node):
         tfs.append(make_tf(stamp, 'camera_front', 'camera_front_optical', (0.0, 0.0, 0.0),
                            euler_to_quat(-math.pi / 2, 0.0, -math.pi / 2)))
         self.static_br.sendTransform(tfs)
+
+    def _log_clearance(self, when, occluder_lateral):
+        """Side clearance ego <-> occluder on the driving line (bounding boxes; mirrors stick
+        out ~0.2 m more on each car, so keep this >= ~0.5 m)."""
+        ego_w = 2.0 * self.ego.bounding_box.extent.y
+        clear = occluder_lateral - self.scenario.occluder_width / 2.0 - (ego_w / 2.0 - self.ego_offset)
+        msg = (f'side clearance to occluder {clear:.2f} m {when} (boxes, ego width {ego_w:.2f} m, '
+               f'ego line {self.ego_offset:+.2f} m)')
+        if clear < 0.5:
+            self.get_logger().warn(msg + ' < 0.5 m: the ego may touch it')
+        else:
+            self.get_logger().info(msg)
 
     def _publish_map(self, stamp):
         path = Path()
