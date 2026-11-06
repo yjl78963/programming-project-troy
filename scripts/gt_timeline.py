@@ -7,7 +7,8 @@ it stepped out?" (S2, S6, S7 second child) and gives the raw data for the detect
 
 Contact timing (11/06): after each trigger, the time from "ego front reaches the child's line" to
 "child's near edge reaches the ego's side" (ego frame, ego box --ego-length x --ego-width around
-base_link). This is the S6/R1/R2 trigger-matching quantity (Town10 S2 = 0.34 s).
+base_link). This is the S6/R1/R2 trigger-matching quantity (Town10 S2 d8m = +0.60 s measured
+11/06; the earlier 0.34 s estimate left out the ~0.3 s walker start-up).
 
     python3 scripts/gt_timeline.py ~/pp_bags/20261105_s7/20261105_S7_d8m_vp2_n2_seed1
     python3 scripts/gt_timeline.py <bag> --csv ~/pp_runs/s7_timeline.csv --every 1
@@ -80,7 +81,7 @@ def contact(args, wid, tt, t0, actors, ego):
              'ahead of the ego' if x_side > hl else 'behind the ego (ego already passed)')
     print(f'   contact: ego front at child line t={(t_front - t0) * 0.05:.2f} s, child at ego side '
           f't={(t_side - t0) * 0.05:.2f} s -> {(t_side - t_front) * 0.05:+.2f} s '
-          f'(child x {x_side:+.2f} m in ego frame: {where}; Town10 S2 = +0.34 s)')
+          f'(child x {x_side:+.2f} m in ego frame: {where}; Town10 S2 d8m = +0.60 s)')
 
 
 def main():
