@@ -42,7 +42,8 @@ class IntegWatch(Node):
         self.rows = OrderedDict()
         self.last_ego_wall = None
         self.done = False
-        # best effort subscribers match both reliable and best-effort publishers
+        # observation-only tool: best effort subscribers match both reliable and best-effort
+        # publishers and never back-pressure the pipeline (not an operating-path QoS)
         qos = QoSProfile(depth=50, reliability=ReliabilityPolicy.BEST_EFFORT)
         sub = lambda t, n, cb: self.create_subscription(t, n, cb, qos)
         sub(EgoState, '/ego/state', self.on_ego)

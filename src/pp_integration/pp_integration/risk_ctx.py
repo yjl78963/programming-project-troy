@@ -49,7 +49,7 @@ class RiskEvaluatorCtx(RiskEvaluator):
         # PUBLISHED / NO_REQUEST:<reason> / SUPERSEDED:<what it was waiting for when the next tick came>
         self.status_pub = self.create_publisher(
             DiagnosticArray, '/planning/risk_status',
-            QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE))
+            QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE))
         self._published_tick, self._reported, self._tick_reason = None, None, None
         publish = self.request_pub.publish
 
