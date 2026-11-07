@@ -22,7 +22,8 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription,
-                            OpaqueFunction, RegisterEventHandler, Shutdown, TimerAction)
+                            OpaqueFunction, RegisterEventHandler, SetEnvironmentVariable,
+                            Shutdown, TimerAction)
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -47,6 +48,18 @@ def _pipeline(context):
         raise RuntimeError('method must be proposed, aeb or fixed_slow')
     sim = {'use_sim_time': True}
     actions = []
+    # Fast DDS profile with an 8 MB shared-memory segment (PR #3 scripts/fastdds_local.xml).
+    # Without it best-effort subscribers (health, fusion) lose most 2.7 MB camera frames
+    # (11/07 rehearsal: camera MISSING_TICKS -> SENSOR_FAULT). Loopback only: dds_profile:=none
+    # when two PCs are connected (ROS_DOMAIN_ID=42).
+    profile = arg('dds_profile')
+    if profile == 'auto':
+        profile = os.path.join(_root(), 'scripts', 'fastdds_local.xml')
+    if profile != 'none':
+        if not os.path.isfile(profile):
+            raise RuntimeError(f'dds_profile not found: {profile} (dds_profile:=none to skip)')
+        actions += [SetEnvironmentVariable('FASTRTPS_DEFAULT_PROFILES_FILE', profile),
+                    SetEnvironmentVariable('FASTDDS_DEFAULT_PROFILES_FILE', profile)]
 
     if mode == 'carla':
         actions.append(IncludeLaunchDescription(
@@ -101,10 +114,15 @@ def _pipeline(context):
     return actions
 
 
-def generate_launch_description():
+def _root():
+    # with --symlink-install this file resolves into <repo>/src/pp_bringup/launch/
     here = os.path.dirname(os.path.realpath(__file__))
     root = os.path.abspath(os.path.join(here, '..', '..', '..'))
-    root = root if os.path.isdir(os.path.join(root, 'scenarios')) else os.getcwd()
+    return root if os.path.isdir(os.path.join(root, 'scenarios')) else os.getcwd()
+
+
+def generate_launch_description():
+    root = _root()
     D = DeclareLaunchArgument
     return LaunchDescription([
         D('mode', default_value='bag', description='bag | carla'),
@@ -122,5 +140,7 @@ def generate_launch_description():
         D('lane_width', default_value='3.5', description='R1/R2 4.0, Town10 3.5'),
         D('left_lanes', default_value='1'),
         D('rviz', default_value='false'),
+        D('dds_profile', default_value='auto',
+          description='auto = <repo>/scripts/fastdds_local.xml (8 MB SHM, loopback), none, or a path'),
         OpaqueFunction(function=_pipeline),
     ])

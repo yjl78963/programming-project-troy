@@ -15,6 +15,8 @@ import os
 
 import rclpy
 import yaml
+from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
+from rclpy.qos import QoSProfile, ReliabilityPolicy
 
 from pp_planning.risk_node import RiskEvaluator
 
@@ -43,9 +45,53 @@ class RiskEvaluatorCtx(RiskEvaluator):
         self.profile_provider = lambda ego: profile
         self.road_provider = road_edge_context(lambda: self.route, lane_width, left_lanes)
         right, left = road_edges(lane_width, left_lanes)
+        # per-tick outcome (integration diagnostics only; RiskEvaluator itself is unchanged):
+        # PUBLISHED / NO_REQUEST:<reason> / SUPERSEDED:<what it was waiting for when the next tick came>
+        self.status_pub = self.create_publisher(
+            DiagnosticArray, '/planning/risk_status',
+            QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE))
+        self._published_tick, self._reported, self._tick_reason = None, None, None
+        publish = self.request_pub.publish
+
+        def tracked(msg):
+            self._published_tick = msg.tick
+            publish(msg)
+        self.request_pub.publish = tracked
         self.get_logger().info(
             f'providers: rule={rule}, profile(rear={profile[0]}, half_width={profile[1]}, '
             f'source={profile[2]}), road edge right {right:.2f} m / left {left:.2f} m from lane centre')
+
+
+    def _status(self, ego, reason):
+        st = DiagnosticStatus(name='risk_evaluator', message=reason,
+                              level=DiagnosticStatus.OK if reason == 'PUBLISHED' else DiagnosticStatus.WARN,
+                              values=[KeyValue(key='tick', value=str(ego.tick))])
+        out = DiagnosticArray(status=[st])
+        out.header = ego.header
+        self.status_pub.publish(out)
+        self._reported = (ego.tick, ego.header.stamp.sec, ego.header.stamp.nanosec)
+
+    def warn(self, reason):
+        self._tick_reason = reason
+        super().warn(reason)
+
+    def on_ego(self, msg):
+        key = (msg.tick, msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec)
+        if self.pending is not None and self.done != self.last_key and key != self.last_key:
+            self._status(self.pending[0], 'SUPERSEDED:' + str(self.wait_reason or 'NONE'))
+        super().on_ego(msg)
+
+    def drain(self):
+        before = self.done
+        self._tick_reason = None
+        super().drain()
+        if self.pending is None or self.done != self.last_key or before == self.done:
+            return
+        ego = self.pending[0]
+        if self._published_tick == ego.tick:
+            self._status(ego, 'PUBLISHED')
+        else:
+            self._status(ego, 'NO_REQUEST:' + str(self._tick_reason or 'DEADLINE'))
 
 
 def main(args=None):

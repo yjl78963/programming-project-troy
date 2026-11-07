@@ -28,7 +28,7 @@ MODES = {0: 'NORMAL', 1: 'SCHOOL_ZONE', 2: 'MRM', 3: 'MRC', 4: 'DEGRADED'}
 DECISIONS = {0: 'FREE', 1: 'OCCLUSION_STOPPABLE', 2: 'OCCLUSION_PASS_FIRST', 3: 'PEDESTRIAN_YIELD'}
 COLUMNS = ['tick', 'route_s', 'ego_speed', 'gt_child_dist', 'gt_child_px', 'n_det', 'max_score', 'fusion',
            'n_obj', 'obj_dist', 'health_ok', 'zone_type', 'n_occ', 'zone_v', 'zone_reason',
-           'risk_v', 'risk_em', 'risk_reason', 'risk_decision', 'aeb_v', 'aeb_reason',
+           'risk_status', 'risk_v', 'risk_em', 'risk_reason', 'risk_decision', 'aeb_v', 'aeb_reason',
            'target_v', 'target_em', 'target_src', 'mode', 'mode_reason', 'ego_wall', 'target_wall']
 
 
@@ -54,6 +54,7 @@ class IntegWatch(Node):
         sub(ZoneInfo, '/planning/zone_info', self.on_zone)
         sub(SpeedRequest, '/planning/speed_requests', self.on_req)
         sub(RiskState, '/planning/risk', self.on_risk)
+        sub(DiagnosticArray, '/planning/risk_status', self.on_risk_status)
         sub(TargetSpeed, '/control/target_speed', self.on_target)
         sub(DrivingMode, '/system/mode', self.on_mode)
         self.ego_xy = {}
@@ -96,6 +97,12 @@ class IntegWatch(Node):
             tick = next((kv.value for kv in s.values if kv.key == 'tick'), None)
             if tick is not None:
                 self.row(tick)['fusion'] = s.message
+
+    def on_risk_status(self, m):
+        for s in m.status:
+            tick = next((kv.value for kv in s.values if kv.key == 'tick'), None)
+            if tick is not None:
+                self.row(tick)['risk_status'] = s.message
 
     def on_obj(self, m):
         r = self.row(m.tick)
@@ -162,16 +169,18 @@ class IntegWatch(Node):
         has = lambda k: sum(1 for r in rows if r[k] != '')
         print(f'\n=== integ_watch: {n} ticks (tick {rows[0]["tick"]}..{rows[-1]["tick"]}) ===')
         for k, label in (('n_det', 'detections'), ('fusion', 'fusion status'),
+                         ('risk_status', 'risk status'),
                          ('n_obj', 'objects'), ('health_ok', 'health'),
                          ('zone_type', 'zone_info'), ('zone_v', 'zone request'),
                          ('risk_v', 'risk request'), ('target_v', 'target_speed'),
                          ('mode', 'mode')):
             print(f'  {label:<14} {has(k):5d} / {n}')
-        for k, label in (('fusion', 'fusion'), ('zone_reason', 'zone'), ('risk_reason', 'risk'),
+        for k, label in (('fusion', 'fusion'), ('zone_reason', 'zone'), ('risk_status', 'risk status'),
+                         ('risk_reason', 'risk request'), ('risk_decision', 'risk decision'),
                          ('target_src', 'target source'), ('mode_reason', 'mode reason')):
             c = Counter(r[k] for r in rows if r[k] != '')
             if c:
-                print(f'  [{label}] ' + ', '.join(f'{v}x {key}' for key, v in c.most_common(8)))
+                print(f'  [{label}] ' + ', '.join(f'{v}x {key}' for key, v in c.most_common(10)))
         em = [r['tick'] for r in rows if r['target_em'] == 1]
         if em:
             print(f'  emergency target: {len(em)} ticks, first tick {em[0]}')
