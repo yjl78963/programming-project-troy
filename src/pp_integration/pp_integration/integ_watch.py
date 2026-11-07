@@ -17,6 +17,7 @@ import os
 import time
 
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from diagnostic_msgs.msg import DiagnosticArray
@@ -56,7 +57,8 @@ class IntegWatch(Node):
         sub(TargetSpeed, '/control/target_speed', self.on_target)
         sub(DrivingMode, '/system/mode', self.on_mode)
         self.ego_xy = {}
-        self.create_timer(0.5, self.check_idle)
+        # steady clock: with use_sim_time the sim clock stops when the bag ends
+        self.create_timer(0.5, self.check_idle, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info('watching; csv=' + (self.csv_path or '(none)'))
 
     def row(self, tick):
