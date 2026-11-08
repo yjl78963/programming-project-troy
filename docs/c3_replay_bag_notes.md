@@ -38,3 +38,8 @@ bash scripts/run_c3_replay_bag.sh
 ## 클라우드 확인
 
 ROS Humble/Python 3.10에서 합성 영상 7개와 이전 C3 추론으로 만든 빈 검출 캐시, 합성 센서·지도·TF·clock을 사용했다. 11토픽/53메시지 결합과 실제 실행기 HTML·JSON·완료 표시를 확인했다. 입력/캐시/시각/QoS 변경 거부를 포함한 검증 결과는 [검증 기록](results/day50_c3_replay_bag_cloud_verified.json)에 있다. 사용자 원본 294프레임 실행은 포함하지 않는다.
+
+
+## 사용자 실행 확인
+
+D50 업로드의 status=passed, 294프레임·11토픽·2,062메시지, 기록된 CDR/시각/QoS 보존과 D49 입력 해시 연결, 정확한 HTML 일치를 확인했다. [사용자 보고서](results/day50_c3_replay_bag_user_report.json). 사용자 replay MCAP은 업로드되지 않아 클라우드 독립 재읽기·재생을 수행한 것은 아니다. 다음 우선 작업은 사용자 전달한 연구실 요청의 [AEB와 발표 전 최소 수정 3개](presentation_fixes_handoff.md)다.

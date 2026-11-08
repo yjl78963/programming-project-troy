@@ -1,0 +1,256 @@
+{
+  "status": "cloud_verified_research_PC_run_pending",
+  "date_kst": "2026-11-09",
+  "legacy_AEB_core_tests": 25,
+  "legacy_AEB_ROS_cases": 18,
+  "AEB_P0_ROS_cases": 13,
+  "AEB_P0_cases": [
+    {
+      "name": "actual_four_nodes_three_tick_startup_and_release",
+      "status": "passed"
+    },
+    {
+      "name": "tiny_negative_boundary_copy_and_duplicate",
+      "status": "passed"
+    },
+    {
+      "name": "confirmed_TTC_reaches_actual_supervisor",
+      "status": "passed"
+    },
+    {
+      "name": "urgent_during_startup_is_not_hidden",
+      "status": "passed"
+    },
+    {
+      "name": "missing_objects_latches_and_recovery_does_not_release",
+      "status": "passed"
+    },
+    {
+      "name": "mismatched_objects_never_become_clear",
+      "status": "passed"
+    },
+    {
+      "name": "actual_reverse_remains_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "nonfinite_speed_remains_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "first_observation_uncertainty_not_zero_velocity",
+      "status": "passed"
+    },
+    {
+      "name": "known_urgent_not_masked_by_uncertain_person",
+      "status": "passed"
+    },
+    {
+      "name": "estop_retains_priority",
+      "status": "passed"
+    },
+    {
+      "name": "actual_health_camera_loss_is_not_hidden",
+      "status": "passed"
+    },
+    {
+      "name": "explicit_unknown_velocity_guard_and_frozen_policy",
+      "status": "passed"
+    }
+  ],
+  "AEB_four_process_launch": {
+    "status": "passed",
+    "confirmed_TTC_through_separate_processes": true,
+    "actual_launch_processes": 4,
+    "virtualenv_executable_preserved": true,
+    "invalid_python_rejected": true,
+    "unique_publishers_checked": true,
+    "trial_parameters_checked": true,
+    "synthetic_three_tick_hold_and_next_tick_release": true,
+    "actual_bag_or_C3_run": false,
+    "targets": [
+      {
+        "tick": 1,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 2,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 3,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 4,
+        "speed": 12.0,
+        "emergency": false
+      },
+      {
+        "tick": 5,
+        "speed": 0.0,
+        "emergency": true
+      }
+    ]
+  },
+  "source_change_preflight": {
+    "status": "passed",
+    "case_count": 3,
+    "cases": [
+      {
+        "name": "changed_aeb_node.py_rejected_before_nodes",
+        "status": "passed"
+      },
+      {
+        "name": "changed_aeb_core.py_rejected_before_nodes",
+        "status": "passed"
+      },
+      {
+        "name": "changed_aeb_baseline.yaml_rejected_before_nodes",
+        "status": "passed"
+      }
+    ]
+  },
+  "presentation_pure_tests": {
+    "timed_yield": 14,
+    "range_omission": 8
+  },
+  "presentation_ROS_cases": [
+    {
+      "name": "current_team_providers_P0_and_one_second_lost_track_release",
+      "status": "passed"
+    },
+    {
+      "name": "missing_ROS_objects_resets_clearance_streak",
+      "status": "passed"
+    },
+    {
+      "name": "actual_Fusion_omits_only_validated_outside_range_and_publishes_child",
+      "status": "passed"
+    },
+    {
+      "name": "actual_Fusion_other_position_error_still_withholds",
+      "status": "passed"
+    }
+  ],
+  "team_launch_selection": {
+    "status": "passed",
+    "cases": [
+      {
+        "name": "aeb_actual_team_pipeline_selects_correct_trial_modules",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_actual_team_pipeline_selects_correct_trial_modules",
+        "status": "passed"
+      },
+      {
+        "name": "non_P0_launch_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_team_launch_rejected",
+        "status": "passed"
+      }
+    ],
+    "case_count": 4,
+    "actual_CARLA_launch_started": false
+  },
+  "native_installer": {
+    "status": "passed",
+    "case_count": 6,
+    "cases": [
+      {
+        "name": "canonical_and_backup",
+        "status": "passed"
+      },
+      {
+        "name": "reviewed_comment_variant",
+        "status": "passed"
+      },
+      {
+        "name": "changed_launch",
+        "status": "passed"
+      },
+      {
+        "name": "changed_AEB",
+        "status": "passed"
+      },
+      {
+        "name": "missing_provider",
+        "status": "passed"
+      },
+      {
+        "name": "symlink_target",
+        "status": "passed"
+      }
+    ],
+    "root": "/tmp/presentation_install_9dz_ecbi",
+    "template": "/tmp/presentation_install_9dz_ecbi/template",
+    "candidate_revision": "0787a93aee05da52f64a13d0df5776e9b2e60dd3"
+  },
+  "source_sha256": {
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "09db0c6bbc1fddbcd92fae9fc2b5eb9805a203d7e9a9a303e95239b19d34dc2c",
+    "src/pp_planning/pp_planning/presentation_yield.py": "68e1d5c3376a369acaf0d308712475538591c3ff42f4b4ac49accb1a7db54a98",
+    "src/pp_planning/pp_planning/presentation_risk.py": "15b749fdac4908bb9d856aa11c9906ae82961b1b0b74347e526e811664a7e5ba",
+    "src/pp_tracking/pp_tracking/presentation_range.py": "e49a636f31819894c322c7dd6bbdcb723934efedced1b3d6763fc16dc5dc4e95",
+    "src/pp_tracking/pp_tracking/presentation_fusion.py": "79504b6db84e1ea21434dab55c3cc6fd75ccb77a3594596d1ba60069e65cbc4c",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "1dace27be251ac7a4b18f5a71305dc757e1051a803ecc05054ffe7c7a8d8e3d5",
+    "scripts/check_p0_aeb_ros.py": "ef1ee4de7421d32b25cfce7c0d2beb5f664767bfe88e6a10fe5112547e453bc7",
+    "scripts/check_presentation_ros.py": "810eb924c25805f81a2f20d581d2f6df3ca2eb76875eac3e122214fb5717b077",
+    "scripts/run_presentation_checks.sh": "44b38a2a4ba943c829611f3abedc6e624645cd94c1f339e81420dac5e356f7b8",
+    "scripts/run_presentation_trial.sh": "af200729562a5a1c60b72820c90a288bcb3878aa75f453617b153b7ff1632b8b",
+    "scripts/install_presentation_trials.sh": "7ed37031c0f33658481eccf4282be52fec6534a40fcf7fb1b893c3114a41b742",
+    "scripts/presentation_baseline.json": "76d43ce6d3e01ea329803083cc72c5b2a83f05d9baf643410b88da9c8925b1c0"
+  },
+  "control_provider_commit": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+  "canonical_Fusion_parent_used_for_presentation_ROS": true,
+  "model_or_detection_config_changed": false,
+  "shared_message_changed": false,
+  "braking_parameter_changed": false,
+  "C3_inference_run": false,
+  "research_PC_CARLA_run_by_cloud": false,
+  "reported_research_PC_S2_S5_S6_stops": "User relayed teammate report; not independently verified",
+  "artifact_dir": "/workspace/artifacts/day51_cloud_checks",
+  "laptop_installer": {
+    "status": "passed",
+    "case_count": 7,
+    "cases": [
+      {
+        "name": "canonical_sources_accepted_and_backup_preserved",
+        "status": "passed"
+      },
+      {
+        "name": "both_uploaded_untracked_sources_accepted_without_overwrite",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_0",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_1",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_comment_change_rejected_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "missing_source_distinguished_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "symlink_distinguished_before_write",
+        "status": "passed"
+      }
+    ],
+    "Python_310_installer_AST": true,
+    "root": "/tmp/p0_compat_install_rjw1v5ew"
+  },
+  "final_native_runner_artifact": "/workspace/artifacts/day51_cloud_checks/default_native_path",
+  "no_manual_PYTHONPATH_needed": true
+}

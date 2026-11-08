@@ -1,6 +1,6 @@
 # 2026-11-08 오늘 실행 순서
 
-> 11/09 후속: D49 노트북 전체 검출 캐시까지 확인했다. 다음은 9번 D50 단일 재생 bag 준비이며 [최신 우선순위](2026-11-09-priority.md)를 따른다.
+> 11/09 후속: D49 노트북 전체 검출 캐시까지 확인했다. D50도 노트북 완료다. 다음은 10번 AEB·발표 전 최소 수정이며 [최신 우선순위](2026-11-09-priority.md)를 따른다.
 
 
 현재 완료 기록은 D45 저장 결과 감사와 노트북 P0 합성 검사 25개다. 아래 P0는 기존 launch에 자동 적용하지 않는 시험 구현이며, 실제 ROS Humble·Python 3.10의 합성 입력으로 Supervisor 19개, Risk 6개를 검증했다. 계획·판단 코어 140개 회귀도 통과했다. 실제 C3 통합·CARLA 폐루프는 별도로 남아 있다.
@@ -118,7 +118,7 @@ bash scripts/run_c3_detection_cache.sh
 
 11/09 확인: 사용자 실제 결과는 294개 전체 처리·저장·재읽기, 29프레임/31박스, 빈 검출 265개, D48 샘플 3개 일치다. [확인 기록](../results/day49_c3_detection_cache_user_report.json). CPU predict p95는 225.12ms이며 전체 파이프라인 READY 판정은 아니다.
 
-## 9. D50 C3 단일 재생 bag 준비 — 현재 다음 단계
+## 9. D50 C3 단일 재생 bag 준비 — 노트북 완료
 
 [오늘 우선순위](2026-11-09-priority.md)와 [실행·출력 조건](../c3_replay_bag_notes.md)을 확인한다. 새 검증 커밋 설치 뒤 실행한다.
 
@@ -128,3 +128,10 @@ bash scripts/run_c3_replay_bag.sh
 ```
 
 D49 캐시와 원본 센서·지도·TF·clock을 하나의 MCAP으로 결합하고 모든 메시지의 바이트·기록 시각·개수·QoS를 다시 읽어 검사한다. GT 제외, 추론/ROS 재생은 수행하지 않는다. 통과는 `C3_REPLAY_BAG_PASS`, 예상은 294프레임/11토픽/2,062메시지다. index.html·summary.json·마지막 출력을 공유한다.
+
+
+## 10. D51 AEB·연구실 발표 전 최소 수정 — 현재 우선
+
+사용자 전달로 기존 연구실 C3/P0 전체 폐루프의 S2·S5·S6 정지가 확인됐으며 노트북 추가 검출 준비는 발표 전 선행 조건에서 제외한다. [연구실 최소 수정 3개](../presentation_fixes_handoff.md)와 [최신 우선순위](2026-11-09-priority.md)를 따른다. 연구실 통합 저장소용 설치기로 추가 모듈을 설치한 뒤 `bash scripts/run_presentation_checks.sh`로 순수 로직 14+8 및 실제 ROS 연결 4개를 확인한다. 통과는 PRESENTATION_FIXES_CHECK_PASS다. 실제 전체 실행은 별도 wrapper launch로 선택한다.
+
+pp_integration이 없는 노트북의 [AEB·P0 연결 검사](../p0_aeb_trial_notes.md)는 `bash scripts/run_p0_aeb_trial.sh`이며 13개, P0_AEB_INTEGRATION_CHECK_PASS가 기준이다. 연구실용 installer는 현재 control 제공자·launch의 SHA를 요구하므로 두 설치 대상과 완료 표시를 구분한다.

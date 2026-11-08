@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Additive research-PC installer. Run in the already built combined workspace.
+set -e
+trial_revision=${1:?40자리 검증 커밋 SHA 필요}
+trial_python="${PRESENTATION_PYTHON:-/usr/bin/python3}"
+"$trial_python" - "$trial_revision" <<'INSTALL_PRESENTATION'
+import hashlib,json,os,re,subprocess,sys,tempfile
+from pathlib import Path
+revision=sys.argv[1]
+if not re.fullmatch('[0-9a-f]{40}',revision):raise SystemExit('40자리 검증 커밋 SHA 필요')
+repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())
+os.chdir(repo)
+read=lambda path:subprocess.check_output(['git','show',revision+':'+path])
+manifest=json.loads(read('scripts/presentation_baseline.json'))
+bad=[];source={}
+for name,digest in manifest['required_source_sha256'].items():
+ p=repo/name
+ if p.is_symlink() or not p.is_file():bad.append('MISSING_OR_SYMLINK:'+name)
+ else:
+  actual=hashlib.sha256(p.read_bytes()).hexdigest()
+  if actual not in {digest,*manifest.get('reviewed_comment_only_sha256',{}).get(name,[])}:bad.append('SOURCE_CHANGED:'+name)
+  else:source[name]=actual
+if bad:raise SystemExit('원본은 덮어쓰지 않습니다. 연구실 통합 소스 확인 필요:\n'+'\n'.join(bad))
+paths=[
+ 'src/pp_safety/pp_safety/aeb_speed_trial.py',
+ 'src/pp_planning/pp_planning/presentation_yield.py','src/pp_planning/pp_planning/presentation_risk.py',
+ 'src/pp_planning/pp_planning/risk_speed_trial.py','src/pp_planning/pp_planning/supervisor_startup_trial.py',
+ 'src/pp_tracking/pp_tracking/presentation_range.py','src/pp_tracking/pp_tracking/presentation_fusion.py',
+ 'src/pp_bringup/launch/presentation_trial.launch.py',
+ 'src/pp_planning/test/test_presentation_yield.py','src/pp_tracking/test/test_presentation_range.py',
+ 'scripts/check_presentation_ros.py','scripts/run_presentation_checks.sh','scripts/run_presentation_trial.sh',
+ 'scripts/presentation_baseline.json','docs/presentation_fixes_handoff.md']
+contents={name:read(name) for name in paths}
+for name in contents:
+ if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)
+notes=Path(os.environ.get('PRESENTATION_BACKUP_ROOT',str(Path.home()/'pp_notes/presentation_fixes')))
+notes.mkdir(parents=True,exist_ok=True);backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))
+for name,data in contents.items():
+ target=repo/name;target.parent.mkdir(parents=True,exist_ok=True)
+ if target.exists() and target.read_bytes()!=data:
+  saved=backup/name;saved.parent.mkdir(parents=True,exist_ok=True);saved.write_bytes(target.read_bytes())
+ if not target.exists() or target.read_bytes()!=data:
+  with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as f:f.write(data);temporary=f.name
+  os.replace(temporary,target)
+(backup/'installation.json').write_text(json.dumps(dict(revision=revision,source_sha256=source,
+ files={p:hashlib.sha256(b).hexdigest() for p,b in contents.items()}),indent=2)+'\n')
+print('BACKUP_DIR='+str(backup)+'\nPRESENTATION_FILES_READY')
+INSTALL_PRESENTATION

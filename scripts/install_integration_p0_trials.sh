@@ -70,7 +70,19 @@ paths=[
  'scripts/build_c3_replay_bag.py','scripts/run_c3_replay_bag.sh',
  'docs/c3_replay_bag_notes.md','docs/plans/2026-11-09-priority.md',
  'docs/results/day49_c3_detection_cache_user_report.json',
- 'docs/results/day50_c3_replay_bag_cloud_verified.json']
+ 'docs/results/day50_c3_replay_bag_cloud_verified.json',
+ 'src/pp_safety/pp_safety/aeb_speed_trial.py',
+ 'src/pp_bringup/launch/p0_aeb_trial.launch.py',
+ 'scripts/check_p0_aeb_ros.py','scripts/run_p0_aeb_trial.sh','scripts/p0_aeb_baseline.json',
+ 'docs/p0_aeb_trial_notes.md','docs/results/day50_c3_replay_bag_user_report.json',
+ 'docs/results/day51_presentation_fixes_cloud_verified.json',
+ 'src/pp_planning/pp_planning/presentation_yield.py','src/pp_planning/pp_planning/presentation_risk.py',
+ 'src/pp_tracking/pp_tracking/presentation_range.py','src/pp_tracking/pp_tracking/presentation_fusion.py',
+ 'src/pp_bringup/launch/presentation_trial.launch.py',
+ 'src/pp_planning/test/test_presentation_yield.py','src/pp_tracking/test/test_presentation_range.py',
+ 'scripts/check_presentation_ros.py','scripts/run_presentation_checks.sh','scripts/run_presentation_trial.sh',
+ 'scripts/presentation_baseline.json','scripts/install_presentation_trials.sh',
+ 'docs/presentation_fixes_handoff.md','docs/drafts/2026-11-09-presentation-reply.md']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))
