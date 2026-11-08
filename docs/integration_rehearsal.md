@@ -111,3 +111,26 @@ done
 ## 5. 11/07 첫 예행연습 결과
 
 PR #3 코멘트(11/08), 결과 파일은 공유 폴더 `pp_share/pp_runs/integ/`(집 PC `~/pp_runs/integ/`와 같은 구조, 예행연습 결과는 계속 여기에 둠). 요약: 연결 동작, 0.25배속에서 판단까지 데이터가 흐름. 문제 6개(시작 첫 틱 MRM latch, fusion 틱 전체 보류, 소실 보행자 양보 해제 없음, best-effort 큰 이미지 손실, 1배속 fusion 과부하, 경로 양 끝 `route_s` 정의 차이 → 브리지 쪽 수정함)
+
+## 6. CARLA 폐루프 (연구실 PC, 11/08~)
+
+PR #3의 시험 모듈(이용재, 11/08 `1da8187`)을 `p0_trial:=true`로 고른다. 기본 노드·`integ.launch` 기본값은 그대로.
+
+- supervisor: `pp_planning.supervisor_startup_trial` — 정지한 첫 틱부터 목표 0(emergency 아님)으로 기다리고, 같은 틱의 risk·health가 **다음 틱 전에** 3틱 연속 오면 운용 시작. 첫 틱부터 실제 시간 5 s가 지나면 `STARTUP_TIMEOUT`(latch)
+- risk: `pp_planning.risk_context_trial` — 우리 `risk_ctx`(790f8fe 고정 사본) + 속도 −0.05~0 m/s를 0으로
+- 둘 다 콘솔 명령이 없어서 `python3 -m`으로 실행 → `colcon build --symlink-install` 필요
+
+락스텝에서는 시작 단계 동안 supervisor가 바로 목표 0을 내서 브리지가 곧바로 다음 틱으로 간다. fusion이 그보다 늦으면 준비 횟수가 계속 0으로 돌아가 5 s 뒤 timeout → `realtime:=true realtime_rate:=0.25`(실제 시간 5 ticks/s)로 틈을 준다. 운용 시작 뒤에는 브리지가 supervisor 답을 기다리므로 속도는 노드 처리 속도에 맞춰진다. 브리지 첫 틱 전 대기 `start_delay`(통합 기본 10 s)는 YOLO 로딩 시간.
+
+```bash
+# 터미널 A: 틱별 기록
+ros2 run pp_integration integ_watch --ros-args -p use_sim_time:=true \
+  -p csv:=$HOME/pp_runs/integ/closed_s2_p0.csv
+
+# 터미널 B: 폐루프 (저장소 폴더에서)
+ros2 launch pp_bringup integ.launch.py mode:=carla p0_trial:=true \
+  realtime:=true realtime_rate:=0.25 gt:=true \
+  scenario:=$PWD/scenarios/s2_parked_crossing.yaml
+```
+
+예상(2·3번 기본안이 들어오기 전): 출발 → 가림 구간 감속(`OCCLUSION_STOP_BOUND`) → 아이 첫 관측 틱에 fusion이 틱 전체를 보류(속도 확정에 최소 1틱) → risk 요청 없음 → supervisor 0.8 s 뒤 입력 누락 latch(최대 제동). 서기는 하지만 이유가 `PEDESTRIAN_YIELD`가 아니고 재출발 없음(`/system/reset`까지 정지).

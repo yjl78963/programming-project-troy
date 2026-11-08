@@ -13,12 +13,18 @@ Run from the repo root (scenario / config paths):
     ... method:=aeb | fixed_slow     # Baseline A / B (README 7)
     ... lane_width:=4.0              # R1 / R2 (Town10 S2/S5/S6/S7: 3.5)
     ... feet_margin_px:=-1           # feet provider off (every box visible, 11/07 rehearsal)
+    ... p0_trial:=true               # PR #3 opt-in P0 modules (Lee Yongjae, 11/08): startup
+                                     # supervisor (3 ready ticks, 5 s timeout) + risk that maps
+                                     # -0.05..0 m/s to 0. Default nodes are unchanged.
+    ... realtime:=true realtime_rate:=0.25   # mode:=carla: 5 ticks/s wall clock, so the startup
+                                     # supervisor sees each tick's inputs before the next tick
 In another terminal: ros2 run pp_integration integ_watch --ros-args -p use_sim_time:=true -p csv:=...
 
 Needs pp_tracking, pp_planning, pp_safety (PR #3) and pp_integration in the workspace.
 Context providers (flat ground, feet, road edge, no crosswalk rule): pp_integration/context.py.
 """
 import os
+import sys
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -48,6 +54,7 @@ def _pipeline(context):
     if method not in ('proposed', 'aeb', 'fixed_slow'):
         raise RuntimeError('method must be proposed, aeb or fixed_slow')
     sim = {'use_sim_time': True}
+    p0 = arg('p0_trial') == 'true'
     actions = []
     # Fast DDS profile with an 8 MB shared-memory segment (PR #3 scripts/fastdds_local.xml).
     # Without it best-effort subscribers (health, fusion) lose most 2.7 MB camera frames
@@ -69,6 +76,8 @@ def _pipeline(context):
             launch_arguments={'scenario': arg('scenario'), 'use_stub': 'false',
                               'detection': 'false', 'gt': arg('gt'),
                               'controller': arg('controller'), 'realtime': arg('realtime'),
+                              'realtime_rate': arg('realtime_rate'),
+                              'start_delay': arg('start_delay'),
                               'exit_with_bridge': arg('exit_with_bridge')}.items()))
     else:
         bag = os.path.expanduser(arg('bag'))
@@ -95,16 +104,20 @@ def _pipeline(context):
              output='screen', parameters=[sim]),
         Node(package='pp_planning', executable='zone_manager', name='zone_manager',
              output='screen', parameters=[c('zone_manager.yaml'), sim]),
-        Node(package='pp_planning', executable='supervisor', name='supervisor', output='screen',
-             parameters=[c('supervisor.yaml'), sim, {'method': method}]),
+        _planning_node('supervisor', 'supervisor', 'supervisor_startup_trial', p0,
+                       parameters=[c('supervisor.yaml'), sim, {'method': method}]),
     ]
     if method == 'proposed':
-        actions.append(Node(
-            package='pp_integration', executable='risk_evaluator_ctx', name='risk_evaluator',
-            output='screen',
-            parameters=[c('risk_evaluator.yaml'), sim,
-                        {'lane_width': float(arg('lane_width')), 'left_lanes': int(arg('left_lanes')),
-                         'zone_config': c('zone_manager.yaml')}]))
+        risk_params = [c('risk_evaluator.yaml'), sim,
+                       {'lane_width': float(arg('lane_width')), 'left_lanes': int(arg('left_lanes')),
+                        'zone_config': c('zone_manager.yaml')}]
+        if p0:
+            # PR #3 risk_context_trial = our risk_ctx (pinned copy, 790f8fe) + speed normalization
+            actions.append(_planning_node('risk_evaluator', None, 'risk_context_trial', True,
+                                          parameters=risk_params))
+        else:
+            actions.append(Node(package='pp_integration', executable='risk_evaluator_ctx',
+                                name='risk_evaluator', output='screen', parameters=risk_params))
     elif method == 'aeb':
         actions.append(Node(package='pp_safety', executable='aeb_baseline', name='aeb_baseline',
                             output='screen', parameters=[c('aeb_baseline.yaml'), sim]))
@@ -114,6 +127,16 @@ def _pipeline(context):
                                                           'rviz', 'pp.rviz')],
                             parameters=[sim]))
     return actions
+
+
+def _planning_node(name, executable, trial_module, trial, parameters):
+    # PR #3 trial modules have no console script: run them as `python3 -m pp_planning.<module>`
+    # (needs `colcon build --symlink-install` so pp_planning._integration_reference is importable)
+    if trial:
+        return Node(executable=sys.executable, arguments=['-m', f'pp_planning.{trial_module}'],
+                    name=name, output='screen', parameters=parameters)
+    return Node(package='pp_planning', executable=executable, name=name, output='screen',
+                parameters=parameters)
 
 
 def _root():
@@ -136,6 +159,13 @@ def generate_launch_description():
         D('controller', default_value='own'),
         D('gt', default_value='false'),
         D('realtime', default_value='false'),
+        D('realtime_rate', default_value='1.0',
+          description='mode:=carla with realtime:=true: sim speed / wall clock (write 0.25, not 1/4)'),
+        D('start_delay', default_value='10.0',
+          description='mode:=carla: s before the first bridge tick, so YOLO/fusion are loaded '
+                      '(the P0 startup supervisor times out 5 s after the first tick)'),
+        D('p0_trial', default_value='false',
+          description='true = PR #3 opt-in startup supervisor + speed-tolerant risk (11/08)'),
         D('exit_with_bridge', default_value='true'),
         D('half', default_value='true', description='false on the GTX 1060 (slow FP16)'),
         D('debug_image', default_value='false'),

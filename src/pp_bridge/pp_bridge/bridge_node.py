@@ -76,6 +76,7 @@ class CarlaBridge(Node):
         P('command_delay_ticks', 0)
         P('sensor_timeout', 1.0)          # s, real time
         P('realtime', False)              # pace ticks to wall clock (demo / watching)
+        P('realtime_rate', 1.0)           # with realtime: sim speed / wall clock (0.25 = 4x slower)
         P('follow_spectator', True)
         P('exit_on_finish', True)
         P('max_ticks', 0)                 # 0 = until route end
@@ -722,7 +723,9 @@ class CarlaBridge(Node):
                 time.sleep(0.2)  # let late subscribers (rosbag) receive the last messages
                 break
             if p('realtime'):
-                next_wall += DT
+                # realtime_rate < 1 leaves slow nodes time to answer inside a tick
+                # (P0 startup supervisor counts a tick only if its inputs arrive before the next one)
+                next_wall += DT / max(float(p('realtime_rate')), 0.01)
                 sl = next_wall - time.perf_counter()
                 if sl > 0:
                     time.sleep(sl)
