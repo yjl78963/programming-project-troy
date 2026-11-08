@@ -1,0 +1,81 @@
+{
+  "status": "comment_only_variants_reviewed",
+  "date_kst": "2026-11-08",
+  "uploaded_archive_sha256": "7d8cb92fc57a2b37e1346d96d491182a6a64b56cf4671d50e1bb5b45d3b8ebaf",
+  "source_status": {
+    "scripts/check_supervisor_ros.py": {
+      "exists": true,
+      "tracked": false,
+      "symlink": false
+    },
+    "src/pp_planning/pp_planning/supervisor_node.py": {
+      "exists": true,
+      "tracked": false,
+      "symlink": false
+    }
+  },
+  "findings": [
+    "Both files exist, are regular files, and are untracked in the laptop index.",
+    "Exactly three inline comments are absent: two in supervisor_node.py and one in check_supervisor_ros.py.",
+    "Python 3.10 ASTs including docstrings match; source bytes and SHA256 values differ.",
+    "git diff against a commit can display deleted files for existing untracked local files; previous missing-file diagnosis was incorrect."
+  ],
+  "files": [
+    {
+      "path": "scripts/check_supervisor_ros.py",
+      "canonical_sha256": "532b15413d7abd9894acdaeab96d53639bb39bb0211bd206b136ff6bd40b822b",
+      "uploaded_sha256": "b005e3e27ec3a100b90ad22debfcc6fd74604ec5ce0a21f3ff4f3d46e3a6a60e",
+      "python_310_AST_identical": true,
+      "diff": "--- canonical/scripts/check_supervisor_ros.py\n+++ uploaded/scripts/check_supervisor_ros.py\n@@ -160,7 +160,7 @@\n         ego = h.ego(1, 1.0)\n         started = time.monotonic()\n         while not h.targets and time.monotonic() - started < 2.5:\n-            h.ego_pub.publish(ego)  # Duplicates must not extend the deadline.\n+            h.ego_pub.publish(ego)\n             h.flush(0.05)\n         target, mode = h.wait_frame(1)\n         elapsed = time.monotonic() - started\n"
+    },
+    {
+      "path": "src/pp_planning/pp_planning/supervisor_node.py",
+      "canonical_sha256": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+      "uploaded_sha256": "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d",
+      "python_310_AST_identical": true,
+      "diff": "--- canonical/src/pp_planning/pp_planning/supervisor_node.py\n+++ uploaded/src/pp_planning/pp_planning/supervisor_node.py\n@@ -77,7 +77,7 @@\n         now = time.monotonic()\n         key = (msg.tick, self.stamp_ns(msg))\n         if self.last_seen is not None and key == self.last_seen:\n-            return  # Duplicates must not restart the response deadline.\n+            return\n         changed_session = (self.last_seen is not None\n                            and (key[0] <= self.last_seen[0] or key[1] < self.last_seen[1]))\n         if changed_session:\n@@ -175,7 +175,7 @@\n         if (self.pending or self.last_ego is None or self.last_received is None\n                 or time.monotonic() - self.last_received >= self.timeout):\n             self.publish_mode(self.last_ego, self.state.mode, 'RESET_REJECTED:INPUTS_NOT_FRESH')\n-            return  # A rejected event is not queued for later.\n+            return\n         ego = self.last_ego\n         output = self.state.update(\n             self.candidate(ego, time.monotonic() - self.last_received), speed=ego.speed,\n"
+    }
+  ],
+  "acceptance_policy": "Only the canonical hashes and the two exact uploaded comment-only hashes are accepted. No general comment normalization or AST fallback is used by the installer.",
+  "original_runtime_sources_overwritten": false,
+  "ROS_runtime_code_changed": false,
+  "new_ROS_replay_performed": false,
+  "laptop_P0_pass_observed": false,
+  "installer_validation": {
+    "status": "passed",
+    "case_count": 7,
+    "cases": [
+      {
+        "name": "canonical_sources_accepted_and_backup_preserved",
+        "status": "passed"
+      },
+      {
+        "name": "both_uploaded_untracked_sources_accepted_without_overwrite",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_0",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_1",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_comment_change_rejected_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "missing_source_distinguished_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "symlink_distinguished_before_write",
+        "status": "passed"
+      }
+    ],
+    "Python_310_installer_AST": true
+  },
+  "installer_sha256": "3e3b7dc0991dd9ad13a76f004964823447ebf865543d30418f7c0a6f133d682f",
+  "manifest_sha256": "5834d63b5074afe2fe8e8b0f7d89bf69f6c69c790e1b2917efa2b05454ebe50c"
+}

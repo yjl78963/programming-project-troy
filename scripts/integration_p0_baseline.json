@@ -16,5 +16,14 @@
     "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
     "src/pp_bringup/config/risk_evaluator.yaml": "5b7fc3a4c26b5fa292a9a21127cdf65fe84fe40cccb9a104874ff53e708b5cd2"
   },
-  "purpose": "Opt-in P0 ROS checks; preserve existing D44 inputs"
+  "purpose": "Opt-in P0 ROS checks; preserve existing D44 inputs",
+  "reviewed_comment_only_sha256": {
+    "scripts/check_supervisor_ros.py": [
+      "b005e3e27ec3a100b90ad22debfcc6fd74604ec5ce0a21f3ff4f3d46e3a6a60e"
+    ],
+    "src/pp_planning/pp_planning/supervisor_node.py": [
+      "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d"
+    ]
+  },
+  "comment_only_review": "docs/results/integration_p0_source_compatibility_2026-11-08.json"
 }

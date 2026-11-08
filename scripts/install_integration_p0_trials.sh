@@ -19,11 +19,20 @@ repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=Tru
 os.chdir(repo)
 def read_at(path):return subprocess.check_output(['git','show',revision+':'+path])
 manifest=json.loads(read_at('scripts/integration_p0_baseline.json'))
-bad=[]
+bad=[];source_hashes={};reviewed_variants=[]
 for path,expected in manifest['required_source_sha256'].items():
     p=repo/path
-    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected:bad.append(path)
-if bad:raise SystemExit('기준 소스가 다릅니다. 덮어쓰지 않고 중단합니다:\n'+'\n'.join(bad))
+    if p.is_symlink():
+        bad.append('SYMLINK: '+path);continue
+    if not p.is_file():
+        bad.append('MISSING_OR_NOT_FILE: '+path);continue
+    actual=hashlib.sha256(p.read_bytes()).hexdigest()
+    allowed={expected,*manifest.get('reviewed_comment_only_sha256',{}).get(path,[])}
+    if actual not in allowed:bad.append('CONTENT_CHANGED: '+path)
+    else:
+        source_hashes[path]=actual
+        if actual!=expected:reviewed_variants.append(path)
+if bad:raise SystemExit('기준 소스를 확인해야 합니다. 덮어쓰지 않고 중단합니다:\n'+'\n'.join(bad))
 paths=[
  'src/pp_planning/pp_planning/supervisor_startup_trial.py',
  'src/pp_planning/pp_planning/risk_speed_trial.py',
@@ -34,7 +43,8 @@ paths=[
  'docs/proposals/2026-11-08-startup-and-ego-speed.md',
  'docs/proposals/2026-11-08-yield-and-object-fusion.md',
  'docs/drafts/2026-11-08-integration-reply.md',
- 'docs/results/integration_p0_ros_2026-11-08.json']
+ 'docs/results/integration_p0_ros_2026-11-08.json',
+ 'docs/results/integration_p0_source_compatibility_2026-11-08.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))
@@ -48,6 +58,7 @@ for path,data in contents.items():
     if not dest.exists() or dest.read_bytes()!=data:
         with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as f:f.write(data);temporary=f.name
         os.replace(temporary,dest)
-(backup/'installation.json').write_text(json.dumps({'revision':revision,'files':{p:hashlib.sha256(d).hexdigest() for p,d in contents.items()}},indent=2)+'\n')
+(backup/'installation.json').write_text(json.dumps({'revision':revision,'source_sha256':source_hashes,'reviewed_comment_only_sources':reviewed_variants,'files':{p:hashlib.sha256(d).hexdigest() for p,d in contents.items()}},indent=2)+'\n')
+for path in reviewed_variants:print('P0_REVIEWED_COMMENT_ONLY_SOURCE='+path)
 print('BACKUP_DIR='+str(backup)+'\nP0_TRIAL_FILES_READY')
 INSTALL_P0
