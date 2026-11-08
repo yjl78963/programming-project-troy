@@ -21,7 +21,7 @@ bash scripts/run_c3_cpu_sample.sh
 
 CPU·FP32(half=false), conf=0.6, imgsz=1280과 기존 IoU/박스 필터를 사용한다. 기존 detection.yaml을 수정하지 않고 결과 폴더의 `detection_c3_cpu_trial.yaml`에 시험 설정을 저장한다. 이 파일을 만들었다고 기존 launch가 자동으로 C3를 선택하는 것은 아니다. D47을 다시 실행하면 기존 설정 항목은 계속 pending일 수 있다.
 
-Ultralytics 8.3.228·torch 2.5.1+cpu·numpy 1.26.4에서 실제 검토 모델의 로딩/추론을 클라우드에서 확인했다. 합성 MCAP 7장 중 3장을 추론했고 원본 보존·잘못된 해시 거부·ZIP/영상 경계 검사 10개가 통과했다. **사용자 실제 MCAP 추론은 아직 실행 전**이다. 체크포인트의 기록 버전 8.4.202가 달라도 이번 조건에서 로딩된 사실과 다른 입력/환경의 호환 보장은 구분한다. 패키지를 업그레이드하지 않았다.
+Ultralytics 8.3.228·torch 2.5.1+cpu·numpy 1.26.4에서 실제 검토 모델의 로딩/추론을 클라우드에서 확인했다. 합성 MCAP 7장 중 3장을 추론했고 원본 보존·잘못된 해시 거부·ZIP/영상 경계 검사 10개가 통과했다. 이후 사용자 실제 MCAP의 첫·중간·마지막 샘플 3장도 통과했다. [사용자 확인 기록](results/day48_c3_cpu_sample_user_report.json). 전체 영상 추론은 [D49](c3_detection_cache_notes.md)로 이어간다. 체크포인트의 기록 버전 8.4.202가 달라도 이번 조건에서 로딩된 사실과 다른 입력/환경의 호환 보장은 구분한다. 패키지를 업그레이드하지 않았다.
 
 출력은 `~/pp_notes/day48/c3_cpu_sample_*/`의 index.html·summary.json·별도 시험 YAML과 LOG_FILE이다. 통과 표시는 `C3_CPU_SAMPLE_CHECK_PASS`, status=passed, sample_count=3이다. 파일이 없으면 `C3_CPU_SAMPLE_CHECK_NEEDS_MODEL`과 찾을 경로를 보고하며 검사를 통과한 것으로 처리하지 않는다.
 

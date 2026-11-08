@@ -1,0 +1,88 @@
+{
+  "status": "cloud_verified_user_run_pending",
+  "date_kst": "2026-11-08",
+  "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+  "runtime_versions": {
+    "ultralytics": "8.3.228",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4"
+  },
+  "source_sha256": {
+    "scripts/build_c3_detection_cache.py": "4d93f2b0f5c933fa7db65a1f22834d9327ec17052108b212e1fa884332004be0",
+    "scripts/run_c3_detection_cache.sh": "a12956850768ecc07e65edcdaf07d5f139a7c23f500d33752244db2e5d703ec1",
+    "scripts/check_c3_cpu_sample.py": "36ede667091fb8b3a1a136a02f34276b80990da0ded90df562b309fa41ef8285"
+  },
+  "actual_C3_model_inference": true,
+  "synthetic_MCAP_input": true,
+  "fixture_frames": 7,
+  "exported_detection_messages": 7,
+  "readback_detection_messages": 7,
+  "empty_messages_preserved": 7,
+  "D48_samples_matched": [
+    100,
+    103,
+    106
+  ],
+  "guard_validation": {
+    "status": "passed",
+    "case_count": 12,
+    "cases": [
+      {
+        "name": "unpassed_proof_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_settings_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_sample_proof_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_checker_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_runtime_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "identical_sample_accepted",
+        "status": "passed"
+      },
+      {
+        "name": "changed_sample_pixels_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "nonempty_detection_CDR_readback_matches",
+        "status": "passed"
+      },
+      {
+        "name": "changed_payload_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_timestamp_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_tick_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "missing_output_rejected",
+        "status": "passed"
+      }
+    ],
+    "actual_model_used_in_guard_tests": false
+  },
+  "artifact_dir": "/workspace/artifacts/day49_cloud_checks",
+  "user_laptop_D49_completed": false,
+  "user_MCAP_full_inference": false,
+  "GT_read": false,
+  "accuracy_evaluated": false,
+  "whole_pipeline_20hz_validated": false,
+  "production_launch_changed": false
+}
