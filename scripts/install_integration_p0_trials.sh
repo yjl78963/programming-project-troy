@@ -53,7 +53,12 @@ paths=[
  'scripts/check_p0_context_ros.py','scripts/run_p0_context_trial.sh',
  'docs/p0_context_trial_notes.md',
  'docs/results/day45_fusion_clock_qos_audit_user_report.json',
- 'docs/results/day46_p0_context_cloud_verified.json']
+ 'docs/results/day46_p0_context_cloud_verified.json',
+ 'src/pp_bringup/launch/p0_core_trial.launch.py',
+ 'scripts/prepare_p0_launch.py','scripts/run_p0_launch_preflight.sh',
+ 'docs/p0_launch_preflight_notes.md',
+ 'docs/results/day46_p0_context_user_report.json',
+ 'docs/results/day47_p0_launch_cloud_verified.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))
