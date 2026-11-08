@@ -1,0 +1,91 @@
+{
+  "status": "verified_from_uploaded_artifacts",
+  "date_kst": "2026-11-09",
+  "uploaded_summary_sha256": "7f51f3f46a0a10e36a5699a89924db342a09079b27a7e17f0265297b74078b5f",
+  "uploaded_html_sha256": "8fe6546576641dc483520832597e0d5793bbbd958da8b9e1dac5f0c4c38dd252",
+  "exact_HTML_match": true,
+  "D49_proof_and_output_hashes_match": true,
+  "reported_result": {
+    "status": "passed",
+    "source_frames": 294,
+    "aligned_detection_frames": 294,
+    "source_bag": "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1",
+    "D49_proof": "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/summary.json",
+    "input_sha256": {
+      "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/summary.json": "7b595a9ece56e5c043f1905c5ec060a5aea018878b4d00439201d27b1916f3ff",
+      "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/detections_bag/c3_cache_provenance.json": "7b595a9ece56e5c043f1905c5ec060a5aea018878b4d00439201d27b1916f3ff",
+      "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/frames.csv": "a01f9bbc150172f8d40e5df6f1dc6728dc6668cb41991bd9e7721994dfcbc3ca",
+      "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/detections_bag/detections_bag_0.mcap": "8f5c027963a59528a6a80c32b384498464cde96f1b23b4e8012daa61a22e99f0",
+      "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/detections_bag/metadata.yaml": "bac114336c19ac897877c54116284a9019a9c19566771b76c1ebd306d00f7158",
+      "/home/jaey/pp_notes/day48/c3_cpu_sample_sm6f2hti/summary.json": "0c1acb5ceb7978eaf46efbe2e959b3bd1f2cc0be155d8705cd3971f10cc1533c",
+      "/home/jaey/programming-project-troy/src/pp_bringup/config/detection.yaml": "d5e43bf8c3cbc8108fec53b926d83db3c0340ca3c4598b6aeed73e62c7023b72",
+      "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/metadata.yaml": "82c45b841816b151d62c370f20d17070f72ab1e34137d2df59139de0ab557b2e",
+      "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/20261103_S2_d25m_vp2_seed1_0.mcap": "7b37b3345b9d467b0d1c78745726fd8a6f18b2762300e5f0785ec2fac6188d1c"
+    },
+    "output_bag": "/home/jaey/pp_notes/day50/c3_replay_bag_bkn2hnfx/replay_bag",
+    "output_file_sha256": {
+      "replay_bag_0.mcap": "213655d0b0da58289bb0f0e8e2e66ee1d76185148fa37d6984e0006fd2dfc18b",
+      "metadata.yaml": "2502c2890847bf06a908a68cb501db9d68eb88cb589cecf32479e07d7a655362"
+    },
+    "topic_counts": {
+      "/clock": 294,
+      "/ego/state": 294,
+      "/ego/camera/front/image_raw": 294,
+      "/ego/camera/front/camera_info": 294,
+      "/ego/lidar/points": 294,
+      "/tf": 294,
+      "/tf_static": 1,
+      "/map/route": 1,
+      "/map/zones": 1,
+      "/map/static_obstacles": 1,
+      "/perception/detections": 294
+    },
+    "readback_topic_counts": {
+      "/tf_static": 1,
+      "/map/route": 1,
+      "/map/zones": 1,
+      "/map/static_obstacles": 1,
+      "/clock": 294,
+      "/ego/camera/front/camera_info": 294,
+      "/ego/lidar/points": 294,
+      "/ego/camera/front/image_raw": 294,
+      "/perception/detections": 294,
+      "/tf": 294,
+      "/ego/state": 294
+    },
+    "topic_stream_sha256": {
+      "/clock": "5a670535c9cbc3114fbd9d97af776313a1070445a30adf97db507a47a1494a00",
+      "/ego/state": "5d41fc9f90ca17204f6c6ed1ecba691230b6c94d12b10b75170ec8aabb00135b",
+      "/ego/camera/front/image_raw": "3f1dd7389988752d9894e1e8210ddd654c4565048367559e5ddabb6c53304032",
+      "/ego/camera/front/camera_info": "4f340fcc71f3dabfc50dc0ccf09d048be29ae200046ff83ba4dc193a5605431a",
+      "/ego/lidar/points": "dee230d1cc15cb4a8160fa1d883d18b95e45eb28d270f26feb444f74823b1093",
+      "/tf": "6f5e13f2c7d528bb509adcb7acde9e8e95e34b1d6160b7245019313b97215d6d",
+      "/tf_static": "14dd6d4745bfb04120ecfef1f0375bc209f0cb96ea5649e965627ba234625407",
+      "/map/route": "998904acacf8d117f0164db9bd447409000d09a437fcafe09194e2565569ceba",
+      "/map/zones": "72177c7b5352c98d116f049e8b29e64e930b008c0f11cb60bd8078ea9b739589",
+      "/map/static_obstacles": "bb231ea088b5760877fe57cc8cada0b90f6ec941face90bda98802616c957df0",
+      "/perception/detections": "d0fc44567bc58d3e425a0e1efb403484ace65ec7b66ef78195109c2e982d1599"
+    },
+    "source_qos_preserved": true,
+    "detection_qos_source": "/ego/state",
+    "exact_CDR_and_log_timestamps_preserved": true,
+    "empty_detection_messages": 265,
+    "detection_boxes": 31,
+    "excluded_source_topics": {
+      "/sim/gt/actors": 294,
+      "/sim/fault": 0,
+      "/sim/events": 3
+    },
+    "GT_read": false,
+    "GT_copied": false,
+    "inference_run": false,
+    "ROS_nodes_started": false,
+    "ROS_bag_play_started": false,
+    "DDS_delivery_validated": false,
+    "Fusion_Risk_control_validated": false,
+    "whole_pipeline_20hz_validated": false,
+    "CARLA_closed_loop_run": false,
+    "runner_sha256": "076aab9e9d9b0c4eacdbe0acc26bab4363526fbd4badc07c878c63094a6f51a1"
+  },
+  "verification_limit": "Uploaded summary/HTML and prior D49 evidence checked. User replay MCAP/CSV were not uploaded; no independent cloud playback or rehash of those laptop files."
+}

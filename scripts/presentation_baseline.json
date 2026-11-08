@@ -1,0 +1,31 @@
+{
+  "control_commit": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+  "required_source_sha256": {
+    "src/pp_bringup/launch/integ.launch.py": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
+    "src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "src/pp_integration/pp_integration/risk_ctx.py": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d",
+    "src/pp_integration/pp_integration/fusion_ctx.py": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+    "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "51ec23171f2c57745862a6f4885b638c3dad05cb22281c3a4a9fc5859199b3c0",
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "b8771b07b504d6c394ab77f72f9d6003791f2979a233c6cc7f9fdaaf39e3d25a",
+    "src/pp_tracking/pp_tracking/tracking_core.py": "96a858e7b838c23140e465618756d1c091e4eac9a9ed87eabf8c4f539c1d928f",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/pedestrian_core.py": "864302b292cc65ac2f5312d1e5e52fe0109142c70912458fbcd4bb26383ea6a2",
+    "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a"
+  },
+  "purpose": "Research-PC additive adapters; original team launch and parent sources are preserved",
+  "reviewed_comment_only_sha256": {
+    "scripts/check_supervisor_ros.py": [
+      "b005e3e27ec3a100b90ad22debfcc6fd74604ec5ce0a21f3ff4f3d46e3a6a60e"
+    ],
+    "src/pp_planning/pp_planning/supervisor_node.py": [
+      "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d"
+    ]
+  }
+}
