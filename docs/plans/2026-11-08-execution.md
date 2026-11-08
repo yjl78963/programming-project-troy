@@ -1,5 +1,8 @@
 # 2026-11-08 오늘 실행 순서
 
+> 11/09 후속: D49 노트북 전체 검출 캐시까지 확인했다. 다음은 9번 D50 단일 재생 bag 준비이며 [최신 우선순위](2026-11-09-priority.md)를 따른다.
+
+
 현재 완료 기록은 D45 저장 결과 감사와 노트북 P0 합성 검사 25개다. 아래 P0는 기존 launch에 자동 적용하지 않는 시험 구현이며, 실제 ROS Humble·Python 3.10의 합성 입력으로 Supervisor 19개, Risk 6개를 검증했다. 계획·판단 코어 140개 회귀도 통과했다. 실제 C3 통합·CARLA 폐루프는 별도로 남아 있다.
 
 ## 공통 준비
@@ -8,7 +11,7 @@
 
 노트북에서 11/08 제공한 두 파일은 미추적 상태이고 검증본에서 주석 3곳만 빠져 있었다. 두 파일의 실제 내용과 Python 3.10 AST를 비교한 [호환성 기록](../results/integration_p0_source_compatibility_2026-11-08.json)을 근거로 해당 **정확한 두 해시만** 추가 허용한다. 원본 파일을 복원·교체할 필요가 없다. 다른 내용 변경은 계속 중단한다. 설치 기록에 실제 원본 SHA를 남긴다. `git diff <커밋>`의 deleted 표시는 미추적 파일에서도 나올 수 있으므로 그 출력만으로 파일 누락을 판단하지 않는다.
 
-ROS Humble과 기존 `install/setup.bash`, `~/pp_venvs/detector_cpu/bin/python`이 필요하다. 각 실행기는 ROS_DOMAIN_ID=89, ROS_LOCALHOST_ONLY=1을 사용한다. 이 도메인의 다른 테스트/노드는 종료한 상태에서 **한 번에 하나씩** 실행한다. 다른 Python은 `P0_PYTHON`으로 명시한다.
+ROS Humble과 기존 `install/setup.bash`, `~/pp_venvs/detector_cpu/bin/python`이 필요하다. ROS 검사용 실행기는 ROS_DOMAIN_ID=89, ROS_LOCALHOST_ONLY=1을 사용한다. D47~D50의 파일 점검·오프라인 추론/결합은 ROS 노드나 bag play를 시작하지 않는다. 이 도메인의 다른 테스트/노드는 종료한 상태에서 **한 번에 하나씩** 실행한다. 다른 Python은 `P0_PYTHON`으로 명시한다.
 
 ## 1. Supervisor 시작 시 MRM 고정 — 11/10 오전까지
 
@@ -102,7 +105,7 @@ bash scripts/run_c3_cpu_sample.sh
 
 D48 사용자 실제 MCAP 샘플 3장이 통과했다. [확인 기록](../results/day48_c3_cpu_sample_user_report.json). C3는 ~/pp_models/carla_c3_v1.pt에 검토한 해시로 배치됐고 기존 설정은 보존됐다.
 
-## 8. D49 C3 전체 검출 bag 생성 — 현재 다음 단계
+## 8. D49 C3 전체 검출 bag 생성 — 노트북 완료
 
 새 설치기 실행 뒤 아래 명령을 사용한다. [범위·출력·통과 조건](../c3_detection_cache_notes.md)을 확인한다.
 
@@ -112,3 +115,16 @@ bash scripts/run_c3_detection_cache.sh
 ```
 
 통과: `C3_DETECTION_CACHE_PASS`, 원본/처리/검출 메시지/재읽기 모두 294, D48 샘플 3개 일치. 진행은 C3_CACHE_PROGRESS로 출력한다. index.html·summary.json·마지막 출력을 공유한다. 실제 bag 전체 추론은 이번 사용자 실행이며 클라우드에서는 합성 MCAP 7개 전체와 오류 거부 12개를 검증했다. 정확도·실시간 20Hz·ROS 판단/제어 성공 판정은 포함하지 않는다.
+
+11/09 확인: 사용자 실제 결과는 294개 전체 처리·저장·재읽기, 29프레임/31박스, 빈 검출 265개, D48 샘플 3개 일치다. [확인 기록](../results/day49_c3_detection_cache_user_report.json). CPU predict p95는 225.12ms이며 전체 파이프라인 READY 판정은 아니다.
+
+## 9. D50 C3 단일 재생 bag 준비 — 현재 다음 단계
+
+[오늘 우선순위](2026-11-09-priority.md)와 [실행·출력 조건](../c3_replay_bag_notes.md)을 확인한다. 새 검증 커밋 설치 뒤 실행한다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_c3_replay_bag.sh
+```
+
+D49 캐시와 원본 센서·지도·TF·clock을 하나의 MCAP으로 결합하고 모든 메시지의 바이트·기록 시각·개수·QoS를 다시 읽어 검사한다. GT 제외, 추론/ROS 재생은 수행하지 않는다. 통과는 `C3_REPLAY_BAG_PASS`, 예상은 294프레임/11토픽/2,062메시지다. index.html·summary.json·마지막 출력을 공유한다.

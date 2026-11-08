@@ -1,0 +1,82 @@
+{
+  "status": "verified_from_uploaded_artifacts",
+  "date_kst": "2026-11-09",
+  "user_result_dir": "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz",
+  "uploaded_summary_sha256": "7b595a9ece56e5c043f1905c5ec060a5aea018878b4d00439201d27b1916f3ff",
+  "uploaded_html_sha256": "bea804c8d5a3fe832cf2197ef375b93eb4ab24e75dcd8865131ae79e9710d0c9",
+  "exact_HTML_match": true,
+  "D48_chain_matched": true,
+  "source_and_code_hashes_matched": true,
+  "reported_result": {
+    "status": "passed",
+    "source_bag": "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1",
+    "source_input_sha256": {
+      "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/metadata.yaml": "82c45b841816b151d62c370f20d17070f72ab1e34137d2df59139de0ab557b2e",
+      "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/20261103_S2_d25m_vp2_seed1_0.mcap": "7b37b3345b9d467b0d1c78745726fd8a6f18b2762300e5f0785ec2fac6188d1c"
+    },
+    "D48_proof": "/home/jaey/pp_notes/day48/c3_cpu_sample_sm6f2hti/summary.json",
+    "D48_proof_sha256": "0c1acb5ceb7978eaf46efbe2e959b3bd1f2cc0be155d8705cd3971f10cc1533c",
+    "D48_checker_sha256": "36ede667091fb8b3a1a136a02f34276b80990da0ded90df562b309fa41ef8285",
+    "model": "/home/jaey/pp_models/carla_c3_v1.pt",
+    "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+    "runtime_versions": {
+      "ultralytics": "8.3.228",
+      "torch": "2.5.1+cpu",
+      "numpy": "1.26.4"
+    },
+    "trial_config": {
+      "model": "/home/jaey/pp_models/carla_c3_v1.pt",
+      "device": "cpu",
+      "half": false,
+      "imgsz": 1280,
+      "conf": 0.6,
+      "iou": 0.5,
+      "classes": [
+        "person"
+      ],
+      "min_box_height": 15.0,
+      "contain_thresh": 0.7,
+      "publish_debug_image": false,
+      "log_every": 100
+    },
+    "source_frames": 294,
+    "processed_frames": 294,
+    "detection_messages": 294,
+    "readback_messages": 294,
+    "empty_detection_messages": 265,
+    "frames_with_detections": 29,
+    "detection_boxes": 31,
+    "matched_D48_samples": [
+      19993,
+      20139,
+      20286
+    ],
+    "output_bag": "/home/jaey/pp_notes/day49/c3_detection_cache_ljcpwiqz/detections_bag",
+    "output_topics": [
+      "/perception/detections"
+    ],
+    "output_file_sha256": {
+      "detections_bag_0.mcap": "8f5c027963a59528a6a80c32b384498464cde96f1b23b4e8012daa61a22e99f0",
+      "metadata.yaml": "bac114336c19ac897877c54116284a9019a9c19566771b76c1ebd306d00f7158"
+    },
+    "load_ms": 42.767848000949016,
+    "warmup_ms": 396.9801930034009,
+    "predict_mean_ms": 195.8351723841384,
+    "predict_p95_ms": 225.11549800001376,
+    "predict_max_ms": 266.16787400053,
+    "timing_scope": "YOLO.predict CPU only; excludes bag IO, project filtering, Fusion, Risk and control",
+    "source_and_original_config_unchanged": true,
+    "model_inference_run": true,
+    "full_source_detection_inference": true,
+    "source_GT_read": false,
+    "GT_copied": false,
+    "accuracy_evaluated": false,
+    "ROS_nodes_started": false,
+    "ROS_bag_play_started": false,
+    "whole_pipeline_20hz_validated": false,
+    "CARLA_closed_loop_run": false,
+    "postprocess_source_sha256": "4b737ad85805066ab1f88cc252cc8f6c5edf009c1d77fe2172c4932af54fc179",
+    "runner_sha256": "4d93f2b0f5c933fa7db65a1f22834d9327ec17052108b212e1fa884332004be0"
+  },
+  "verification_limit": "Uploaded summary and HTML plus earlier D48 proof and source comparison; laptop MCAP/cache/frames.csv were not uploaded and were not independently re-read in cloud."
+}

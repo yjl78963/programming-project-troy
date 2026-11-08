@@ -66,7 +66,11 @@ paths=[
  'scripts/build_c3_detection_cache.py','scripts/run_c3_detection_cache.sh',
  'docs/c3_detection_cache_notes.md',
  'docs/results/day48_c3_cpu_sample_user_report.json',
- 'docs/results/day49_c3_detection_cache_cloud_verified.json']
+ 'docs/results/day49_c3_detection_cache_cloud_verified.json',
+ 'scripts/build_c3_replay_bag.py','scripts/run_c3_replay_bag.sh',
+ 'docs/c3_replay_bag_notes.md','docs/plans/2026-11-09-priority.md',
+ 'docs/results/day49_c3_detection_cache_user_report.json',
+ 'docs/results/day50_c3_replay_bag_cloud_verified.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

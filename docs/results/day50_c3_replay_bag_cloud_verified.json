@@ -1,0 +1,84 @@
+{
+  "status": "cloud_verified_user_run_pending",
+  "date_kst": "2026-11-09",
+  "fixture": "synthetic 7-image MCAP, actual prior C3 empty detection cache, synthetic sensor/map/TF/clock additions; no user MCAP",
+  "source_frames": 7,
+  "aligned_detection_frames": 7,
+  "output_topics": 11,
+  "output_messages": 53,
+  "case_count": 12,
+  "cases": [
+    {
+      "name": "full_sensor_cache_join_readback_7_frames_11_topics_53_messages",
+      "status": "passed"
+    },
+    {
+      "name": "unpassed_D49_rejected",
+      "status": "passed",
+      "observed": "D49_NOT_PASSED"
+    },
+    {
+      "name": "changed_D49_runner_rejected",
+      "status": "passed",
+      "observed": "D49_SOURCE_CHANGED"
+    },
+    {
+      "name": "provenance_mismatch_rejected",
+      "status": "passed",
+      "observed": "D49_PROVENANCE_MISMATCH"
+    },
+    {
+      "name": "changed_cache_bytes_rejected",
+      "status": "passed",
+      "observed": "CACHE_BYTES_CHANGED:detections_bag_0.mcap"
+    },
+    {
+      "name": "changed_cache_timestamp_table_rejected",
+      "status": "passed",
+      "observed": "CACHE_PAYLOAD_OR_TIMESTAMP_CHANGED"
+    },
+    {
+      "name": "missing_clock_rejected",
+      "status": "passed",
+      "observed": "SOURCE_TOPIC_MISSING_OR_WRONG_TYPE"
+    },
+    {
+      "name": "duplicate_detection_source_rejected",
+      "status": "passed",
+      "observed": "SOURCE_ALREADY_CONTAINS_DETECTIONS"
+    },
+    {
+      "name": "readback_changed_CDR_digest_rejected",
+      "status": "passed",
+      "observed": "REPLAY_CDR_OR_TIMESTAMP_CHANGED"
+    },
+    {
+      "name": "readback_missing_or_extra_count_rejected",
+      "status": "passed",
+      "observed": "REPLAY_MESSAGE_COUNT_CHANGED"
+    },
+    {
+      "name": "static_QoS_drift_rejected",
+      "status": "passed",
+      "observed": "REPLAY_QOS_CHANGED"
+    },
+    {
+      "name": "changed_image_evidence_rejected_at_join",
+      "status": "passed",
+      "observed": "SOURCE_IMAGE_CHANGED_SINCE_D49"
+    }
+  ],
+  "actual_shell_runner_pass": true,
+  "CDR_timestamps_QoS_readback_matched": true,
+  "user_laptop_D50_completed": false,
+  "user_source_MCAP_run": false,
+  "ROS_bag_play_started": false,
+  "GT_read": false,
+  "whole_pipeline_20hz_validated": false,
+  "production_launch_changed": false,
+  "source_sha256": {
+    "scripts/build_c3_replay_bag.py": "076aab9e9d9b0c4eacdbe0acc26bab4363526fbd4badc07c878c63094a6f51a1",
+    "scripts/run_c3_replay_bag.sh": "6b7b89ac551ecd413af1473dfcd0204c45e7c072de7e5736fac9c75ef884dd7e"
+  },
+  "artifact_dir": "/workspace/artifacts/day50_cloud_checks"
+}
