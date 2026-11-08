@@ -76,7 +76,7 @@ bash scripts/run_p0_context_trial.sh
 
 완료: `INTEGRATION_P0_CONTEXT_CHECK_PASS`, status=passed, case_count=7. index.html·summary.json·마지막 출력을 공유한다. D46은 사용자 노트북에서도 7/7 PASS를 확인했다. [사용자 결과](../results/day46_p0_context_user_report.json). 실제 C3 추론·MCAP 재생·CARLA 폐루프 성공이나 기존 integ.launch의 선택 변경을 뜻하지 않는다.
 
-## 6. D47 P0 launch 사전 점검 — 현재 다음 단계
+## 6. D47 P0 launch 사전 점검 — 노트북 완료
 
 [선택할 판단 launch와 점검 범위](../p0_launch_preflight_notes.md)를 확인한다. 새 설치기 실행 뒤 아래 명령으로 노트북 자원을 읽기 전용 점검한다.
 
@@ -86,3 +86,16 @@ bash scripts/run_p0_launch_preflight.sh
 ```
 
 완료 표시는 `P0_INTEGRATION_PREFLIGHT_COMPLETE`다. index.html·summary.json·마지막 출력을 확인한다. pending과 core_trial_ready는 통합 실행 PASS와 구분한다. bag 재생·C3 모델 로딩·추론·노드 시작·설정 변경은 이 명령에서 수행하지 않는다.
+
+노트북 결과는 core_trial_ready=true다. [확인 기록](../results/day47_p0_launch_user_report.json). 모델 미배치·기존 검출 설정·pp_integration 미설치를 구분했다.
+
+## 7. D48 C3 배치·CPU 샘플 추론 — 현재 다음 단계
+
+검토한 C3 ZIP 또는 모델을 Ubuntu ~/Downloads에 둔 뒤 새 설치기로 추가 파일을 설치한다. [파일 조건·범위](../c3_cpu_sample_notes.md)를 따른다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_c3_cpu_sample.sh
+```
+
+통과 표시는 `C3_CPU_SAMPLE_CHECK_PASS`, status=passed, sample_count=3이다. 새 index.html·summary.json·마지막 출력을 확인한다. 파일이 없으면 NEEDS_MODEL로 보고하며 기존 모델/설정을 바꿔 통과시키지 않는다. 실제 사용자 bag 추론은 다음 사용자 실행이며, 클라우드 검증은 검토한 실제 C3와 합성 MCAP 7장 중 3장으로 수행했다.
