@@ -1,0 +1,35 @@
+# S2: parked vehicle on the shoulder, child pedestrian hidden past its front end darts out.
+# Speed stress variant (11/08): school-zone limit 50 km/h (13.89 m/s) instead of 30, occluder moved
+# 55 -> 80 m so the ego (accel 1.5 m/s^2) has run-up to approach 50 km/h; zone end 90 -> 95 m.
+# Pedestrian placement and the 8 m trigger rule are unchanged.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+# S3 (occlusion, no pedestrian): copy this file and set pedestrian.enabled: false
+id: S2_v50
+road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on the right
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 95.0, speed_limit: 13.89}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 80.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 8.0
+  speed: 2.0
+  cross_distance: 7.0
