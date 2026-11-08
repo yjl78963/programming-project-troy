@@ -10,6 +10,8 @@ hidden pedestrian's GT visibility exactly like scripts/probe_detection.py (GT mo
   zone FP     background boxes whose foot point (bottom center, flat ground, camera 1.6 m, pitch 0)
               is within --zone-dist ahead and --zone-half-width of the ego lane center: the ones a
               planner could brake for
+Several walkers (S7: two children): every walker is scored on its own (walker-ticks are summed
+in recall), and a per-walker line shows first visible -> first detection (ticks, distances).
 Ground truth: evaluation only. Bags need gt:=true (/sim/gt/actors with visibility) + /ego/state.
 
     python3 scripts/eval_detector.py ~/pp_bags/20261103_epic \\
@@ -112,24 +114,34 @@ def in_zone(b):
     return d <= ZONE[0] and abs(lat) <= ZONE[1]
 
 
-def score(frames, boxes_per_frame, dump=None):
+def score(frames, boxes_per_frame, dump=None, per_walker=None):
     """dump: None or (dir, prefix, max_images) -> frames with background FPs saved as jpg
-    (red = background FP, green = GT visible box of the walker, yellow = other detections)."""
-    vis, hit, first, fp, zfp = 0, 0, None, 0, 0
+    (red = background FP, green = GT visible box of the walker, yellow = other detections).
+    per_walker: None or a dict filled with {carla_id: stats} (several walkers, S7).
+    Returns totals over walkers; first = first detection distance of the lowest-id walker."""
+    vis, hit, fp, zfp = 0, 0, 0, 0
+    stats = {} if per_walker is None else per_walker
     dumped = 0
     for (img, gt, ego), boxes in zip(frames, boxes_per_frame):
-        walkers = [a for a in gt.actors if a.type == 'walker']
+        walkers = sorted((a for a in gt.actors if a.type == 'walker'), key=lambda a: a.carla_id)
         if not walkers:
             continue
-        w = walkers[0]
-        d = math.hypot(w.pose.position.x - ego.pose.position.x, w.pose.position.y - ego.pose.position.y)
-        vb = list(w.visible_bbox)
-        matched = w.visible_pixels > 0 and any(same(b, vb) for b in boxes)
-        if w.visible_pixels >= MIN_VIS_PX and d <= MAX_RANGE:
-            vis += 1
-            hit += matched
-            if matched and first is None:
-                first = d
+        for w in walkers:
+            st = stats.setdefault(w.carla_id, dict(vis=0, hit=0, first=None, vis_tick=None,
+                                                   vis_d=None, hit_tick=None))
+            d = math.hypot(w.pose.position.x - ego.pose.position.x,
+                           w.pose.position.y - ego.pose.position.y)
+            vb = list(w.visible_bbox)
+            matched = w.visible_pixels > 0 and any(same(b, vb) for b in boxes)
+            if w.visible_pixels >= MIN_VIS_PX and d <= MAX_RANGE:
+                vis += 1
+                hit += matched
+                st['vis'] += 1
+                st['hit'] += matched
+                if st['vis_tick'] is None:
+                    st['vis_tick'], st['vis_d'] = gt.tick, d
+                if matched and st['first'] is None:
+                    st['first'], st['hit_tick'] = d, gt.tick
         wboxes = [list(a.visible_bbox) for a in walkers if a.visible_pixels > 0]
         unmatched = [b for b in boxes if not any(same(b, x) for x in wboxes)]
         bg = [b for b in unmatched if not any(iou(b, x) > 0.0 for x in wboxes)]
@@ -148,7 +160,26 @@ def score(frames, boxes_per_frame, dump=None):
             os.makedirs(dump[0], exist_ok=True)
             cv2.imwrite(os.path.join(dump[0], f'{dump[1]}_t{gt.tick}.jpg'), im)
             dumped += 1
+    first = next((st['first'] for _, st in sorted(stats.items()) if st['vis']), None)
     return vis, hit, first, fp, zfp
+
+
+def walker_lines(stats):
+    """Per-walker summary lines (only when a bag has more than one walker that was visible)."""
+    seen = [(i, st) for i, st in sorted(stats.items()) if st['vis']]
+    if len(seen) < 2:
+        return []
+    out = []
+    for n, (i, st) in enumerate(seen, 1):
+        line = (f'    walker {n} (id {i}): recall {st["hit"]}/{st["vis"]} = '
+                f'{100.0 * st["hit"] / st["vis"]:5.1f}%  visible from {st["vis_d"]:.1f} m')
+        if st['hit_tick'] is None:
+            line += ', never detected'
+        else:
+            k = st['hit_tick'] - st['vis_tick']
+            line += f', first det {st["first"]:.1f} m after {k} ticks ({k * 0.05:.2f} s)'
+        out.append(line)
+    return out
 
 
 def main():
@@ -219,11 +250,14 @@ def main():
                 return out
             if args.sweep:
                 for th in sorted(args.sweep):
-                    v, h, f, fp, zfp = score(frames, boxes_at(th))
+                    stats = {}
+                    v, h, f, fp, zfp = score(frames, boxes_at(th), per_walker=stats)
                     sweep_rows.append((name, label, th, v, h, f, fp, zfp))
                     print(f'{name:44s} {label:40s} conf {th:.2f} recall {h}/{v} = '
                           f'{100.0 * h / max(v, 1):5.1f}%  first {"-" if f is None else f"{f:.1f} m"}  '
                           f'background FP {fp} (zone {zfp})', flush=True)
+                    for line in walker_lines(stats):
+                        print(line, flush=True)
                 continue
             per = boxes_at(args.conf)
             dump = None
@@ -233,11 +267,14 @@ def main():
                        if os.path.basename(os.path.dirname(mp)) == 'weights'
                        else os.path.splitext(os.path.basename(mp))[0])
                 dump = (os.path.expanduser(args.dump_fp), f'{name}__{tag}', args.dump_max)
-            rows.append((name, label) + score(frames, per, dump))
+            stats = {}
+            rows.append((name, label) + score(frames, per, dump, stats))
             v, h, f, fp, zfp = rows[-1][2:]
             print(f'{name:44s} {label:40s} recall {h}/{v} = {100.0 * h / max(v, 1):5.1f}%  '
                   f'first {"-" if f is None else f"{f:.1f} m"}  background FP {fp} (zone {zfp})',
                   flush=True)
+            for line in walker_lines(stats):
+                print(line, flush=True)
 
     if args.sweep:
         import csv
