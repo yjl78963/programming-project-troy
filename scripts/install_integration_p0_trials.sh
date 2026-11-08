@@ -58,7 +58,11 @@ paths=[
  'scripts/prepare_p0_launch.py','scripts/run_p0_launch_preflight.sh',
  'docs/p0_launch_preflight_notes.md',
  'docs/results/day46_p0_context_user_report.json',
- 'docs/results/day47_p0_launch_cloud_verified.json']
+ 'docs/results/day47_p0_launch_cloud_verified.json',
+ 'scripts/check_c3_cpu_sample.py','scripts/run_c3_cpu_sample.sh',
+ 'docs/c3_cpu_sample_notes.md',
+ 'docs/results/day47_p0_launch_user_report.json',
+ 'docs/results/day48_c3_cpu_sample_cloud_verified.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

@@ -30,3 +30,7 @@ D46의 최신 7개 PASS summary와 현재 14개 소스 SHA가 같은지, 선택�
 완료 표시는 `P0_INTEGRATION_PREFLIGHT_COMPLETE`다. `CORE_TRIAL_READY=True`는 판단 그룹의 준비 조건을 뜻한다. `pending`은 모델·입력·추가 패키지 등 후속 확인 항목이며 전체 통합 실행 성공이 아니다. `blocked`가 있는 필수 점검은 core_trial_ready=false로 기록한다. 준비되지 않은 자원도 오류 없이 보고서에 보존한다.
 
 출력은 `~/pp_notes/day47/p0_launch_preflight_*/index.html`, summary.json과 LOG_FILE이다. 두 파일과 마지막 출력을 받아 노트북 상태에 맞는 전체 bag 연결·C3 로딩 검증을 준비한다. 지면/발 가시성·velocity_unknown·부분 객체/양보 해제 제안은 기존처럼 미수락·미적용이며 메시지/운용 정책을 자동으로 바꾸지 않는다.
+
+## 노트북 결과 확인 후
+
+D47 사용자 HTML·summary와 점검 소스 3개를 대조했다. core_trial_ready=true, D46 소스 연결 14개·모듈·메시지·bag 파일/토픽은 통과했다. C3 경로 미존재, 기존 YOLO11n/conf 0.25·CUDA/FP16 설정, pp_integration 미설치가 남았다. [사용자 기록](results/day47_p0_launch_user_report.json)을 보존했고 [D48 CPU 샘플 검사](c3_cpu_sample_notes.md)를 다음으로 준비했다. 원본 설정을 바꾸거나 pp_integration을 자동 병합하지 않는다.

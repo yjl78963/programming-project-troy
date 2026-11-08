@@ -1,5 +1,7 @@
 # carla_c3_v1.pt 확인 기록
 
+> 후속 검증: 기존 Ultralytics 8.3.228·torch 2.5.1+cpu에서 이 해시의 실제 C3 모델 로딩과 합성 MCAP 샘플 추론에 성공했다. [D48 클라우드 기록](../results/day48_c3_cpu_sample_cloud_verified.json). 사용자 실제 bag 추론·정확도 검증은 아직이며 아래는 최초 정적 검사 당시의 기록이다.
+
 정리: 2026-11-08 KST. 사용자 ZIP 첨부를 정적으로 검사한 기록이다.
 
 - 원본 ZIP: `pp_models-20261107T143203Z-1-001.zip`, 5,012,687바이트.
