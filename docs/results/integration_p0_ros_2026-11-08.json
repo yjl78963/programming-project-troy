@@ -1,0 +1,167 @@
+{
+  "status": "opt_in_ROS_trials_verified",
+  "date_kst": "2026-11-08",
+  "runs": [
+    {
+      "part": "risk",
+      "case_count": 6,
+      "cases": [
+        {
+          "name": "risk_negative_boundary_raw_copy_diagnostics_and_real_output",
+          "status": "passed"
+        },
+        {
+          "name": "risk_reverse_and_nonfinite_inputs_still_withheld",
+          "status": "passed"
+        },
+        {
+          "name": "risk_speed_correction_does_not_create_missing_context",
+          "status": "passed"
+        },
+        {
+          "name": "risk_duplicate_does_not_recount_and_tolerance_is_immutable",
+          "status": "passed"
+        },
+        {
+          "name": "risk_negative_route_s_still_rejected",
+          "status": "passed"
+        },
+        {
+          "name": "normalizer_exact_inclusive_boundary",
+          "status": "passed"
+        }
+      ],
+      "summary_artifact": "/workspace/artifacts/integration_priority_20261108/ros_final_results/integration_p0_ax1zw6a5/summary.json",
+      "source_sha256": {
+        "/workspace/programming-project-troy/scripts/check_integration_p0_ros.py": "50e67ef5ad70d4eeab2b2d1214d90bac4503a445f2137b8069b937dafa1e664b",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/risk_speed_trial.py": "367380c3e91ee709780299c1b1ad50030572cfb1074310669ad008e5a49df2be",
+        "/workspace/programming-project-troy/src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc"
+      }
+    },
+    {
+      "part": "supervisor",
+      "case_count": 19,
+      "cases": [
+        {
+          "name": "startup_three_ticks_and_release_proposed",
+          "status": "passed"
+        },
+        {
+          "name": "startup_three_ticks_and_release_aeb",
+          "status": "passed"
+        },
+        {
+          "name": "startup_three_ticks_and_release_fixed_slow",
+          "status": "passed"
+        },
+        {
+          "name": "late_inputs_and_duplicate_tick_do_not_stall_or_double_count",
+          "status": "passed"
+        },
+        {
+          "name": "missing_intervening_tick_breaks_streak",
+          "status": "passed"
+        },
+        {
+          "name": "stale_receipts_do_not_count_as_ready",
+          "status": "passed"
+        },
+        {
+          "name": "steady_5s_timeout_with_frozen_sim_clock_and_no_auto_release",
+          "status": "passed"
+        },
+        {
+          "name": "startup_sensor_fault_not_masked",
+          "status": "passed"
+        },
+        {
+          "name": "startup_invalid_health_not_masked",
+          "status": "passed"
+        },
+        {
+          "name": "startup_emergency_request_not_masked",
+          "status": "passed"
+        },
+        {
+          "name": "startup_wrong_stamp_not_masked",
+          "status": "passed"
+        },
+        {
+          "name": "estop_before_first_ego_remains_latched",
+          "status": "passed"
+        },
+        {
+          "name": "startup_reset_rejected_without_accidental_latch",
+          "status": "passed"
+        },
+        {
+          "name": "real_fault_reset_requires_stop_and_fresh_inputs",
+          "status": "passed"
+        },
+        {
+          "name": "runtime_missing_risk_keeps_legacy_deadline_and_latch",
+          "status": "passed"
+        },
+        {
+          "name": "startup_policy_not_mutable_while_running",
+          "status": "passed"
+        },
+        {
+          "name": "moving_initial_ego_cannot_use_grace",
+          "status": "passed"
+        },
+        {
+          "name": "nonadvancing_stamp_cannot_enter_ready",
+          "status": "passed"
+        },
+        {
+          "name": "emergency_request_not_masked_by_other_missing_input",
+          "status": "passed"
+        }
+      ],
+      "summary_artifact": "/workspace/artifacts/integration_priority_20261108/ros_final_results/integration_p0_uam93uck/summary.json",
+      "source_sha256": {
+        "/workspace/programming-project-troy/scripts/check_integration_p0_ros.py": "50e67ef5ad70d4eeab2b2d1214d90bac4503a445f2137b8069b937dafa1e664b",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+        "/workspace/programming-project-troy/src/pp_planning/pp_planning/risk_speed_trial.py": "367380c3e91ee709780299c1b1ad50030572cfb1074310669ad008e5a49df2be",
+        "/workspace/programming-project-troy/src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc"
+      }
+    }
+  ],
+  "case_count": 25,
+  "planning_core_regressions_passed": 140,
+  "D44_strict_source_check": {
+    "status": "passed",
+    "inputs": 123,
+    "source": "cloud native D44 baseline, not user laptop"
+  },
+  "existing_sources_unchanged": true,
+  "real_ROS_nodes_exercised": true,
+  "synthetic_inputs": true,
+  "actual_CARLA_run": false,
+  "legacy_launch_changed": false,
+  "user_laptop_D45_completed": false,
+  "teammate_reply_sent": false,
+  "proposal_accepted": false,
+  "baseline_source_sha256": {
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc",
+    "docs/interface_agreement.md": "cb242a5ea7386f3bb2d49fca0203c3d4077011c06d254f834ae4a3baa857c4dc",
+    "src/pp_bringup/config/supervisor.yaml": "d81f27377bc1833dfcb8fb06f7ec65060e09327a3951a3a5c13fa5370f71c01e",
+    "scripts/check_supervisor_ros.py": "532b15413d7abd9894acdaeab96d53639bb39bb0211bd206b136ff6bd40b822b",
+    "scripts/check_risk_ros.py": "ae283cfe8c9be1749fe32188bc681ebaa68103a43c59018f312a31d390de1af2",
+    "scripts/check_zone_info_ros.py": "04b2e7e26f0255deeea1bfec2a387fc844c4eff283cda4010c744509616daa57",
+    "scripts/check_health_ros.py": "19ac62d938d87565a3d141a819724b6222401966c36bf9693626f1fe0ca919c5",
+    "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+    "src/pp_bringup/config/risk_evaluator.yaml": "5b7fc3a4c26b5fa292a9a21127cdf65fe84fe40cccb9a104874ff53e708b5cd2"
+  }
+}
