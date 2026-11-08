@@ -1,6 +1,6 @@
 # 2026-11-08 오늘 실행 순서
 
-완료 기록은 D44다. 아래 P0는 기존 launch에 자동 적용하지 않는 시험 구현이며, 실제 ROS Humble·Python 3.10의 합성 입력으로 Supervisor 19개, Risk 6개를 검증했다. 계획·판단 코어 140개 회귀도 통과했다. CARLA 폐루프 검증과 사용자 노트북 D45 완료는 별도로 남아 있다.
+현재 완료 기록은 D45 저장 결과 감사와 노트북 P0 합성 검사 25개다. 아래 P0는 기존 launch에 자동 적용하지 않는 시험 구현이며, 실제 ROS Humble·Python 3.10의 합성 입력으로 Supervisor 19개, Risk 6개를 검증했다. 계획·판단 코어 140개 회귀도 통과했다. 실제 C3 통합·CARLA 폐루프는 별도로 남아 있다.
 
 ## 공통 준비
 
@@ -52,6 +52,8 @@ P0 노트북 결과를 반영한 의견 초안을 완성했다. 소실 보행자
 
 ## 4. D45 저장 결과 감사 — 위 작업 뒤
 
+**노트북 실행 확인 완료:** 원래 D44 1,884행을 재분석해 D45 summary와 HTML을 정확히 대조했다. [사용자 결과](../results/day45_fusion_clock_qos_audit_user_report.json). BEST_EFFORT 882/882와 RELIABLE 880/882+거부 2개, 양쪽 NOT_READY를 유지한다. 재실행은 필요하지 않다.
+
 ```bash
 cd ~/programming-project-troy
 bash scripts/run_day45_saved_audit.sh
@@ -62,3 +64,14 @@ bash scripts/run_day45_saved_audit.sh
 통과: `FUSION_CLOCK_QOS_AUDIT_COMPLETE`, 새 `index.html`, `summary.json`, `frames.csv`, `queue_context.json`이 모두 생성된다. 원래 D44의 BEST_EFFORT 882/882, RELIABLE 880/882 + COMPUTE_DEADLINE 2개와 양쪽 NOT_READY 판정을 보존해야 한다. 이 감사 완료는 20Hz READY를 뜻하지 않는다.
 
 공유할 결과: 1·2번은 각 LOG_FILE과 RESULT_DIR/summary.json, D45는 index.html·summary.json과 마지막 완료 출력. 클라우드 검증 결과는 [별도 기록](../results/integration_p0_ros_2026-11-08.json)에 저장했다.
+
+## 5. D46 P0 제공자 결합 합성 ROS 검사 — 현재 다음 단계
+
+[범위와 7개 사례](../p0_context_trial_notes.md)를 확인한다. 새 검증 커밋의 설치기로 추가 파일을 설치한 뒤 실행한다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_p0_context_trial.sh
+```
+
+완료: `INTEGRATION_P0_CONTEXT_CHECK_PASS`, status=passed, case_count=7. index.html·summary.json·마지막 출력을 공유한다. D46은 클라우드 검증만 완료됐고 사용자 실행은 아직이다. 실제 C3 추론·MCAP 재생·CARLA 폐루프 성공이나 기존 integ.launch의 선택 변경을 뜻하지 않는다.

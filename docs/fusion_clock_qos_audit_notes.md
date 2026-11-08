@@ -22,3 +22,9 @@ SHA 검증은 사용자 실행 시 D44의 모든 원본 경로와 이전 D43 연
 최종 소규모 기준 분석: `/workspace/artifacts/d45_fusion_clock_qos_audit_final`.
 회귀 기록: `/workspace/artifacts/d45_fusion_clock_qos_audit_tests`.
 설치·실행 블록: `/workspace/artifacts/install_fusion_clock_qos_audit_local.sh`, `/workspace/artifacts/run_fusion_clock_qos_audit_local.sh`.
+
+## 노트북 D45 완료 확인
+
+사용자 `clock_qos_audit_le2tmo1i`의 HTML과 summary에서 완료를 확인했다. 업로드된 D44 전체 1,884행을 재분석해 D45 요약 모든 필드와 HTML 바이트를 대조했고 정확히 일치했다. 기록된 123개 입력 해시 연결도 원래 D44 연결에 D44 summary와 감사 도구를 추가한 것과 일치한다. 클라우드에서 원래 노트북 경로 123개를 독립적으로 다시 해시한 것은 아니다. 사용자 CSV/queue_context 파일은 첨부되지 않았으며 1,764행/340맥락 수는 원본으로부터 재구성한 값이다.
+
+BEST_EFFORT 882/882·초과 103개, RELIABLE 880/882·COMPUTE_DEADLINE 2개·초과 237개를 유지한다. 두 방식 모두 NOT_READY다. 저장 결과 감사 완료와 전체 20Hz READY를 구분한다. [사용자 결과 기록](results/day45_fusion_clock_qos_audit_user_report.json)에 첨부 파일 해시와 재검증 범위를 보존했다. 다음은 [D46 제공자 결합 검사](p0_context_trial_notes.md)다.

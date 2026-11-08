@@ -44,7 +44,16 @@ paths=[
  'docs/proposals/2026-11-08-yield-and-object-fusion.md',
  'docs/drafts/2026-11-08-integration-reply.md',
  'docs/results/integration_p0_ros_2026-11-08.json',
- 'docs/results/integration_p0_source_compatibility_2026-11-08.json']
+ 'docs/results/integration_p0_source_compatibility_2026-11-08.json',
+ 'src/pp_planning/pp_planning/risk_context_trial.py',
+ 'src/pp_planning/pp_planning/_integration_reference/__init__.py',
+ 'src/pp_planning/pp_planning/_integration_reference/context.py',
+ 'src/pp_planning/pp_planning/_integration_reference/risk_ctx.py',
+ 'src/pp_planning/pp_planning/_integration_reference/reference.json',
+ 'scripts/check_p0_context_ros.py','scripts/run_p0_context_trial.sh',
+ 'docs/p0_context_trial_notes.md',
+ 'docs/results/day45_fusion_clock_qos_audit_user_report.json',
+ 'docs/results/day46_p0_context_cloud_verified.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))
