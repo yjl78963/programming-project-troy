@@ -6,6 +6,8 @@
 
 `~/programming-project-troy`에서 검증 커밋을 fetch한 뒤 `install_integration_p0_trials.sh <40자리 SHA>`를 실행한다. 이 설치기는 기준 소스의 SHA를 먼저 확인하고 새 시험 파일·문서·독립 감사 도구만 설치한다. 원본 Supervisor/Risk/메시지/YAML을 바꾸지 않는다. 기존 같은 이름 파일이 다르면 `~/pp_notes/integration_p0/install_backup_*/`에 보존한다. 다른 브랜치/메시지 변경으로 SHA가 다르면 설치를 중단하고 해당 경로를 보고한다.
 
+노트북에서 11/08 제공한 두 파일은 미추적 상태이고 검증본에서 주석 3곳만 빠져 있었다. 두 파일의 실제 내용과 Python 3.10 AST를 비교한 [호환성 기록](../results/integration_p0_source_compatibility_2026-11-08.json)을 근거로 해당 **정확한 두 해시만** 추가 허용한다. 원본 파일을 복원·교체할 필요가 없다. 다른 내용 변경은 계속 중단한다. 설치 기록에 실제 원본 SHA를 남긴다. `git diff <커밋>`의 deleted 표시는 미추적 파일에서도 나올 수 있으므로 그 출력만으로 파일 누락을 판단하지 않는다.
+
 ROS Humble과 기존 `install/setup.bash`, `~/pp_venvs/detector_cpu/bin/python`이 필요하다. 각 실행기는 ROS_DOMAIN_ID=89, ROS_LOCALHOST_ONLY=1을 사용한다. 이 도메인의 다른 테스트/노드는 종료한 상태에서 **한 번에 하나씩** 실행한다. 다른 Python은 `P0_PYTHON`으로 명시한다.
 
 ## 1. Supervisor 시작 시 MRM 고정 — 11/10 오전까지
