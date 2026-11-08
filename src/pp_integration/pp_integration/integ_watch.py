@@ -5,8 +5,11 @@
 
 Joins by tick: /ego/state, /perception/detections, /perception/fusion_status,
 /perception/objects, /system/health, /planning/zone_info, /planning/speed_requests (zone, risk,
-aeb_baseline), /planning/risk, /control/target_speed, /system/mode. Also the hidden child's
-distance from /sim/gt/actors when the bag has it. Writes the CSV and prints a summary when
+aeb_baseline), /planning/risk, /control/target_speed, /system/mode. Also the walkers' GT
+from /sim/gt/actors when the bag has it: gt_child_dist / gt_child_px = nearest *visible* walker
+(nearest walker when none is visible), gt_walkers = every walker 'id:dist:px' (S7 has two).
+fusion_tracks = tracker state after the tick from pp_integration's fusion_status (id:hits:
+observed:x:y:points). Velocity delay from the CSV: scripts/velocity_delay.py. Writes the CSV and prints a summary when
 /ego/state stops for `idle_exit` s (bag finished) or on Ctrl+C.
 """
 
@@ -29,7 +32,8 @@ DECISIONS = {0: 'FREE', 1: 'OCCLUSION_STOPPABLE', 2: 'OCCLUSION_PASS_FIRST', 3: 
 COLUMNS = ['tick', 'route_s', 'ego_speed', 'gt_child_dist', 'gt_child_px', 'n_det', 'max_score', 'fusion',
            'n_obj', 'obj_dist', 'health_ok', 'zone_type', 'n_occ', 'zone_v', 'zone_reason',
            'risk_status', 'risk_v', 'risk_em', 'risk_reason', 'risk_decision', 'aeb_v', 'aeb_reason',
-           'target_v', 'target_em', 'target_src', 'mode', 'mode_reason', 'ego_wall', 'target_wall']
+           'target_v', 'target_em', 'target_src', 'mode', 'mode_reason', 'gt_walkers',
+           'fusion_tracks', 'ego_wall', 'target_wall']
 
 
 class IntegWatch(Node):
@@ -83,10 +87,12 @@ class IntegWatch(Node):
         kids = [a for a in m.actors if a.type == 'walker']
         if xy is None or not kids:
             return
-        d, px = min((math.hypot(a.pose.position.x - xy[0], a.pose.position.y - xy[1]),
-                     a.visible_pixels) for a in kids)
+        w = sorted((math.hypot(a.pose.position.x - xy[0], a.pose.position.y - xy[1]),
+                    a.visible_pixels, a.carla_id) for a in kids)
+        d, px, _ = next((k for k in w if k[1] > 0), w[0])
         r = self.row(m.tick)
         r['gt_child_dist'], r['gt_child_px'] = round(d, 2), px
+        r['gt_walkers'] = ';'.join(f'{i}:{dd:.2f}:{p}' for dd, p, i in sorted(w, key=lambda k: k[2]))
 
     def on_det(self, m):
         r = self.row(m.tick)
@@ -97,7 +103,11 @@ class IntegWatch(Node):
         for s in m.status:
             tick = next((kv.value for kv in s.values if kv.key == 'tick'), None)
             if tick is not None:
-                self.row(tick)['fusion'] = s.message
+                r = self.row(tick)
+                r['fusion'] = s.message
+                tracks = next((kv.value for kv in s.values if kv.key == 'tracks'), None)
+                if tracks is not None:
+                    r['fusion_tracks'] = tracks
 
     def on_risk_status(self, m):
         for s in m.status:

@@ -12,6 +12,7 @@ Run from the repo root (scenario / config paths):
         scenario:=$PWD/scenarios/s2_parked_crossing.yaml controller:=own
     ... method:=aeb | fixed_slow     # Baseline A / B (README 7)
     ... lane_width:=4.0              # R1 / R2 (Town10 S2/S5/S6/S7: 3.5)
+    ... feet_margin_px:=-1           # feet provider off (every box visible, 11/07 rehearsal)
 In another terminal: ros2 run pp_integration integ_watch --ros-args -p use_sim_time:=true -p csv:=...
 
 Needs pp_tracking, pp_planning, pp_safety (PR #3) and pp_integration in the workspace.
@@ -88,7 +89,8 @@ def _pipeline(context):
              parameters=[c('detection.yaml'), sim,
                          {'half': arg('half') == 'true', 'publish_debug_image': arg('debug_image') == 'true'}]),
         Node(package='pp_integration', executable='fusion_tracker_ctx', name='fusion_tracker',
-             output='screen', parameters=[c('fusion_tracker.yaml'), sim]),
+             output='screen', parameters=[c('fusion_tracker.yaml'), sim,
+                                          {'feet_margin_px': float(arg('feet_margin_px'))}]),
         Node(package='pp_safety', executable='health_monitor', name='health_monitor',
              output='screen', parameters=[sim]),
         Node(package='pp_planning', executable='zone_manager', name='zone_manager',
@@ -139,6 +141,9 @@ def generate_launch_description():
         D('debug_image', default_value='false'),
         D('lane_width', default_value='3.5', description='R1/R2 4.0, Town10 3.5'),
         D('left_lanes', default_value='1'),
+        D('feet_margin_px', default_value='2.0',
+          description='box bottom within this many px of the image bottom = feet not visible; '
+                      '-1 = every box visible (11/07 rehearsal)'),
         D('rviz', default_value='false'),
         D('dds_profile', default_value='auto',
           description='auto = <repo>/scripts/fastdds_local.xml (8 MB SHM, loopback), none, or a path'),
