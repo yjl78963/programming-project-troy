@@ -15,7 +15,8 @@ Run from the repo root (scenario / config paths):
     ... feet_margin_px:=-1           # feet provider off (every box visible, 11/07 rehearsal)
     ... p0_trial:=true               # PR #3 opt-in P0 modules (Lee Yongjae, 11/08): startup
                                      # supervisor (3 ready ticks, 5 s timeout) + risk that maps
-                                     # -0.05..0 m/s to 0. Default nodes are unchanged.
+                                     # -0.05..0 m/s to 0 (our providers: risk_evaluator_ctx_p0).
+    ... left_lanes:=0 right_lanes:=1 # S6 (ego in the inner lane)
     ... realtime:=true realtime_rate:=0.25   # mode:=carla: 5 ticks/s wall clock, so the startup
                                      # supervisor sees each tick's inputs before the next tick
 In another terminal: ros2 run pp_integration integ_watch --ros-args -p use_sim_time:=true -p csv:=...
@@ -111,14 +112,12 @@ def _pipeline(context):
     if method == 'proposed':
         risk_params = [c('risk_evaluator.yaml'), sim,
                        {'lane_width': float(arg('lane_width')), 'left_lanes': int(arg('left_lanes')),
-                        'zone_config': c('zone_manager.yaml')}]
-        if p0:
-            # PR #3 risk_context_trial = our risk_ctx (pinned copy, 790f8fe) + speed normalization
-            actions.append(_planning_node('risk_evaluator', None, 'risk_context_trial', True,
-                                          parameters=risk_params))
-        else:
-            actions.append(Node(package='pp_integration', executable='risk_evaluator_ctx',
-                                name='risk_evaluator', output='screen', parameters=risk_params))
+                        'right_lanes': int(arg('right_lanes')), 'zone_config': c('zone_manager.yaml')}]
+        # p0: our current providers + PR #3 speed tolerance (pp_integration/risk_ctx_p0.py; PR #3
+        # risk_context_trial is the same composition with a pinned 790f8fe copy of the providers)
+        actions.append(Node(package='pp_integration',
+                            executable='risk_evaluator_ctx_p0' if p0 else 'risk_evaluator_ctx',
+                            name='risk_evaluator', output='screen', parameters=risk_params))
     elif method == 'aeb':
         actions.append(Node(package='pp_safety', executable='aeb_baseline', name='aeb_baseline',
                             output='screen', parameters=[c('aeb_baseline.yaml'), sim]))
@@ -173,6 +172,8 @@ def generate_launch_description():
         D('conf', default_value='', description='detector confidence; empty = detection.yaml (c3 0.6)'),
         D('lane_width', default_value='3.5', description='R1/R2 4.0, Town10 3.5'),
         D('left_lanes', default_value='1'),
+        D('right_lanes', default_value='0',
+          description='lanes right of the ego lane (S6 inner lane: 1, with left_lanes:=0)'),
         D('feet_margin_px', default_value='2.0',
           description='box bottom within this many px of the image bottom = feet not visible; '
                       '-1 = every box visible (11/07 rehearsal)'),

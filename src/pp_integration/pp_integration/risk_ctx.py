@@ -22,7 +22,7 @@ from pp_planning.risk_node import RiskEvaluator
 
 from .context import road_edge_context, road_edges
 
-EXTRA = dict(lane_width=3.5, left_lanes=1, crosswalk_rule=False, zone_config='')
+EXTRA = dict(lane_width=3.5, left_lanes=1, right_lanes=0, crosswalk_rule=False, zone_config='')
 
 
 class RiskEvaluatorCtx(RiskEvaluator):
@@ -32,8 +32,9 @@ class RiskEvaluatorCtx(RiskEvaluator):
             self.declare_parameter(name, value)
         p = lambda n: self.get_parameter(n).value
         lane_width, left_lanes = float(p('lane_width')), int(p('left_lanes'))
-        if not 2.0 <= lane_width <= 5.0 or left_lanes < 0:
-            raise ValueError('lane_width must be 2..5 m and left_lanes >= 0')
+        right_lanes = int(p('right_lanes'))
+        if not 2.0 <= lane_width <= 5.0 or left_lanes < 0 or right_lanes < 0:
+            raise ValueError('lane_width must be 2..5 m and left_lanes, right_lanes >= 0')
         path = os.path.expanduser(p('zone_config'))
         if not path or not os.path.isfile(path):
             raise ValueError(f'zone_config not found: {path!r}')
@@ -43,8 +44,8 @@ class RiskEvaluatorCtx(RiskEvaluator):
         rule = bool(p('crosswalk_rule'))
         self.rule_provider = lambda ego: rule
         self.profile_provider = lambda ego: profile
-        self.road_provider = road_edge_context(lambda: self.route, lane_width, left_lanes)
-        right, left = road_edges(lane_width, left_lanes)
+        self.road_provider = road_edge_context(lambda: self.route, lane_width, left_lanes, right_lanes)
+        right, left = road_edges(lane_width, left_lanes, right_lanes)
         # per-tick outcome (integration diagnostics only; RiskEvaluator itself is unchanged):
         # PUBLISHED / NO_REQUEST:<reason> / SUPERSEDED:<what it was waiting for when the next tick came>
         self.status_pub = self.create_publisher(

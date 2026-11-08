@@ -19,6 +19,7 @@ setup(
     entry_points={'console_scripts': [
         'fusion_tracker_ctx = pp_integration.fusion_ctx:main',
         'risk_evaluator_ctx = pp_integration.risk_ctx:main',
+        'risk_evaluator_ctx_p0 = pp_integration.risk_ctx_p0:main',
         'integ_watch = pp_integration.integ_watch:main',
     ]},
 )

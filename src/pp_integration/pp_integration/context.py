@@ -11,7 +11,8 @@ The values are assumptions, not measurements; they are stated here so one place 
   rehearsal). Known limit: feet hidden by an object (lower body occluded, box not at the image
   edge) still count as visible and give a too-far distance.
 - Road edge (Risk, 27 (5)): edge distance and speed toward the road are computed from the
-  pedestrian's lateral offset to the route (lane centre) with lane_width / left_lanes. No message
+  pedestrian's lateral offset to the route (lane centre) with lane_width / left_lanes / right_lanes
+  (right_lanes: lanes right of the ego lane, S6 inner lane = 1, default 0). No message
   change: S2 has no crosswalk. Crosswalk zones (S1, S3) come later as an agreement proposal.
 - Rule (27 (7)): unsignalled school-zone crosswalk stop does not apply in S2 -> always False.
 """
@@ -50,19 +51,20 @@ def feet_bottom_edge(height_getter, margin_px=2.0):
     return provider
 
 
-def road_edges(lane_width, left_lanes):
+def road_edges(lane_width, left_lanes, right_lanes=0):
     """Return (right_edge, left_edge) as positive distances from the lane centre (m)."""
     half = float(lane_width) / 2.0
-    return half, half + float(left_lanes) * float(lane_width)
+    return (half + float(right_lanes) * float(lane_width),
+            half + float(left_lanes) * float(lane_width))
 
 
-def road_edge_context(route_getter, lane_width, left_lanes):
+def road_edge_context(route_getter, lane_width, left_lanes, right_lanes=0):
     """road_provider(obj, ego) -> (distance to the roadway edge >= 0, speed toward the road).
 
     ROS y is left, so lateral < 0 is the right (curb) side. A pedestrian already inside the
     roadway gets distance 0. Speed toward the road is positive when moving toward the lane centre.
     """
-    right, left = road_edges(lane_width, left_lanes)
+    right, left = road_edges(lane_width, left_lanes, right_lanes)
 
     def provider(obj, ego):
         route = route_getter()
