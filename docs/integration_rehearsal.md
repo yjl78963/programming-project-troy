@@ -57,6 +57,7 @@ ros2 launch pp_bringup integ.launch.py mode:=bag rate:=1.0 \
 | `lane_width` / `left_lanes` | 3.5 / 1 | 차도 가장자리 계산. R1·R2는 `lane_width:=4.0` |
 | `dds_profile` | auto | `scripts/fastdds_local.xml`(공유 메모리 8 MB). 없으면 best-effort 구독자가 카메라 프레임(2.7 MB)을 대부분 잃음. 두 PC 연결 시 `none` |
 | `bag_delay` | 8.0 | 노드 시작 후 재생까지 대기(s) |
+| `feet_margin_px` | 2.0 | 발 조건(아래 4절). −1 = 전부 보임 |
 
 ## 3. 결과 읽기
 
@@ -79,7 +80,8 @@ ros2 launch pp_bringup integ.launch.py mode:=bag rate:=1.0 \
 - `SUPERSEDED:<이유>`: 계산을 마치기 전에 다음 `/ego/state`가 와서 그 틱을 버림(`NONE` = 계산 기회 자체가 없었음 → 처리량 문제)
 - `NO_REQUEST:<이유>`: 틱은 처리했지만 요청을 안 냄(입력 오류·기한 초과 등)
 - risk·fusion 틱별 결과는 `pp_integration`이 낸다(`/perception/fusion_status`의 `SUPERSEDED`, `/planning/risk_status`). 이용재 노드 코드는 그대로
-- CSV 열: 틱, 경로 거리·속도, GT 아이 거리·보이는 픽셀, 검출 수·최고 점수, fusion 결과, 객체 수·거리, health, zone·risk·aeb 요청과 이유, 목표 속도·emergency, 모드·이유, 자차 상태 → 목표 속도 지연
+- 처음 본 객체가 발행되기까지(속도가 채워지기까지) 틱 수: `python3 scripts/velocity_delay.py <CSV>...`(보행자별 첫 검출 → 첫 발행, 그 사이 보류 이유, 틱마다 추적 상태 `fusion_tracks`로 위치 실패 / 새 트랙·속도 거부 구분)
+- CSV 열: 틱, 경로 거리·속도, GT 아이 거리·보이는 픽셀, 검출 수·최고 점수, fusion 결과, 객체 수·거리, health, zone·risk·aeb 요청과 이유, 목표 속도·emergency, 모드·이유, 자차 상태 → 목표 속도 지연, 보행자별 GT(`gt_walkers`), fusion 추적 상태(`fusion_tracks`)
 
 노드별 CPU(처리량 문제를 볼 때): 터미널 C를 B보다 먼저 실행
 
@@ -101,7 +103,7 @@ done
 `src/pp_integration/pp_integration/context.py`. 11/07 PR #3 코멘트에서 정한 11/11 기준 가정:
 
 - 지면: 평지, `base_link` z = 0(브리지가 `base_link`를 지면에 두고 카메라는 1.6 m 위)
-- 발: 모든 검출 박스의 발이 보이고 지면 위에 있다고 봄. 하반신이 가려지면 거리가 멀게 나옴(한계)
+- 발(11/08): 박스 아랫변이 화면 아래 끝 2 px 안이면 발 안 보임(fusion은 그 박스 위치를 확인 안 함), 아니면 보이고 지면 위. `feet_margin_px:=-1`이면 11/07처럼 전부 보임. 물체에 하반신이 가려지면 거리가 멀게 나옴(한계)
 - 차도 가장자리: 경로(차로 중심)에서 오른쪽 `lane_width/2`, 왼쪽 `lane_width/2 + left_lanes·lane_width`. 보행자 거리 ≥ 0, 차로 쪽 속도는 차로 중심으로 향하면 +
 - 횡단보도 일시정지 규칙(27조 7항): S2에는 없음 → False
 - 형상: `zone_manager.yaml`의 가림 뒤 여유·자차 반폭·가림 출처를 risk도 같이 씀

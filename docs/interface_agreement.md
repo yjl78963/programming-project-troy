@@ -21,7 +21,7 @@
 | 좌표계        | ROS 표준(REP-103): x 앞, y 왼쪽, z 위, 오른손 좌표계. CARLA는 왼손 좌표계(y 오른쪽)라서 **변환은 브리지에서만** 하고, 다른 노드는 CARLA 좌표를 직접 다루지 않아요 |
 | 각도          | yaw는 라디안, −π~π, 반시계 방향이 +                                                                                                                               |
 | 이름          | 토픽은 `/<영역>/<대상>` 소문자+밑줄. 영역: `ego`, `map`, `perception`, `planning`, `control`, `system`, `sim`                                                     |
-| QoS           | 센서·주기 토픽: reliable, keep last 5. 한 번만 보내는 지도·경로·구역 정보: reliable + transient_local (나중에 켜진 노드도 받을 수 있게)                           |
+| QoS           | 센서·주기 토픽: reliable, keep last 5. 한 번만 보내는 지도·경로·구역 정보: reliable + transient_local (나중에 켜진 노드도 받을 수 있게). 구독 쪽 규칙은 아래 "통합 실행·QoS" (11/08 제안) |
 | 메시지 패키지 | 우리 메시지는 모두 `pp_msgs` 하나에 둡니다. 수정은 둘이 합의한 뒤에만                                                                                             |
 | 정답(GT)      | 시뮬레이터 정답은 `/sim/gt/...` 토픽에만 있고, **평가 노드 외에는 구독 금지**                                                                                     |
 
@@ -98,6 +98,65 @@
 않음. 평가에서는 사전 정보 기반 가림 결과와 센서 기반 결과를 구분해
 기록.
 
+### ROS 네트워크 설정 (제안, 11/5, 김재원, 이용재 확인 전)
+
+ROS 2(DDS)는 같은 망의 모든 ROS 노드를 자동으로 찾아 연결한다. 연구실 망에서
+다른 기기의 노드와 섞이면 정의가 다른 메시지를 받아 `sequence size exceeds
+remaining buffer` 경고가 나고(11/5 확인), 녹화본에 남의 메시지가 들어갈 수 있다.
+
+- **혼자 실험·녹화할 때:** `export ROS_LOCALHOST_ONLY=1` (PC 안에서만 통신).
+  연구실 PC·집 PC는 `~/.bashrc`에 넣어 둠.
+- **두 기기를 연결할 때(같이 디버깅, RViz 보기):** 두 기기 모두
+  `export ROS_LOCALHOST_ONLY=0` + `export ROS_DOMAIN_ID=42`. 연구실 다른
+  사람들은 기본값 0을 쓰므로 섞이지 않음. 연결 확인은 한쪽에서
+  `ros2 topic list`로 상대 토픽이 보이는지. 이때 통합 launch는 `dds_profile:=none`
+  (아래 공유 메모리 프로파일은 loopback 전용), 셸에 `FASTRTPS_DEFAULT_PROFILES_FILE`이
+  남아 있지 않은지 확인.
+- 녹화본을 만들 때는 항상 `ROS_LOCALHOST_ONLY=1`(재현성).
+
+### 통합 실행·QoS (제안, 11/08, 김재원, 이용재 확인 전 — PR #3 코멘트 4번)
+
+11/07 녹화본 예행연습에서 기본 Fast DDS 설정이면 best-effort로 구독하는 노드(health)가
+카메라 프레임(약 2.7 MB)을 대부분 잃어 가짜 `SENSOR_FAULT` → MRM이 났음. 공유 메모리
+세그먼트를 8 MB로 키우는 프로파일(`scripts/fastdds_local.xml`, 이용재)로 손실 0.
+
+- **통합 실행은 모든 노드를 PC 한 대에서**(폐루프 = 연구실 PC):
+  `ROS_LOCALHOST_ONLY=1` + `scripts/fastdds_local.xml`. 통합 launch(`integ.launch.py`)가
+  `dds_profile:=auto`로 자동 적용. 두 PC 연결은 RViz 보기용으로만
+- **발행:** 브리지·검출의 틱 토픽은 지금대로 reliable, keep last 5
+- **구독:** 센서(카메라·camera_info·LiDAR)는 best-effort 유지(reliable 구독은 이용재 D44에서
+  처리 지연 p95 315~342 ms로 훨씬 컸음). 판단·제어·시스템 토픽(`/planning/*`, `/control/*`,
+  `/system/*`)은 발행·구독 모두 reliable, keep last 5로 통일(depth 맞추기는 이용재, 발표 뒤)
+- 진단 토픽(통합용, `pp_integration`): `/perception/fusion_status`, `/planning/risk_status`
+  (`diagnostic_msgs/DiagnosticArray`, 틱마다 결과 사유, reliable keep last 5). 기록 도구
+  `integ_watch`는 관측 전용이라 best-effort로 구독(파이프라인에 역압을 주지 않게)
+
+### 통합 실행 구성과 제공자 가정 (기록, 11/08, 김재원)
+
+이용재 노드(`pp_tracking`, `pp_planning`)가 호출하는 쪽에 맡긴 입력(제공자)은
+`pp_integration`이 넣어서 띄움(이용재 코드는 수정하지 않음). 실행은 `integ.launch.py`
+(`mode:=bag` 녹화본 재생·개루프 / `mode:=carla` 폐루프), 절차는 `docs/integration_rehearsal.md`.
+
+| 제공자 | 지금 가정 | 한계·다음 |
+| --- | --- | --- |
+| 지면 | 평지, `base_link` z = 0 (브리지가 `base_link`를 지면에 둠, 카메라 1.6 m 위) | 경사로 없음(Town10·01·02 평가 구간). LiDAR 지면 추정은 나중 |
+| 발 보임 | 박스 아랫변이 화면 아래 끝 2 px 안이면(`y_max ≥ 높이 − 2`, 높이는 camera_info) 발 안 보임, 아니면 보이고 지면 위. camera_info가 없으면 "확인 안 됨" | 물체에 하반신이 가려진 경우(박스가 화면 끝이 아님)는 보이는 것으로 처리 → 거리가 멀게 나옴. 파라미터 `feet_margin_px`(−1 = 전부 보임, 11/07 예행연습 조건) |
+| 차도 가장자리 | 경로(차로 중심)에서 오른쪽 `lane_width/2`, 왼쪽 `lane_width/2 + left_lanes·lane_width`. Town10 3.5 m, R1·R2 4.0 m, 왼쪽 차로 1개 | 지도 차로 정보 대신 상수. 횡단보도 구간(S1·S3)은 나중에 별도 제안 |
+| 횡단보도 일시정지(27조 7항) | S2에는 없음 → False | S1·S3에서 `/map/zones`의 횡단보도로 |
+
+### 브리지·검출 실행 파라미터 (기록, 11/08, 김재원)
+
+- `/ego/state.route_s`: 경로 시작점부터 진행 거리. **경로 양 끝 밖에서도 고정하지 않고
+  연장**(시작점 앞은 음수, 끝을 지나면 경로 길이보다 큼). 이용재 RouteProjector와 같은 정의
+  (11/07, 브리지 `1ac86f3`, CARLA 확인은 11/10 연구실)
+- 제어기: 브리지 파라미터 `controller: lp | own`(`s2.launch.py` 기본 lp, `integ.launch.py`
+  기본 own). own = Stanley + 저크 제한 속도 프로파일(직접 구현). 토픽·메시지는 같음
+- 주행선: 시나리오 `route.ego_offset`(m, 차로 중심에서 왼쪽 +, own 제어기에서만). R1 = 0.5 m
+  (주정차로 좁아진 이면도로), 나머지 0. `/map/route`와 `route_s`는 차로 중심 기준 그대로
+- 검출(`pp_bringup/config/detection.yaml`): 모델 `~/pp_models/carla_c3_v1.pt`(CARLA로 학습한
+  c3, 11/06 결정), `conf 0.6`, `imgsz 1280`, person만, 작은 박스(키 15 px 미만)·포함 박스 제거.
+  `half`는 GPU에 따라(GTX 10 시리즈는 false). 박스는 화면 안으로 잘려서 나옴(`y_max ≤ 720`)
+
 ## 2. 전체 구조
 
 ![노드 구성과 주요 데이터 흐름 · 색 = 담당](interface_structure.png)
@@ -172,7 +231,7 @@ B예요. 위치·속도는 따로 적지 않으면 `map` 프레임 기준이에�
     float64 speed                    # m/s, 진행 방향 속도
     float64 accel                    # m/s^2, 진행 방향 (감속은 음수)
     float64 yaw_rate                 # rad/s
-    float64 route_s                  # m, 경로 시작점부터 진행 거리
+    float64 route_s                  # m, 경로 시작점부터 진행 거리 (경로 양 끝 밖에서도 연장: 시작 전 음수, 끝 지나면 길이 초과. 11/07)
     int32 lane_index                 # 확장: 현재 차로 (오른쪽부터 0)
     int32 lane_count                 # 확장: 같은 방향 차로 수
 
@@ -387,6 +446,7 @@ B예요. 위치·속도는 따로 적지 않으면 `map` 프레임 기준이에�
     ├── pp_planning/      # 이용재: zone_manager, risk_evaluator, supervisor
     ├── pp_safety/        # 이용재: health_monitor, aeb_baseline (11/4 이관)
     ├── pp_eval/          # 이용재: rosbag에서 지표 계산, 그래프
+    ├── pp_integration/   # 김재원(11/07): 통합용 제공자(지면·발·차도 가장자리)를 넣어 이용재 노드를 띄움, 틱별 진단·기록(integ_watch)
     ├── pp_bringup/       # 공동: launch 파일, 파라미터 yaml, RViz 설정
     └── scenarios/        # 김재원: 시나리오·조건 격자 설정 파일
 
@@ -503,6 +563,10 @@ B예요. 위치·속도는 따로 적지 않으면 `map` 프레임 기준이에�
   객체를 `velocity_unknown=true`로 발행하고(속도를 0으로 채워 유효하다고 보내지 않는 원칙 유지),
   risk는 그런 보행자를 차로 쪽으로 2.0 m/s로 다가온다고 보고 판단. 메시지는 김재원이 추가함
   (`pp_msgs`, 11/08), fusion·risk 쪽 사용은 이용재. 다른 의견 없으면 11/09(월) 밤 확정
+
+- [ ] **통합 실행·QoS·제공자 가정 (제안 11/08, 김재원, 이용재 확인 전):** 1절 "통합 실행·QoS",
+  "통합 실행 구성과 제공자 가정". 발 조건은 PR #3 코멘트 3번 기본안대로 넣음(`pp_integration`,
+  11/08). 다른 의견 없으면 11/09(월) 밤 확정
 
 - [ ] **첫 통합 날짜:** 스텁을 섞어서라도 브리지 → 인지 → 판단 → 제어가
   한 바퀴 도는 날 → 가안: 11/11(수)
