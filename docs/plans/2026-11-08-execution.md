@@ -65,7 +65,7 @@ bash scripts/run_day45_saved_audit.sh
 
 공유할 결과: 1·2번은 각 LOG_FILE과 RESULT_DIR/summary.json, D45는 index.html·summary.json과 마지막 완료 출력. 클라우드 검증 결과는 [별도 기록](../results/integration_p0_ros_2026-11-08.json)에 저장했다.
 
-## 5. D46 P0 제공자 결합 합성 ROS 검사 — 현재 다음 단계
+## 5. D46 P0 제공자 결합 합성 ROS 검사 — 노트북 완료
 
 [범위와 7개 사례](../p0_context_trial_notes.md)를 확인한다. 새 검증 커밋의 설치기로 추가 파일을 설치한 뒤 실행한다.
 
@@ -74,4 +74,15 @@ cd ~/programming-project-troy
 bash scripts/run_p0_context_trial.sh
 ```
 
-완료: `INTEGRATION_P0_CONTEXT_CHECK_PASS`, status=passed, case_count=7. index.html·summary.json·마지막 출력을 공유한다. D46은 클라우드 검증만 완료됐고 사용자 실행은 아직이다. 실제 C3 추론·MCAP 재생·CARLA 폐루프 성공이나 기존 integ.launch의 선택 변경을 뜻하지 않는다.
+완료: `INTEGRATION_P0_CONTEXT_CHECK_PASS`, status=passed, case_count=7. index.html·summary.json·마지막 출력을 공유한다. D46은 사용자 노트북에서도 7/7 PASS를 확인했다. [사용자 결과](../results/day46_p0_context_user_report.json). 실제 C3 추론·MCAP 재생·CARLA 폐루프 성공이나 기존 integ.launch의 선택 변경을 뜻하지 않는다.
+
+## 6. D47 P0 launch 사전 점검 — 현재 다음 단계
+
+[선택할 판단 launch와 점검 범위](../p0_launch_preflight_notes.md)를 확인한다. 새 설치기 실행 뒤 아래 명령으로 노트북 자원을 읽기 전용 점검한다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_p0_launch_preflight.sh
+```
+
+완료 표시는 `P0_INTEGRATION_PREFLIGHT_COMPLETE`다. index.html·summary.json·마지막 출력을 확인한다. pending과 core_trial_ready는 통합 실행 PASS와 구분한다. bag 재생·C3 모델 로딩·추론·노드 시작·설정 변경은 이 명령에서 수행하지 않는다.
