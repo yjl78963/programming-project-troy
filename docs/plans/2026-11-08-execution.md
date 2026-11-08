@@ -89,7 +89,7 @@ bash scripts/run_p0_launch_preflight.sh
 
 노트북 결과는 core_trial_ready=true다. [확인 기록](../results/day47_p0_launch_user_report.json). 모델 미배치·기존 검출 설정·pp_integration 미설치를 구분했다.
 
-## 7. D48 C3 배치·CPU 샘플 추론 — 현재 다음 단계
+## 7. D48 C3 배치·CPU 샘플 추론 — 노트북 완료
 
 검토한 C3 ZIP 또는 모델을 Ubuntu ~/Downloads에 둔 뒤 새 설치기로 추가 파일을 설치한다. [파일 조건·범위](../c3_cpu_sample_notes.md)를 따른다.
 
@@ -99,3 +99,16 @@ bash scripts/run_c3_cpu_sample.sh
 ```
 
 통과 표시는 `C3_CPU_SAMPLE_CHECK_PASS`, status=passed, sample_count=3이다. 새 index.html·summary.json·마지막 출력을 확인한다. 파일이 없으면 NEEDS_MODEL로 보고하며 기존 모델/설정을 바꿔 통과시키지 않는다. 실제 사용자 bag 추론은 다음 사용자 실행이며, 클라우드 검증은 검토한 실제 C3와 합성 MCAP 7장 중 3장으로 수행했다.
+
+D48 사용자 실제 MCAP 샘플 3장이 통과했다. [확인 기록](../results/day48_c3_cpu_sample_user_report.json). C3는 ~/pp_models/carla_c3_v1.pt에 검토한 해시로 배치됐고 기존 설정은 보존됐다.
+
+## 8. D49 C3 전체 검출 bag 생성 — 현재 다음 단계
+
+새 설치기 실행 뒤 아래 명령을 사용한다. [범위·출력·통과 조건](../c3_detection_cache_notes.md)을 확인한다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_c3_detection_cache.sh
+```
+
+통과: `C3_DETECTION_CACHE_PASS`, 원본/처리/검출 메시지/재읽기 모두 294, D48 샘플 3개 일치. 진행은 C3_CACHE_PROGRESS로 출력한다. index.html·summary.json·마지막 출력을 공유한다. 실제 bag 전체 추론은 이번 사용자 실행이며 클라우드에서는 합성 MCAP 7개 전체와 오류 거부 12개를 검증했다. 정확도·실시간 20Hz·ROS 판단/제어 성공 판정은 포함하지 않는다.
