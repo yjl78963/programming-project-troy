@@ -12,6 +12,8 @@ ROS Humble과 기존 `install/setup.bash`, `~/pp_venvs/detector_cpu/bin/python`�
 
 ## 1. Supervisor 시작 시 MRM 고정 — 11/10 오전까지
 
+**노트북 합성 검사 확인 완료:** 사용자 업로드 summary에서 `part=supervisor`, 19/19 PASS와 기록된 6개 소스 SHA를 확인했다. [사용자 결과 기록](../results/integration_p0_supervisor_user_report_2026-11-08.json). 기본 launch 적용·실제 CARLA 폐루프는 남아 있으며, 다음 실행은 2번 Risk다.
+
 ```bash
 cd ~/programming-project-troy
 bash scripts/run_integration_p0_trial.sh supervisor
