@@ -1,0 +1,165 @@
+{
+  "status": "P0_preparation_ready_not_integrated",
+  "recorded_date_kst": "2026-11-08",
+  "request_source": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6710194277",
+  "request_updated_at": "2026-11-07T17:09:56Z",
+  "reviewed_control_head": "790f8fe2a72ee18719b1cba20160adbc482c23f9",
+  "priority_deadlines": {
+    "P0_supervisor_startup": "2026-11-10 morning KST",
+    "P0_negative_speed": "2026-11-10 morning KST",
+    "proposal_feedback_requested_by_teammate": "2026-11-09 night KST",
+    "optional_yield_and_fusion": "2026-11-11 morning KST",
+    "throughput_and_judgment_QoS": "2026-11-13 onward"
+  },
+  "test_scope": "unwired proposal model and current failure reproduction",
+  "case_count": 32,
+  "cases": [
+    {
+      "name": "current_first_missing_risk_stays_latched",
+      "status": "passed"
+    },
+    {
+      "name": "startup_missing_risk_holds_without_latch",
+      "status": "passed"
+    },
+    {
+      "name": "same_tick_inputs_can_arrive_after_ego",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_ready_tick_not_double_counted",
+      "status": "passed"
+    },
+    {
+      "name": "three_distinct_consecutive_ready_ticks",
+      "status": "passed"
+    },
+    {
+      "name": "completion_tick_and_duplicates_stay_stopped",
+      "status": "passed"
+    },
+    {
+      "name": "incomplete_intervening_tick_breaks_streak",
+      "status": "passed"
+    },
+    {
+      "name": "skipped_tick_breaks_streak",
+      "status": "passed"
+    },
+    {
+      "name": "stale_inputs_cannot_complete_startup",
+      "status": "passed"
+    },
+    {
+      "name": "expired_complete_frame_does_not_count",
+      "status": "passed"
+    },
+    {
+      "name": "5_second_steady_timeout_includes_frozen_sim_clock",
+      "status": "passed"
+    },
+    {
+      "name": "timeout_does_not_self_clear",
+      "status": "passed"
+    },
+    {
+      "name": "timeout_starts_on_first_ego",
+      "status": "passed"
+    },
+    {
+      "name": "estop_is_immediate",
+      "status": "passed"
+    },
+    {
+      "name": "sensor_fault_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "invalid_health_is_immediate",
+      "status": "passed"
+    },
+    {
+      "name": "emergency_request_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "moving_startup_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "runtime_missing_inputs_remain_fatal_proposed",
+      "status": "passed"
+    },
+    {
+      "name": "runtime_missing_inputs_remain_fatal_aeb",
+      "status": "passed"
+    },
+    {
+      "name": "runtime_missing_inputs_remain_fatal_fixed_slow",
+      "status": "passed"
+    },
+    {
+      "name": "frozen_stamp_not_ready",
+      "status": "passed"
+    },
+    {
+      "name": "reversed_tick_not_new_startup",
+      "status": "passed"
+    },
+    {
+      "name": "steady_time_reversal_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "negative_speed_closed_interval_normalized",
+      "status": "passed"
+    },
+    {
+      "name": "positive_and_valid_zero_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "reverse_nonfinite_and_wrong_type_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "current_risk_rejects_tiny_negative_speed",
+      "status": "passed"
+    },
+    {
+      "name": "normalization_preserves_missing_context_rejection",
+      "status": "passed"
+    },
+    {
+      "name": "negative_route_coordinate_not_silently_clamped",
+      "status": "passed"
+    },
+    {
+      "name": "zero_stop_threshold_and_timeout_configuration",
+      "status": "passed"
+    },
+    {
+      "name": "original_runtime_and_message_sources_unchanged",
+      "status": "passed"
+    }
+  ],
+  "host_python": "3.12.14",
+  "Python_310_AST_verified": true,
+  "source_inputs": {
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc",
+    "docs/interface_agreement.md": "cb242a5ea7386f3bb2d49fca0203c3d4077011c06d254f834ae4a3baa857c4dc",
+    "src/pp_bringup/config/supervisor.yaml": "d81f27377bc1833dfcb8fb06f7ec65060e09327a3951a3a5c13fa5370f71c01e"
+  },
+  "artifact_directory": "/workspace/artifacts/integration_priority_20261108",
+  "ROS_adapter_integrated": false,
+  "actual_ROS_or_CARLA_run": false,
+  "laptop_D45_completed": false,
+  "teammate_message_sent": false,
+  "proposal_accepted": false,
+  "existing_runtime_sources_unchanged": true
+}

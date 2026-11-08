@@ -1,0 +1,58 @@
+# 2026-11-08 오늘 실행 순서
+
+완료 기록은 D44다. 아래 P0는 기존 launch에 자동 적용하지 않는 시험 구현이며, 실제 ROS Humble·Python 3.10의 합성 입력으로 Supervisor 19개, Risk 6개를 검증했다. 계획·판단 코어 140개 회귀도 통과했다. CARLA 폐루프 검증과 사용자 노트북 D45 완료는 별도로 남아 있다.
+
+## 공통 준비
+
+`~/programming-project-troy`에서 검증 커밋을 fetch한 뒤 `install_integration_p0_trials.sh <40자리 SHA>`를 실행한다. 이 설치기는 기준 소스의 SHA를 먼저 확인하고 새 시험 파일·문서·독립 감사 도구만 설치한다. 원본 Supervisor/Risk/메시지/YAML을 바꾸지 않는다. 기존 같은 이름 파일이 다르면 `~/pp_notes/integration_p0/install_backup_*/`에 보존한다. 다른 브랜치/메시지 변경으로 SHA가 다르면 설치를 중단하고 해당 경로를 보고한다.
+
+ROS Humble과 기존 `install/setup.bash`, `~/pp_venvs/detector_cpu/bin/python`이 필요하다. 각 실행기는 ROS_DOMAIN_ID=89, ROS_LOCALHOST_ONLY=1을 사용한다. 이 도메인의 다른 테스트/노드는 종료한 상태에서 **한 번에 하나씩** 실행한다. 다른 Python은 `P0_PYTHON`으로 명시한다.
+
+## 1. Supervisor 시작 시 MRM 고정 — 11/10 오전까지
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_integration_p0_trial.sh supervisor
+```
+
+검사하는 동작: 정지한 첫 Ego부터 목표 0/emergency=false로 대기한다. 방식별 필수 입력과 정상 health가 3개 연속 유효 tick이면 다음 새 tick부터 기존 운용으로 넘어간다. 첫 Ego부터 steady 실시간 5초가 지나면 STARTUP_TIMEOUT으로 latch한다. estop·명시적 고장·잘못된 입력·실제 emergency·움직이는 초기 Ego는 대기 상태로 가리지 않는다. 완료 뒤 기존 0.8초 응답 기한과 reset 조건을 유지한다.
+
+통과: `INTEGRATION_P0_ROS_CHECK_PASS`, summary의 `part=supervisor`, `case_count=19`, `status=passed`. 실패하면 출력된 RESULT_DIR의 summary.json과 LOG_FILE을 보존하고 다음 통합 적용은 보류한다.
+
+이 시험 후 실제 통합 연결에서는 `supervisor_startup_trial.StartupSupervisor`를 명시적으로 선택해야 한다. 단독 실행은 `python -m pp_planning.supervisor_startup_trial`이며 같은 도메인에 기존 Supervisor를 동시에 띄우면 안 된다. 기존 `ros2 run pp_planning supervisor`와 integ.launch는 자동으로 바뀌지 않는다.
+
+## 2. Risk 미세 음수 속도 — 11/10 오전까지
+
+1번 결과를 저장한 다음 실행한다.
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_integration_p0_trial.sh risk
+```
+
+검사하는 동작: −0.05 ≤ v < 0m/s만 판단용 EgoState 사본에서 0으로 만든다. −0.05보다 작은 속도·NaN/Inf와 음수 route_s 거부는 유지한다. 원본 Ego/bag을 바꾸지 않으며 문맥 누락을 정상으로 바꾸지 않는다. `/planning/ego_speed_normalization` JSON 진단에 tick·raw_speed·used_speed·normalized를 남긴다. 중복 입력은 다시 세지 않는다.
+
+통과: `INTEGRATION_P0_ROS_CHECK_PASS`, summary의 `part=risk`, `case_count=6`, `status=passed`.
+
+실제 통합의 제공자 wrapper에서만 `risk_speed_trial.SpeedToleranceRisk`를 선택하도록 별도 연결해야 한다. 단독 모듈 실행은 제공자를 만들어 주지 않으므로 통합 검증을 대신하지 않는다. `integ.launch`의 현재 Risk 선택은 유지했다.
+
+P0 후속 통합 순서: 선택 가능한 trial launch/제공자 wrapper → 실제 C3·정상 문맥의 저속 개루프 → 정지 시작·3틱 준비·다음 tick 출발과 estop/센서 손실/운용 중 입력 손실의 폐루프 확인. 현재 합성 검사 PASS만으로 폐루프 완료를 표시하지 않는다.
+
+## 3. 양보 해제·객체 단위 Fusion 의견 — 11/09 밤까지
+
+[검토표와 사례](../proposals/2026-11-08-yield-and-object-fusion.md), [미발송 답변 초안](../drafts/2026-11-08-integration-reply.md)을 차례로 검토한다. 양보 해제의 ID별 시각·경로·재가림 조건, 부분 실패를 소비자까지 전달하는 계약, velocity_unknown의 메시지/설치 호환, 거리와 발 위치의 차이를 판단 항목으로 정리했다.
+
+오늘 산출물은 수정 가능한 의견 초안이다. 새 메시지 기본값·자동 양보 해제·불확실한 위치 승격을 적용하거나 팀원 제안을 자동 수락한 상태가 아니다. 구현 목표는 가능하면 11/11 오전이며 의견 기한과 구분한다.
+
+## 4. D45 저장 결과 감사 — 위 작업 뒤
+
+```bash
+cd ~/programming-project-troy
+bash scripts/run_day45_saved_audit.sh
+```
+
+기본 입력은 사용자가 완료한 `~/pp_notes/day44/fusion_clock_qos_uzltc9n_`이다. 다른 D44 폴더는 첫 인자로 명시한다. 저장 원본과 D43 연결의 SHA를 먼저 검증하므로 파일을 옮겼거나 변경했다면 임의로 검사 해제/경로 치환하지 않는다. 기존 데이터만 분석하며 ROS 재생은 없다.
+
+통과: `FUSION_CLOCK_QOS_AUDIT_COMPLETE`, 새 `index.html`, `summary.json`, `frames.csv`, `queue_context.json`이 모두 생성된다. 원래 D44의 BEST_EFFORT 882/882, RELIABLE 880/882 + COMPUTE_DEADLINE 2개와 양쪽 NOT_READY 판정을 보존해야 한다. 이 감사 완료는 20Hz READY를 뜻하지 않는다.
+
+공유할 결과: 1·2번은 각 LOG_FILE과 RESULT_DIR/summary.json, D45는 index.html·summary.json과 마지막 완료 출력. 클라우드 검증 결과는 [별도 기록](../results/integration_p0_ros_2026-11-08.json)에 저장했다.
