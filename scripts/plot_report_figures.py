@@ -90,6 +90,9 @@ def detector(runs, out):
     ax.annotate(f'채택: c3 기준 0.6\n{100 * h / v:.1f}% / 오검출 {fp} / 위험 구역 {z}', (fp, 100 * h / v),
                 xytext=(4.0, 90.0), fontsize=10, color=INK, ha='center',
                 arrowprops=dict(arrowstyle='-', color=INK2, lw=1, shrinkB=6))
+    ax.annotate('c1이 더 높은 점은 모두 위험 구역 오검출 있음\n(선택 규칙 ① "위험 구역 오검출 0"에서 탈락)',
+                (220, 89.5), xytext=(150, 80.5), fontsize=9.5, color=INK, ha='center',
+                arrowprops=dict(arrowstyle='-', color=INK2, lw=1))
     ax.set_xscale('log')
     ax.set_xlabel('배경 오검출 수 (8개 녹화본 합, 로그 축, 0은 0.5 위치)')
     ax.set_ylabel('재현율 (%)')
