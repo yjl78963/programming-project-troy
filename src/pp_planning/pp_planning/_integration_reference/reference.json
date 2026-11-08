@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "790f8fe2a72ee18719b1cba20160adbc482c23f9",
+  "files": {
+    "context.py": {
+      "upstream_path": "src/pp_integration/pp_integration/context.py",
+      "sha256": "4ae982bb09b534f1f25fa14aac49edacad33e51b659fb6f38016514680a9a4fc"
+    },
+    "risk_ctx.py": {
+      "upstream_path": "src/pp_integration/pp_integration/risk_ctx.py",
+      "sha256": "7c24aafa4083d14ffc1b0b2abf35b12b3614bc3ad2658420100bb161b6525922"
+    }
+  },
+  "selection": "Explicit trial module only; original integration package and launch unchanged"
+}
