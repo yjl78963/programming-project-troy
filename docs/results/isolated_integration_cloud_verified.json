@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "verified_date_kst": "2026-11-09",
+  "scope": "Cloud reproduction of the current laptop; synthetic ROS only",
+  "candidate_revision": "75da0f92dfb317d82fa9576f1651df0228fc98e7",
+  "control_revision": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+  "bootstrap_sha256": "1b8dbd557e67a73d30e79e161d311e3a7e0b7e32a25fdf71f4ac69c6ffba7083",
+  "original_laptop_fusion_sha256": "64be570c1534f45484d20b3d6d5211511462b01f775b5b89a6d8ba82d7262c32",
+  "isolated_fusion_sha256": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+  "original_source_unchanged": true,
+  "original_source_files_checked": 360,
+  "original_had_missing_integration_sources": true,
+  "aeb_ros_cases": 13,
+  "presentation_pure_cases": {
+    "timed_yield": 14,
+    "range_omission": 8
+  },
+  "presentation_ros_cases": 4,
+  "setup_guard_cases": [
+    {
+      "name": "output_inside_source",
+      "status": "passed",
+      "expected_error": "OUTPUT_MUST_BE_OUTSIDE_SOURCE_REPOSITORY"
+    },
+    {
+      "name": "short_revision",
+      "status": "passed",
+      "expected_error": "FULL_COMMIT_SHA_REQUIRED"
+    },
+    {
+      "name": "missing_overlay",
+      "status": "passed",
+      "expected_error": "EXISTING_ROS_OVERLAY_MISSING"
+    },
+    {
+      "name": "changed_bootstrap",
+      "status": "passed",
+      "expected_error": "BOOTSTRAP_DIFFERS_FROM_PINNED_REVISION"
+    },
+    {
+      "name": "changed_canonical_parent",
+      "status": "passed",
+      "expected_error": "ISOLATED_BASELINE_CHANGED"
+    },
+    {
+      "name": "control_target_present",
+      "status": "passed",
+      "expected_error": "CONTROL_TARGET_ALREADY_EXISTS"
+    }
+  ],
+  "materialized_control_sha256": {
+    "src/pp_bringup/launch/integ.launch.py": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
+    "src/pp_integration/package.xml": "dbb9972e9bbaff316971d1dcabb199bc4beb76c50c716a29441795e8fc5f5681",
+    "src/pp_integration/pp_integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "src/pp_integration/pp_integration/fusion_ctx.py": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "src/pp_integration/pp_integration/integ_watch.py": "cf70da6c52ca3eeceba3d122e0d9db558c0d8c2d5897c15c9b76afca712a72ab",
+    "src/pp_integration/pp_integration/risk_ctx.py": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d",
+    "src/pp_integration/pp_integration/risk_ctx_p0.py": "f3ea8f80c0a384fd0e599397d24413773629901d62af65a223e5a902a8f85e8f",
+    "src/pp_integration/resource/pp_integration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pp_integration/setup.cfg": "8ec7a9f3f9ecf0ea942aceddf63035f2ab286b2d4668ffd874e332e19c3c93da",
+    "src/pp_integration/setup.py": "4542dc58501a196e303aa79e7b7734fc8235114c902ce11535a378734723355e"
+  },
+  "imported_modules_resolved_inside_isolated_workspace": true,
+  "user_laptop_result_received": false,
+  "CARLA_started": false,
+  "C3_inference_run": false,
+  "original_workspace_rebuilt": false,
+  "full_control_branch_merged": false,
+  "observed_control_branch_head": "ba12bd6d6dd601f818faf91228ae8d6f569148e9",
+  "control_delta_since_pinned_revision": [
+    "scenarios/s1_school_entry_r2.yaml"
+  ],
+  "control_providers_unchanged_at_observed_head": true
+}

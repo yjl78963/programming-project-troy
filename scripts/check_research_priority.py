@@ -117,8 +117,8 @@ def main():
     out = Path(tempfile.mkdtemp(prefix='research_priority_', dir=args.output_root))
     result = dict(status='error', steps=[], synthetic_inputs=True,
                   CARLA_started=False, C3_inference_run=False, real_braking_validated=False,
-                  research_PC_closed_loop_verified=False,
-                  scope='AEB-first synthetic preparation checks; lab closed-loop confirmation remains separate')
+                  closed_loop_verified=False,
+                  scope='AEB-first synthetic preparation checks; live closed-loop confirmation remains separate')
     try:
         run(out, result)
         code = 0
@@ -126,7 +126,7 @@ def main():
         result['error'] = str(error)
         code = 1
     (out/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
-    page = '<meta charset="utf-8"><h1>연구실 AEB 우선 사전검사</h1><p>합성 입력으로 AEB를 먼저 확인하고 양보·Fusion 검사를 이어 실행합니다. 실제 CARLA 출발·제동은 별도 확인합니다.</p>'
+    page = '<meta charset="utf-8"><h1>AEB 우선 통합 사전검사</h1><p>합성 입력으로 AEB를 먼저 확인하고 양보·Fusion 검사를 이어 실행합니다. 실제 CARLA 출발·제동은 별도 확인합니다.</p>'
     page += '<p>상태: ' + escape(result['status']) + '</p><table border="1"><tr><th>순서</th><th>상태</th><th>ROS 사례</th></tr>'
     for step in result['steps']:
         page += '<tr>' + ''.join('<td>'+escape(str(step[key]))+'</td>' for key in ('name','status','case_count')) + '</tr>'
