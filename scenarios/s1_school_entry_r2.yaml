@@ -12,7 +12,7 @@ road_env: R2
 town: Town01
 seed: 1
 settle_ticks: 20
-max_ticks: 1200            # 60 s of simulation (the run itself needs ~25 s)
+max_ticks: 2400            # 120 s: proposed needs ~28 s, fixed slow ~2 m/s over the 70 m zone needs ~60 s
 
 weather:                  # same values as the R2 S2 evaluation runs
   label: clear
