@@ -135,10 +135,11 @@ def prepare(args, out, result):
         result.update(check_summary=str(paths[0]), check_summary_sha256=digest(paths[0].read_bytes()))
         require(process.returncode == 0 and child.get('status') == 'passed',
                 'ISOLATED_CHECK_FAILED:' + child.get('error', 'see checks.log'))
-        require(child.get('aeb_ros_cases') == 13 and child.get('presentation_ros_cases') == 4 and
+        require(child.get('aeb_ros_cases') == 13 and child.get('aeb_yaw_profile_ros_cases') == 9 and
+                child.get('presentation_ros_cases') == 4 and
                 child.get('presentation_pure_cases') == {'timed_yield': 14, 'range_omission': 8} and
                 child.get('source_unchanged') is True, 'CHECK_COUNTS_OR_SOURCE_CHANGED')
-        result.update(aeb_ros_cases=13, presentation_ros_cases=4,
+        result.update(aeb_ros_cases=13, aeb_yaw_profile_ros_cases=9, presentation_ros_cases=4,
                       presentation_pure_cases=child['presentation_pure_cases'])
     finally:
         after = snapshot(source)
@@ -176,7 +177,7 @@ def main():
     (out/'summary.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     page = '<meta charset="utf-8"><h1>현재 노트북 별도 폴더 통합 검사</h1><p>상태: ' + escape(result['status']) + '</p>'
     if code == 0:
-        page += '<p>AEB ROS 13개, 양보 로직 14개, 범위 로직 8개, 후속 ROS 4개 통과. 기존 소스 보존 확인.</p>'
+        page += '<p>AEB ROS 13개, 직선 yaw 설정 ROS 9개, 양보 로직 14개, 범위 로직 8개, 후속 ROS 4개 통과. 기존 소스 보존 확인.</p>'
     else:
         page += '<pre>' + escape(result.get('error', '')) + '</pre>'
     page += '<p>CARLA·C3 실제 실행 및 폐루프 주행 검증은 별도 단계입니다.</p>'

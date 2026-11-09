@@ -85,7 +85,9 @@ paths=[
  'docs/presentation_fixes_handoff.md','docs/drafts/2026-11-09-presentation-reply.md',
  'scripts/check_research_priority.py','scripts/run_research_priority_checks.sh',
  'docs/research_priority_runbook.md','docs/results/research_priority_cloud_verified_2026-11-09.json',
- 'docs/results/day51_p0_aeb_user_report.json']
+ 'docs/results/day51_p0_aeb_user_report.json',
+ 'src/pp_bringup/config/aeb_straight_trial.yaml','scripts/check_aeb_yaw_profile_ros.py',
+ 'docs/aeb_yaw_trial_notes.md']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

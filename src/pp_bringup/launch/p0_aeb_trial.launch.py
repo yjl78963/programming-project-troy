@@ -14,13 +14,14 @@ def aeb_plan(repository, python_executable):
     if not python.is_file() or not os.access(python, os.X_OK):
         raise ValueError('AEB_TRIAL_PYTHON_NOT_EXECUTABLE')
     config = root / 'src/pp_bringup/config'
-    if any(not (config/name).is_file() for name in ('supervisor.yaml', 'aeb_baseline.yaml', 'zone_manager.yaml')):
+    if any(not (config/name).is_file() for name in ('supervisor.yaml', 'aeb_baseline.yaml', 'aeb_straight_trial.yaml', 'zone_manager.yaml')):
         raise ValueError('AEB_TRIAL_CONFIG_MISSING')
     sim = {'use_sim_time': True}
     specs = [
         ('supervisor', 'pp_planning.supervisor_startup_trial',
          [str(config/'supervisor.yaml'), sim, {'method': 'aeb'}]),
-        ('aeb_baseline', 'pp_safety.aeb_speed_trial', [str(config/'aeb_baseline.yaml'), sim]),
+        ('aeb_baseline', 'pp_safety.aeb_speed_trial',
+         [str(config/'aeb_baseline.yaml'), sim, str(config/'aeb_straight_trial.yaml')]),
         ('health_monitor', 'pp_safety.health_node', [sim]),
         ('zone_manager', 'pp_planning.zone_info_node', [str(config/'zone_manager.yaml'), sim]),
     ]

@@ -33,10 +33,13 @@ Health.Supervisor = make_supervisor
 
 
 class Harness(MapHarness):
-    def __init__(self):
+    def __init__(self, aeb_profile=None):
         super().__init__()
         self.probe.destroy_publisher(self.req_pub)  # Only actual Zone and AEB send requests.
-        self.aeb = SpeedToleranceAeb(cli_args=['--ros-args', '--params-file', str(ROOT/'src/pp_bringup/config/aeb_baseline.yaml')])
+        aeb_args = ['--ros-args', '--params-file', str(ROOT/'src/pp_bringup/config/aeb_baseline.yaml')]
+        if aeb_profile is not None:
+            aeb_args += ['--params-file', str(aeb_profile)]
+        self.aeb = SpeedToleranceAeb(cli_args=aeb_args)
         self.executor.add_node(self.aeb)
         self.objects_pub = self.probe.create_publisher(ObjectArray, '/perception/objects', 5)
         self.estop_pub = self.probe.create_publisher(Bool, '/system/estop', 5)
@@ -56,10 +59,12 @@ class Harness(MapHarness):
         assert self.probe.count_publishers('/planning/speed_requests') == 2
         assert not any('/sim/' in sub.topic_name for sub in self.aeb.subscriptions)
 
-    def step(self, tick, speed=0., people=(), camera=True, corrupt=None):
+    def step(self, tick, speed=0., people=(), camera=True, corrupt=None, mutate_ego=None):
         ego = self.ego(tick)
         ego.speed, ego.route_s = float(speed), 30.
         ego.pose.position.x = 30.
+        if mutate_ego is not None:
+            mutate_ego(ego)
         self.clock(ego)
         self.sensors(ego, camera=camera)
         self.ego_pub.publish(ego)

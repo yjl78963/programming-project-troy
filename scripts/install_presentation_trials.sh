@@ -32,7 +32,9 @@ paths=[
  'scripts/presentation_baseline.json','docs/presentation_fixes_handoff.md',
  'scripts/check_p0_aeb_ros.py','scripts/p0_aeb_baseline.json',
  'scripts/check_research_priority.py','scripts/run_research_priority_checks.sh',
- 'docs/research_priority_runbook.md','docs/results/day51_p0_aeb_user_report.json']
+ 'docs/research_priority_runbook.md','docs/results/day51_p0_aeb_user_report.json',
+ 'src/pp_bringup/config/aeb_straight_trial.yaml','scripts/check_aeb_yaw_profile_ros.py',
+ 'docs/aeb_yaw_trial_notes.md','src/pp_bringup/launch/p0_aeb_trial.launch.py']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)

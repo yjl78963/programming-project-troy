@@ -1,5 +1,7 @@
 # 현재 노트북 별도 폴더 통합 검사
 
+[최신 저장소 요청 반영](plans/2026-11-09-repository-update.md): 실제 AEB 출발 때의 yaw 순간값 문제를 위한 직선 평가 프로필과 ROS 9개를 추가했다. 이전 39개 묶음에 이어 총 48개를 확인한다.
+
 다음 단계는 같은 노트북에서 AEB·양보 해제·Fusion 범위 제외를 함께 확인하는 것이다. 기존 노트북 AEB 13/13 PASS를 유지하고, 별도 PC 없이 누락된 통합 제공자를 검사 폴더에 준비한다.
 
 ## 실행
@@ -25,7 +27,7 @@
 2. 별도 Git 저장소에 배포 커밋을 checkout한다. 현재 저장소는 checkout/merge하지 않는다.
 3. 고정 control의 pp_integration 패키지 전체와 integ.launch.py를 별도 폴더에만 추가하고 부모 소스 해시를 검사한다. control 객체가 로컬에 없으면 별도 저장소에서 GitHub의 해당 커밋을 fetch한다.
 4. 기존 ROS 설치를 읽고 별도 폴더의 Python 소스를 먼저 로딩한다. 메시지나 기존 설치를 재빌드하지 않는다.
-5. AEB ROS 13개를 먼저 검사한 뒤 양보 14·범위 8개 로직 및 ROS 4개를 검사한다.
+5. AEB ROS 13개 → 직선 yaw 설정 ROS 9개 → 양보 14·범위 8개 로직 → 후속 ROS 4개를 검사한다(총 48개).
 6. 기존 소스·Git 상태와 검사 소스 보존을 대조한다.
 
 통과 표시는 **`ISOLATED_INTEGRATION_CHECK_PASS`**다. 최상위 `index.html`, `summary.json`, 마지막 터미널 출력을 공유한다. summary에는 소스 커밋, control 추가 파일 해시, 기존 설치 위치, `original_source_unchanged`, 하위 검사 결과가 기록된다. `original_before.json`/`original_after.json`과 setup/checks 로그도 같은 폴더에 남는다.

@@ -17,11 +17,17 @@ MODULES = {
 
 
 def selected_node(*args, **kwargs):
-    module = MODULES.get((kwargs.get('package'), kwargs.get('executable')))
+    identity = (kwargs.get('package'), kwargs.get('executable'))
+    module = MODULES.get(identity)
     if module:
         kwargs.pop('package')
         kwargs['executable'] = sys.executable
         kwargs['arguments'] = ['-m', module, *kwargs.get('arguments', [])]
+        if identity == ('pp_safety', 'aeb_baseline'):
+            profile = Path(__file__).resolve().parents[1]/'config/aeb_straight_trial.yaml'
+            if not profile.is_file():
+                raise RuntimeError('AEB_STRAIGHT_PROFILE_MISSING')
+            kwargs['parameters'] = [*kwargs.get('parameters', []), str(profile)]
     return Node(*args, **kwargs)
 
 

@@ -1,0 +1,5 @@
+# Straight, flat CARLA evaluation only. PR #3 reported a startup yaw spike -0.014 rad/s.
+# Append after aeb_baseline.yaml; all other policy and model limits remain inherited.
+aeb_baseline:
+  ros__parameters:
+    max_yaw_rate: 0.05
