@@ -18,6 +18,8 @@ velocity_unknown의 새 메시지/전달 규약, 일반 객체 단위 실패 허
 
 ## 연구실 통합 저장소 설치·검사
 
+최우선 실행은 [AEB 우선 사전검사와 현장 시험 카드](research_priority_runbook.md)다. 새 `run_research_priority_checks.sh`는 AEB 13개를 먼저 실행한 뒤 아래 양보/Fusion 검사를 이어 확인하고 하나의 HTML/summary로 묶는다. 최상위 통과 표시는 RESEARCH_PRIORITY_CHECK_PASS다.
+
 이 경로는 **control f0494ebe와 PR #3이 이미 빌드된 연구실 PC**용이다. pp_integration이 없는 노트북에서는 [D51 AEB 단독 연결 검사](p0_aeb_trial_notes.md)를 사용한다.
 
 검증한 40자리 배포 커밋을 fetch한 뒤 그 커밋의 `scripts/install_presentation_trials.sh`를 `/tmp`로 꺼내 `bash /tmp/install_presentation_trials.sh <배포커밋>`으로 실행한다. 설치기는 원본 부모 코드와 control 제공자/launch 해시를 먼저 검사한다. 다르면 덮어쓰거나 checkout/merge하지 않고 중단한다. 같은 이름의 기존 trial 파일이 다르면 백업하며 추가 Python 파일과 별도 launch만 배치한다. 기본 python은 ROS Humble의 /usr/bin/python3, 필요 시 PRESENTATION_PYTHON을 지정한다.

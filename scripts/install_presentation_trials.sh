@@ -29,7 +29,10 @@ paths=[
  'src/pp_bringup/launch/presentation_trial.launch.py',
  'src/pp_planning/test/test_presentation_yield.py','src/pp_tracking/test/test_presentation_range.py',
  'scripts/check_presentation_ros.py','scripts/run_presentation_checks.sh','scripts/run_presentation_trial.sh',
- 'scripts/presentation_baseline.json','docs/presentation_fixes_handoff.md']
+ 'scripts/presentation_baseline.json','docs/presentation_fixes_handoff.md',
+ 'scripts/check_p0_aeb_ros.py','scripts/p0_aeb_baseline.json',
+ 'scripts/check_research_priority.py','scripts/run_research_priority_checks.sh',
+ 'docs/research_priority_runbook.md']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)
