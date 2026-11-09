@@ -1,0 +1,37 @@
+# S1: school zone entry and exit on road environment R2 (Town01, two-way road, one lane each way).
+# General road 50 km/h -> school zone 30 km/h -> general road 50 km/h, no occluder and no pedestrian.
+# What to check: speed already at 30 km/h at the school zone start (zone_manager decel 2.0 m/s^2,
+# 50 -> 30 needs ~31 m), max speed inside the zone, and re-acceleration after the zone end
+# (own controller 1.5 m/s^2, 30 -> 50 needs ~41 m, back at 50 km/h around s 211 m).
+# 0 -> 50 km/h from the start takes ~64 m, so the ego cruises at 50 km/h for a while before slowing.
+# Outside listed zones zone_manager uses default_limit 12.0 m/s, so the general road is listed explicitly.
+# Run with lane_width:=4.0 (Town01/02 lanes are 4.0 m).
+id: S1
+variant: R2
+road_env: R2
+town: Town01
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation (the run itself needs ~25 s)
+
+weather:                  # same values as the R2 S2 evaluation runs
+  label: clear
+  preset: ClearNoon
+  sun_altitude_angle: 45.0
+  cloudiness: 20.0
+  precipitation: 0.0
+  precipitation_deposits: 0.0
+  wetness: 0.0
+  fog_density: 2.0
+  street_lights: auto
+  ego_headlights: auto
+
+route:
+  start_spawn_index: 88   # road 4 lane -1, straight ~220 m
+  length: 215.0
+  step: 2.0
+
+zones:
+  - {type: GENERAL,     s_start: 0.0,   s_end: 100.0, speed_limit: 13.89}
+  - {type: SCHOOL_ZONE, s_start: 100.0, s_end: 170.0, speed_limit: 8.33}
+  - {type: GENERAL,     s_start: 170.0, s_end: 215.0, speed_limit: 13.89}
