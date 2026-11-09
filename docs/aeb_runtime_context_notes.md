@@ -20,3 +20,5 @@
 실제 재시험 카드는 계속 S2 4.5m/conf 0.7/0.1배속, max_yaw_rate=0.05/max_tilt=0.02를 유지한다. 현재 별도 합성 폴더를 바로 전체 CARLA 실행 폴더로 사용하는 단계는 아니다.
 
 검증: [수집기 클라우드 기록](results/aeb_runtime_context_cloud_verified_2026-11-09.json). SDK만 있고 서버가 없는 환경 및 SDK가 없는 Python 환경의 정상 수집, 하위 보고서/소스/스냅샷 변경 거부 5개를 확인했다. 사용자 노트북의 실제 GPU·설치 결과와 구분한다.
+
+사용자 결과 수신 완료: GTX 1650 Ti 4GB/드라이버 580.178.04, RAM 31.12GiB, 여유 141.06GiB, CPU 전용 PyTorch와 CARLA SDK 미설치를 확인했다. 다음은 [별도 CUDA 환경 준비](aeb_gpu_environment_notes.md)다.

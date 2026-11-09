@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "context_summary_sha256": "fd362ce7209755487728c71c7e4ad0f1b74e402318708e085e55e50196fa88d8",
+  "collector_sha256": "bfae97678512e8b2e7a7d57e20929f508250bc6f6630f98ee98bcd16282ba827",
+  "previous_48_case_evidence_link_verified": true,
+  "reported_source_files_verified": 43,
+  "HTML_exact_match": true,
+  "reported_original_source_unchanged": true,
+  "GPU": [
+    "NVIDIA GeForce GTX 1650 Ti, 4096, 580.178.04"
+  ],
+  "RAM_GiB": 31.12,
+  "free_space_GiB": 141.06,
+  "cpu_torch_version": "2.5.1+cpu",
+  "CARLA_module_found": false,
+  "C3_model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+  "CARLA_server_not_found_in_common_locations": true,
+  "CARLA_server_search_not_exhaustive": true,
+  "verified_date_kst": "2026-11-09",
+  "next_step": "Separate CUDA environment, C3 synthetic warmup and CARLA client; preserve CPU environment"
+}
