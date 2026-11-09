@@ -1,0 +1,37 @@
+# S2: parked vehicle on the shoulder, child pedestrian hidden past its front end darts out.
+# Timing variant (11/09): trigger 14 m. Tuned for an ego that keeps 30 km/h (8.33 m/s, baseline A / AEB):
+# the child needs ~1.7 s (0.3 s start delay + ~2.7 m at 2 m/s) to reach the ego side line, and at 8.3 m/s the
+# ego covers ~14 m in that time. With 4.5 m and 8 m (tuned for the fixed-slow 2 m/s) the 30 km/h ego always
+# passes before the child reaches its lane (11/09: min 2.64 m / 1.87 m, child never detected).
+# Report together with the 4.5 m and 8 m runs (timing grid), not alone.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+# S3 (occlusion, no pedestrian): copy this file and set pedestrian.enabled: false
+id: S2
+road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on the right
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 14.0
+  speed: 2.0
+  cross_distance: 7.0
