@@ -1,5 +1,7 @@
 # 우선 작업: 현재 노트북에서 별도 폴더 통합 검사
 
+최신 발표 전 작업은 [Supervisor 일시 응답 누락 검사](supervisor_response_grace_notes.md)다. 아래 48개는 기존 회귀 검사이며 새 grace 정책의 통과 표시는 별도다.
+
 사용자 노트북의 **AEB·P0 13/13 확인은 완료**다. [사용자 검증 기록](results/day51_p0_aeb_user_report.json). 다음 단계는 같은 노트북의 별도 폴더에서 AEB·양보 해제·Fusion 범위 제외를 함께 검사하는 것이다. 별도 연구실 PC는 필수 조건이 아니며 앞선 안내의 장비 구분을 정정한다.
 
 최우선 추가 요청: [PR #3 실제 출발 yaw 거부 보고](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6737166395)를 반영해 직선 평가의 max_yaw_rate를 0.05로 적용한다. [변경·재시험 카드](aeb_yaw_trial_notes.md). 기존 13개 AEB 합성 PASS와 실제 출발 성공은 구분한다.

@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 
 from launch.substitutions import LaunchConfiguration
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
 from launch_ros.actions import Node
 
 CONTROL_LAUNCH_SHA256 = '9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8'
@@ -43,8 +45,27 @@ def load_control(path):
     def pipeline(context):
         if LaunchConfiguration('p0_trial').perform(context) != 'true':
             raise RuntimeError('presentation_trial requires p0_trial:=true')
+        flag = LaunchConfiguration('response_grace').perform(context)
+        if flag not in ('true', 'false'):
+            raise RuntimeError('response_grace must be true or false')
+        def trial_node(*args, **kwargs):
+            if flag == 'true' and kwargs.get('name') == 'supervisor':
+                arguments = list(kwargs.get('arguments', []))
+                if arguments[:2] != ['-m', 'pp_planning.supervisor_startup_trial']:
+                    raise RuntimeError('RESPONSE_GRACE_SUPERVISOR_ENTRYPOINT_CHANGED')
+                arguments[1] = 'pp_planning.supervisor_response_grace'
+                kwargs['arguments'] = arguments
+            return selected_node(*args, **kwargs)
+        control.Node = trial_node
         return original(context)
     control._pipeline = pipeline
+    original_description = control.generate_launch_description
+    def description():
+        return LaunchDescription([
+            DeclareLaunchArgument('response_grace', default_value='false',
+                description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
+            *original_description().entities])
+    control.generate_launch_description = description
     return control
 
 

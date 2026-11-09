@@ -30,5 +30,5 @@
   "CARLA_server_started": false,
   "simultaneous_CARLA_C3_GPU_memory_validated": false,
   "whole_pipeline_ready": false,
-  "next_step": "Install owned CARLA 0.9.15 server, Low Town02 startup and concurrent C3 warmup; stop only the spawned server"
+  "next_step": "Priority A: opt-in bounded Supervisor response-loss check; CARLA server draft saved and deferred per latest PR experiment report"
 }

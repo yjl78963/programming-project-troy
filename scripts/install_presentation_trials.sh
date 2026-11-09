@@ -34,7 +34,10 @@ paths=[
  'scripts/check_research_priority.py','scripts/run_research_priority_checks.sh',
  'docs/research_priority_runbook.md','docs/results/day51_p0_aeb_user_report.json',
  'src/pp_bringup/config/aeb_straight_trial.yaml','scripts/check_aeb_yaw_profile_ros.py',
- 'docs/aeb_yaw_trial_notes.md','src/pp_bringup/launch/p0_aeb_trial.launch.py']
+ 'docs/aeb_yaw_trial_notes.md','src/pp_bringup/launch/p0_aeb_trial.launch.py',
+ 'src/pp_planning/pp_planning/response_grace.py','src/pp_planning/pp_planning/supervisor_response_grace.py',
+ 'src/pp_planning/test/test_response_grace.py','scripts/check_supervisor_response_grace.py',
+ 'scripts/run_supervisor_response_grace_checks.sh','docs/supervisor_response_grace_notes.md']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)
