@@ -19,3 +19,5 @@
 우선 준비를 AEB부터 확인하는 단일 사전검사로 묶었습니다. 연구실용 설치 후 run_research_priority_checks.sh를 실행하면 AEB 13개 → yaw 설정 ROS 9개 → 양보/범위 로직 14+8개 → ROS 4개를 순서대로 확인하고 최상위 RESEARCH_PRIORITY_CHECK_PASS·HTML/summary를 남깁니다. 실패한 AEB 결과를 후속 PASS로 가리지 않습니다. 실제 기준 A 시험 카드와 관측기/파라미터/원값 진단 확인법은 research_priority_runbook.md에 정리했습니다. 사전검사에서 CARLA는 시작하지 않으며 실제 출발·제동 결과는 연구실 후속으로 확인합니다.
 
 최신 사용자 노트북 결과: d08ad58 별도 폴더 합성 48개 PASS의 상위 보고서·HTML과 control 11개 해시를 확인했습니다. CARLA 설치 여부는 불확실하므로 노트북 GPU·SDK·디스크 정보 수집을 다음 단계로 준비했습니다. 실제 AEB 출발·제동 성공은 아직 별도 확인 대상입니다.
+
+노트북 환경 수집도 확인했습니다. GTX 1650 Ti 4GB와 드라이버는 동작하지만 CPU 전용 PyTorch이며 CARLA SDK가 없습니다. 기존 CPU 환경을 보존하는 새 CUDA/C3/클라이언트 환경을 준비했습니다. 4GB VRAM에서 CARLA·C3 동시 실행은 후속 실측 대상으로 둡니다.

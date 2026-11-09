@@ -1,0 +1,63 @@
+{
+  "status": "prepared_and_guards_verified",
+  "verified_date_kst": "2026-11-09",
+  "preparer_sha256": "43659de777ba38b58057bae2b659a7686eb2a3266559b2384d8055ebe23e9811",
+  "official_wheel_URLs_and_SHA256_verified": true,
+  "official_wheels": {
+    "torch": "https://download-r2.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=92af92c569de5da937dd1afb45ecfdd598ec1254cf2e49e3d698cb24d71aae14",
+    "torchvision": "https://download-r2.pytorch.org/whl/cu121/torchvision-0.20.1%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=304937b82c933d5155bd04d771f4b187273f67a76050bb4276b521f7e9b4c4e7",
+    "carla": "https://files.pythonhosted.org/packages/86/5a/74cf6657e5bb4b8ffe790ef92a01d7f44592a992d758c7053cd6bc75bd96/carla-0.9.15-cp310-cp310-manylinux_2_27_x86_64.whl#sha256=61449e33260f6a0cfd2f88d56f2463a5797a0b51bc46618beec07365422d4ad6"
+  },
+  "versions": {
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "ultralytics": "8.3.228",
+    "numpy": "1.26.4",
+    "opencv-python": "4.10.0.84",
+    "carla": "0.9.15"
+  },
+  "guard_cases": [
+    {
+      "name": "exact_report_digest_is_selected",
+      "status": "passed"
+    },
+    {
+      "name": "unknown_report_digest_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "identical_context_report_copies_are_equivalent",
+      "status": "passed"
+    },
+    {
+      "name": "missing_GPU_stops_before_venv_or_package_install",
+      "status": "passed"
+    },
+    {
+      "name": "unsupported_driver_stops_before_install",
+      "status": "passed"
+    },
+    {
+      "name": "reported_driver_passes_version_gate",
+      "status": "passed"
+    },
+    {
+      "name": "new_environment_inside_existing_CPU_venv_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "install_failure_preserves_CPU_environment_and_original_sources",
+      "status": "passed"
+    },
+    {
+      "name": "CPU_only_runtime_cannot_pass_CUDA_smoke",
+      "status": "passed"
+    }
+  ],
+  "GPU_positive_case_tested": false,
+  "CUDA_C3_CARLA_packages_installed_in_cloud": false,
+  "existing_CPU_environment_preservation_failure_path_tested": true,
+  "existing_source_preservation_failure_path_tested": true,
+  "CARLA_server_started": false,
+  "whole_pipeline_ready": false
+}
