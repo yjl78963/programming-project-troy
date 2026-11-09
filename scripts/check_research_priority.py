@@ -50,6 +50,8 @@ def baseline():
         watched[str(expected.relative_to(ROOT))] = sha(expected)
     for name in ('scripts/presentation_baseline.json', 'scripts/p0_aeb_baseline.json',
                  'scripts/check_p0_aeb_ros.py', 'scripts/check_presentation_ros.py',
+                 'scripts/check_aeb_yaw_profile_ros.py', 'src/pp_bringup/config/aeb_straight_trial.yaml',
+                 'src/pp_bringup/launch/p0_aeb_trial.launch.py',
                  'scripts/run_presentation_checks.sh', 'scripts/check_research_priority.py',
                  'src/pp_planning/pp_planning/presentation_yield.py',
                  'src/pp_tracking/pp_tracking/presentation_range.py',
@@ -95,6 +97,9 @@ def run(out, result):
     aeb = out/'aeb'
     result['steps'].append(run_step('aeb_first', [sys.executable, '-u', str(ROOT/'scripts/check_p0_aeb_ros.py'),
         '--output-root', str(aeb)], aeb, 13, out, env))
+    yaw = out/'aeb_yaw'
+    result['steps'].append(run_step('aeb_yaw_profile', [sys.executable, '-u', str(ROOT/'scripts/check_aeb_yaw_profile_ros.py'),
+        '--output-root', str(yaw)], yaw, 9, out, env))
     presentation = out/'presentation'
     env['PRESENTATION_OUTPUT_ROOT'] = str(presentation)
     result['steps'].append(run_step('presentation', ['bash', str(ROOT/'scripts/run_presentation_checks.sh')],
@@ -103,7 +108,7 @@ def run(out, result):
     counts = [int(n) for n in re.findall(r'Ran (\d+) tests? in ', text)]
     require(counts == [14, 8], 'PRESENTATION_PURE_TEST_COUNTS_CHANGED')
     require(all(sha(ROOT/p) == digest for p,digest in watched.items()), 'SOURCE_CHANGED_DURING_CHECKS')
-    result.update(status='passed', aeb_ros_cases=13,
+    result.update(status='passed', aeb_ros_cases=13, aeb_yaw_profile_ros_cases=9,
                   presentation_pure_cases=dict(timed_yield=14, range_omission=8),
                   presentation_ros_cases=4, source_unchanged=True)
 
@@ -132,7 +137,7 @@ def main():
         page += '<tr>' + ''.join('<td>'+escape(str(step[key]))+'</td>' for key in ('name','status','case_count')) + '</tr>'
     page += '</table>'
     if code == 0:
-        page += '<p>AEB ROS 13개 · 양보 로직 14개 · 범위 로직 8개 · 후속 ROS 4개 통과.</p>'
+        page += '<p>AEB ROS 13개 · 직선 yaw 설정 ROS 9개 · 양보 로직 14개 · 범위 로직 8개 · 후속 ROS 4개 통과.</p>'
     else:
         page += '<pre>' + escape(result.get('error','')) + '</pre>'
     (out/'index.html').write_text(page)

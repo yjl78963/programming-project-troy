@@ -2,6 +2,8 @@
 
 사용자 노트북의 **AEB·P0 13/13 확인은 완료**다. [사용자 검증 기록](results/day51_p0_aeb_user_report.json). 다음 단계는 같은 노트북의 별도 폴더에서 AEB·양보 해제·Fusion 범위 제외를 함께 검사하는 것이다. 별도 연구실 PC는 필수 조건이 아니며 앞선 안내의 장비 구분을 정정한다.
 
+최우선 추가 요청: [PR #3 실제 출발 yaw 거부 보고](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6737166395)를 반영해 직선 평가의 max_yaw_rate를 0.05로 적용한다. [변경·재시험 카드](aeb_yaw_trial_notes.md). 기존 13개 AEB 합성 PASS와 실제 출발 성공은 구분한다.
+
 ## 1. 지금 실행할 사전검사
 
 [별도 폴더 준비·검사 안내](isolated_integration_notes.md)의 고정 커밋 준비기를 사용한다. 기존 통합·브리지·시험 노드를 종료한 후 실행한다. 기본 결과 위치는 `~/pp_notes/isolated_integration/isolated_*/`다.
@@ -12,7 +14,7 @@
 
 1. 기존 소스·Git 상태 기록, 별도 폴더의 부모 소스·control 해시와 모듈 로딩 경로 검사.
 2. **AEB·P0·Health·Zone ROS 13개**. 실패하면 후속 검사를 실행하지 않는다.
-3. 양보 로직 14개·범위 로직 8개·후속 ROS 연결 4개.
+3. 직선 yaw 프로필 ROS 9개, 양보 로직 14개·범위 로직 8개·후속 ROS 연결 4개(총 48개).
 4. 별도 폴더와 기존 소스 보존, 하위 결과/로그 연결 확인.
 
 최상위 통과 표시는 **`ISOLATED_INTEGRATION_CHECK_PASS`**다. 최상위 `index.html`, `summary.json`과 마지막 출력을 공유한다. 하위 `RESEARCH_PRIORITY_CHECK_PASS`는 기존 검사 묶음의 호환 표시다. domain 89/localhost와 합성 입력을 사용한다.
@@ -67,7 +69,11 @@ ros2 run pp_integration integ_watch --ros-args -p use_sim_time:=true -p "csv:=$a
 ros2 param get /supervisor method
 ros2 param get /supervisor startup_ready_ticks
 ros2 param get /aeb_baseline ego_speed_negative_tolerance
+ros2 param get /aeb_baseline max_yaw_rate
+ros2 param get /aeb_baseline max_tilt
 ```
+
+직선 평가 프로필에서는 max_yaw_rate=0.05, max_tilt=0.02를 확인한다.
 
 추가로 시나리오/seed, 실제 실행 인자, 검출 모델·conf, controller, 적용 커밋/설치 기록, CSV·터미널 로그·영상 경로를 남긴다. CSV의 `ego_speed`, `aeb_v/aeb_reason`, `target_v/target_em`, `mode/mode_reason`을 같은 tick으로 대조한다. CSV는 반올림 열이 있으므로 미세 음수의 정확한 값은 정규화 진단과 원본 입력 기록으로 확인한다.
 
