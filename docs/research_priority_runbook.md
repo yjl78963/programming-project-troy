@@ -1,41 +1,31 @@
-# 우선 작업 1·2: 연구실 설치 확인 → 기준 A AEB 회귀
+# 우선 작업: 현재 노트북에서 별도 폴더 통합 검사
 
-대상은 control `f0494ebe`와 PR #3이 빌드된 연구실 통합 저장소다. 오늘(11/09) 사전검사를 끝내고, 11/10 오전 실제 기준 A의 정지 시작·출발·아이 앞 제동을 먼저 확인한다. 노트북 CPU 검출 준비는 이 작업의 선행 조건이 아니다.
-
-현재 사용자 노트북은 **AEB·P0 13/13 확인 완료**다. [검증 기록](results/day51_p0_aeb_user_report.json). 아래 사전검사는 연구실 통합 PC에서 실행하며, 현재 노트북 작업본에 적용하는 명령과 구분한다.
-
-| 실행 위치 | 확인된 상태 | 다음 작업 |
-|---|---|---|
-| 사용자 노트북 | AEB 합성 13개 PASS, 기존 D44 Fusion 보존 | 결과와 검증 커밋을 인계 |
-| 연구실 통합 PC | C3/P0 S2·S5·S6 정지 성공의 사용자 전달 보고. 새 수정 적용 후 결과는 미수신 | 전체 사전검사 → 실제 AEB 회귀 |
+사용자 노트북의 **AEB·P0 13/13 확인은 완료**다. [사용자 검증 기록](results/day51_p0_aeb_user_report.json). 다음 단계는 같은 노트북의 별도 폴더에서 AEB·양보 해제·Fusion 범위 제외를 함께 검사하는 것이다. 별도 연구실 PC는 필수 조건이 아니며 앞선 안내의 장비 구분을 정정한다.
 
 ## 1. 지금 실행할 사전검사
 
-기존 통합·브리지·시험 노드를 종료한다. 검증 커밋의 `install_presentation_trials.sh`로 추가 파일을 설치한 뒤 실행한다. installer가 원본 불일치를 보고하면 해당 경로와 출력을 보존한다. 원본을 덮어쓰거나 해시를 바꿔 우회하지 않는다.
+[별도 폴더 준비·검사 안내](isolated_integration_notes.md)의 고정 커밋 준비기를 사용한다. 기존 통합·브리지·시험 노드를 종료한 후 실행한다. 기본 결과 위치는 `~/pp_notes/isolated_integration/isolated_*/`다.
 
-```bash
-cd ~/programming-project-troy
-bash scripts/run_research_priority_checks.sh
-```
+준비기는 현재 저장소를 checkout/merge하지 않는다. 별도 Git 저장소에 검증 커밋을 준비하고, control `f0494ebe`의 pp_integration 패키지와 integ.launch.py를 그 폴더 안에만 추가한다. 기존 ROS 설치를 읽어 사용하며 기존 메시지와 설치 폴더를 재빌드하지 않는다. 현재 D44 Fusion 확장본은 현재 저장소에 보존한다.
 
-실행기는 domain 89/localhost에서 다음 순서로 확인한다.
+실행 순서:
 
-1. 현재 control/부모 코드·AEB YAML 해시와 Python 모듈의 실제 로딩 경로.
-2. **AEB·P0·Health·Zone ROS 13개**. 실패하면 여기서 종료한다.
+1. 기존 소스·Git 상태 기록, 별도 폴더의 부모 소스·control 해시와 모듈 로딩 경로 검사.
+2. **AEB·P0·Health·Zone ROS 13개**. 실패하면 후속 검사를 실행하지 않는다.
 3. 양보 로직 14개·범위 로직 8개·후속 ROS 연결 4개.
-4. 실행 전후 소스 보존과 각 단계 summary/로그 연결.
+4. 별도 폴더와 기존 소스 보존, 하위 결과/로그 연결 확인.
 
-통과 표시는 **`RESEARCH_PRIORITY_CHECK_PASS`**다. 결과는 `~/pp_notes/research_priority/research_priority_*/index.html`, `summary.json`에 모이며 단계별 로그와 하위 결과 폴더를 포함한다. 최상위 HTML/summary와 마지막 출력을 공유한다. 기존 `PRESENTATION_FIXES_CHECK_PASS`는 후속 양보/Fusion 검사 표시이며, 새 묶음은 그 앞에 AEB 검사까지 포함한다.
+최상위 통과 표시는 **`ISOLATED_INTEGRATION_CHECK_PASS`**다. 최상위 `index.html`, `summary.json`과 마지막 출력을 공유한다. 하위 `RESEARCH_PRIORITY_CHECK_PASS`는 기존 검사 묶음의 호환 표시다. domain 89/localhost와 합성 입력을 사용한다.
 
-이 명령은 합성 입력 시험이다. C3 추론이나 CARLA·차량 동작을 시작하지 않는다. 통과 뒤 실제 AEB 회귀를 별도로 수행한다.
+이 단계는 CARLA·C3 추론을 실행하지 않는다. 별도 폴더를 전체 차량 실행용으로 빌드하거나, control 브랜치를 완전히 병합한 결과도 아니다. 합성 검사 뒤 실제 실행에 필요한 bridge/controller/모델/설치 상태와 기존 성공 명령을 확인해 기준 A 회귀를 준비한다. 아래 현장 카드는 그 실제 통합 환경이 준비된 뒤의 작업이며, 이번 별도 소스 폴더에서 바로 실행하는 명령이 아니다.
 
-설치 시 `MISSING_OR_SYMLINK`로 integ.launch/context/risk_ctx/fusion_ctx 4개와 `SOURCE_CHANGED:fusion_node.py`가 함께 나오면 현재 작업본이 연구실 기준과 맞지 않는 상태다. 누락과 심볼릭 링크는 이 오류 코드만으로 구분할 수 없다. 그 중단은 파일 쓰기 전이며 AEB 실행 실패가 아니다. 노트북의 D44 Fusion을 연구실 기본본으로 강제로 되돌리거나 4개 파일만 임의로 복사해 우회하지 않는다. 연구실 통합 저장소에서 확인하고 진행한다.
+이전에 `MISSING_OR_SYMLINK` 4개와 `SOURCE_CHANGED:fusion_node.py`로 멈춘 것은 현재 작업본과 통합 기준 소스의 차이다. 누락/링크는 오류 코드만으로 구분할 수 없다. 기존 파일을 강제로 되돌리거나 허용 해시를 임의로 추가하지 않는다. 새 준비기가 별도 폴더에서 고정 버전 소스를 구성한다.
 
 ## 2. 실제 기준 A 시험 카드
 
-연구실에서 이미 성공한 시나리오·seed·controller·realtime/half·검출 conf 설정을 보존한다. 기존 전체 실행 진입점은 `bash scripts/run_presentation_trial.sh`를 사용하고 **method:=aeb, p0_trial:=true, mode:=carla**를 선택한다. 기존에 성공한 나머지 인자를 함께 전달한다. 이 단계에서는 conf·a_brake를 새로 조정하지 않는다.
+기존에 성공한 시나리오·seed·controller·realtime/half·검출 conf 설정을 보존한다. 기존 전체 실행 진입점은 `bash scripts/run_presentation_trial.sh`를 사용하고 **method:=aeb, p0_trial:=true, mode:=carla**를 선택한다. 기존에 성공한 나머지 인자를 함께 전달한다. 이 단계에서는 conf·a_brake를 새로 조정하지 않는다.
 
-아래는 AEB를 선택하는 데 필요한 기본 인자다. 실제 연구실에서 성공한 전체 명령의 scenario/controller/realtime/realtime_rate/half/conf 값을 함께 전달해야 한다. bare 명령의 기본값으로 기존 성공 조건을 대체하지 않는다. 특히 현재 보고된 conf=0.7과 기본 YAML의 0.6을 구분하고, AEB 회귀와 conf 0.6 배경 박스 시험을 나눠 기록한다.
+아래는 AEB를 선택하는 데 필요한 기본 인자다. 기존에 성공한 전체 명령의 scenario/controller/realtime/realtime_rate/half/conf 값을 함께 전달해야 한다. bare 명령의 기본값으로 기존 성공 조건을 대체하지 않는다. 특히 현재 보고된 conf=0.7과 기본 YAML의 0.6을 구분하고, AEB 회귀와 conf 0.6 배경 박스 시험을 나눠 기록한다.
 
 ```bash
 bash scripts/run_presentation_trial.sh mode:=carla method:=aeb p0_trial:=true
@@ -87,4 +77,4 @@ ros2 param get /aeb_baseline ego_speed_negative_tolerance
 - 기준 A 현장 완료: 같은 설정에서 실제 출발·아이 앞 정지, 정상 헤더/tick 전달을 CSV/영상으로 확인했다. 음수 보정 경로는 관측 여부를 별도로 남긴다.
 - 다음: conf 0.6의 원래 배경 박스가 범위 제외 조건에 해당하는지 확인 → S7의 1초 양보 해제·재출발 → 최종 비교 회귀와 시연 버전 확정.
 
-현재 코드·합성 결과를 실제 연구실 제동 성공으로 표시하지 않는다. S1 횡단보도 문맥과 velocity_unknown·일반 부분 실패·제동 파라미터·처리량/QoS는 기존 범위 결정을 유지한다.
+현재 코드·합성 결과를 실제 CARLA 제동 성공으로 표시하지 않는다. S1 횡단보도 문맥과 velocity_unknown·일반 부분 실패·제동 파라미터·처리량/QoS는 기존 범위 결정을 유지한다.
