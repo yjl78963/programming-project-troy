@@ -1,0 +1,100 @@
+{
+  "status": "deferred_draft",
+  "verified_date_kst": "2026-11-09",
+  "installer_sha256": "bf4931151e4c4a4399456ebfdccfc18f417cc483d7a6a5cb17de7cdfb17f26b4",
+  "fixture_cases": [
+    {
+      "name": "valid_fixture_extracts_and_registered_install_is_reused",
+      "status": "passed"
+    },
+    {
+      "name": "traversal_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "absolute_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "escaping_link_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "special_file_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "gzip_trailer_corruption_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "unregistered_existing_install_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "interrupted_download_preserves_partial",
+      "status": "passed"
+    },
+    {
+      "name": "range_resume_reconstructs_exact_archive",
+      "status": "passed"
+    },
+    {
+      "name": "completed_cache_reused_without_network",
+      "status": "passed"
+    },
+    {
+      "name": "last_byte_interruption_recovers_without_range_416",
+      "status": "passed"
+    },
+    {
+      "name": "incorrect_resume_range_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "HTTPS_downgrade_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "existing_runtime_libraries_need_no_sudo",
+      "status": "passed"
+    },
+    {
+      "name": "missing_libraries_without_opt_in_do_not_install",
+      "status": "passed"
+    },
+    {
+      "name": "opt_in_installs_only_named_native_runtimes",
+      "status": "passed"
+    },
+    {
+      "name": "existing_RPC_service_is_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "renderer_is_matched_to_owned_group",
+      "status": "passed"
+    },
+    {
+      "name": "unconfirmed_NVIDIA_renderer_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "only_owned_process_group_is_stopped",
+      "status": "passed"
+    },
+    {
+      "name": "dead_process_stops_readiness_poll",
+      "status": "passed"
+    },
+    {
+      "name": "fixture_probe_result_is_parsed",
+      "status": "passed"
+    }
+  ],
+  "real_server_downloaded_in_cloud": false,
+  "real_GPU_server_started_in_cloud": false,
+  "official_release_URL_checked": true,
+  "download_HEAD_blocked_by_cloud_proxy": true,
+  "deferred_reason": "PR issuecomment-6741816946 prioritizes transient response-loss handling before notebook CARLA installation"
+}

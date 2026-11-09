@@ -30,3 +30,5 @@ PyTorch·torchvision CUDA 휠과 CARLA 클라이언트 휠은 공식 배포의 P
 클라우드에는 해당 GPU가 없으므로 실제 CUDA 성공은 사용자 노트북에서 검사한다. 클라우드에서는 공식 휠 URL/해시, 드라이버·보고서·설치 위치 거부 조건, 새 환경 설치 실패 시 기존 환경 보존, CPU 환경의 CUDA 성공 거부를 검증했다.
 
 [설치기 검증 기록](results/aeb_gpu_environment_preparation_2026-11-09.json): 보고서 선택·드라이버·설치 위치·실패 후 보존·CPU 성공 거부 등 9개 확인. 실제 CUDA 웜업 성공은 아직 사용자 결과 수신 전이다.
+
+사용자 CUDA 환경 성공 결과 수신: CUDA tensor/NMS·C3·ROS·CARLA 클라이언트가 통과했고 기존 CPU 환경·소스·ROS 설치는 보존됐다. [확인 기록](results/aeb_gpu_environment_user_report_2026-11-09.json). [서버 설치·동시 GPU 점검](carla_server_smoke_notes.md)은 후순위로 보관하고, 최신 PR 요청의 Supervisor 일시 응답 누락 시험을 먼저 진행한다.
