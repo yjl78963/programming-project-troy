@@ -1,0 +1,46 @@
+{
+  "checked_at_kst": "2026-11-10T00:49:11.473468+09:00",
+  "branch_heads": {
+    "feat/jaewon-bridge": "98122333200ddcaf56acce627254fd29c0fc784d",
+    "feat/jaewon-control": "622932216002fd72b6b7cc7a9f5217ecc86e65bb",
+    "feat/yongjae-prototype-checkpoint": "4bd1995bab3876cacdfa900346823d64dbd128b1",
+    "main": "b3a2a26ced008de8293b4f203c18ac5be7f9274e"
+  },
+  "new_or_changed_branches": [],
+  "new_or_edited_PR3_comments": [],
+  "PR3_comment_count": 4,
+  "PR3_state": "open",
+  "PR3_merged": false,
+  "PR3_mergeable_observed": true,
+  "new_reviews": [],
+  "new_inline_comments": [],
+  "validated_trial_revision": "4bd1995bab3876cacdfa900346823d64dbd128b1",
+  "payload_hashes_verified": {
+    "src/pp_planning/pp_planning/response_grace.py": true,
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": true,
+    "src/pp_planning/test/test_response_grace.py": true,
+    "scripts/check_supervisor_response_grace.py": true,
+    "scripts/run_supervisor_response_grace_checks.sh": true,
+    "src/pp_bringup/launch/presentation_trial.launch.py": true,
+    "scripts/install_integration_p0_trials.sh": true,
+    "scripts/install_presentation_trials.sh": true
+  },
+  "previous_cloud_tests": {
+    "pure": 16,
+    "ROS": 20,
+    "legacy_regression": 48
+  },
+  "tests_rerun": false,
+  "test_rerun_reason": "Payload unchanged; reused prior successful validation",
+  "user_laptop_response_grace_result_received": false,
+  "actual_CARLA_S2_S3_retest_received": false,
+  "shared_raw_CSV_video_audited": false,
+  "priority": "A: bounded Supervisor response-loss recovery; user CPU ROS check then same-condition S2/S3 live retest",
+  "deferred": [
+    "B observed pedestrian yield release",
+    "C curve AEB model",
+    "Laptop CARLA server setup"
+  ],
+  "third_party_message_sent": false,
+  "original_working_sources_modified": false
+}
