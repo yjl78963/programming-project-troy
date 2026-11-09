@@ -137,3 +137,5 @@ D49 캐시와 원본 센서·지도·TF·clock을 하나의 MCAP으로 결합하
 pp_integration이 없는 노트북의 [AEB·P0 연결 검사](../p0_aeb_trial_notes.md)는 `bash scripts/run_p0_aeb_trial.sh`이며 13개, P0_AEB_INTEGRATION_CHECK_PASS가 기준이다. 연구실용 installer는 현재 control 제공자·launch의 SHA를 요구하므로 두 설치 대상과 완료 표시를 구분한다.
 
 최우선 공통 진입점은 [AEB 우선 사전검사와 현장 시험 카드](../research_priority_runbook.md)다. 연구실 설치 후 run_research_priority_checks.sh에서 AEB 13개를 먼저 확인하고 로직 22개·ROS 4개로 진행한다. 이 결과의 최상위 표시는 RESEARCH_PRIORITY_CHECK_PASS다.
+
+D51 사용자 노트북 AEB·P0 결과는 13/13 PASS로 확인했다. [소스 16개·HTML·정규화 진단 검증](../results/day51_p0_aeb_user_report.json). 다음은 연구실 통합 PC에서의 사전검사와 실제 기준 A 회귀이며, 노트북에서 연구실 원본을 강제 복원해 진행하지 않는다.
