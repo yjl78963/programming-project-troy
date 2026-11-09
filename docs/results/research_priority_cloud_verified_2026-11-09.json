@@ -1,0 +1,129 @@
+{
+  "status": "cloud_verified_research_PC_confirmation_pending",
+  "date_kst": "2026-11-09",
+  "execution_order": [
+    "aeb_first",
+    "presentation"
+  ],
+  "AEB_ROS_cases": 13,
+  "timed_yield_pure_cases": 14,
+  "range_pure_cases": 8,
+  "presentation_ROS_cases": 4,
+  "module_import_paths_verified": true,
+  "canonical_Fusion_parent_used": true,
+  "source_unchanged": true,
+  "guard_checks": {
+    "status": "passed",
+    "case_count": 7,
+    "cases": [
+      {
+        "name": "complete_AEB_13_accepted",
+        "status": "passed"
+      },
+      {
+        "name": "failed_report_cannot_be_green",
+        "status": "passed"
+      },
+      {
+        "name": "incomplete_case_count_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "duplicate_case_names_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "missing_report_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "failed_AEB_stops_before_presentation",
+        "status": "passed"
+      },
+      {
+        "name": "live_domain_cannot_run_synthetic_wrapper",
+        "status": "passed"
+      }
+    ]
+  },
+  "native_installer_checks": {
+    "status": "passed",
+    "case_count": 6,
+    "cases": [
+      {
+        "name": "canonical_and_backup",
+        "status": "passed"
+      },
+      {
+        "name": "reviewed_comment_variant",
+        "status": "passed"
+      },
+      {
+        "name": "changed_launch",
+        "status": "passed"
+      },
+      {
+        "name": "changed_AEB",
+        "status": "passed"
+      },
+      {
+        "name": "missing_provider",
+        "status": "passed"
+      },
+      {
+        "name": "symlink_target",
+        "status": "passed"
+      }
+    ],
+    "root": "/tmp/presentation_install__ecw_of0",
+    "template": "/tmp/presentation_install__ecw_of0/template",
+    "candidate_revision": "3f9fcf7612b6c4fd8781f6b1463668858166c9b2"
+  },
+  "source_sha256": {
+    "scripts/check_research_priority.py": "8e94229de3c440a27634beea4d2b8c51e7315ba048cceda5fcee2f6ebfa00369",
+    "scripts/run_research_priority_checks.sh": "9a65acd7c3adb67823b0576e419e1b15b518bd1a9b87167ea8b6b4f26c9474a7",
+    "scripts/install_presentation_trials.sh": "7cc68029019446fda3a4b34f9471848453c8f7ce3dbe5fe1a08f15d0a3b75846"
+  },
+  "CARLA_started": false,
+  "C3_inference_run": false,
+  "actual_lab_AEB_start_and_stop_confirmed": false,
+  "artifact_dir": "/workspace/artifacts/research_priority_20261109",
+  "pinned_parent_and_control_sources_verified": true,
+  "watched_source_count": 33,
+  "laptop_installer_checks": {
+    "status": "passed",
+    "case_count": 7,
+    "cases": [
+      {
+        "name": "canonical_sources_accepted_and_backup_preserved",
+        "status": "passed"
+      },
+      {
+        "name": "both_uploaded_untracked_sources_accepted_without_overwrite",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_0",
+        "status": "passed"
+      },
+      {
+        "name": "mixed_canonical_and_uploaded_1",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_comment_change_rejected_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "missing_source_distinguished_before_write",
+        "status": "passed"
+      },
+      {
+        "name": "symlink_distinguished_before_write",
+        "status": "passed"
+      }
+    ],
+    "Python_310_installer_AST": true,
+    "root": "/tmp/p0_compat_install_oi_zmvqx"
+  }
+}

@@ -135,3 +135,5 @@ D49 캐시와 원본 센서·지도·TF·clock을 하나의 MCAP으로 결합하
 사용자 전달로 기존 연구실 C3/P0 전체 폐루프의 S2·S5·S6 정지가 확인됐으며 노트북 추가 검출 준비는 발표 전 선행 조건에서 제외한다. [연구실 최소 수정 3개](../presentation_fixes_handoff.md)와 [최신 우선순위](2026-11-09-priority.md)를 따른다. 연구실 통합 저장소용 설치기로 추가 모듈을 설치한 뒤 `bash scripts/run_presentation_checks.sh`로 순수 로직 14+8 및 실제 ROS 연결 4개를 확인한다. 통과는 PRESENTATION_FIXES_CHECK_PASS다. 실제 전체 실행은 별도 wrapper launch로 선택한다.
 
 pp_integration이 없는 노트북의 [AEB·P0 연결 검사](../p0_aeb_trial_notes.md)는 `bash scripts/run_p0_aeb_trial.sh`이며 13개, P0_AEB_INTEGRATION_CHECK_PASS가 기준이다. 연구실용 installer는 현재 control 제공자·launch의 SHA를 요구하므로 두 설치 대상과 완료 표시를 구분한다.
+
+최우선 공통 진입점은 [AEB 우선 사전검사와 현장 시험 카드](../research_priority_runbook.md)다. 연구실 설치 후 run_research_priority_checks.sh에서 AEB 13개를 먼저 확인하고 로직 22개·ROS 4개로 진행한다. 이 결과의 최상위 표시는 RESEARCH_PRIORITY_CHECK_PASS다.

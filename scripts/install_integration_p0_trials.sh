@@ -82,7 +82,9 @@ paths=[
  'src/pp_planning/test/test_presentation_yield.py','src/pp_tracking/test/test_presentation_range.py',
  'scripts/check_presentation_ros.py','scripts/run_presentation_checks.sh','scripts/run_presentation_trial.sh',
  'scripts/presentation_baseline.json','scripts/install_presentation_trials.sh',
- 'docs/presentation_fixes_handoff.md','docs/drafts/2026-11-09-presentation-reply.md']
+ 'docs/presentation_fixes_handoff.md','docs/drafts/2026-11-09-presentation-reply.md',
+ 'scripts/check_research_priority.py','scripts/run_research_priority_checks.sh',
+ 'docs/research_priority_runbook.md','docs/results/research_priority_cloud_verified_2026-11-09.json']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

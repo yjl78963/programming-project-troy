@@ -11,3 +11,5 @@
 가능하면 11/11 오전 S7·재출발 회귀를 수행하고, S1은 횡단보도 규칙 제공 상태를 별도로 확인해야 합니다. 이번 클라우드 합성 검증을 연구실의 실제 CARLA 재실행·정지 거리 검증으로 기록하지 않겠습니다.
 
 설치·실행·진단 기준: ../presentation_fixes_handoff.md. PR 댓글은 아직 게시하지 않았습니다.
+
+우선 준비를 AEB부터 확인하는 단일 사전검사로 묶었습니다. 연구실용 설치 후 run_research_priority_checks.sh를 실행하면 AEB 13개 → 양보/범위 로직 14+8개 → ROS 4개를 순서대로 확인하고 최상위 RESEARCH_PRIORITY_CHECK_PASS·HTML/summary를 남깁니다. 실패한 AEB 결과를 후속 PASS로 가리지 않습니다. 실제 기준 A 시험 카드와 관측기/파라미터/원값 진단 확인법은 research_priority_runbook.md에 정리했습니다. 사전검사에서 CARLA는 시작하지 않으며 실제 출발·제동 결과는 연구실 후속으로 확인합니다.
