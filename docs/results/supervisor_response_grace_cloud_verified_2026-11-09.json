@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "date_kst": "2026-11-09",
+  "priority_source": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6741816946",
+  "team_experiments_independently_audited": false,
+  "control_head_observed": "622932216002fd72b6b7cc7a9f5217ecc86e65bb",
+  "control_delta_from_f049": "Scenario files only; integration providers, messages and launch unchanged",
+  "opt_in": true,
+  "default_response_grace": false,
+  "missing_target_speed": 0,
+  "missing_emergency": true,
+  "max_consecutive_missing_frames": 10,
+  "latch_on_missing_frame": 11,
+  "max_missing_sim_seconds": 0.5,
+  "pure_logic_tests": 16,
+  "actual_ROS_cases": 20,
+  "ROS_case_names": [
+    "proposed_default_deadline_stop_and_next_frame_recovery",
+    "aeb_response_loss_and_recovery",
+    "ten_missing_frames_hold_eleventh_latches_and_does_not_auto_release",
+    "valid_frame_breaks_consecutive_loss_streak",
+    "duplicates_and_late_same_frame_do_not_count_or_clear",
+    "missing_health_still_latches",
+    "missing_zone_has_no_response_grace",
+    "sensor_fault_during_grace_retains_soft_latch",
+    "invalid_health_retains_immediate_hard_latch",
+    "estop_during_grace_still_latches",
+    "known_urgent_request_is_not_downgraded_by_missing_peer",
+    "recovered_urgent_response_remains_stopped",
+    "wrong_recovery_header_cannot_clear_hold",
+    "skipped_ego_tick_does_not_reset_budget",
+    "reset_cannot_erase_transient_budget",
+    "runtime_policy_is_frozen",
+    "startup_timeout_does_not_use_runtime_grace",
+    "actual_reverse_has_no_grace",
+    "fixed_slow_missing_zone_is_unchanged",
+    "actual_AEB_Health_Zone_first_observation_hold_then_TTC_then_clear"
+  ],
+  "ROS_report_sha256": "5be909a7d4968e4dcf5146f8cfcde27089acf088c1b7e70491c1d90560387165",
+  "legacy_default_regression": {
+    "status": "passed",
+    "steps": [
+      {
+        "name": "aeb_first",
+        "case_count": 13,
+        "status": "passed"
+      },
+      {
+        "name": "aeb_yaw_profile",
+        "case_count": 9,
+        "status": "passed"
+      },
+      {
+        "name": "presentation",
+        "case_count": 4,
+        "status": "passed"
+      }
+    ],
+    "summary_sha256": "3fa4069c4e20a691a6d623ec6510ceb3336b3aa18e1eaf906a2e266750225c62",
+    "presentation_pure_cases": {
+      "timed_yield": 14,
+      "range_omission": 8
+    },
+    "total_cases": 48
+  },
+  "actual_pinned_launch_construction": {
+    "status": "passed",
+    "cases": [
+      {
+        "name": "aeb_grace_false_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_grace_true_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_grace_false_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_grace_true_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_grace_false_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_grace_true_team_pipeline_selection",
+        "status": "passed"
+      },
+      {
+        "name": "non_P0_still_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_control_launch_still_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "standalone_four_process_plan_appends_same_profile",
+        "status": "passed"
+      }
+    ]
+  },
+  "installer_guards": {
+    "laptop": 7,
+    "native": 6,
+    "status": "passed"
+  },
+  "parent_and_private_Fusion_preserved": true,
+  "private_Fusion_sha256": "64be570c1534f45484d20b3d6d5211511462b01f775b5b89a6d8ba82d7262c32",
+  "payload_sha256": {
+    "src/pp_planning/pp_planning/response_grace.py": "f7ae93aaae57312804fa978c6480fcec57894ab7a417b9c39b07fb12bc18b738",
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": "5ce16c3ec8861214b5040a1eaf2d883c9894a619bd0ab208833b014cabdaf1ed",
+    "src/pp_planning/test/test_response_grace.py": "56fd25edab9dc9e5b2b336c08cc89858d72039c8d6b2971ca60947ccb45c8d26",
+    "scripts/check_supervisor_response_grace.py": "3852be6ed8672153cb36c05ba22d5feeddd066cb49ff22a49c306de9e16180ee",
+    "scripts/run_supervisor_response_grace_checks.sh": "38ba18d18daf59b443530141abce3f13b11990ecfba92c4d8123aebe1c41304b",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "834897b5d02938e8942d4ca25906af0c48c9fe813e099d895832f4840892b958",
+    "scripts/install_integration_p0_trials.sh": "d07fb218f33636baa363fb2cfae739a2f0eec12aa2accd8e0adfe109275d8813",
+    "scripts/install_presentation_trials.sh": "5677ea56d90865a1e189641631a46ea125e8f2450fc00d6a366f792e8baa5a3d"
+  },
+  "CARLA_started": false,
+  "C3_inference_run": false,
+  "raw_CSV_or_video_received": false,
+  "whole_pipeline_or_braking_distance_validated": false,
+  "team_comment_posted": false,
+  "next": "User laptop dedicated CPU ROS check, then same-condition S2/S3 closed-loop regression in the existing combined workspace"
+}

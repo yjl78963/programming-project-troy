@@ -1,4 +1,6 @@
-# 발표 전 최소 수정 3개 — 2026-11-09 KST
+# 발표 전 수정 인계 — 2026-11-09 KST
+
+**최신 우선순위:** [11/09 22:56 KST 실험 보고와 Supervisor 일시 누락 카드](supervisor_response_grace_notes.md)를 먼저 따른다. AEB 출발은 팀원 확인, 새 발표 전 요청은 응답 누락 영구 latch 완화(A)다. 아래 3개 수정 설명은 이전 전달 범위이며 B/C 추가 요청은 11/13 이후다. 실제 S2 제안 방식 정지는 INPUT_MISSING latch로 보고돼 알고리즘 정지 성공과 구분한다.
 
 사용자가 전달한 최신 연구실 보고: C3와 전체 노드의 폐루프가 P0 Supervisor/Risk로 동작하고 S2·S5·S6에서 아이 앞 정지했다. 다음 필요 항목은 11/10 오전 AEB 미세 음수 속도, 가능하면 11/11 오전 마지막 관측 기반 양보 해제와 50m 밖 오검출 제외다. 이것은 사용자 전달 보고이며 해당 CSV/녹화본을 클라우드에서 독립 검증한 결과는 아니다. 노트북 CPU 검출 준비는 발표 전 선행 조건에서 제외한다.
 
@@ -47,7 +49,7 @@ bash scripts/run_presentation_trial.sh mode:=carla method:=aeb p0_trial:=true
 - AEB → pp_safety.aeb_speed_trial.
 - Risk → pp_planning.presentation_risk (현재 pp_integration 제공자 + P0 보정 + 1초 해제).
 - Fusion → pp_tracking.presentation_fusion (현재 지면/발 제공자 + 제한된 범위 초과 제외).
-- Supervisor → 기존 P0 시작 모듈. detector/bridge/controller/시나리오·QoS는 기존 팀 launch 선택을 따른다.
+- Supervisor → 기본은 기존 P0 시작 모듈, `response_grace:=true`일 때 새 bounded 응답 누락 시험 모듈. detector/bridge/controller/시나리오·QoS는 기존 팀 launch 선택을 따른다.
 
 conf 기본값도 기존 launch/YAML을 따른다. 0.6 복귀는 새 제외 진단과 원래 BG 박스 사례를 먼저 확인하면서 시험한다. 설치나 합성 PASS만으로 conf 0.6의 해당 실험이 해결됐다고 기록하지 않는다.
 
