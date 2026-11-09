@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "verified_date_kst": "2026-11-09",
+  "scope": "Cloud collector validation; user laptop hardware not yet received",
+  "collector_sha256": "bfae97678512e8b2e7a7d57e20929f508250bc6f6630f98ee98bcd16282ba827",
+  "previous_48_case_raw_reports_validated": true,
+  "source_files_verified": 43,
+  "existing_SDK_without_server_collected": true,
+  "SDK_absence_collected_with_site_isolated_test_interpreter": true,
+  "original_source_unchanged": true,
+  "CARLA_started": false,
+  "ROS_nodes_started": false,
+  "C3_inference_run": false,
+  "software_installed": false,
+  "guard_cases": [
+    {
+      "name": "valid_local_48_case_evidence_accepted",
+      "status": "passed"
+    },
+    {
+      "name": "PREVIOUS_CHILD_DIGEST_CHANGED",
+      "status": "passed"
+    },
+    {
+      "name": "STAGE_REPORT_DIGEST_CHANGED",
+      "status": "passed"
+    },
+    {
+      "name": "VERIFIED_WORKSPACE_SOURCE_CHANGED",
+      "status": "passed"
+    },
+    {
+      "name": "PREVIOUS_ORIGINAL_SNAPSHOT_MISMATCH",
+      "status": "passed"
+    }
+  ]
+}
