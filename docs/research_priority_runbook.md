@@ -2,6 +2,13 @@
 
 대상은 control `f0494ebe`와 PR #3이 빌드된 연구실 통합 저장소다. 오늘(11/09) 사전검사를 끝내고, 11/10 오전 실제 기준 A의 정지 시작·출발·아이 앞 제동을 먼저 확인한다. 노트북 CPU 검출 준비는 이 작업의 선행 조건이 아니다.
 
+현재 사용자 노트북은 **AEB·P0 13/13 확인 완료**다. [검증 기록](results/day51_p0_aeb_user_report.json). 아래 사전검사는 연구실 통합 PC에서 실행하며, 현재 노트북 작업본에 적용하는 명령과 구분한다.
+
+| 실행 위치 | 확인된 상태 | 다음 작업 |
+|---|---|---|
+| 사용자 노트북 | AEB 합성 13개 PASS, 기존 D44 Fusion 보존 | 결과와 검증 커밋을 인계 |
+| 연구실 통합 PC | C3/P0 S2·S5·S6 정지 성공의 사용자 전달 보고. 새 수정 적용 후 결과는 미수신 | 전체 사전검사 → 실제 AEB 회귀 |
+
 ## 1. 지금 실행할 사전검사
 
 기존 통합·브리지·시험 노드를 종료한다. 검증 커밋의 `install_presentation_trials.sh`로 추가 파일을 설치한 뒤 실행한다. installer가 원본 불일치를 보고하면 해당 경로와 출력을 보존한다. 원본을 덮어쓰거나 해시를 바꿔 우회하지 않는다.
@@ -22,11 +29,13 @@ bash scripts/run_research_priority_checks.sh
 
 이 명령은 합성 입력 시험이다. C3 추론이나 CARLA·차량 동작을 시작하지 않는다. 통과 뒤 실제 AEB 회귀를 별도로 수행한다.
 
+설치 시 `MISSING_OR_SYMLINK`로 integ.launch/context/risk_ctx/fusion_ctx 4개와 `SOURCE_CHANGED:fusion_node.py`가 함께 나오면 현재 작업본이 연구실 기준과 맞지 않는 상태다. 누락과 심볼릭 링크는 이 오류 코드만으로 구분할 수 없다. 그 중단은 파일 쓰기 전이며 AEB 실행 실패가 아니다. 노트북의 D44 Fusion을 연구실 기본본으로 강제로 되돌리거나 4개 파일만 임의로 복사해 우회하지 않는다. 연구실 통합 저장소에서 확인하고 진행한다.
+
 ## 2. 실제 기준 A 시험 카드
 
 연구실에서 이미 성공한 시나리오·seed·controller·realtime/half·검출 conf 설정을 보존한다. 기존 전체 실행 진입점은 `bash scripts/run_presentation_trial.sh`를 사용하고 **method:=aeb, p0_trial:=true, mode:=carla**를 선택한다. 기존에 성공한 나머지 인자를 함께 전달한다. 이 단계에서는 conf·a_brake를 새로 조정하지 않는다.
 
-예시 기본 S2 진입점은 아래다. 실제 연구실의 기존 추가 인자는 그대로 붙인다.
+아래는 AEB를 선택하는 데 필요한 기본 인자다. 실제 연구실에서 성공한 전체 명령의 scenario/controller/realtime/realtime_rate/half/conf 값을 함께 전달해야 한다. bare 명령의 기본값으로 기존 성공 조건을 대체하지 않는다. 특히 현재 보고된 conf=0.7과 기본 YAML의 0.6을 구분하고, AEB 회귀와 conf 0.6 배경 박스 시험을 나눠 기록한다.
 
 ```bash
 bash scripts/run_presentation_trial.sh mode:=carla method:=aeb p0_trial:=true
