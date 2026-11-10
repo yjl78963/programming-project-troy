@@ -213,7 +213,8 @@ def run():
         first=h.outputs[-1].objects[0];identity=first.track_id
         def hidden(packet):packet['detections'].detections[0].y_max=479.
         for tick in (7,8,9):
-            target=h.step(tick,corrupt=hidden);assert target.speed==0. and target.emergency
+            target=h.step(tick,empty=True) if tick==7 else h.step(tick,corrupt=hidden)
+            assert target.speed==0. and target.emergency
             output=[m for m in h.outputs if m.tick==tick][-1]
             assert len(output.objects)==1 and output.objects[0].track_id==identity
             assert output.objects[0].confidence==0. and output.objects[0].num_points==0
