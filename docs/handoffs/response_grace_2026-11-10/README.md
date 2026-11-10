@@ -1,5 +1,7 @@
 # Supervisor 일시 누락 복구 — 팀원 통합 재시험 전달본
 
+최신 공유 위치: [shared/presentation_2026-11-12](../../../shared/presentation_2026-11-12/README.md). ZIP과 실행 방법뿐 아니라 발표 전 남은 작업·결과 검토·버전 고정 양식·발표 초안을 같은 폴더에 모았다.
+
 다운로드: [팀원 전달 ZIP](../response_grace_handoff_20261110.zip) · [SHA-256](../response_grace_handoff_20261110.zip.sha256). GitHub 파일 화면에서는 Download raw file로 저장한다.
 
 사용자 확인: **팀원이 이미 CARLA 전체 폐루프가 동작한 기존 통합 환경에서 실행**한다. 현재 사용자 노트북의 합성 검사는 완료했으며 노트북 CARLA 설치를 선행 작업으로 추가하지 않는다. 이 자료는 저장·전달용이고 팀원에게 자동 발송하지 않았다.
