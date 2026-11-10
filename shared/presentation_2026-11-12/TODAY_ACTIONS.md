@@ -1,5 +1,7 @@
 # 해당 PR 요청을 오늘 처리하는 순서
 
+**22:05 한국 시간 후속:** [새 코멘트 대응 시험](../integration_recovery_2026-11-10/README.md)을 먼저 확인한다. 아래는 이전 6764116643 요청과 37bd81f 기준의 작업 기록이다.
+
 대상: [댓글 6764116643](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6764116643). 원문을 다시 확인했고 이전 구현 때와 본문/갱신 시각이 같다. 실행 소스는 **37bd81f**, control 기준은 **bf12c9e**를 유지한다. 새 코드 변경 없이 실행 준비와 담당을 명확히 했다.
 
 [원문 재확인·실행 코드 대조 기록](REQUEST_STATUS.json).

@@ -1,0 +1,57 @@
+{
+  "evidence_type": "TEAM_REPORTED_NOT_INDEPENDENTLY_AUDITED",
+  "url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6767739105",
+  "author": "kkjjww62",
+  "updated_at_kst": "2026-11-10T22:05:02+09:00",
+  "body_sha256": "afa0f9c0076f286a8d9691cb1ddfded38ec52100d93a1c0d4281234c7e09dacf",
+  "body": "**occluder_source:=lidar 실제 CARLA 결과** (S3, control `bf12c9e`, trial `37bd81f`, `response_grace:=true occlusion_creep:=true`)\r\n\r\n결과: 가림 후보 0회 확정. risk 594틱 `NO_KNOWN_RESTRICTION`(8.33 m/s로 승합차 접근), zone 정보 없는 틱 525개 → 응답 누락 일시 정지 52회 → s 33.68 정지 후 `RESPONSE_GRACE_INVALID_EGO` 778틱으로 끝까지 정지. 스쿨존 초과 0틱. 원본 bag(LiDAR·TF·`/planning/occluder_status` 포함)은 공유 폴더 `pp_runs/integ/share_20261110_lidar.tar`\r\n\r\n점구름 자체는 정상: 1120틱, 간격 0.05 s 일정, 빠짐 0, 약 3만 점. 승합차 18~24 m 앞에서 s 50~60 안 높이 0.3~2.5 m 점 약 100개, 오른쪽 띠 안 약 55개(좌우·높이 기준 정상)\r\n\r\n### 1. `RESPONSE_GRACE_INVALID_EGO`\r\n- 현상: 정지 중 ego_speed −0.052 m/s 1틱(비상 제동 뒤 반동) → `supervisor_response_grace.py` `ego.speed < -.05` → 이후 계속 무효 정지\r\n- 기본안: 한계 −0.2 m/s, −0.2~0은 0으로 보고 진행\r\n- 담당: 이용재\r\n\r\n### 2. 클러스터 기준이 뒤에서 본 주차 차량과 안 맞음\r\n- 현상: 점이 뒷면(s ≈ 52, 경로 방향 길이 ≈ 0)에 몰려 `길이 ≥ 2 m` 실패. 옆면은 거의 평행하게 보여 32채널·수평 0.36°에서 점 간격 1.5~2.5 m → 0.5 m 격자 연결 안 됨\r\n- 기본안:\r\n  - (a) 경로 방향 연결 간격 2.0 m(옆 방향 0.5 m 유지)\r\n  - (b) 옆 폭 ≥ 1.0 m·높이 ≥ 1.2 m·점 ≥ 6이면 뒷면만 보여도 후보\r\n  - (c) `s_end` = max(관측 먼 끝, `s_start` + 6.0 m), 다가가며 늘기만 함\r\n  - (d) 정지 판정 위치는 먼 끝 대신 가까운 끝(`s_start`)·옆 중앙\r\n- 담당: 이용재\r\n\r\n### 3. 정지 판정 대기 중 ZoneInfo를 안 냄 → risk 무응답 → 일시 정지 반복\r\n- 기본안: 확정 전 덩어리도 `cleared=False` 후보로 ZoneInfo에 넣고, 정지 확인되면 ID·좌표 고정. 덩어리 0개일 때 \"후보 없음\" 발행은 지금처럼 유지\r\n- 담당: 이용재\r\n\r\n\r\n### 4. AEB 14 m 제동 중 응답 누락 원인 (요청 4번 결과)\r\n기준 A 14 m를 `/planning/aeb_status`·`/ego/state` 포함해 다시 녹화함(control `bf12c9e`, `response_grace:=true`). 재현됨: 최소 2.62 m, 273059부터 누락 일시 정지 → 273066~67 정지(s 55.95) → 273069 latch → 273070 충돌 이벤트. 원본·분석 결과는 공유 폴더 `pp_runs/integ/share_20261110_aeb_audit.tar`\r\n\r\n| tick | AEB status | fusion | 아이 거리 |\r\n| --- | --- | --- | --- |\r\n| 273056~58 | `AEB_TTC`(TTC 0.34 → 0.31 s, 정상) | `PUBLISHED` | 5.4 → 4.6 m |\r\n| 273059~65 | `REPLY_DEADLINE:OBJECTS` | `POSITION_UNCONFIRMED:FOOT_MODEL_UNCONFIRMED` | 4.2 → 2.7 m |\r\n| 273066 | `PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED`(pitch 0.0303) | `EMPTY_DETECTIONS` | 2.67 m |\r\n| 273067~68 | `REPLY_DEADLINE:OBJECTS` | `POSITION_UNCONFIRMED:AMBIGUOUS_DEPTH` | 2.65 m |\r\n| 273069 | `PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED`(pitch 0.0258) → latch | `EMPTY_DETECTIONS` | 2.63 m |\r\n\r\n- `run_aeb_attitude_audit.sh` → `AEB_ATTITUDE_AUDIT_COMPLETE`, 거부 2틱 모두 `TILT_ONLY`(yaw_rate < 0.005)\r\n- **주원인은 fusion 틱 전체 보류로 objects가 안 나온 것(11틱 중 9틱)**, tilt는 2틱. 그 전 273054~55에도 `VELOCITY_UNCONFIRMED`로 누락 2~3틱\r\n- 같은 구조가 제안 방식에서도 나옴: S2 14 m에서 아이 30 m 첫 관측 때 `INSUFFICIENT_POINTS` 보류 → risk 무응답 → 일시 정지로 더 못 다가감 → latch. R1·R2 latch(G)도 같음\r\n- 기본안:\r\n  - (a) fusion: 위치 미확인 박스가 있어도 틱 전체 보류하지 않음. 확인된 물체는 그대로 발행, 미확인 박스는 직전 추적 위치 유지(속도 0, `position_unconfirmed` 표시)로 발행, 직전 추적이 없으면 지금처럼 제외\r\n  - (b) AEB `max_tilt` 0.02 → 0.05 rad(급제동 pitch 최대 0.030에 여유)\r\n- 담당: 이용재\r\n\r\n순서: 1번과 4-(b)를 먼저(둘 다 값 하나) → 2 → 4-(a) → 3",
+  "source_revisions": {
+    "control": "bf12c9e",
+    "trial": "37bd81f"
+  },
+  "LiDAR": {
+    "scenario": "S3",
+    "candidate_confirmations": 0,
+    "risk_no_known_restriction_ticks": 594,
+    "zone_info_missing_ticks": 525,
+    "transient_stops": 52,
+    "stop_route_s": 33.68,
+    "invalid_ego_ticks": 778,
+    "raw_LiDAR_frames": 1120,
+    "recorded_interval_seconds": 0.05,
+    "rebound_speed": -0.052
+  },
+  "AEB": {
+    "scenario": "S2 14m new 273xxx run",
+    "min_center_distance_m": 2.62,
+    "missing_range": [
+      273059,
+      273069
+    ],
+    "Fusion_withheld_ticks": 9,
+    "tilt_rejected_ticks": 2,
+    "tilt_ticks": [
+      273066,
+      273069
+    ],
+    "reported_pitch_rad": [
+      0.0303,
+      0.0258
+    ],
+    "reported_yaw_rate_upper_bound": 0.005,
+    "reported_attitude_classifications": {
+      "TILT_ONLY": 2
+    },
+    "vehicle_stop_ticks": [
+      273066,
+      273067
+    ],
+    "latch_tick": 273069,
+    "collision_event_tick": 273070
+  },
+  "archives": [
+    "pp_runs/integ/share_20261110_lidar.tar",
+    "pp_runs/integ/share_20261110_aeb_audit.tar"
+  ],
+  "raw_archive_or_audit_result_read_in_this_workspace": false
+}
