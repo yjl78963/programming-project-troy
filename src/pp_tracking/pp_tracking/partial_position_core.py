@@ -71,6 +71,7 @@ class PartialPositionFusion(RangeLimitedFusion):
             # Zero confidence/support makes current consumers treat this as uncertain.
             # Age and last_position_stamp preserve the distinction from a fresh measurement.
             held.append(replace(track,velocity=(0.,0.,0.),observed=False,reliable=False,
+                age=track.age+ego.tick-anchor['position_tick'],
                 missed_ticks=ego.tick-anchor['position_tick'],
                 confidence=0.,num_points=0))
             held_stamps[str(identity)]=anchor['position_stamp_ns']
