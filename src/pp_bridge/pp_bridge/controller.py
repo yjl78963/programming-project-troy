@@ -57,6 +57,11 @@ class Gains:
     # end of route: stop there like the LocalPlanner does (11/05 S2 run drove past the end at 30 km/h)
     end_margin: float = 2.0       # m before the last route point where the speed cap reaches 0
     end_decel: float = 2.0        # m/s^2 used for the cap (below d_max so the jerk-limited profile keeps up)
+    # target is an upper bound (legal limit, e.g. school zone 30 km/h), not a value to hover around:
+    # track it from below. 11/09 S1 run tracked 8.33 m/s at up to +0.17 m/s (30.6 km/h in the zone).
+    cap_margin: float = 0.3       # m/s subtracted from the target at and above cap_full_speed
+    cap_start_speed: float = 2.5  # m/s, no margin at or below this (slow driving / stopping unchanged)
+    cap_full_speed: float = 5.0   # m/s, full margin from here; linear in between
 
 
 def _wrap(a):
@@ -171,6 +176,16 @@ class OwnController:
         if self.v_prof > v_meas + g.prof_lead:
             self.v_prof = v_meas + g.prof_lead
 
+    def _cap_margin(self, v_ref):
+        """Margin below the target so the measured speed stays under it (0 at low speed)."""
+        g = self.g
+        span = g.cap_full_speed - g.cap_start_speed
+        if g.cap_margin <= 0.0 or v_ref <= g.cap_start_speed:
+            return 0.0
+        if span <= 0.0:
+            return g.cap_margin
+        return g.cap_margin * min(1.0, (v_ref - g.cap_start_speed) / span)
+
     def reset(self, v_meas):
         self.v_prof, self.a_prof = max(0.0, v_meas), 0.0
         self.i_err, self.prev_err = 0.0, 0.0
@@ -187,6 +202,7 @@ class OwnController:
             self.last.update(v_prof=self.v_prof, a_prof=0.0, a_cmd=float('nan'), throttle=0.0, brake=1.0)
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
+        v_ref -= self._cap_margin(v_ref)
         remaining = self.cum[-1] - self.progress(x, y, yaw_deg) - g.end_margin
         v_end = math.sqrt(2.0 * g.end_decel * remaining) if remaining > 0.0 else 0.0
         if v_end < v_ref:
