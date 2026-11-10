@@ -26,6 +26,8 @@ mode:=carla method:=proposed p0_trial:=true response_grace:=true
 occlusion_creep:=true occluder_source:=map
 ```
 
+도로 폭은 기존 성공 조건대로 Town10=3.5m, R1/R2=4.0m이며 left_lanes/right_lanes도 유지한다.
+
 S3 → S2 4.5m → S2 14m 순서로 실제 크리프 진행·완주와 보행자 정지 우선을 확인한다. 크리프는 옆 가림에만 1.0m/s 바닥 상한을 주며 정지 가능 판정도 같은 기준이다. blocked corridor, PEDESTRIAN_YIELD/TRACK_NOT_REOBSERVED, 규칙 정지와 TTC는 계속 우선한다. 제어기의 실제 1.0m/s 추종은 현장 확인 대상이다.
 
 ## 2. 센서 후보 다음: 지도와 같은 조건 비교
