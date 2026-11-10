@@ -54,7 +54,12 @@
     "variants": [
       "map + creep first",
       "lidar + creep second; compare S2/S3/R1/R2 candidates within 1 m"
-    ]
+    ],
+    "road_geometry": {
+      "Town10_lane_width": 3.5,
+      "R1_R2_lane_width": 4.0,
+      "left_right_lanes": "Keep the existing successful per-scenario values"
+    }
   },
   "actual": {
     "installation_json_path": null,
@@ -79,7 +84,16 @@
     "trace_dir": null,
     "video_path": null,
     "native_precheck_status": "PENDING_NEW_TRIAL",
-    "live_result_review_status": "PENDING_NEW_CREEP_AND_LIDAR"
+    "live_result_review_status": "PENDING_NEW_CREEP_AND_LIDAR",
+    "lane_width": null,
+    "left_lanes": null,
+    "right_lanes": null,
+    "ego_half_width": null,
+    "occlusion_rear_buffer": null,
+    "response_grace": null,
+    "occlusion_creep": null,
+    "occlusion_creep_speed": null,
+    "occluder_source": null
   },
   "note": "Reference hashes are prepared inputs. Fill actual values from the executed workspace and installation manifest; null is not a passed check.",
   "reported_comparison_baseline": {
