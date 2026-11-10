@@ -27,13 +27,14 @@ class LidarZoneInfoManager(ZoneManager):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         defaults = dict(occluder_source='lidar', lane_width=3.5, left_lanes=1, right_lanes=0,
-                        ego_half_width=1., occlusion_margin=0., occlusion_rear_buffer=3.)
+                        ego_half_width=1., occlusion_margin=0., occlusion_rear_buffer=3.,lidar_sparse_recovery=False)
         for name, value in defaults.items(): self.declare_parameter(name, value)
         p = lambda name: self.get_parameter(name).value
         if p('occluder_source') != 'lidar': raise ValueError('LiDAR trial requires occluder_source=lidar')
         if p('occlusion_margin') != 0.: raise ValueError('LiDAR v1 requires occlusion_margin=0')
         self.detector = LidarOccluders(lane_width=p('lane_width'), left_lanes=p('left_lanes'),
-            right_lanes=p('right_lanes'), ego_half_width=p('ego_half_width'), rear_buffer=p('occlusion_rear_buffer'))
+            right_lanes=p('right_lanes'), ego_half_width=p('ego_half_width'), rear_buffer=p('occlusion_rear_buffer'),
+            recovery=p('lidar_sparse_recovery'))
         self.route_msg = None; self.route_digest = None; self.clouds = {}; self.processed = None
         reliable = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
@@ -118,7 +119,7 @@ class LidarZoneInfoManager(ZoneManager):
             result = self.detector.update(int(ego.tick), self.stamp_ns(ego), route, points,
                                           ego.route_s, ego.pose.position.z)
             self.processed = self.key
-            if not result['ready']:
+            if not result['ready'] and not self.detector.recovery:
                 # A known stop request, without an invented empty ZoneInfo. Risk remains
                 # unknown until stationarity is confirmed; response grace can hold it.
                 self.pub.publish(SpeedRequest(header=ego.header, tick=ego.tick, source='zone',
@@ -128,19 +129,22 @@ class LidarZoneInfoManager(ZoneManager):
             info = ZoneInfo(header=ego.header, tick=ego.tick, zone_type=limits.zone_type,
                 speed_limit=float(limits.speed_limit), next_speed_limit=float(limits.next_speed_limit),
                 dist_to_next_zone=float(limits.dist_to_next_zone) if limits.dist_to_next_zone is not None else math.inf)
-            for candidate in result['candidates']:
+            candidates=(*result['candidates'],*result['provisional_candidates'])
+            for candidate in candidates:
                 info.occlusions.append(Occlusion(obstacle_id=candidate.obstacle_id,
                     s_start=candidate.s_start, s_end=candidate.s_end,
                     lateral_gap=candidate.lateral_gap, cleared=False))
-            blocked = any(c.lateral_gap == 0 for c in result['candidates'])
+            blocked = any(c.lateral_gap == 0 for c in candidates)
             request = SpeedRequest(header=ego.header, tick=ego.tick, source='zone',
                 speed=0. if blocked else float(limits.requested_speed), emergency=False,
                 reason='LIDAR_CORRIDOR_BLOCKED' if blocked else 'lidar:'+limits.reason)
             if time.monotonic()-self.received >= self.timeout: raise ValueError('REPLY_DEADLINE')
             self.info_pub.publish(info); self.pub.publish(request); self.sent = self.key
             self.report('PUBLISHED', candidates=json.dumps([dict(id=c.obstacle_id, s_start=c.s_start,
-                s_end=c.s_end, lateral_gap=c.lateral_gap) for c in result['candidates']]),
-                filtered_points=result['filtered_points'])
+                s_end=c.s_end, lateral_gap=c.lateral_gap,
+                stationary_confirmed=c in result['candidates']) for c in candidates]),
+                filtered_points=result['filtered_points'],pending=result['pending_count'],
+                sparse_recovery=self.detector.recovery,assumed_minimum_length=6. if self.detector.recovery else 0.)
         except Exception as error:
             self.reject(type(error).__name__+':'+str(error))
 

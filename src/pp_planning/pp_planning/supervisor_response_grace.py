@@ -1,5 +1,6 @@
 """Explicit trial: stop on missing risk/AEB response; latch only after a bounded loss."""
 from collections import OrderedDict
+from copy import deepcopy
 from dataclasses import replace
 import json
 import math
@@ -19,12 +20,18 @@ class ResponseGraceSupervisor(StartupSupervisor):
         super().__init__(**kwargs)
         self.declare_parameter('response_grace_ticks',10)
         self.declare_parameter('response_grace_seconds',.5)
+        self.declare_parameter('response_grace_negative_tolerance',.05)
+        self.negative_tolerance=self.get_parameter('response_grace_negative_tolerance').value
+        if (type(self.negative_tolerance) not in (int,float) or not math.isfinite(self.negative_tolerance)
+                or not 0 <= self.negative_tolerance <= .2):
+            raise ValueError('INVALID_RESPONSE_GRACE_NEGATIVE_TOLERANCE')
+        self.speed_observation=None
         self.grace = ResponseGrace(self.get_parameter('response_grace_ticks').value,
             self.get_parameter('response_grace_seconds').value,self.state.max_sample_gap)
         self.grace_pub = self.create_publisher(String,'/system/supervisor_response_grace',5)
         self.last_grace_reason = ''
         self.add_on_set_parameters_callback(lambda values:SetParametersResult(
-            successful=not any(p.name in ('response_grace_ticks','response_grace_seconds') for p in values),
+            successful=not any(p.name in ('response_grace_ticks','response_grace_seconds','response_grace_negative_tolerance') for p in values),
             reason='Restart supervisor to change response grace'))
 
     def record_header(self, kind, msg, source=''):
@@ -47,6 +54,10 @@ class ResponseGraceSupervisor(StartupSupervisor):
 
     def on_ego(self, msg):
         key=msg.tick,self.stamp_ns(msg)
+        self.speed_observation=dict(tick=msg.tick,stamp_ns=key[1],raw_speed=msg.speed,used_speed=msg.speed)
+        if math.isfinite(msg.speed) and -self.negative_tolerance <= msg.speed < 0:
+            msg=deepcopy(msg);msg.speed=0.
+            self.speed_observation['used_speed']=0.
         if self.last_seen and key!=self.last_seen and (key[0]<=self.last_seen[0] or key[1]<self.last_seen[1]):
             self.receipt_headers.clear()
             self.grace.reset()
@@ -60,7 +71,7 @@ class ResponseGraceSupervisor(StartupSupervisor):
         if self.startup_phase!='RUNNING':
             return super().candidate(ego,elapsed)
         stamp=self.stamp_ns(ego)
-        if ego.header.frame_id!='map' or stamp<=0 or not math.isfinite(ego.speed) or ego.speed < -.05:
+        if ego.header.frame_id!='map' or stamp<=0 or not math.isfinite(ego.speed) or ego.speed < -self.negative_tolerance:
             return self.invalid('RESPONSE_GRACE_INVALID_EGO')
         if (self.last_ego is not None and ego.tick>self.last_ego.tick
                 and stamp<=self.stamp_ns(self.last_ego)):
@@ -109,6 +120,9 @@ class ResponseGraceSupervisor(StartupSupervisor):
                 elapsed_sim_ns=0 if self.grace.first_ns is None else max(0,stamp-self.grace.first_ns),
                 grace_active=bool(self.grace.count and not self.state.latched),
                 latched=self.state.latched,reason=output.reason)
+            if self.speed_observation and self.speed_observation['tick']==ego.tick:
+                data.update(ego_speed_normalization={k:v for k,v in self.speed_observation.items()
+                    if not isinstance(v,float) or math.isfinite(v)},negative_tolerance=self.negative_tolerance)
             self.grace_pub.publish(String(data=json.dumps(data,allow_nan=False)))
 
     def publish_mode(self, ego, mode, reason):

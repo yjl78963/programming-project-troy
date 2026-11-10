@@ -43,16 +43,17 @@ class Cluster:
 
 
 class LidarOccluders:
-    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3.):
+    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False):
         if (not 2 <= lane_width <= 5 or type(left_lanes) is not int or left_lanes < 0
                 or type(right_lanes) is not int or right_lanes < 0
                 or not math.isfinite(ego_half_width) or ego_half_width <= 0
-                or not math.isfinite(rear_buffer) or rear_buffer < 0):
+                or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool):
             raise ValueError('INVALID_ROAD_GEOMETRY')
         self.left = (left_lanes+.5)*lane_width
         self.right = (right_lanes+.5)*lane_width
         self.half_width = ego_half_width
         self.rear_buffer = rear_buffer
+        self.recovery = recovery
         self.reset()
 
     def reset(self):
@@ -86,23 +87,35 @@ class LidarOccluders:
             seed = min(remaining); remaining.remove(seed); stack = [seed]; indices = []
             while stack:
                 x, y = stack.pop(); indices.extend(cells[(x, y)])
-                for dx in (-1, 0, 1):
+                for dx in range(-4 if self.recovery else -1, 5 if self.recovery else 2):
                     for dy in (-1, 0, 1):
                         adjacent = x+dx, y+dy
-                        if adjacent in remaining: remaining.remove(adjacent); stack.append(adjacent)
+                        if adjacent in remaining:
+                            if self.recovery:
+                                pairs=np.abs(p[cells[(x,y)],:2,None]-p[cells[adjacent],:2].T[None,:,:])
+                                if not np.any(np.all(pairs<=np.array([2.,.5])[None,:,None]+1e-9,axis=1)):continue
+                            remaining.remove(adjacent); stack.append(adjacent)
             group = p[indices]; low = group.min(axis=0); high = group.max(axis=0)
-            if high[0]-low[0] >= 2. and high[2]-low[2] >= 1.2 and len(group) >= 6:
+            shape = high[0]-low[0] >= 2. or (self.recovery and high[1]-low[1] >= 1.)
+            if shape and high[2]-low[2] >= 1.2 and len(group) >= 6:
                 clusters.append(Cluster(float(low[0]), float(high[0]), float(low[1]), float(high[1]),
                                         float(high[2]-low[2]), len(group)))
         if len(clusters) > 128: raise ValueError('OCCLUDER_CLUSTER_OVERFLOW')
-        tracks = {}; unassigned = set(self.tracks); candidates = []; pending = 0
+        tracks = {}; unassigned = set(self.tracks); candidates = []; provisional = []; pending = 0
         for cluster in sorted(clusters, key=lambda c: c.center):
-            center = cluster.center
-            nearby = [(math.dist(center, self.tracks[i]['center']), i) for i in unassigned]
+            center = (cluster.start,cluster.center[1]) if self.recovery else cluster.center
+            def prior_center(identity):
+                value=self.tracks[identity]['center']
+                if self.recovery and self.tracks[identity].get('candidate') is not None:
+                    return max(value[0],ego_s),value[1]
+                return value
+            nearby = [(math.dist(center, prior_center(i)), i) for i in unassigned]
             nearby = [item for item in nearby if item[0] < 1.]
             if nearby:
                 _, identity = min(nearby); unassigned.remove(identity)
                 old = self.tracks[identity]
+                if self.recovery and old.get('candidate') is not None and old['anchor'][0] < ego_s:
+                    center=old['anchor'][0],center[1]
                 history = old['history'][-4:] + [center]
             else:
                 identity = self.next_id; self.next_id += 1; history = [center]; old = {}
@@ -110,15 +123,27 @@ class LidarOccluders:
             candidate = old.get('candidate')
             if candidate is not None and math.dist(center, old['anchor']) >= .3:
                 candidate = None; history = [center]; stationary = False
+            gap = max(0., min(abs(cluster.lateral_min), abs(cluster.lateral_max))-self.half_width)
+            if cluster.lateral_min <= 0 <= cluster.lateral_max: gap = 0.
+            start=math.floor(cluster.start/.5)*.5
+            end=math.ceil(max(cluster.end,start+6. if self.recovery else cluster.end)/.5)*.5
+            if self.recovery:
+                end=max(end,old.get('extent_end',end))
+                if candidate is not None:
+                    # Preserve near edge/gap/ID; only increase the assumed far extent.
+                    farther=max(cluster.end,candidate.s_start+6.)
+                    if farther>candidate.s_end+.25:
+                        candidate=Candidate(identity,candidate.s_start,math.ceil(farther/.5)*.5,candidate.lateral_gap)
+                    end=candidate.s_end
             if stationary:
-                gap = max(0., min(abs(cluster.lateral_min), abs(cluster.lateral_max))-self.half_width)
-                if cluster.lateral_min <= 0 <= cluster.lateral_max: gap = 0.
-                candidate = candidate or Candidate(identity, math.floor(cluster.start/.5)*.5,
-                    math.ceil(cluster.end/.5)*.5, gap)
+                candidate = candidate or Candidate(identity,start,end,gap)
                 candidates.append(candidate)
-            else: pending += 1
+            else:
+                pending += 1
+                if self.recovery:provisional.append(Candidate(identity,start,end,gap))
             tracks[identity] = dict(center=center, history=history, candidate=candidate,
-                                    anchor=old.get('anchor', center) if candidate is not None else center)
+                                    anchor=old.get('anchor', center) if candidate is not None else center,
+                                    extent_end=end)
         for identity in unassigned:
             old = self.tracks[identity]; candidate = old.get('candidate')
             if candidate is not None and ego_s-self.rear_buffer <= candidate.s_end and candidate.s_start <= ego_s+60.:
@@ -126,4 +151,5 @@ class LidarOccluders:
         if len(tracks) > 128: raise ValueError('OCCLUDER_TRACK_OVERFLOW')
         self.tracks = tracks; self.last = key; self.frames += 1
         return dict(ready=self.frames >= 5 and pending == 0, candidates=tuple(candidates),
-                    cluster_count=len(clusters), pending_count=pending, filtered_points=len(p))
+                    provisional_candidates=tuple(provisional),cluster_count=len(clusters),
+                    pending_count=pending,filtered_points=len(p))
