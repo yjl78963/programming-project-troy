@@ -37,7 +37,13 @@ paths=[
  'docs/aeb_yaw_trial_notes.md','src/pp_bringup/launch/p0_aeb_trial.launch.py',
  'src/pp_planning/pp_planning/response_grace.py','src/pp_planning/pp_planning/supervisor_response_grace.py',
  'src/pp_planning/test/test_response_grace.py','scripts/check_supervisor_response_grace.py',
- 'scripts/run_supervisor_response_grace_checks.sh','docs/supervisor_response_grace_notes.md']
+ 'scripts/run_supervisor_response_grace_checks.sh','docs/supervisor_response_grace_notes.md',
+ 'src/pp_planning/pp_planning/occlusion_creep.py','src/pp_planning/pp_planning/presentation_creep_risk.py',
+ 'src/pp_planning/pp_planning/lidar_occluder_core.py','src/pp_planning/pp_planning/lidar_zone_trial.py',
+ 'src/pp_planning/test/test_occlusion_creep.py','src/pp_planning/test/test_lidar_occluders.py',
+ 'scripts/check_occlusion_trials_ros.py','scripts/run_occlusion_trials_checks.sh',
+ 'src/pp_safety/pp_safety/aeb_attitude_audit.py','scripts/audit_aeb_attitude.py',
+ 'scripts/run_aeb_attitude_audit.sh','docs/occlusion_trials.md']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)

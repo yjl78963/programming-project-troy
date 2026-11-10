@@ -1,0 +1,129 @@
+"""Sensor-only stationary clusters in route coordinates. No map obstacles or GT."""
+from dataclasses import dataclass
+import math
+import numpy as np
+
+from .occlusion_core import Candidate
+
+
+def project_points(route, xyz):
+    route = np.asarray(route, dtype=float)
+    points = np.asarray(xyz, dtype=float)
+    if (route.ndim != 2 or route.shape[1] != 2 or len(route) < 2
+            or not np.isfinite(route).all() or points.ndim != 2 or points.shape[1] != 3):
+        raise ValueError('INVALID_ROUTE_OR_POINTS')
+    delta = np.diff(route, axis=0); lengths = np.linalg.norm(delta, axis=1)
+    if np.any(lengths <= 1e-6): raise ValueError('INVALID_ROUTE')
+    best = np.full(len(points), np.inf); along = np.zeros(len(points)); lateral = along.copy()
+    offset = 0.
+    for origin, d, length in zip(route[:-1], delta, lengths):
+        tangent = d / length; diff = points[:, :2] - origin
+        raw = diff @ tangent; clipped = np.clip(raw, 0, length)
+        residual = diff - clipped[:, None] * tangent
+        distance = np.sum(residual * residual, axis=1); select = distance < best
+        best[select] = distance[select]; along[select] = offset + raw[select]
+        lateral[select] = (-diff[:, 0]*tangent[1] + diff[:, 1]*tangent[0])[select]
+        offset += length
+    return along, lateral
+
+
+@dataclass(frozen=True)
+class Cluster:
+    start: float
+    end: float
+    lateral_min: float
+    lateral_max: float
+    height: float
+    points: int
+
+    @property
+    def center(self):
+        # The far edge stays fixed when the 0 m forward ROI clips the near edge.
+        return (self.end, (self.lateral_min+self.lateral_max)/2)
+
+
+class LidarOccluders:
+    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3.):
+        if (not 2 <= lane_width <= 5 or type(left_lanes) is not int or left_lanes < 0
+                or type(right_lanes) is not int or right_lanes < 0
+                or not math.isfinite(ego_half_width) or ego_half_width <= 0
+                or not math.isfinite(rear_buffer) or rear_buffer < 0):
+            raise ValueError('INVALID_ROAD_GEOMETRY')
+        self.left = (left_lanes+.5)*lane_width
+        self.right = (right_lanes+.5)*lane_width
+        self.half_width = ego_half_width
+        self.rear_buffer = rear_buffer
+        self.reset()
+
+    def reset(self):
+        self.tracks = {}; self.next_id = 1; self.last = None; self.frames = 0
+
+    def update(self, tick, stamp_ns, route, xyz, ego_s, ground_z):
+        if (type(tick) is not int or tick < 0 or type(stamp_ns) is not int or stamp_ns <= 0
+                or not all(math.isfinite(v) for v in (ego_s, ground_z))):
+            raise ValueError('INVALID_FRAME')
+        key = tick, stamp_ns
+        if self.last == key: raise ValueError('DUPLICATE_LIDAR_FRAME')
+        if self.last and (tick != self.last[0]+1 or not 0 < stamp_ns-self.last[1] <= 250_000_000):
+            self.reset()
+        points = np.asarray(xyz, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 3 or not 0 < len(points) <= 100000:
+            raise ValueError('EMPTY_OR_OVERSIZED_LIDAR')
+        points = points[np.isfinite(points).all(axis=1)]
+        if not len(points): raise ValueError('NO_FINITE_LIDAR_POINTS')
+        height = points[:, 2] - ground_z
+        points = points[(height >= .3) & (height <= 2.5)]
+        s, lateral = project_points(route, points)
+        band = (((lateral >= self.left-1.5) & (lateral <= self.left+.5)) |
+                ((lateral >= -self.right-.5) & (lateral <= -self.right+1.5)))
+        select = band & (s-ego_s >= 0) & (s-ego_s <= 60)
+        p = np.column_stack((s[select], lateral[select], points[select, 2]))
+        cells = {}
+        for i, xy in enumerate(p[:, :2]):
+            cell = tuple(np.floor(xy/.5).astype(int)); cells.setdefault(cell, []).append(i)
+        clusters = []; remaining = set(cells)
+        while remaining:
+            seed = min(remaining); remaining.remove(seed); stack = [seed]; indices = []
+            while stack:
+                x, y = stack.pop(); indices.extend(cells[(x, y)])
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        adjacent = x+dx, y+dy
+                        if adjacent in remaining: remaining.remove(adjacent); stack.append(adjacent)
+            group = p[indices]; low = group.min(axis=0); high = group.max(axis=0)
+            if high[0]-low[0] >= 2. and high[2]-low[2] >= 1.2 and len(group) >= 6:
+                clusters.append(Cluster(float(low[0]), float(high[0]), float(low[1]), float(high[1]),
+                                        float(high[2]-low[2]), len(group)))
+        if len(clusters) > 128: raise ValueError('OCCLUDER_CLUSTER_OVERFLOW')
+        tracks = {}; unassigned = set(self.tracks); candidates = []; pending = 0
+        for cluster in sorted(clusters, key=lambda c: c.center):
+            center = cluster.center
+            nearby = [(math.dist(center, self.tracks[i]['center']), i) for i in unassigned]
+            nearby = [item for item in nearby if item[0] < 1.]
+            if nearby:
+                _, identity = min(nearby); unassigned.remove(identity)
+                old = self.tracks[identity]
+                history = old['history'][-4:] + [center]
+            else:
+                identity = self.next_id; self.next_id += 1; history = [center]; old = {}
+            stationary = len(history) == 5 and max(math.dist(a, b) for a in history for b in history) < .3
+            candidate = old.get('candidate')
+            if candidate is not None and math.dist(center, old['anchor']) >= .3:
+                candidate = None; history = [center]; stationary = False
+            if stationary:
+                gap = max(0., min(abs(cluster.lateral_min), abs(cluster.lateral_max))-self.half_width)
+                if cluster.lateral_min <= 0 <= cluster.lateral_max: gap = 0.
+                candidate = candidate or Candidate(identity, math.floor(cluster.start/.5)*.5,
+                    math.ceil(cluster.end/.5)*.5, gap)
+                candidates.append(candidate)
+            else: pending += 1
+            tracks[identity] = dict(center=center, history=history, candidate=candidate,
+                                    anchor=old.get('anchor', center) if candidate is not None else center)
+        for identity in unassigned:
+            old = self.tracks[identity]; candidate = old.get('candidate')
+            if candidate is not None and ego_s-self.rear_buffer <= candidate.s_end and candidate.s_start <= ego_s+60.:
+                tracks[identity] = old; candidates.append(candidate)
+        if len(tracks) > 128: raise ValueError('OCCLUDER_TRACK_OVERFLOW')
+        self.tracks = tracks; self.last = key; self.frames += 1
+        return dict(ready=self.frames >= 5 and pending == 0, candidates=tuple(candidates),
+                    cluster_count=len(clusters), pending_count=pending, filtered_points=len(p))

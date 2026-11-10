@@ -1,4 +1,4 @@
-"""Delegate the team's known launch while selecting three explicit trial adapters."""
+"""Delegate the known team launch with explicitly selected trial adapters."""
 import hashlib
 import importlib.util
 from pathlib import Path
@@ -48,6 +48,10 @@ def load_control(path):
         flag = LaunchConfiguration('response_grace').perform(context)
         if flag not in ('true', 'false'):
             raise RuntimeError('response_grace must be true or false')
+        creep = LaunchConfiguration('occlusion_creep').perform(context)
+        source = LaunchConfiguration('occluder_source').perform(context)
+        if creep not in ('true', 'false') or source not in ('map', 'lidar'):
+            raise RuntimeError('occlusion_creep must be true/false; occluder_source must be map/lidar')
         def trial_node(*args, **kwargs):
             if flag == 'true' and kwargs.get('name') == 'supervisor':
                 arguments = list(kwargs.get('arguments', []))
@@ -55,6 +59,18 @@ def load_control(path):
                     raise RuntimeError('RESPONSE_GRACE_SUPERVISOR_ENTRYPOINT_CHANGED')
                 arguments[1] = 'pp_planning.supervisor_response_grace'
                 kwargs['arguments'] = arguments
+            identity = kwargs.get('package'), kwargs.get('executable')
+            if creep == 'true' and identity in (('pp_integration','risk_evaluator_ctx_p0'), ('pp_integration','risk_evaluator_ctx')):
+                kwargs.pop('package'); kwargs['executable'] = sys.executable
+                kwargs['arguments'] = ['-m', 'pp_planning.presentation_creep_risk', *kwargs.get('arguments', [])]
+                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occlusion_creep_speed': 1.0}]
+            if source == 'lidar' and identity == ('pp_planning','zone_manager'):
+                kwargs.pop('package'); kwargs['executable'] = sys.executable
+                kwargs['arguments'] = ['-m', 'pp_planning.lidar_zone_trial', *kwargs.get('arguments', [])]
+                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occluder_source': 'lidar',
+                    'lane_width': float(LaunchConfiguration('lane_width').perform(context)),
+                    'left_lanes': int(LaunchConfiguration('left_lanes').perform(context)),
+                    'right_lanes': int(LaunchConfiguration('right_lanes').perform(context))}]
             return selected_node(*args, **kwargs)
         control.Node = trial_node
         return original(context)
@@ -64,6 +80,8 @@ def load_control(path):
         return LaunchDescription([
             DeclareLaunchArgument('response_grace', default_value='false',
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
+            DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep at 1 m/s'),
+            DeclareLaunchArgument('occluder_source', default_value='map', description='map baseline | lidar stationary sensor clusters'),
             *original_description().entities])
     control.generate_launch_description = description
     return control
