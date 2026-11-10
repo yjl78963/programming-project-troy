@@ -37,10 +37,19 @@ class PartialTest(unittest.TestCase):
         self.assertEqual(self.core.output_tracks[0].age,14)
     def test_unlocalized_new_box_excluded_but_not_confirmed_empty(self):
         self.assertTrue(self.step(bad=True).valid);self.assertFalse(self.core.output_tracks)
-        self.assertFalse(self.core.partial_info['empty_scene_confirmed'])
+        self.assertFalse(self.core.partial_info['empty_detection_frame'])
     def test_real_empty_frame_is_marked_confirmed_empty(self):
         args=self.fixture.inputs(far=False);args['detections']=replace(args['detections'],data=[]);args['feet']=replace(args['feet'],data=[])
-        self.assertTrue(self.core.update(**args).valid);self.assertTrue(self.core.partial_info['empty_scene_confirmed'])
+        self.assertTrue(self.core.update(**args).valid);self.assertTrue(self.core.partial_info['empty_detection_frame'])
+    def test_empty_detection_keeps_recent_object_only_within_existing_gap_budget(self):
+        self.step(1);self.step(2);stamp=self.core.anchors[1]['position_stamp_ns']
+        for tick in (3,4,5):
+            args=self.fixture.inputs(tick,far=False);args['detections']=replace(args['detections'],data=[])
+            args['feet']=replace(args['feet'],data=[]);self.assertTrue(self.core.update(**args).valid)
+            if tick<=4:
+                self.assertEqual(self.core.partial_info['detection_gap_held_ids'],[1])
+                self.assertEqual(self.core.anchors[1]['position_stamp_ns'],stamp)
+            else:self.assertFalse(self.core.output_tracks)
     def test_bad_frame_header_still_rejects(self):
         args=self.fixture.inputs(far=False);args['points']=replace(args['points'],stamp_ns=1)
         self.assertFalse(self.core.update(**args).valid);self.assertFalse(self.core.output_ready)

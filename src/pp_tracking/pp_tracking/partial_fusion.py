@@ -51,7 +51,7 @@ class PartialObservationFusion(PresentationFusion):
                 if hasattr(obj,'velocity_unknown'):obj.velocity_unknown=track.track_id in unknown
                 output.objects.append(obj)
             if info['partial_issues'] or unknown:reason='PUBLISHED_PARTIAL_OBJECTS'
-            elif not core.output_tracks:reason='EMPTY_DETECTIONS' if info['empty_scene_confirmed'] else 'UNLOCALIZED_BOXES_EXCLUDED'
+            elif not core.output_tracks:reason='EMPTY_DETECTIONS' if info['empty_detection_frame'] else 'UNLOCALIZED_BOXES_EXCLUDED'
             else:reason='PUBLISHED'
         return super().finish(ego,reason,output,preserve=preserve)
 

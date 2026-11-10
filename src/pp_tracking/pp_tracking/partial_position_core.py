@@ -63,11 +63,16 @@ class PartialPositionFusion(RangeLimitedFusion):
                     matches.append(identity)
             links[index]=matches
         uses=Counter(i for ids in links.values() for i in ids)
-        held=[];held_stamps={};unlocated=[]
+        held=[];held_stamps={};unlocated=[];hold_ids=set()
         for index,ids in links.items():
             if len(ids)!=1 or uses[ids[0]]!=1:unlocated.append(index);continue
-            identity=ids[0];anchor=self.anchors[identity];track=anchor['track']
-            anchor['box_tick']=ego.tick
+            identity=ids[0];self.anchors[identity]['box_tick']=ego.tick;hold_ids.add(identity)
+        # A brief empty detection during braking is not positive object clearance.
+        # Keep the same existing tracker gap budget; never refresh box/measurement time.
+        gap_ids={i for i,a in self.anchors.items() if i not in fresh_ids
+            and not boxes and 0<ego.tick-a['box_tick']<=self.tracker.policy.max_gap_ticks}
+        for identity in sorted(hold_ids|gap_ids):
+            anchor=self.anchors[identity];track=anchor['track']
             # Zero confidence/support makes current consumers treat this as uncertain.
             # Age and last_position_stamp preserve the distinction from a fresh measurement.
             held.append(replace(track,velocity=(0.,0.,0.),observed=False,reliable=False,
@@ -82,6 +87,6 @@ class PartialPositionFusion(RangeLimitedFusion):
             velocity_unconfirmed_ids=[t.track_id for t in fresh if t.velocity is None or not t.reliable],
             excluded_unlocalized_boxes=unlocated,last_position_stamp_ns=held_stamps,
             partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
-            empty_scene_confirmed=not boxes)
+            empty_detection_frame=not boxes,detection_gap_held_ids=sorted(gap_ids))
         self.output_ready=True
         return result
