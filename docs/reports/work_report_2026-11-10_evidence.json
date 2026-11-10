@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "recorded_at_kst": "2026-11-10T21:34:24.203873+09:00",
+  "report": "work_report_2026-11-10.md",
+  "work_period_kst": {
+    "start": "2026-11-04",
+    "end": "2026-11-10"
+  },
+  "repository_snapshot_before_report": {
+    "checked_at_kst": "2026-11-10T21:29:50.644836+09:00",
+    "PR_number": 3,
+    "state": "open",
+    "merged": false,
+    "head_branch": "feat/yongjae-prototype-checkpoint",
+    "head_sha": "0ad99da8f5299016697d9b1a4b62b30ce2fc4d9b",
+    "base_branch": "main",
+    "base_sha": "b3a2a26ced008de8293b4f203c18ac5be7f9274e"
+  },
+  "note": "Historical evidence excerpts; this report did not execute CARLA or rerun historical tests. A local untracked source record is identified by SHA256 and excerpt, not represented as a remotely available full artifact. Counts across overlapping suites must not be summed.",
+  "actual_AEB_14m_raw_available": false,
+  "actual_AEB_tilt_cause_confirmed": false,
+  "actual_new_creep_and_LiDAR_retests_verified": false,
+  "team_reports": {
+    "count": 11,
+    "evidence_type": "TEAM_REPORTED_NOT_INDEPENDENTLY_AUDITED",
+    "source_path": "shared/presentation_2026-11-12/TEAM_REPORTED_RESULTS.json",
+    "source_sha256": "011aa9d31aa2922959ab42d6cc1ab4e0c6c5a4cd002c181c037bb1cbaa56eb3b",
+    "csv_path": "shared/presentation_2026-11-12/REPORTED_RESULTS_20261110_CAP.csv",
+    "csv_sha256": "151baedf764015a9efb5d131b1441e37e7b394ca0072b4ece80610c3d5b44dd0",
+    "source_comments": [
+      "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6763235742",
+      "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6763801920"
+    ]
+  },
+  "selected_source_records": [
+    {
+      "repository_path": "docs/results/day1_user_report.json",
+      "source_sha256": "9501921c47fe8df3f58f4327b3728b73ef7923e9349c6751ff9857d2321f82c8",
+      "tracked_before_report": true,
+      "facts": {
+        "plan_date_kst": "2026-11-04",
+        "evidence_type": "user_reported",
+        "reported_status": "success",
+        "reported_scope": "첫날 4단계까지 전부 완료했고 실행 결과 성공",
+        "raw_success_log_received": false
+      }
+    },
+    {
+      "repository_path": "docs/results/prototype_checkpoint_2026-11-05.json",
+      "source_sha256": "a5cc1946369736eba3cfac9e51b3bef44ea60e0a8b1b7dec7353b29a73c1a4c5",
+      "tracked_before_report": true,
+      "facts": {
+        "recorded_at_utc": "2026-11-05T14:46:49.648859+00:00",
+        "scope": "new cloud verification of existing synthetic prototype on latest main; no external MCAP or CARLA run",
+        "origin": "executed_in_cloud_not_user_report",
+        "base_commit": "b3a2a26ced008de8293b4f203c18ac5be7f9274e",
+        "status": "passed_with_explicit_scope_limits",
+        "tested_source_content_matches_committed_files": true
+      }
+    },
+    {
+      "repository_path": "docs/results/day6_fusion_ros_user_report.json",
+      "source_sha256": "1d2fd28414403c213749cea18222dc5993aac86d0b0de21f5e67c3d2ba02c0fa",
+      "tracked_before_report": true,
+      "facts": {
+        "stage": "D6-4",
+        "status": "user_reported_pass",
+        "marker": "FUSION_ROS_CHECK_PASS",
+        "checker_expected_scenarios": 15,
+        "evidence": "User supplied laptop screenshot",
+        "real_sensor_accuracy_verified": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day11_detector_cpu_user_report.json",
+      "source_sha256": "5f5186bed048b1ff43d30a21c976b456c3f364cadad535d2503f703ec9849717",
+      "tracked_before_report": false,
+      "facts": {
+        "reported_date_kst": "2026-11-06",
+        "status": "cpu_ready_user_reported",
+        "marker": "YOLO_CPU_READY",
+        "scope": "model load and synthetic black-image CPU smoke via supplied installer",
+        "raw_report_read_by_agent": false,
+        "real_model_accuracy_evaluated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day13_bottom_center_user_report.json",
+      "source_sha256": "8ecba71b9864baf5a45d308bdc1835765ef26e8e2aae692cee721f6631107ba8",
+      "tracked_before_report": false,
+      "facts": {
+        "reported_date_kst": "2026-11-06",
+        "status": "bottom_center_complete_user_reported",
+        "ego_frames": 294,
+        "eligible_gt_object_frames": 33,
+        "detector_tp": 30,
+        "supported_items": 26,
+        "manual_confirmed": 23,
+        "position_accepted": 23,
+        "gt_positions_evaluated": 23,
+        "scope": "single CARLA d25m recording; manually reviewed accepted subset; no automatic full-pipeline accuracy verdict",
+        "raw_result_json_read_by_agent": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day19_velocity_ros_transport_user_report.json",
+      "source_sha256": "e5ebcd8bbcf641b39a0d722adbdc795f6beffb77c416d8507213791d1da12b0a",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_pass",
+        "source": "사용자가 제공한 완료 터미널과 전체 검사 표 화면",
+        "raw_result_json_read": false,
+        "case_count": 16,
+        "completion_marker": "VELOCITY_ROS_TRANSPORT_PASS",
+        "rtt_scope": "시험 명령과 ACK 사이 시간. 인식 처리 시간 또는 단방향 DDS 지연으로 해석하지 않음"
+      }
+    },
+    {
+      "repository_path": "docs/results/day20_integration_review_user_report.json",
+      "source_sha256": "f2925493a14ca85b0073cbb0477bac2b0753b001b6d45f39054e2b19db96224c",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete",
+        "source": "사용자가 제공한 완료 터미널과 HTML 검토 표 화면",
+        "raw_result_json_read": false,
+        "completion_marker": "INTEGRATION_REVIEW_COMPLETE",
+        "integration_readiness": "REVIEW_REQUIRED",
+        "review_status": "DRAFT_NOT_AGREED"
+      }
+    },
+    {
+      "repository_path": "docs/results/day21_ground_provider_user_report.json",
+      "source_sha256": "14d39eb4aafff35275304d6707b0168e0f526dfb684eb88fcfb448f41363d868",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete",
+        "source": "사용자가 제공한 완료 터미널과 HTML 집계 화면",
+        "raw_result_json_read": false,
+        "completion_marker": "GROUND_PROVIDER_EVALUATION_COMPLETE",
+        "timing_scope": "점군 XYZ 디코딩·base_link 변환·지면 계산·제공자 검사. bag I/O·메시지 역직렬화·ROS 대기·나머지 인식은 제외",
+        "whole_20hz_pipeline_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day26_fusion_ground_ros_user_report.json",
+      "source_sha256": "66ac67c5b0a8a34235debb6fe1ad8cddb1620d357add6240c00a74556f060732",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_passed_html_checked",
+        "uploaded_html_read": true,
+        "completion_marker": "FUSION_GROUND_CHECK_PASS",
+        "table_rows_checked": 294,
+        "actual_user_recording_processed_in_cloud": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day29_fusion_projection_ros_user_report.json",
+      "source_sha256": "38aed64e5b9a710bacc7eb94410b914a481ca6ee98ca554ce99aeaf917a0c2dd",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_passed",
+        "evidence": "terminal and HTML screenshots; raw JSON not read",
+        "marker": "FUSION_RUNTIME_CHECK_PASS",
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day33_fusion_stream_ros_user_report.json",
+      "source_sha256": "e89c197337a5c0102c48165cea5e2116b483f791f5e6e4445751811bc3d66594",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete",
+        "evidence": "terminal and HTML screenshots; raw JSON not read",
+        "marker": "FUSION_STREAM_EVALUATION_COMPLETE",
+        "stream_status": "NOT_READY_RECORDED_FUSION_20HZ",
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day37_fusion_stream_retention_user_report.json",
+      "source_sha256": "eae15092eb1ecd0288aee33fad0d5bfd114132adae539c36d3342880c7dd2918",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_file_checked",
+        "evidence": "uploaded HTML parsed and terminal screenshot; summary.json not uploaded",
+        "marker": "FUSION_RETENTION_COMPARISON_COMPLETE",
+        "candidate_status": "RECORDED_OUTPUTS_PRESERVED",
+        "whole_pipeline_20hz_validated": false,
+        "operational_default_changed": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day38_protected_fusion_dispatch_user_report.json",
+      "source_sha256": "378fb497e248db2e70ea1e69fbd80e3c4fb1829164159ec80f8339f684a70c54",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_file_checked",
+        "evidence": "uploaded HTML parsed and terminal screenshot; summary.json not uploaded",
+        "marker": "FUSION_PROTECTED_DISPATCH_COMPLETE",
+        "output_status": {
+          "timer": "RECORDED_OUTPUTS_PRESERVED",
+          "event": "RECORDED_OUTPUTS_PRESERVED"
+        },
+        "stream_status": {
+          "timer": "NOT_READY_RECORDED_FUSION_20HZ",
+          "event": "NOT_READY_RECORDED_FUSION_20HZ"
+        },
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day39_protected_dispatch_latency_audit_user_report.json",
+      "source_sha256": "21b16be621b9f1182f58df4eae9b6dd146fe674e16d1d80b1438910e8e29d155",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_file_checked",
+        "evidence": "uploaded HTML parsed and terminal screenshot; raw summary and outliers JSON not uploaded",
+        "marker": "FUSION_PROTECTED_LATENCY_AUDIT_COMPLETE",
+        "event_late_frames": 33,
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day40_fusion_readiness_profile_user_report.json",
+      "source_sha256": "bec5f2f5a961af231b3940d672a13fddc65ed1e10a4659a367aef458e6123ffe",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_file_checked",
+        "evidence": "uploaded HTML parsed and terminal screenshot; raw summary and outliers JSON not uploaded",
+        "marker": "FUSION_READINESS_PROFILE_COMPLETE",
+        "summary": {
+          "output_status": "RECORDED_OUTPUTS_PRESERVED",
+          "stream_status": "NOT_READY_RECORDED_FUSION_20HZ",
+          "attribution": {
+            "over_50ms_frames": 36,
+            "profiled_over_50ms_frames": 36,
+            "largest_measured_interval": {
+              "ground_provider_ms": 4,
+              "inputs_after_first_drain_ms": 7,
+              "ready_to_ground_ms": 10,
+              "ego_to_first_drain_ms": 5,
+              "send_to_ego_ms": 9,
+              "prepare_to_core_ms": 1
+            }
+          }
+        },
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day41_fusion_input_feedback_user_report.json",
+      "source_sha256": "c2834510c375057344f23915888304d8bd511a4b4547002e3b7e9fd2b811ef85",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_file_checked",
+        "evidence": "uploaded HTML parsed and terminal screenshot; raw summary not uploaded",
+        "marker": "FUSION_INPUT_FEEDBACK_COMPARISON_COMPLETE",
+        "decision": "retain all as comparison reference; no recorded benefit from priming_only",
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day42_fusion_feedback_tail_audit_user_report.json",
+      "source_sha256": "9395ed7132d3a5db945921419c10a01abb813ff08256833ab04ef7a3f73784b1",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_files_checked",
+        "marker": "FUSION_FEEDBACK_TAIL_AUDIT_COMPLETE",
+        "evidence_scope": "HTML and 87 outlier rows supplied; complete summary and non-outlier recording rows not uploaded",
+        "actual_user_recording_processed": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day43_fusion_clock_retry_user_report.json",
+      "source_sha256": "1001c72646cd4819b0a6b384b491f1f004bff4f6ef89f811ba1c630371321401",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "user_reported_complete_full_summary_checked",
+        "marker": "FUSION_CLOCK_RETRY_COMPARISON_COMPLETE",
+        "output_status": {
+          "observe": "RECORDED_OUTPUTS_PRESERVED",
+          "retry": "RECORDED_OUTPUTS_PRESERVED"
+        },
+        "stream_status": {
+          "observe": "NOT_READY_RECORDED_FUSION_20HZ",
+          "retry": "NOT_READY_RECORDED_FUSION_20HZ"
+        },
+        "actual_user_summary_processed": true,
+        "actual_user_MCAP_replayed": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day44_closeout_2026-11-08.json",
+      "source_sha256": "c6702ef46a9c3f20a41534a7fe1ecada2d6070bd656b59ef2fc9dee64c168ce0",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "D44_completed_on_user_laptop",
+        "recorded_date_kst": "2026-11-08",
+        "output_status": {
+          "best_effort": "RECORDED_OUTPUTS_PRESERVED",
+          "reliable": "OUTPUT_LOSS_REMAINS"
+        },
+        "stream_status": {
+          "best_effort": "NOT_READY_RECORDED_FUSION_20HZ",
+          "reliable": "NOT_READY_RECORDED_FUSION_20HZ"
+        },
+        "operational_policy_changed": false,
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day45_fusion_clock_qos_audit_user_report.json",
+      "source_sha256": "9af333d587bff288793de3c3930429fc4649b86600076370aab546b65ffc849e",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "completion_marker": "FUSION_CLOCK_QOS_AUDIT_COMPLETE",
+        "verification": {
+          "all_uploaded_D44_rows_reanalyzed": true,
+          "original_rows_including_fault_cases": 1884,
+          "recording_rows": 1764,
+          "late_and_rejected_contexts": 340,
+          "all_D45_summary_fields_match_recomputed": true,
+          "HTML_bytes_match_recomputed": true,
+          "recorded_input_chain_matches_D44_plus_auditor": true,
+          "recorded_input_files": 123,
+          "original_laptop_paths_independently_rehashed_in_cloud": false,
+          "user_CSV_and_queue_context_uploaded": false,
+          "CSV_and_queue_context_counts_reconstructed_from_uploaded_D44": true
+        },
+        "replay_performed": false,
+        "operational_default_changed": false,
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/integration_p0_supervisor_user_report_2026-11-08.json",
+      "source_sha256": "300e894f4d9ca82a84defe1c8c5c592d5b8f9a313efcd64e3d3bffb515278b6a",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "case_count": 19,
+        "completion_marker": "INTEGRATION_P0_ROS_CHECK_PASS",
+        "verification": {
+          "expected_case_set_matches": true,
+          "all_19_cases_passed": true,
+          "three_method_hold_and_next_tick_release_checked": true,
+          "recorded_source_hashes_verified": 6,
+          "reviewed_comment_only_sources": [
+            "src/pp_planning/pp_planning/supervisor_node.py"
+          ]
+        },
+        "real_ROS_nodes_exercised": true,
+        "synthetic_inputs": true,
+        "actual_CARLA_run": false
+      }
+    },
+    {
+      "repository_path": "docs/results/integration_p0_risk_user_report_2026-11-08.json",
+      "source_sha256": "79d428ff6a05f2abe28ea1e1c6ad8f6b76788b91c54812019752dbe6cf447a54",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "case_count": 6,
+        "completion_marker": "INTEGRATION_P0_ROS_CHECK_PASS",
+        "verification": {
+          "expected_case_set_matches": true,
+          "all_6_cases_passed": true,
+          "recorded_source_hashes_verified": 6,
+          "recorded_sources_match_previous_supervisor_run": true,
+          "reviewed_comment_only_sources": [
+            "src/pp_planning/pp_planning/supervisor_node.py"
+          ],
+          "valid_input_outputs_and_invalid_input_withholding_checked": true
+        },
+        "user_laptop_P0_synthetic_suites": {
+          "supervisor": 19,
+          "risk": 6,
+          "total": 25
+        },
+        "real_ROS_nodes_exercised": true,
+        "synthetic_inputs": true,
+        "actual_CARLA_run": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day46_p0_context_user_report.json",
+      "source_sha256": "a57c85e0b18312d6c2dcef51f4bf08fc7fd533c7c83aef8f08a29875158c6b7b",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "case_count": 7,
+        "completion_marker": "INTEGRATION_P0_CONTEXT_CHECK_PASS",
+        "actual_ROS_nodes": true,
+        "synthetic_inputs": true,
+        "CARLA_closed_loop_run": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day47_p0_launch_user_report.json",
+      "source_sha256": "2ed7ac8c18e9089eaaea91e5f98a036b3d13574cc8cda426f958f5db72b1bc50",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "completion_marker": "P0_INTEGRATION_PREFLIGHT_COMPLETE",
+        "core_trial_ready": true,
+        "checks": 16,
+        "inference_run": false,
+        "ROS_nodes_started": false,
+        "CARLA_closed_loop_run": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day48_c3_cpu_sample_user_report.json",
+      "source_sha256": "4982011d3bd5b84489183a5a84671d4a691fa5a5181c6e8d8c24516d0d8e2b42",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "user_report_verified",
+        "date_kst": "2026-11-08",
+        "completion_marker": "C3_CPU_SAMPLE_CHECK_PASS",
+        "sample_count": 3,
+        "actual_user_MCAP_read": true,
+        "C3_inference_run": true,
+        "full_bag_inference_run": false,
+        "accuracy_evaluated": false,
+        "whole_pipeline_20hz_validated": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day49_c3_detection_cache_user_report.json",
+      "source_sha256": "62a417300b2b805be1b446aabdf873554cb1b86b8eaee8a60517fb41a06509af",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "verified_from_uploaded_artifacts",
+        "date_kst": "2026-11-09",
+        "exact_HTML_match": true,
+        "D48_chain_matched": true,
+        "source_and_code_hashes_matched": true,
+        "verification_limit": "Uploaded summary and HTML plus earlier D48 proof and source comparison; laptop MCAP/cache/frames.csv were not uploaded and were not independently re-read in cloud.",
+        "reported_measurements": {
+          "source_frames": 294,
+          "processed_frames": 294,
+          "detection_messages": 294,
+          "readback_messages": 294,
+          "empty_detection_messages": 265,
+          "frames_with_detections": 29,
+          "detection_boxes": 31,
+          "predict_mean_ms": 195.8351723841384,
+          "predict_p95_ms": 225.11549800001376,
+          "predict_max_ms": 266.16787400053,
+          "GT_copied": false,
+          "whole_pipeline_20hz_validated": false
+        }
+      }
+    },
+    {
+      "repository_path": "docs/results/day50_c3_replay_bag_user_report.json",
+      "source_sha256": "b614bbd7e88c574329f9c95e8ae3ea3cc3e65e242f5da0d582299ba30f95f05e",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "verified_from_uploaded_artifacts",
+        "date_kst": "2026-11-09",
+        "exact_HTML_match": true,
+        "D49_proof_and_output_hashes_match": true,
+        "verification_limit": "Uploaded summary/HTML and prior D49 evidence checked. User replay MCAP/CSV were not uploaded; no independent cloud playback or rehash of those laptop files.",
+        "reported_measurements": {
+          "source_frames": 294,
+          "topic_counts": {
+            "/clock": 294,
+            "/ego/state": 294,
+            "/ego/camera/front/image_raw": 294,
+            "/ego/camera/front/camera_info": 294,
+            "/ego/lidar/points": 294,
+            "/tf": 294,
+            "/tf_static": 1,
+            "/map/route": 1,
+            "/map/zones": 1,
+            "/map/static_obstacles": 1,
+            "/perception/detections": 294
+          },
+          "readback_topic_counts": {
+            "/tf_static": 1,
+            "/map/route": 1,
+            "/map/zones": 1,
+            "/map/static_obstacles": 1,
+            "/clock": 294,
+            "/ego/camera/front/camera_info": 294,
+            "/ego/lidar/points": 294,
+            "/ego/camera/front/image_raw": 294,
+            "/perception/detections": 294,
+            "/tf": 294,
+            "/ego/state": 294
+          },
+          "exact_CDR_and_log_timestamps_preserved": true,
+          "GT_read": false,
+          "GT_copied": false,
+          "whole_pipeline_20hz_validated": false
+        }
+      }
+    },
+    {
+      "repository_path": "docs/results/day51_p0_aeb_user_report.json",
+      "source_sha256": "d8f1e630dd60736a360c6180d3b39f885804ddc829443862ceb6a092c5858031",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "verified_from_uploaded_artifacts",
+        "date_kst": "2026-11-09",
+        "stage": "D51 notebook AEB P0 synthetic ROS",
+        "case_count": 13,
+        "exact_HTML_match": true,
+        "synthetic_inputs": true,
+        "CARLA_closed_loop_run": false,
+        "real_braking_performance_verified": false
+      }
+    },
+    {
+      "repository_path": "docs/results/day51_presentation_fixes_cloud_verified.json",
+      "source_sha256": "1093a3b7f42c3582b03a88829eddf991eec4f423b5d98daf555f5aa4aede8a3b",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "cloud_verified_research_PC_run_pending",
+        "date_kst": "2026-11-09",
+        "legacy_AEB_core_tests": 25,
+        "legacy_AEB_ROS_cases": 18,
+        "AEB_P0_ROS_cases": 13,
+        "presentation_pure_tests": {
+          "timed_yield": 14,
+          "range_omission": 8
+        },
+        "presentation_ROS_cases": [
+          {
+            "name": "current_team_providers_P0_and_one_second_lost_track_release",
+            "status": "passed"
+          },
+          {
+            "name": "missing_ROS_objects_resets_clearance_streak",
+            "status": "passed"
+          },
+          {
+            "name": "actual_Fusion_omits_only_validated_outside_range_and_publishes_child",
+            "status": "passed"
+          },
+          {
+            "name": "actual_Fusion_other_position_error_still_withholds",
+            "status": "passed"
+          }
+        ],
+        "C3_inference_run": false,
+        "research_PC_CARLA_run_by_cloud": false
+      }
+    },
+    {
+      "repository_path": "docs/results/isolated_integration_user_report_2026-11-09.json",
+      "source_sha256": "441966121a1e2a93a9264eb1a012f34968bf99b0a99decf702facb7cbd3090bf",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "passed",
+        "verified_date_kst": "2026-11-09",
+        "revision": "d08ad5876a8197c1c97cbf3cfcffe8e9abd20e46",
+        "control_revision": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+        "reported_cases": 48,
+        "html_exact_match": true,
+        "reported_original_source_unchanged": true,
+        "child_summary_uploaded": false,
+        "CARLA_started": false
+      }
+    },
+    {
+      "repository_path": "docs/results/aeb_gpu_environment_user_report_2026-11-09.json",
+      "source_sha256": "a1839c53d5df204f3d4376efc83d912262e230ee32ec59996070d719eafcab4c",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "verified",
+        "verified_date_kst": "2026-11-09",
+        "CUDA_C3_and_ROS_smoke_passed": true,
+        "CPU_environment_unchanged": true,
+        "GPU": "NVIDIA GeForce GTX 1650 Ti",
+        "CARLA_server_started": false,
+        "simultaneous_CARLA_C3_GPU_memory_validated": false,
+        "whole_pipeline_ready": false
+      }
+    },
+    {
+      "repository_path": "docs/results/supervisor_response_grace_cloud_verified_2026-11-09.json",
+      "source_sha256": "7ac312e057b2b71920d80c78b2d119b7afd5fc6c56f2fac1561be08724bd297e",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "passed",
+        "date_kst": "2026-11-09",
+        "pure_logic_tests": 16,
+        "actual_ROS_cases": 20,
+        "max_consecutive_missing_frames": 10,
+        "latch_on_missing_frame": 11,
+        "max_missing_sim_seconds": 0.5,
+        "legacy_default_regression": {
+          "status": "passed",
+          "steps": [
+            {
+              "name": "aeb_first",
+              "case_count": 13,
+              "status": "passed"
+            },
+            {
+              "name": "aeb_yaw_profile",
+              "case_count": 9,
+              "status": "passed"
+            },
+            {
+              "name": "presentation",
+              "case_count": 4,
+              "status": "passed"
+            }
+          ],
+          "summary_sha256": "3fa4069c4e20a691a6d623ec6510ceb3336b3aa18e1eaf906a2e266750225c62",
+          "presentation_pure_cases": {
+            "timed_yield": 14,
+            "range_omission": 8
+          },
+          "total_cases": 48
+        }
+      }
+    },
+    {
+      "repository_path": "docs/results/pp_models_20261107_user_upload_checked.json",
+      "source_sha256": "6f85bf6e8b79b5c90b85b91b81ff1e1ac287acd5ea84e754e2b06c6c14241445",
+      "tracked_before_report": false,
+      "facts": {
+        "status": "stored_and_statically_inspected",
+        "recorded_date_kst": "2026-11-07",
+        "architecture": "yolo11n.yaml",
+        "class_count": 80,
+        "head_class_count": 80,
+        "inspection_method": "stdlib zipfile + symbolic pickletools opcode interpreter; no pickle.load, torch.load or model inference",
+        "inference_tested": false,
+        "current_recording_accuracy_evaluated": false,
+        "drive_folder_inventory_verified": false
+      }
+    },
+    {
+      "repository_path": "docs/results/aeb_analysis_tools_2026-11-10.json",
+      "source_sha256": "dd5fc2460fcb9fa1af3eee3ba05d4a658c9d05b71dc238739e17819735917e4f",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "passed",
+        "synthetic_fixtures_only": true,
+        "cases": 8,
+        "export_and_audit_CLI_verified": true,
+        "ROS2_bag_info_reads_generated_metadata": true,
+        "installer_guards": {
+          "laptop": 7,
+          "native": 6
+        },
+        "actual_AEB_14m_raw_recording_available": false,
+        "actual_tilt_cause_confirmed": false,
+        "vehicle_control_code_modified": false
+      }
+    },
+    {
+      "repository_path": "shared/presentation_2026-11-12/verified_user_report.json",
+      "source_sha256": "fef6f28b492a841a5e9bbb9541041c346b96ca1491f8a5ae7410ec992934fea4",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "verified",
+        "verified_at_kst": "2026-11-10T14:47:41.228480+09:00",
+        "ROS_cases_passed": 20,
+        "case_roster_matches_cloud": true,
+        "source_hashes_verified": 20,
+        "tested_trial_revision": "4bd1995bab3876cacdfa900346823d64dbd128b1",
+        "synthetic_inputs": true,
+        "CARLA_started": false,
+        "real_braking_or_restart_validated": false
+      }
+    },
+    {
+      "repository_path": "shared/presentation_2026-11-12/NEW_TRIAL_VERIFICATION.json",
+      "source_sha256": "86fbf2603f71c82e80536e6bb1da2ba27f81e558c0d740da02edc77571e3240d",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "passed",
+        "pure_cases": {
+          "creep": 18,
+          "lidar": 16
+        },
+        "ROS_cases": 16,
+        "legacy_default_regression_cases": 48,
+        "launch_matrix_and_guards": 27,
+        "installer_guards": {
+          "laptop": 7,
+          "native": 6
+        },
+        "actual_sensor_candidate_one_metre_match_verified": false,
+        "actual_AEB_braking_tilt_cause_verified": false,
+        "scope": "Synthetic pure/ROS/launch/install checks only; latest existing live results remain teammate-reported, not independently audited"
+      }
+    },
+    {
+      "repository_path": "shared/aeb_analysis_2026-11-10/VERIFICATION.json",
+      "source_sha256": "69c005aa3f05ba151d727e9b949db4f1a59f1a4efff6019cb7ebc0341b705806",
+      "tracked_before_report": true,
+      "facts": {
+        "status": "passed",
+        "standalone_launcher_check": {
+          "status": "passed",
+          "test_type": "synthetic_fixture_only",
+          "pinned_tool_source": "42f5b1c9eee3809de8b330e45f614a5405162398",
+          "standalone_export_launcher": true,
+          "standalone_audit_launcher": true,
+          "source_bag_SHA256_unchanged": true,
+          "existing_checkout_status_unchanged": true,
+          "classification_count": 8,
+          "recording_origin_verified": false,
+          "actual_AEB_cause_confirmed": false
+        },
+        "actual_AEB_14m_analysis": "pending_input_recording",
+        "vehicle_trial_source_unchanged": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760"
+      }
+    }
+  ]
+}
