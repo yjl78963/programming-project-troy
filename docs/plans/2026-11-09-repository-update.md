@@ -1,5 +1,7 @@
 # 저장소 재조회와 작업 반영 — 2026-11-09 KST
 
+**11/10 저녁 대체 기록:** control bf12c9e와 11개 결과 및 크리프/LiDAR 새 요청을 반영했다. 아래는 이전 중간 기록이며 [최신 작업 카드](2026-11-10-execution.md)를 따른다.
+
 **후속 11/10 00:49 KST 조회:** 직전 반영 이후 새 팀 커밋·댓글·리뷰는 없다. [오늘 실행 카드](2026-11-10-execution.md)에 검증 커밋과 진행 순서를 고정했다.
 
 [PR #3 최신 실험 댓글](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6741816946)은 11/09 22:56 KST 갱신됐다. 이번 조회의 일반 댓글은 4개다. 원문과 control 비교 결과는 로컬 artifacts/aeb_gpu_environment_user_verified_20261109에 보존했다. 댓글은 외부 실험 보고이며 CSV/영상 독립 감사와 구분한다.
