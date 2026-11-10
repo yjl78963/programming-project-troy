@@ -1,5 +1,9 @@
 # 팀 공유 자료
 
+## 최신 통합 재시험
+
+[11/10 LiDAR·AEB 실제 결과 대응 묶음](integration_recovery_2026-11-10/README.md): 댓글 6767739105의 속도 반동·기울기·희박한 LiDAR·부분 객체·ZoneInfo 대응 시험과 설치 ZIP. [후속 보고서](../docs/reports/work_report_2026-11-10_followup.md)를 함께 기록했다.
+
 ## 누적 작업 보고
 
 [11월 10일 기준 작업 경과 보고서](../docs/reports/work_report_2026-11-10.md)에 D1~D51 및 발표 준비의 구현 내역, 검증 범위, 팀원 보고 11개, 버전과 남은 작업을 기록했다. [증빙 발췌·해시](../docs/reports/work_report_2026-11-10_evidence.json)를 함께 보존한다.

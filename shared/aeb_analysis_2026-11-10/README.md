@@ -1,5 +1,7 @@
 # AEB 14m 원본 분석 전용 자료
 
+**후속 보고 수령:** 댓글 6767739105에서 새 273xxx 실행의 Fusion 보류9틱·tilt2틱을 보고했다. [원문 발췌와 새 대응 시험](../integration_recovery_2026-11-10/README.md)을 따른다. 실제 원본은 이 작업공간에 없으며, 아래의 이전 721xxx 범위를 새 실행에 그대로 적용하지 않는다. 새 max_tilt=.05 시험의 감사 기준도 실제 실행값에 맞춘다. 기존 ZIP은 당시 준비 자료로 보존한다.
+
 목표는 control bf12c9e의 AEB 14m에서 제동 중 응답이 빠진 원인이 tilt .02 초과인지 확인하는 것이다. 현재 작업공간에는 해당 원본이 없고, 이전에 받은 3개 bag metadata에도 `/planning/aeb_status`가 없다. 원본 없이 원인을 확정하지 않는다.
 
 [분석 도구 ZIP](aeb_analysis_tools_20261110.zip) · [SHA-256](aeb_analysis_tools_20261110.zip.sha256). GitHub 로그인 후 Download raw file로 받는다. 압축을 새 폴더에 풀고 아래 스크립트를 사용한다. 다운로드 없이 저장소에서 RUN_AEB_ANALYSIS.sh를 받아 실행해도 동일하다.

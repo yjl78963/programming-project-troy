@@ -1,0 +1,419 @@
+{
+  "status": "passed",
+  "verified_at_kst": "2026-11-10T22:54:08.820625+09:00",
+  "trial_revision": "490797adc00d41da5b64b7ca03b48ee6fe35d556",
+  "control_reference": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "source_request": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6767739105",
+  "new_pure_cases": {
+    "lidar_recovery": 12,
+    "partial_positions": 14
+  },
+  "new_ROS_case_count": 14,
+  "new_ROS_cases": [
+    {
+      "name": "Supervisor_rebound_inclusive_point_two_and_raw_copy",
+      "status": "passed"
+    },
+    {
+      "name": "Supervisor_true_reverse_still_latches",
+      "status": "passed"
+    },
+    {
+      "name": "rebound_recovers_after_transient_loss_and_policy_is_frozen",
+      "status": "passed"
+    },
+    {
+      "name": "estop_is_not_released_by_rebound_normalization",
+      "status": "passed"
+    },
+    {
+      "name": "Risk_and_Supervisor_share_rebound_boundary",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_point_0303_pitch_and_rebound_now_publish",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_pitch_above_point_05_still_withheld",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_first_observation_uncertainty_returns_stop_not_missing",
+      "status": "passed"
+    },
+    {
+      "name": "rear_face_provisional_ZoneInfo_every_tick_then_same_confirmed_ID",
+      "status": "passed"
+    },
+    {
+      "name": "moving_clusters_publish_provisional_without_claiming_stationary",
+      "status": "passed"
+    },
+    {
+      "name": "missing_sensor_does_not_publish_empty_ZoneInfo",
+      "status": "passed"
+    },
+    {
+      "name": "malformed_sensor_does_not_publish_empty_ZoneInfo",
+      "status": "passed"
+    },
+    {
+      "name": "provisional_LiDAR_Risk_Supervisor_no_response_gap_and_child_priority",
+      "status": "passed"
+    },
+    {
+      "name": "Fusion_to_AEB_to_Supervisor_partial_hold_and_recovery",
+      "status": "passed"
+    }
+  ],
+  "new_total_cases": 40,
+  "source_sha256": {
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": "dbe8d18fef58d8dc9997f67a4a1e11db1871a21e546119e1933df457e028541d",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "a28a04dbcd4af9e9bc3f5b27987e0b36d4928b4535258b57466ded1b7c0993a4",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "54124da5489c99f18160615601dd6a92a0909560e85d578cb68e88ba0ac6c0f8",
+    "src/pp_safety/pp_safety/partial_aeb_trial.py": "13e6b23d9f55f3391460175488fd26dbd42ff1bf83a991858a391a6e430f55e1",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "fb2415ec3be66e351583fb9a91e872aba6dd7dfbbfc8631970ba82874ee7d9ab",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "8edaa8978831b96a194fbf2cf7bec4150e66392b9ff494aa0add7cc2d2c5bc6f",
+    "src/pp_tracking/pp_tracking/partial_position_core.py": "bc7d2ea66b264abd1ff38f7dc1ce29a9a011610ff94ff87f08a629b33ba2ce4a",
+    "src/pp_tracking/pp_tracking/partial_fusion.py": "120ecc4bca7ed1dc93de424fa2806ae589294cb3a18921f85e8ad2e68df6ecb6",
+    "scripts/check_integration_recovery_ros.py": "cee2dda712d3f992490727fe3d5514ea83ae0718e9655eda4bbb21dbda2f4b01"
+  },
+  "integration_provider_sha256": {
+    "pp_tracking.fusion_node": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+    "pp_integration.context": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "pp_integration.fusion_ctx": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "pp_integration.risk_ctx": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d"
+  },
+  "legacy_occlusion": {
+    "pure_cases": 34,
+    "ROS_cases": 16,
+    "status": "passed"
+  },
+  "legacy_default_regression": {
+    "status": "passed",
+    "total_cases": 48,
+    "AEB_ROS": 13,
+    "AEB_yaw_ROS": 9,
+    "presentation_ROS": 4,
+    "timed_yield_pure": 14,
+    "range_pure": 8
+  },
+  "legacy_response_grace": {
+    "pure_cases": 16,
+    "ROS_cases": 20,
+    "status": "passed"
+  },
+  "launch_matrix": {
+    "status": "passed",
+    "case_count": 51,
+    "cases": [
+      {
+        "name": "aeb_false_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_false_false_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "aeb_false_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_false_false_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "aeb_false_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_false_true_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "aeb_false_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_false_true_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "aeb_true_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_false_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_false_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_true_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "aeb_true_true_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_false_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_false_false_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "proposed_false_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_false_false_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "proposed_false_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_false_true_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "proposed_false_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_false_true_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "proposed_true_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_false_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_false_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_true_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_true_true_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_false_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_false_false_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "fixed_slow_false_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_false_false_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "fixed_slow_false_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_false_true_map_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "fixed_slow_false_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_false_true_lidar_true",
+        "status": "rejected_as_expected"
+      },
+      {
+        "name": "fixed_slow_true_false_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_false_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_false_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_false_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_true_map_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_true_map_true",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_true_lidar_false",
+        "status": "passed"
+      },
+      {
+        "name": "fixed_slow_true_true_lidar_true",
+        "status": "passed"
+      },
+      {
+        "name": "non_P0_guard",
+        "status": "passed"
+      },
+      {
+        "name": "malformed_recovery_guard",
+        "status": "passed"
+      },
+      {
+        "name": "protected_launch_digest_guard",
+        "status": "passed"
+      }
+    ]
+  },
+  "installer_guards": {
+    "native": 6,
+    "laptop": 7
+  },
+  "native_installer_and_shipped_wrapper_executed": true,
+  "installation_payload_sha256": {
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "54124da5489c99f18160615601dd6a92a0909560e85d578cb68e88ba0ac6c0f8",
+    "src/pp_planning/pp_planning/presentation_yield.py": "68e1d5c3376a369acaf0d308712475538591c3ff42f4b4ac49accb1a7db54a98",
+    "src/pp_planning/pp_planning/presentation_risk.py": "15b749fdac4908bb9d856aa11c9906ae82961b1b0b74347e526e811664a7e5ba",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "a28a04dbcd4af9e9bc3f5b27987e0b36d4928b4535258b57466ded1b7c0993a4",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_tracking/pp_tracking/presentation_range.py": "e49a636f31819894c322c7dd6bbdcb723934efedced1b3d6763fc16dc5dc4e95",
+    "src/pp_tracking/pp_tracking/presentation_fusion.py": "79504b6db84e1ea21434dab55c3cc6fd75ccb77a3594596d1ba60069e65cbc4c",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "542f1a09fdcf6b7e15e30789639da04db9033c9cbc00121a57d59ad3b103f824",
+    "src/pp_planning/test/test_presentation_yield.py": "35e5eafe54543e4c22bbaaf8cc99f240cfed10c9572cd6a14c14741d1ba9b64e",
+    "src/pp_tracking/test/test_presentation_range.py": "8480daae11abcd70307eec1a6c5900306f6357afd73ae3f4b32d5330b33a1ebd",
+    "scripts/check_presentation_ros.py": "810eb924c25805f81a2f20d581d2f6df3ca2eb76875eac3e122214fb5717b077",
+    "scripts/run_presentation_checks.sh": "44b38a2a4ba943c829611f3abedc6e624645cd94c1f339e81420dac5e356f7b8",
+    "scripts/run_presentation_trial.sh": "af200729562a5a1c60b72820c90a288bcb3878aa75f453617b153b7ff1632b8b",
+    "scripts/presentation_baseline.json": "76d43ce6d3e01ea329803083cc72c5b2a83f05d9baf643410b88da9c8925b1c0",
+    "docs/presentation_fixes_handoff.md": "3704867b11031bf28c531b0fc6fd1a609d7ec9c50b1e910931af14ec804c2ff9",
+    "scripts/check_p0_aeb_ros.py": "fc141ba341abae1ba1ae6a9b1aad61ebb1e81e7fcc67112a9475670f1be09ae7",
+    "scripts/p0_aeb_baseline.json": "4dc5442f52bae3530c6dbcefa47530fc340492f1e7060188186e813770b711df",
+    "scripts/check_research_priority.py": "4baf2a1a166e2ffae629f4689664ded55020592de009c7de6e519a47adbbb273",
+    "scripts/run_research_priority_checks.sh": "9a65acd7c3adb67823b0576e419e1b15b518bd1a9b87167ea8b6b4f26c9474a7",
+    "docs/research_priority_runbook.md": "f9d7daa3b2952f4d828362570833deee212012cd94d3b7973208ed8a495b7658",
+    "docs/results/day51_p0_aeb_user_report.json": "d8f1e630dd60736a360c6180d3b39f885804ddc829443862ceb6a092c5858031",
+    "src/pp_bringup/config/aeb_straight_trial.yaml": "3c1ab148a05c27dc1713ea9e0493a571cb1c411106f1600ace386cf5e3f9784b",
+    "scripts/check_aeb_yaw_profile_ros.py": "4f320c8791eef3e7c88b84c41b648d9bc8a8833f6894b29f9b211d0a888d67f0",
+    "docs/aeb_yaw_trial_notes.md": "1f506538fe812861713ac747c21504c3c853dbb29050ea671c52c747bfbe3b83",
+    "src/pp_bringup/launch/p0_aeb_trial.launch.py": "304fd649266aea554ff16129af249e9fff39465bc038a8eeaff449aeb40959b7",
+    "src/pp_planning/pp_planning/response_grace.py": "f7ae93aaae57312804fa978c6480fcec57894ab7a417b9c39b07fb12bc18b738",
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": "dbe8d18fef58d8dc9997f67a4a1e11db1871a21e546119e1933df457e028541d",
+    "src/pp_planning/test/test_response_grace.py": "56fd25edab9dc9e5b2b336c08cc89858d72039c8d6b2971ca60947ccb45c8d26",
+    "scripts/check_supervisor_response_grace.py": "3852be6ed8672153cb36c05ba22d5feeddd066cb49ff22a49c306de9e16180ee",
+    "scripts/run_supervisor_response_grace_checks.sh": "38ba18d18daf59b443530141abce3f13b11990ecfba92c4d8123aebe1c41304b",
+    "docs/supervisor_response_grace_notes.md": "95c7c7f07046434b21b02e343f16e5e5ee8a9877b564795a0a45065b5b2f6404",
+    "src/pp_planning/pp_planning/occlusion_creep.py": "b09bb6b9c7623dae26f58d27ada395f5dfc7c03ef2b2361a5d355aa9d9516cc2",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "5d38bd0990010032353219ce2f48d79b50526d6ebf7f4e59ce252ceb54dadb18",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "fb2415ec3be66e351583fb9a91e872aba6dd7dfbbfc8631970ba82874ee7d9ab",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "8edaa8978831b96a194fbf2cf7bec4150e66392b9ff494aa0add7cc2d2c5bc6f",
+    "src/pp_planning/test/test_occlusion_creep.py": "a9e7b659d4f46a108565174425670bf8c4270b2e538c2d016b53886abff3bb57",
+    "src/pp_planning/test/test_lidar_occluders.py": "54a05ec9b23ffcd3e42f8382dff4f25f1a014ab51cc072c8a46e7bf97cac3d0d",
+    "scripts/check_occlusion_trials_ros.py": "9329fe28fae98f6eb937e490ed1c5446a95a509b501a8b331f30296c3e3b16b7",
+    "scripts/run_occlusion_trials_checks.sh": "e7f756f08d8c47063a43bc2f52d4d748ffd52bddbae60b6fa5fb4fac35abfe7a",
+    "src/pp_safety/pp_safety/aeb_attitude_audit.py": "dae80a621f0fb0c93c2a651e624aa292ab10d3c554eed7f78358150f07400473",
+    "scripts/audit_aeb_attitude.py": "61d9d5aa76bef2ac7572ab43f54cde9cf4db6855a0f5215edaef7857b33a7a91",
+    "scripts/run_aeb_attitude_audit.sh": "f1c4f17331c43d75fc78d87ae5e27bfe4f981a21686b207ae499528ee381ccf5",
+    "docs/occlusion_trials.md": "e01c2310a38ba5e4e5e0d760efedd14f61bd5810ad22748390f00287ff0642af",
+    "scripts/export_aeb_audit_input.py": "609f6cb0fe5d9d04a12a574645064418388351c038e0a2fe33d01ef988cce833",
+    "scripts/run_aeb_input_export.sh": "f1cc24f8d6d490805a4467f0d69e357003ec7f5cbd7361303f030b7e50833631",
+    "src/pp_safety/pp_safety/partial_aeb_trial.py": "13e6b23d9f55f3391460175488fd26dbd42ff1bf83a991858a391a6e430f55e1",
+    "src/pp_tracking/pp_tracking/partial_position_core.py": "bc7d2ea66b264abd1ff38f7dc1ce29a9a011610ff94ff87f08a629b33ba2ce4a",
+    "src/pp_tracking/pp_tracking/partial_fusion.py": "120ecc4bca7ed1dc93de424fa2806ae589294cb3a18921f85e8ad2e68df6ecb6",
+    "src/pp_planning/test/test_lidar_recovery.py": "3df84a11d00aa7b99960635187d14b6aa60718799c0a8dfca3853b09e0517025",
+    "src/pp_tracking/test/test_partial_position.py": "9f4eb6e19d639a800c79dc5ec7dd41c5452691f502eaa9e2e47164be160f31c9",
+    "scripts/check_integration_recovery_ros.py": "cee2dda712d3f992490727fe3d5514ea83ae0718e9655eda4bbb21dbda2f4b01",
+    "scripts/run_integration_recovery_checks.sh": "bc398a3b9af623f79ee1e1a2753eba2ae885eef315490511c7bb86ab44944607"
+  },
+  "protected_source_sha256": {
+    "src/pp_bringup/launch/integ.launch.py": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
+    "src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "src/pp_integration/pp_integration/risk_ctx.py": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d",
+    "src/pp_integration/pp_integration/fusion_ctx.py": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+    "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "51ec23171f2c57745862a6f4885b638c3dad05cb22281c3a4a9fc5859199b3c0",
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "b8771b07b504d6c394ab77f72f9d6003791f2979a233c6cc7f9fdaaf39e3d25a",
+    "src/pp_tracking/pp_tracking/tracking_core.py": "96a858e7b838c23140e465618756d1c091e4eac9a9ed87eabf8c4f539c1d928f",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/pedestrian_core.py": "864302b292cc65ac2f5312d1e5e52fe0109142c70912458fbcd4bb26383ea6a2",
+    "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a"
+  },
+  "defaults": {
+    "integration_recovery": false,
+    "response_grace_negative_tolerance": 0.05,
+    "ego_speed_negative_tolerance": 0.05,
+    "max_tilt": 0.02,
+    "lidar_sparse_recovery": false
+  },
+  "selected_recovery": {
+    "response_grace_negative_tolerance": 0.2,
+    "ego_speed_negative_tolerance": 0.2,
+    "max_tilt": 0.05,
+    "max_yaw_rate": 0.05,
+    "lidar_sparse_recovery": true
+  },
+  "Object_message_schema_modified": false,
+  "private_user_Fusion_preserved": true,
+  "preexisting_11_modified_files_preserved": true,
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "raw_team_archives_processed": false,
+  "actual_new_scene_results_verified": false,
+  "team_message_posted": false,
+  "empty_detection_hold_max_gap_ticks": 2,
+  "empty_detection_does_not_refresh_measurement_or_box_time": true
+}
