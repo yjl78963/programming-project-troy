@@ -34,6 +34,7 @@ class PartialTest(unittest.TestCase):
         self.assertEqual(self.core.anchors[1]['position_stamp_ns'],stamp)
         self.assertEqual(self.core.anchors[1]['track'].consecutive_hits,hits)
         self.assertEqual(self.core.output_tracks[0].missed_ticks,12)
+        self.assertEqual(self.core.output_tracks[0].age,14)
     def test_unlocalized_new_box_excluded_but_not_confirmed_empty(self):
         self.assertTrue(self.step(bad=True).valid);self.assertFalse(self.core.output_tracks)
         self.assertFalse(self.core.partial_info['empty_scene_confirmed'])
