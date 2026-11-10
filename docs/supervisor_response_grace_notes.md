@@ -1,5 +1,7 @@
 # Supervisor 일시 응답 누락 시험 — 2026-11-09 KST
 
+**11/10 사용자 결과:** ROS 20/20 PASS, HTML/JSON 및 소스 20개 해시 검증을 완료했다. [확인 기록](results/supervisor_response_grace_user_report_2026-11-10.json). 다음 실행은 사용자가 확인한 **팀원의 기존 통합 환경**에서 수행하며 [전달 자료](handoffs/response_grace_2026-11-10/README.md)를 따른다.
+
 [최신 PR 실험 보고](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6741816946)의 발표 전 최우선 A 대응이다. 팀원은 AEB yaw 수정 후 출발 성공을 보고했다. 반면 S2 제안 방식 정지는 첫 관측 Fusion 보류 → risk 요청 누락 → 영구 INPUT_MISSING latch였고, PEDESTRIAN_YIELD 성능으로 해석할 수 없다고 정정했다. S3도 배경 오검출 한 번으로 고정됐다. 원시 CSV/영상은 아직 직접 감사하지 않았다.
 
 ## 정책과 적용 범위
