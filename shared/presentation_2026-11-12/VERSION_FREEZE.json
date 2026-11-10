@@ -1,0 +1,70 @@
+{
+  "status": "TEMPLATE_PENDING_ACTUAL_RUN",
+  "reference": {
+    "trial_revision": "4bd1995bab3876cacdfa900346823d64dbd128b1",
+    "control_revision": "622932216002fd72b6b7cc7a9f5217ecc86e65bb",
+    "control_launch_sha256": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
+    "scenarios": [
+      {
+        "name": "s3_occlusion_only.yaml",
+        "sha256": "6d1481b70341938f75317df28b8de9a9d9a748c733f24da1915351a4200ed36d",
+        "git_blob": "aa0e3ae01ee48674798471c8ca7c0e308b19f954"
+      },
+      {
+        "name": "s2_parked_crossing_d4.5m.yaml",
+        "sha256": "fdc63f52d18206c3b5ada08d4747ddbcb90b542a76a3b9154e605cadd5415aa8",
+        "git_blob": "7a5316d5531447f3c778468a858c8ab2d57b4f3c"
+      },
+      {
+        "name": "s2_parked_crossing_d14m.yaml",
+        "sha256": "718d2056c3e0bd19b5d969f07fcd3c23ca3cc88614837f52ad5f729f878029aa",
+        "git_blob": "11165b85d38f3eaff0b1106caa287d7b32cc1220"
+      }
+    ],
+    "model_name": "carla_c3_v1.pt",
+    "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+    "selected_conditions": {
+      "conf": 0.7,
+      "realtime": true,
+      "realtime_rate": 0.1,
+      "p0_trial": true,
+      "response_grace": true
+    },
+    "trial_payload_sha256": {
+      "src/pp_planning/pp_planning/response_grace.py": "f7ae93aaae57312804fa978c6480fcec57894ab7a417b9c39b07fb12bc18b738",
+      "src/pp_planning/pp_planning/supervisor_response_grace.py": "5ce16c3ec8861214b5040a1eaf2d883c9894a619bd0ab208833b014cabdaf1ed",
+      "src/pp_planning/test/test_response_grace.py": "56fd25edab9dc9e5b2b336c08cc89858d72039c8d6b2971ca60947ccb45c8d26",
+      "scripts/check_supervisor_response_grace.py": "3852be6ed8672153cb36c05ba22d5feeddd066cb49ff22a49c306de9e16180ee",
+      "scripts/run_supervisor_response_grace_checks.sh": "38ba18d18daf59b443530141abce3f13b11990ecfba92c4d8123aebe1c41304b",
+      "src/pp_bringup/launch/presentation_trial.launch.py": "834897b5d02938e8942d4ca25906af0c48c9fe813e099d895832f4840892b958",
+      "scripts/install_integration_p0_trials.sh": "d07fb218f33636baa363fb2cfae739a2f0eec12aa2accd8e0adfe109275d8813",
+      "scripts/install_presentation_trials.sh": "5677ea56d90865a1e189641631a46ea125e8f2450fc00d6a366f792e8baa5a3d"
+    }
+  },
+  "actual": {
+    "installation_json_path": null,
+    "installed_trial_revision": null,
+    "control_workspace_head": null,
+    "uncommitted_changes_record": null,
+    "scenario_path": null,
+    "scenario_sha256": null,
+    "model_path": null,
+    "model_sha256": null,
+    "method": null,
+    "seed": null,
+    "controller": null,
+    "half": null,
+    "conf": null,
+    "realtime_rate": null,
+    "lockstep": null,
+    "full_command": null,
+    "CARLA_version": null,
+    "ROS_version": null,
+    "CSV_path": null,
+    "trace_dir": null,
+    "video_path": null,
+    "native_precheck_status": "PENDING",
+    "live_result_review_status": "PENDING"
+  },
+  "note": "Reference hashes are prepared inputs. Fill actual values from the executed workspace and installation manifest; null is not a passed check."
+}

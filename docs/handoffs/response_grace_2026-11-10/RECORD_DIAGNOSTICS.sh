@@ -21,7 +21,7 @@ printf 'ROS_DOMAIN_ID=%s\nROS_LOCALHOST_ONLY=%s\n' "$ROS_DOMAIN_ID" "$ROS_LOCALH
 printf 'TRACE_DIR=%s\n' "$trace_dir"
 printf '시험이 끝나면 이 기록 터미널에서 Ctrl+C로 bag을 마감하세요.\n'
 ros2 bag record --storage sqlite3 --output "$trace_dir/bag" \
-  /clock /ego/state /control/target_speed /system/mode \
+  /clock /ego/state /control/target_speed /control/cmd /sim/events /system/mode \
   /system/supervisor_response_grace /system/health \
   /planning/speed_requests /planning/zone_info /planning/risk_status \
   /planning/aeb_status /perception/fusion_status /perception/objects

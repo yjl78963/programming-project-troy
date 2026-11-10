@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "verified_at_kst": "2026-11-10T14:47:41.228480+09:00",
+  "summary_sha256": "2d04a39ceb0033270dad2b0d39de43a8331373b149ae8cb092679b6705458a4f",
+  "HTML_sha256": "a93475ce3c9e4764f7d99cd20ba63e49af0ba9a0d9410cd759345264d75ba4bc",
+  "HTML_exact_match": true,
+  "ROS_cases_passed": 20,
+  "case_roster_matches_cloud": true,
+  "source_hashes_verified": 20,
+  "reviewed_comment_only_variants": [
+    "src/pp_planning/pp_planning/supervisor_node.py",
+    "scripts/check_supervisor_ros.py"
+  ],
+  "tested_trial_revision": "4bd1995bab3876cacdfa900346823d64dbd128b1",
+  "missing_frames_1_to_10_stop_without_persistent_latch": true,
+  "missing_frame_11_latches_and_stays_latched": true,
+  "actual_AEB_Health_Zone_Supervisor_first_observation_hold_TTC_and_recovery_verified": true,
+  "user_terminal_completion": "SUPERVISOR_RESPONSE_GRACE_CHECK_PASS",
+  "pure_logic_separate_log_received": false,
+  "pure_logic_prior_cloud_tests_passed": 16,
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "Fusion_C3_started": false,
+  "real_braking_or_restart_validated": false,
+  "next": "Deliver pinned trial to the existing full CARLA integration workspace; compare S2 4.5m/14m and S3 with response_grace=false/true under the same conf 0.7 and 0.1x lockstep conditions"
+}

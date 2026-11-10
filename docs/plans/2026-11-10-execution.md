@@ -1,5 +1,7 @@
 # 2026-11-10 작업 카드
 
+**발표 전 최신 준비:** [공유 폴더](../../shared/presentation_2026-11-12/README.md)와 [담당별 남은 작업](../../shared/presentation_2026-11-12/REMAINING_WORK.md)을 따른다. ZIP·실행 방법·실험/버전 표·발표 초안을 저장했다.
+
 00:49 KST에 GitHub 브랜치 4개, PR/이슈 목록, PR #3 댓글·리뷰·인라인 코멘트를 재조회했다. 직전 반영 이후 새 팀 변경은 없다. main b3a2a26c, control 6229322, bridge 98122333, 검증한 trial 4bd1995를 유지한다. PR #3은 open이며 병합되지 않았다. [조회 및 배포 해시 확인 기록](../results/repository_update_2026-11-10.json).
 
 ## 1. 완료: 현재 노트북의 Supervisor 검사
