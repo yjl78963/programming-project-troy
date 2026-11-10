@@ -1,39 +1,20 @@
 {
-  "status": "prepared_pending_live_retest",
-  "repository_snapshot": {
-    "checked_at_kst": "2026-11-10T16:53:14.839313+09:00",
-    "branch_heads_before_shared_upload": {
-      "feat/jaewon-bridge": "98122333200ddcaf56acce627254fd29c0fc784d",
-      "feat/jaewon-control": "622932216002fd72b6b7cc7a9f5217ecc86e65bb",
-      "feat/yongjae-prototype-checkpoint": "1c76b103ee5cf31ad4dafc7c8cfa4180f60306ae",
-      "main": "b3a2a26ced008de8293b4f203c18ac5be7f9274e"
-    },
-    "new_team_commits_since_previous_check": false,
-    "new_or_edited_team_requests_since_previous_check": false,
-    "PR3_state": "open",
-    "PR3_merged": false,
-    "latest_team_request": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6741816946",
-    "user_confirmed_live_executor": "Teammate existing full CARLA integration workspace",
-    "current_user_ROS_result": "20/20 verified",
-    "current_new_policy_live_retest": "Not received",
-    "stage": "Shared handoff and presentation preparation; no new core implementation change"
-  },
-  "shared_folder": "shared/presentation_2026-11-12",
-  "archive_sha256": "97de23c929d84f17f1fe89b6ba7f3bcd2878c082207b06a05390bd16328a8443",
-  "archive_bytes": 17472,
-  "zip_members": 12,
-  "archive_CRC_and_member_bytes_verified": true,
-  "legacy_zip_copy_identical": true,
-  "handoff_shell_syntax_valid": true,
-  "CSV_JSON_and_shared_links_checked": true,
-  "tested_core_payload_files_unchanged": 8,
-  "preexisting_working_sources_preserved": true,
-  "prepared_remaining_work": [
-    "Teammate native S3/S2/AEB execution and user result review",
-    "Freeze actual version/config and evidence",
-    "Finalize presentation claims, table and selected recording"
-  ],
-  "presentation_draft_prepared": true,
-  "actual_new_policy_live_retest_received": false,
-  "team_messages_sent": false
+  "status": "new_opt_in_code_prepared_pending_team_live_retest",
+  "trial_revision": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760",
+  "control_revision": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "new_pure_ROS_checks": 50,
+  "legacy_checks": 48,
+  "launch_checks": 27,
+  "installer_guards": 13,
+  "team_reported_comparison_runs": 11,
+  "team_reported_originals_independently_audited": false,
+  "AEB_braking_tilt_cause_confirmed": false,
+  "read_only_AEB_auditor_prepared": true,
+  "archive_sha256": "74d213681a9afb8625f690ca666bd061d0a40be02d2b33de5b193e511fadc45e",
+  "archive_bytes": 26412,
+  "zip_files": 16,
+  "ZIP_CRC_JSON_CSV_links_and_shell_syntax_verified": true,
+  "preexisting_user_sources_preserved": true,
+  "protected_native_four_files_modified": false,
+  "team_comments_posted": false
 }

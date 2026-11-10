@@ -7,6 +7,7 @@
 - 기본 `occlusion_creep:=false`, `occluder_source:=map`은 이전 동작이다. 새 launch wrapper만 옵션을 추가하며 팀의 integ.launch/context/risk_ctx/fusion_ctx 네 파일은 보존한다.
 - `occlusion_creep:=true`: Risk의 새 추가 모듈이 `occlusion_creep_speed=1.0`을 선언한다. 직접 모듈을 쓰면 기본값은 0이다. 옆 가림(lateral_gap>0)만 정지 가능 상한과 1.0의 큰 값을 쓰고 stoppable/emergency 판정도 같은 상한을 따른다. 경로를 가로막는 후보, 보행자 판단/소실 기억, 규칙 정지, TTC, 유효성/health 검사는 우선한다.
 - `occluder_source:=lidar`: 새 Zone 모듈이 실제 PointCloud2와 TF, Ego/지도 경로·구간을 받는다. **장애물 지도나 /sim GT를 구독하지 않는다.** 기존 평지/base_link z=0 가정과 지도 경로/차도 폭은 유지하며 지면 추정·차량 의미 분류·가림 뒤 가시성 판정이 추가됐다고 주장하지 않는다.
+- 보호된 Risk 제공자의 zone_config/rear buffer는 기존 지도 문맥을 유지한다. 해당 로그의 source=map을 LiDAR 후보가 지도에서 왔다는 뜻으로 해석하지 않고, 후보 출처는 새 Zone 파라미터와 /planning/occluder_status로 확인한다. 센서가 후방 가시성을 입증했다는 새 주장도 하지 않는다.
 - 높이 0.3–2.5m, 전방 0–60m, 도로 양 가장자리 바깥 0.5m~안쪽 1.5m 띠의 점을 0.5m 격자로 연결한다. 길이≥2m, 수직 높이≥1.2m, 점 6개 이상, 5개 연속 틱 동안 위치 변화<0.3m인 클러스터를 후보로 쓴다. 위치 추적은 전방 ROI에 가까운 면이 잘릴 때 흔들리지 않도록 먼 종방향 끝과 횡방향 중앙을 사용한다.
 - 확인된 후보의 좌표·ID는 작은 센서 흔들림에 고정하고, 현재 cloud가 유효한 동안 관측된 정적 후보를 원래 rear buffer 범위까지 보존한다. 이력은 시각/틱 불연속·경로 변경에 초기화한다. 한 프레임을 재전송해 5틱으로 세지 않는다.
 - 정지 판정 대기 중에는 빈 ZoneInfo를 만들지 않고 현재 zone 속도 0 요청만 낸다. Risk는 아직 모르는 상태이므로 응답 누락 정책이 정지를 유지한다. LiDAR 모드는 `response_grace:=true`와 함께 시험한다. LiDAR/TF/경로가 없거나 cloud가 비어 있거나 잘못되면 지도 후보로 자동 복귀하지 않는다.
