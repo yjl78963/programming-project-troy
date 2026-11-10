@@ -66,10 +66,12 @@ class Gains:
     # each crossing tripped STOPPING_ENVELOPE_EXCEEDED (emergency stop, ~9 stop-go cycles).
     cap_low_margin: float = 0.1   # m/s subtracted at and below cap_start_speed (at most half the target)
     # restarting from a standstill toward a low bound overshoots (throttle needed to get moving):
-    # for low bounds (<= cap_start_speed) the throttle is cut at once (no rate limit) close to the
-    # bound, and brake_min is added if the speed still rises just below it.
+    # for crawl bounds (<= cap_guard_max, e.g. the 1.0 m/s occlusion creep) the throttle is cut at
+    # once (no rate limit) close to the bound, and brake_min is added if the speed still rises just
+    # below it. Not for higher bounds: the 2.0 m/s fixed-slow baseline averaged ~1.5 m/s with it.
     cap_guard: float = 0.30       # m/s below the requested low bound: throttle 0
     cap_guard_brake: float = 0.10 # m/s below the requested low bound, speed still rising: + brake_min
+    cap_guard_max: float = 1.0    # m/s, the guard applies to bounds up to this
 
 
 def _wrap(a):
@@ -254,8 +256,8 @@ class OwnController:
         brk_lim = min(brake, self.brk + g.brk_rate * dt) if brake > 0.0 else 0.0
         if brake > 0.0 and self.brk == 0.0:
             brk_lim = min(brake, max(brk_lim, BRAKE_START))
-        if 0.0 < v_cap <= g.cap_start_speed and v >= v_cap - g.cap_guard:
-            # hard ceiling for low bounds (e.g. creep 1.0 m/s): never push past the requested bound
+        if 0.0 < v_cap <= g.cap_guard_max and v >= v_cap - g.cap_guard:
+            # hard ceiling for crawl bounds (e.g. creep 1.0 m/s): never push past the requested bound
             thr_lim = 0.0
             self.i_err = min(self.i_err, 0.0)
             if v >= v_cap - g.cap_guard_brake and v > self._v_prev:
