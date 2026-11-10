@@ -96,7 +96,8 @@ paths=[
  'src/pp_planning/test/test_occlusion_creep.py','src/pp_planning/test/test_lidar_occluders.py',
  'scripts/check_occlusion_trials_ros.py','scripts/run_occlusion_trials_checks.sh',
  'src/pp_safety/pp_safety/aeb_attitude_audit.py','scripts/audit_aeb_attitude.py',
- 'scripts/run_aeb_attitude_audit.sh','docs/occlusion_trials.md']
+ 'scripts/run_aeb_attitude_audit.sh','docs/occlusion_trials.md',
+ 'scripts/export_aeb_audit_input.py','scripts/run_aeb_input_export.sh']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

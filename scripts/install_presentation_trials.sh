@@ -43,7 +43,8 @@ paths=[
  'src/pp_planning/test/test_occlusion_creep.py','src/pp_planning/test/test_lidar_occluders.py',
  'scripts/check_occlusion_trials_ros.py','scripts/run_occlusion_trials_checks.sh',
  'src/pp_safety/pp_safety/aeb_attitude_audit.py','scripts/audit_aeb_attitude.py',
- 'scripts/run_aeb_attitude_audit.sh','docs/occlusion_trials.md']
+ 'scripts/run_aeb_attitude_audit.sh','docs/occlusion_trials.md',
+ 'scripts/export_aeb_audit_input.py','scripts/run_aeb_input_export.sh']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)
