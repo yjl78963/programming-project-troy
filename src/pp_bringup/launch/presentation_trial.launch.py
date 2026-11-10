@@ -50,6 +50,9 @@ def load_control(path):
             raise RuntimeError('response_grace must be true or false')
         creep = LaunchConfiguration('occlusion_creep').perform(context)
         source = LaunchConfiguration('occluder_source').perform(context)
+        recovery = LaunchConfiguration('integration_recovery').perform(context)
+        if recovery not in ('true','false') or (recovery=='true' and flag!='true'):
+            raise RuntimeError('integration_recovery must be true/false and requires response_grace:=true')
         if creep not in ('true', 'false') or source not in ('map', 'lidar'):
             raise RuntimeError('occlusion_creep must be true/false; occluder_source must be map/lidar')
         def trial_node(*args, **kwargs):
@@ -59,7 +62,20 @@ def load_control(path):
                     raise RuntimeError('RESPONSE_GRACE_SUPERVISOR_ENTRYPOINT_CHANGED')
                 arguments[1] = 'pp_planning.supervisor_response_grace'
                 kwargs['arguments'] = arguments
+                if recovery=='true':
+                    kwargs['parameters']=[*kwargs.get('parameters',[]),{'response_grace_negative_tolerance':.2}]
             identity = kwargs.get('package'), kwargs.get('executable')
+            if recovery=='true' and identity==('pp_safety','aeb_baseline'):
+                kwargs.pop('package');kwargs['executable']=sys.executable
+                kwargs['arguments']=['-m','pp_safety.partial_aeb_trial',*kwargs.get('arguments',[])]
+                profile=Path(__file__).resolve().parents[1]/'config/aeb_straight_trial.yaml'
+                kwargs['parameters']=[*kwargs.get('parameters',[]),str(profile),
+                    {'ego_speed_negative_tolerance':.2,'max_tilt':.05}]
+            if recovery=='true' and identity==('pp_integration','fusion_tracker_ctx'):
+                kwargs.pop('package');kwargs['executable']=sys.executable
+                kwargs['arguments']=['-m','pp_tracking.partial_fusion',*kwargs.get('arguments',[])]
+            if recovery=='true' and identity in (('pp_integration','risk_evaluator_ctx_p0'),('pp_integration','risk_evaluator_ctx')):
+                kwargs['parameters']=[*kwargs.get('parameters',[]),{'ego_speed_negative_tolerance':.2}]
             if creep == 'true' and identity in (('pp_integration','risk_evaluator_ctx_p0'), ('pp_integration','risk_evaluator_ctx')):
                 kwargs.pop('package'); kwargs['executable'] = sys.executable
                 kwargs['arguments'] = ['-m', 'pp_planning.presentation_creep_risk', *kwargs.get('arguments', [])]
@@ -68,6 +84,7 @@ def load_control(path):
                 kwargs.pop('package'); kwargs['executable'] = sys.executable
                 kwargs['arguments'] = ['-m', 'pp_planning.lidar_zone_trial', *kwargs.get('arguments', [])]
                 kwargs['parameters'] = [*kwargs.get('parameters', []), {'occluder_source': 'lidar',
+                    'lidar_sparse_recovery': recovery=='true',
                     'lane_width': float(LaunchConfiguration('lane_width').perform(context)),
                     'left_lanes': int(LaunchConfiguration('left_lanes').perform(context)),
                     'right_lanes': int(LaunchConfiguration('right_lanes').perform(context))}]
@@ -82,6 +99,8 @@ def load_control(path):
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
             DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep at 1 m/s'),
             DeclareLaunchArgument('occluder_source', default_value='map', description='map baseline | lidar stationary sensor clusters'),
+            DeclareLaunchArgument('integration_recovery', default_value='false',
+                description='Opt-in Nov 10 retest: rebound tolerance .2, AEB tilt .05, partial position output'),
             *original_description().entities])
     control.generate_launch_description = description
     return control

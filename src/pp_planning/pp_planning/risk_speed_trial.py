@@ -11,7 +11,7 @@ from .risk_ros_adapter import stamp_ns
 
 
 def normalize_speed(value,tolerance=.05):
-    if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or not 0<=tolerance<=.05:raise ValueError('INVALID_SPEED_TOLERANCE')
+    if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or not 0<=tolerance<=.2:raise ValueError('INVALID_SPEED_TOLERANCE')
     return 0. if type(value) in (int,float) and math.isfinite(value) and -tolerance<=value<0 else value
 
 

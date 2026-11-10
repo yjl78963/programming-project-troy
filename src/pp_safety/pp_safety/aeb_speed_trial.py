@@ -18,7 +18,7 @@ class SpeedToleranceAeb(AebNode):
         self.declare_parameter('ego_speed_negative_tolerance', .05)
         self.speed_tolerance = self.get_parameter('ego_speed_negative_tolerance').value
         if (type(self.speed_tolerance) not in (int, float)
-                or not math.isfinite(self.speed_tolerance) or not 0 <= self.speed_tolerance <= .05):
+                or not math.isfinite(self.speed_tolerance) or not 0 <= self.speed_tolerance <= .2):
             raise ValueError('INVALID_AEB_SPEED_TOLERANCE')
         self.speed_normalizations = 0
         self.speed_pub = self.create_publisher(String, '/planning/aeb_ego_speed_normalization',

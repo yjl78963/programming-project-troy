@@ -1,0 +1,86 @@
+"""Opt-in per-box recovery; retained positions are explicit zero-velocity hypotheses."""
+from collections import Counter
+from copy import deepcopy
+from dataclasses import replace
+import math
+
+from .presentation_range import RangeLimitedFusion
+
+
+RECOVERABLE={'FOOT_MODEL_UNCONFIRMED','AMBIGUOUS_DEPTH','INSUFFICIENT_POINTS',
+             'GROUND_RAY_UNCONFIRMED','LIDAR_DEPTH_DISAGREEMENT'}
+
+
+class PartialPositionFusion(RangeLimitedFusion):
+    def __init__(self,*args):
+        super().__init__(*args)
+        self.anchors={};self.partial_key=None;self.output_tracks=();self.partial_info={};self.output_ready=False
+
+    @staticmethod
+    def projected(position, ego, optical, camera):
+        # Invert base->map, then apply the already validated base->optical transform.
+        local=tuple(sum(ego.rotation[j][i]*(position[j]-ego.translation[j]) for j in range(3)) for i in range(3))
+        x,y,z=optical.apply(local)
+        if not all(math.isfinite(v) for v in (x,y,z)) or z<=0:return None
+        return camera.fx*x/z+camera.cx,camera.fy*y/z+camera.cy
+
+    def update(self,ego,detections,points,ground,feet,**geometry):
+        key=(ego.tick,ego.stamp_ns)
+        if self.partial_key and key!=self.partial_key and (key[0]<=self.partial_key[0] or key[1]<=self.partial_key[1]):
+            self.anchors.clear()
+        self.partial_key=key;self.output_ready=False;self.output_tracks=();self.partial_info={}
+        before=deepcopy(self.tracker)
+        result=super().update(ego,detections,points,ground,feet,**geometry)
+        if not result.valid:
+            if result.reason!='POSITION_UNCONFIRMED' or not result.issues or any(r not in RECOVERABLE for _,r in result.issues):
+                return result
+            # The first attempt is diagnostic only; don't lose good tracks due to one bad box.
+            tracking=before.update(ego.tick,ego.stamp_ns,result.diagnostic_observations,
+                frame_id='map',position_reference='bottom_center')
+            self.tracker=before
+            if not tracking.valid:return replace(result,tracking=tracking,reason='PARTIAL_TRACKING_UNCONFIRMED')
+            result=replace(result,valid=True,positions_complete=False,tracking=tracking,
+                observations=result.diagnostic_observations,reason='PARTIAL_POSITIONS_READY')
+        fresh=[t for t in result.tracking.tracks if t.observed]
+        # Only current, validated 3D measurements refresh anchors. A held box never does.
+        for track in fresh:
+            for identity,anchor in list(self.anchors.items()):
+                if (identity!=track.track_id and anchor['track'].class_name==track.class_name
+                        and math.dist(anchor['track'].position,track.position)<=.5):del self.anchors[identity]
+            self.anchors[track.track_id]=dict(track=track,position_stamp_ns=ego.stamp_ns,
+                                            position_tick=ego.tick,box_tick=ego.tick)
+        for identity,anchor in list(self.anchors.items()):
+            if ego.tick-anchor['box_tick']>self.tracker.policy.max_gap_ticks:del self.anchors[identity]
+        fresh_ids={t.track_id for t in fresh};links={}
+        boxes=tuple(detections.data)
+        for index,reason in result.issues:
+            box=boxes[index];matches=[]
+            for identity,anchor in self.anchors.items():
+                track=anchor['track']
+                if identity in fresh_ids or track.class_name!=box.class_name:continue
+                pixel=self.projected(track.position,ego.data,geometry['base_to_optical'],geometry['camera'])
+                if pixel and box.xmin-12<=pixel[0]<=box.xmax+12 and box.ymin-12<=pixel[1]<=box.ymax+12:
+                    matches.append(identity)
+            links[index]=matches
+        uses=Counter(i for ids in links.values() for i in ids)
+        held=[];held_stamps={};unlocated=[]
+        for index,ids in links.items():
+            if len(ids)!=1 or uses[ids[0]]!=1:unlocated.append(index);continue
+            identity=ids[0];anchor=self.anchors[identity];track=anchor['track']
+            anchor['box_tick']=ego.tick
+            # Zero confidence/support makes current consumers treat this as uncertain.
+            # Age and last_position_stamp preserve the distinction from a fresh measurement.
+            held.append(replace(track,velocity=(0.,0.,0.),observed=False,reliable=False,
+                missed_ticks=ego.tick-anchor['position_tick'],
+                confidence=0.,num_points=0))
+            held_stamps[str(identity)]=anchor['position_stamp_ns']
+        self.output_tracks=tuple(fresh+held)
+        if len(self.output_tracks)>self.tracker.policy.max_tracks:
+            return replace(result,valid=False,reason='PARTIAL_OBJECT_CAPACITY')
+        self.partial_info=dict(position_unconfirmed_ids=[t.track_id for t in held],
+            velocity_unconfirmed_ids=[t.track_id for t in fresh if t.velocity is None or not t.reliable],
+            excluded_unlocalized_boxes=unlocated,last_position_stamp_ns=held_stamps,
+            partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
+            empty_scene_confirmed=not boxes)
+        self.output_ready=True
+        return result
