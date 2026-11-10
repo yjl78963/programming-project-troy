@@ -84,6 +84,10 @@ def run(case, gains, scale):
         path, car = path_straight(), Car(0, -0.5, -3.0, 8.33, scale)
         ref = lambda t: 8.33  # noqa: E731
         T, em = 10.0, None
+    elif case == 'creep':          # occlusion creep: slow down from 5 m/s, hold the 1.0 m/s bound
+        path, car = path_straight(), Car(0, 0, 0, 5.0, scale)
+        ref = lambda t: 5.0 if t < 2 else (1.0 if t < 20 else 0.0)  # noqa: E731
+        T, em = 24.0, None
     elif case == 'curve':          # 90 deg turn, r = 15 m at 5 m/s
         path, car = path_curve(), Car(0, 0, 0, 5.0, scale)
         ref = lambda t: 5.0  # noqa: E731
@@ -113,7 +117,8 @@ def metrics(log):
         rms_e=math.sqrt(sum(r['e'] ** 2 for r in steady) / max(1, len(steady))),
         max_acc=max(r['a'] for r in log), max_dec=-min(r['a'] for r in log),
         max_jerk=max(jerk) if jerk else 0.0,
-        overshoot=max(0.0, max(r['v'] - r['ref'] for r in log if r['ref'] > 0) if any(r['ref'] > 0 for r in log) else 0.0),
+        overshoot=max(0.0, max(r['v'] - r['ref'] for r in log if r['ref'] > 0 and r['t'] > 3.0)
+                      if any(r['ref'] > 0 and r['t'] > 3.0 for r in log) else 0.0),
         final_v=log[-1]['v'])
 
 
@@ -123,7 +128,7 @@ def main():
     ap.add_argument('--plot', default='')
     args = ap.parse_args()
     g = Gains()
-    cases = ('start_stop', 'emergency', 'offset', 'curve')
+    cases = ('start_stop', 'emergency', 'offset', 'curve', 'creep')
     logs = {}
     print(f'{"case":11s} {"max|e|":>7s} {"rms e":>6s} {"acc":>5s} {"dec":>5s} {"jerk":>6s} {"over":>5s} {"v_end":>5s}')
     for cs in cases:
@@ -135,7 +140,7 @@ def main():
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig, ax = plt.subplots(2, 2, figsize=(11, 7))
+        fig, ax = plt.subplots(3, 2, figsize=(11, 10))
         for a, cs in zip(ax.flat, cases):
             lg = logs[cs]
             ts = [r['t'] for r in lg]

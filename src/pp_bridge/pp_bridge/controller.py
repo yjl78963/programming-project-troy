@@ -60,8 +60,11 @@ class Gains:
     # target is an upper bound (legal limit, e.g. school zone 30 km/h), not a value to hover around:
     # track it from below. 11/09 S1 run tracked 8.33 m/s at up to +0.17 m/s (30.6 km/h in the zone).
     cap_margin: float = 0.3       # m/s subtracted from the target at and above cap_full_speed
-    cap_start_speed: float = 2.5  # m/s, no margin at or below this (slow driving / stopping unchanged)
+    cap_start_speed: float = 2.5  # m/s, low margin at or below this
     cap_full_speed: float = 5.0   # m/s, full margin from here; linear in between
+    # 11/10 S3 creep run: the 1.0 m/s side-occlusion creep bound was tracked at up to 1.027 m/s and
+    # each crossing tripped STOPPING_ENVELOPE_EXCEEDED (emergency stop, ~9 stop-go cycles).
+    cap_low_margin: float = 0.1   # m/s subtracted at and below cap_start_speed (at most half the target)
 
 
 def _wrap(a):
@@ -177,14 +180,21 @@ class OwnController:
             self.v_prof = v_meas + g.prof_lead
 
     def _cap_margin(self, v_ref):
-        """Margin below the target so the measured speed stays under it (0 at low speed)."""
+        """Margin below the target so the measured speed stays under it.
+
+        low margin (at most half the target) up to cap_start_speed, linear to cap_margin at
+        cap_full_speed. A target of 0 stays 0."""
         g = self.g
-        span = g.cap_full_speed - g.cap_start_speed
-        if g.cap_margin <= 0.0 or v_ref <= g.cap_start_speed:
+        if v_ref <= 0.0:
             return 0.0
+        low = max(0.0, min(g.cap_low_margin, 0.5 * v_ref))
+        if v_ref <= g.cap_start_speed:
+            return low
+        span = g.cap_full_speed - g.cap_start_speed
         if span <= 0.0:
-            return g.cap_margin
-        return g.cap_margin * min(1.0, (v_ref - g.cap_start_speed) / span)
+            return max(low, g.cap_margin)
+        frac = min(1.0, (v_ref - g.cap_start_speed) / span)
+        return max(0.0, g.cap_low_margin + (g.cap_margin - g.cap_low_margin) * frac)
 
     def reset(self, v_meas):
         self.v_prof, self.a_prof = max(0.0, v_meas), 0.0
