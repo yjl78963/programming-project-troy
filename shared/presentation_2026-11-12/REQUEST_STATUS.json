@@ -1,0 +1,38 @@
+{
+  "reviewed_at_kst": "2026-11-10T20:05:23.047067+09:00",
+  "request_url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6764116643",
+  "request_updated_at_kst": "2026-11-10T18:58:02+09:00",
+  "request_body_sha256": "2dcc7a4a90024622a5d69697d73e19674926b5507455902a6d8e57fb21f92729",
+  "request_unchanged_since_implementation": true,
+  "trial_revision": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760",
+  "control_revision": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "request_items": [
+    {
+      "number": 1,
+      "task": "side occlusion creep",
+      "state": "implementation_and_synthetic_verification_complete; teammate live retest pending"
+    },
+    {
+      "number": 2,
+      "task": "LiDAR stationary occluder candidates",
+      "state": "implementation_and_synthetic_connection_complete; real one-metre comparison pending"
+    },
+    {
+      "number": 3,
+      "task": "freeze and presentation updates",
+      "state": "latest control and 11 team-reported runs reflected; new trial actual run values pending"
+    },
+    {
+      "number": 4,
+      "task": "AEB braking attitude cause",
+      "state": "read-only analyzer ready; referenced raw bag absent in this workspace; actual cause unconfirmed"
+    }
+  ],
+  "executable_payload_hashes_matched": 14,
+  "prior_validation": "NEW_TRIAL_VERIFICATION.json",
+  "tests_rerun": false,
+  "reason_no_rerun": "Executable payload unchanged; only today action card and review metadata added",
+  "native_trial_result_received": false,
+  "raw_AEB_14m_bag_available": false,
+  "team_message_posted": false
+}
