@@ -65,6 +65,11 @@ class Gains:
     # 11/10 S3 creep run: the 1.0 m/s side-occlusion creep bound was tracked at up to 1.027 m/s and
     # each crossing tripped STOPPING_ENVELOPE_EXCEEDED (emergency stop, ~9 stop-go cycles).
     cap_low_margin: float = 0.1   # m/s subtracted at and below cap_start_speed (at most half the target)
+    # restarting from a standstill toward a low bound overshoots (throttle needed to get moving):
+    # for low bounds (<= cap_start_speed) the throttle is cut at once (no rate limit) close to the
+    # bound, and brake_min is added if the speed still rises just below it.
+    cap_guard: float = 0.15       # m/s below the requested low bound: throttle 0
+    cap_guard_brake: float = 0.05 # m/s below the requested low bound, speed still rising: + brake_min
 
 
 def _wrap(a):
@@ -87,6 +92,7 @@ class OwnController:
         self.g = gains or Gains()
         self.v_prof = 0.0
         self.a_prof = 0.0
+        self._v_prev = 0.0
         self.i_err = 0.0
         self.prev_err = 0.0
         self.steer = 0.0
@@ -212,6 +218,7 @@ class OwnController:
             self.last.update(v_prof=self.v_prof, a_prof=0.0, a_cmd=float('nan'), throttle=0.0, brake=1.0)
             return 0.0, 1.0, steer
         v_ref = max(0.0, v_ref)
+        v_cap = v_ref                                   # requested bound, before the margin
         v_ref -= self._cap_margin(v_ref)
         remaining = self.cum[-1] - self.progress(x, y, yaw_deg) - g.end_margin
         v_end = math.sqrt(2.0 * g.end_decel * remaining) if remaining > 0.0 else 0.0
@@ -247,6 +254,13 @@ class OwnController:
         brk_lim = min(brake, self.brk + g.brk_rate * dt) if brake > 0.0 else 0.0
         if brake > 0.0 and self.brk == 0.0:
             brk_lim = min(brake, max(brk_lim, BRAKE_START))
+        if 0.0 < v_cap <= g.cap_start_speed and v >= v_cap - g.cap_guard:
+            # hard ceiling for low bounds (e.g. creep 1.0 m/s): never push past the requested bound
+            thr_lim = 0.0
+            self.i_err = min(self.i_err, 0.0)
+            if v >= v_cap - g.cap_guard_brake and v > self._v_prev:
+                brk_lim = max(brk_lim, g.brake_min)
+        self._v_prev = v
         self._thr_limited = thr_lim < throttle - 1e-9
         self.thr, self.brk = thr_lim, brk_lim
         self.last.update(v_prof=self.v_prof, a_prof=self.a_prof, a_cmd=a_cmd, throttle=thr_lim,
