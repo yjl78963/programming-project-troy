@@ -68,8 +68,8 @@ class Gains:
     # restarting from a standstill toward a low bound overshoots (throttle needed to get moving):
     # for low bounds (<= cap_start_speed) the throttle is cut at once (no rate limit) close to the
     # bound, and brake_min is added if the speed still rises just below it.
-    cap_guard: float = 0.15       # m/s below the requested low bound: throttle 0
-    cap_guard_brake: float = 0.05 # m/s below the requested low bound, speed still rising: + brake_min
+    cap_guard: float = 0.30       # m/s below the requested low bound: throttle 0
+    cap_guard_brake: float = 0.10 # m/s below the requested low bound, speed still rising: + brake_min
 
 
 def _wrap(a):
