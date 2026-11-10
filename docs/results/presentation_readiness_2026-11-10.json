@@ -10,11 +10,12 @@
   "team_reported_originals_independently_audited": false,
   "AEB_braking_tilt_cause_confirmed": false,
   "read_only_AEB_auditor_prepared": true,
-  "archive_sha256": "ee841c4785b901e719b893b1dca002b0567823d8a78cd93bcf260d54bd220289",
-  "archive_bytes": 26607,
-  "zip_files": 16,
+  "archive_sha256": "f3568975bcfb013660ec90f3a362321555d075825c5b569d33ccfe60468b7c62",
+  "archive_bytes": 30737,
+  "zip_files": 18,
   "ZIP_CRC_JSON_CSV_links_and_shell_syntax_verified": true,
   "preexisting_user_sources_preserved": true,
   "protected_native_four_files_modified": false,
-  "team_comments_posted": false
+  "team_comments_posted": false,
+  "today_request_review": "shared/presentation_2026-11-12/REQUEST_STATUS.json"
 }
