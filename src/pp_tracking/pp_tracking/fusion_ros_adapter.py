@@ -44,7 +44,7 @@ def camera_model(info, image):
                   tuple(float(v) for v in info.d))
 
 
-def xyz_points(msg, maximum):
+def xyz_layout(msg, maximum):
     fields = [f for f in msg.fields if f.name in ('x', 'y', 'z')]
     sizes = {7: ('f', 4), 8: ('d', 8)}  # PointField FLOAT32/FLOAT64.
     if (len(fields) != 3 or len({f.name for f in fields}) != 3
@@ -57,7 +57,25 @@ def xyz_points(msg, maximum):
     intervals = sorted((f.offset, f.offset+sizes[f.datatype][1]) for f in fields)
     if any(a[1] > b[0] for a, b in zip(intervals, intervals[1:])):
         raise ValueError('OVERLAPPING_POINT_FIELDS')
-    by_name = {f.name: f for f in fields}
+    return {f.name: f for f in fields}, sizes
+
+
+def xyz_array(msg, maximum):
+    """Validated strided XYZ view, including row padding and endianness."""
+    import numpy as np
+    fields, sizes = xyz_layout(msg, maximum)
+    result = np.empty((msg.height*msg.width, 3), dtype=float)
+    for i, name in enumerate(('x', 'y', 'z')):
+        field = fields[name]
+        dtype = ('>' if msg.is_bigendian else '<')+('f4' if field.datatype == 7 else 'f8')
+        view = np.ndarray((msg.height, msg.width), dtype=dtype, buffer=msg.data,
+                          offset=field.offset, strides=(msg.row_step, msg.point_step))
+        result[:, i] = view.reshape(-1)
+    return result
+
+
+def xyz_points(msg, maximum):
+    by_name, sizes = xyz_layout(msg, maximum)
     readers = [(struct.Struct(('>' if msg.is_bigendian else '<')+sizes[by_name[n].datatype][0]),
                 by_name[n].offset) for n in ('x', 'y', 'z')]
     return tuple(tuple(reader.unpack_from(msg.data, row*msg.row_step+col*msg.point_step+offset)[0]

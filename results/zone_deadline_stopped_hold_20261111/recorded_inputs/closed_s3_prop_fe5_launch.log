@@ -1,0 +1,49 @@
+[INFO] [launch]: All log files can be found below /home/rvlab/.ros/log/2026-11-11-16-35-18-997318-rvlab-MS-7B23-16029
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [carla_bridge-1]: process started with pid [16030]
+[INFO] [yolo_detector-2]: process started with pid [16032]
+[INFO] [python3-3]: process started with pid [16034]
+[INFO] [health_monitor-4]: process started with pid [16036]
+[INFO] [python3-5]: process started with pid [16038]
+[INFO] [python3-6]: process started with pid [16040]
+[INFO] [python3-7]: process started with pid [16042]
+[python3-7] [INFO] [1794382519.501711905] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[python3-7] [INFO] [1794382519.508621666] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[python3-5] [INFO] [1794382519.642656561] [zone_manager]: waiting for /map/zones and /ego/state
+[carla_bridge-1] [INFO] [1794382519.667078143] [carla_bridge]: scenario S3 from /home/rvlab/pp_integ/scenarios/s3_occlusion_only.yaml
+[health_monitor-4] [INFO] [1794382519.678214222] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[python3-6] [INFO] [1794382519.716378427] [supervisor]: method=proposed; waiting for /ego/state
+[python3-3] [INFO] [1794382519.840493496] [fusion_tracker]: waiting for ROS inputs; scope=presentation_partial_position_trial
+[carla_bridge-1] [INFO] [1794382519.985023265] [carla_bridge]: weather: unchanged (server current: sun_altitude_angle=45, cloudiness=20, precipitation=0, precipitation_deposits=0, wetness=0, fog_density=2)
+[carla_bridge-1] [INFO] [1794382520.003080397] [carla_bridge]: route 100.4 m from spawn point 10 (52 waypoints), road 7 lane -2
+[carla_bridge-1] [INFO] [1794382520.011717002] [carla_bridge]: occluder vehicle.mercedes.sprinter center s=55.00 m, front s=57.96 m, 5.92x1.99x2.56 m (LxWxH), bbox offset (-0.01, 0.00) m, lateral 2.44 m right of lane center (lane width 3.50 m, shoulder; bbox edge -0.30 m from the ego lane edge, - = inside), physics True
+[carla_bridge-1] [INFO] [1794382520.012083504] [carla_bridge]: no pedestrian (S3-type run)
+[carla_bridge-1] [INFO] [1794382520.012720477] [carla_bridge]: side clearance to occluder 0.53 m as placed (boxes, ego width 1.84 m, ego line +0.00 m)
+[carla_bridge-1] [INFO] [1794382520.019208941] [carla_bridge]: GT visibility camera (instance segmentation) ON
+[carla_bridge-1] [INFO] [1794382520.808946265] [carla_bridge]: occluder settled: drift 0.00 m (along -0.00, toward ego lane -0.00), roll 0.0, pitch 0.0 deg
+[carla_bridge-1] [INFO] [1794382520.809328155] [carla_bridge]: side clearance to occluder 0.53 m after settle (boxes, ego width 1.84 m, ego line +0.00 m)
+[carla_bridge-1] [INFO] [1794382520.846518003] [carla_bridge]: controller: own (Stanley + speed profile + PID), wheelbase 2.86 m, max steer 70 deg, gains {'k_stanley': 2.0, 'k_soft': 2.0, 'k_yaw_damp': 0.1, 'k_curv_ff': 1.0, 'curv_lookahead': 6.0, 'max_steer_rate': 1.5, 'a_max': 1.5, 'd_max': 3.0, 'j_max': 3.0, 'k_v': 2.0, 'a_min': 0.5, 'prof_lead': 1.0, 'decel_lead': 0.2, 'kp_a': 1.5, 'ki_a': 0.3, 'i_max_a': 1.5, 'i_cruise_a': 0.2, 'thr_rate': 0.8, 'thr_rate_down': 1.5, 'brk_rate': 1.0, 'brake_speed': 1.0, 'brake_margin': 2.5, 'brake_min': 0.05, 'hold_brake': 0.3, 'stand_speed': 0.3, 'end_margin': 2.0, 'end_decel': 2.0, 'cap_margin': 0.3, 'cap_start_speed': 2.5, 'cap_full_speed': 5.0, 'cap_low_margin': 0.1, 'cap_guard': 0.3, 'cap_guard_brake': 0.1, 'cap_guard_max': 1.0}
+[carla_bridge-1] [INFO] [1794382520.851339197] [carla_bridge]: waiting 10.0 s for subscribers ...
+[yolo_detector-2] [INFO] [1794382522.865135024] [yolo_detector]: model /home/rvlab/pp_models/carla_c3_v1.pt on cuda:0 half=True imgsz=1280, classes ['person']
+[carla_bridge-1] [INFO] [1794382530.922388353] [carla_bridge]: [event] tick 3601 scenario_start S3 seed 1
+[carla_bridge-1] [INFO] [1794382530.922821844] [carla_bridge]: [event] tick 3601 weather default: precipitation 0, wetness 0, fog 2, headlights off
+[python3-5] [WARN] [1794382531.028231088] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+[yolo_detector-2] [INFO] [1794382579.993184358] [yolo_detector]: 100 frames, detect+publish mean 13.9 ms, p95 23.6 ms, max 50.3 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382580.292780001] [carla_bridge]: 100 ticks, route_s 13.5/100.4 m, 1.7 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 6.62 m/s, GT segments/tick 4.4 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794382630.002117066] [yolo_detector]: 200 frames, detect+publish mean 12.7 ms, p95 20.5 ms, max 26.5 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382630.315222456] [carla_bridge]: 200 ticks, route_s 48.2/100.4 m, 1.8 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 3.72 m/s, GT segments/tick 3.7 (matched to actors 1.0)
+[python3-7] [WARN] [1794382653.543559690] [risk_evaluator]: WAIT_ZONE_OR_HEALTH
+[yolo_detector-2] [INFO] [1794382689.138887123] [yolo_detector]: 300 frames, detect+publish mean 11.6 ms, p95 14.1 ms, max 22.1 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382689.726547854] [carla_bridge]: 300 ticks, route_s 52.6/100.4 m, 1.8 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track +0.00 m, profile 0.01 m/s, GT segments/tick 2.9 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794382756.132529215] [yolo_detector]: 400 frames, detect+publish mean 11.7 ms, p95 19.4 ms, max 19.8 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382756.718323188] [carla_bridge]: 400 ticks, route_s 52.6/100.4 m, 1.7 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 0.01 m/s, GT segments/tick 2.4 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794382820.097208732] [yolo_detector]: 500 frames, detect+publish mean 11.5 ms, p95 14.1 ms, max 20.1 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382820.580630300] [carla_bridge]: 500 ticks, route_s 53.0/100.4 m, 1.7 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track +0.00 m, profile 0.07 m/s, GT segments/tick 2.2 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794382888.948705027] [yolo_detector]: 600 frames, detect+publish mean 11.9 ms, p95 13.6 ms, max 23.5 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382889.432060991] [carla_bridge]: 600 ticks, route_s 53.0/100.4 m, 1.6 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track +0.00 m, profile 0.07 m/s, GT segments/tick 2.0 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794382958.736083134] [yolo_detector]: 700 frames, detect+publish mean 11.2 ms, p95 12.4 ms, max 12.9 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794382959.531031737] [carla_bridge]: 700 ticks, route_s 53.1/100.4 m, 1.6 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 0.00 m/s, GT segments/tick 1.8 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794383029.573791638] [yolo_detector]: 800 frames, detect+publish mean 12.1 ms, p95 19.5 ms, max 23.0 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794383030.045848683] [carla_bridge]: 800 ticks, route_s 53.1/100.4 m, 1.6 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 0.01 m/s, GT segments/tick 1.7 (matched to actors 1.0)
+[yolo_detector-2] [INFO] [1794383100.924478112] [yolo_detector]: 900 frames, detect+publish mean 12.6 ms, p95 20.4 ms, max 23.2 ms (target <= 50 ms incl. tracking/planning)
+[carla_bridge-1] [INFO] [1794383101.714915835] [carla_bridge]: 900 ticks, route_s 53.1/100.4 m, 1.5 ticks/s, sensor misses 0, cmd timeouts 0, own: cross-track -0.00 m, profile 0.00 m/s, GT segments/tick 1.6 (matched to actors 1.0)

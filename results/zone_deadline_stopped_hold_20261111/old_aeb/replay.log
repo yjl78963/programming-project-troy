@@ -1,0 +1,9 @@
+[INFO] [1794396365.125095633] [fusion_tracker]: waiting for ROS inputs; scope=recorded_input_replay
+[INFO] [1794396365.130416562] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+FULL_SENSOR_PROGRESS aeb 100 627
+FULL_SENSOR_PROGRESS aeb 200 627
+FULL_SENSOR_PROGRESS aeb 300 627
+FULL_SENSOR_PROGRESS aeb 400 627
+FULL_SENSOR_PROGRESS aeb 500 627
+FULL_SENSOR_PROGRESS aeb 600 627
+FULL_SENSOR_RESULT passed /workspace/restore-review-20261111/deadline_runs/old_aeb_regression/summary.json

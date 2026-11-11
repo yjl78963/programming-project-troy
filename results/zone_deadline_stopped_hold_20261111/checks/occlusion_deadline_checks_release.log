@@ -1,0 +1,77 @@
+[INFO] [1794396942.381296479] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396942.386866280] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396942.393609330] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396942.398031168] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396942.429313734] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396942.433028406] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=creep_at_side_end_with_current_providers:passed
+[INFO] [1794396942.771787728] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396942.775484394] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396942.785393700] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396942.786670434] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396942.820385789] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396942.823243493] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=visible_child_and_unreobserved_child_override_creep:passed
+[INFO] [1794396943.144562012] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396943.148062094] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396943.174557026] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396943.175859709] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396943.203897814] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396943.206556130] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=above_creep_still_enforces_stopping_envelope:passed
+[INFO] [1794396943.478890987] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396943.482272853] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396943.492058935] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396943.493168440] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396943.526705980] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396943.529381231] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+[WARN] [1794396944.336950870] [risk_evaluator]: WAIT_OBJECTS
+OCCLUSION_TRIAL_CASE=missing_objects_do_not_enable_creep:passed
+[INFO] [1794396944.595963679] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396944.599167589] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396944.609514557] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396944.610641489] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396944.642629026] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396944.644685905] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=zero_creep_retains_original_stop:passed
+[INFO] [1794396944.912175388] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396944.914770900] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396944.925126402] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396944.926154586] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396944.960270358] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396944.962785871] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=creep_parameter_frozen_at_runtime:passed
+[INFO] [1794396944.980852187] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396944.984211299] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396944.994140334] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396944.994977984] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396945.032116256] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396945.035854253] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+OCCLUSION_TRIAL_CASE=corridor_obstacle_is_not_crept_through:passed
+[INFO] [1794396945.335518547] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=sensor_TF_to_map_five_frames_candidate_matches_fixture_map:passed
+[INFO] [1794396945.661996318] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=moving_cluster_never_published_as_stationary:passed
+[INFO] [1794396946.035088850] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=missing_LiDAR_does_not_fall_back_to_map:passed
+[INFO] [1794396946.404889460] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=invalid_sensor_layout_is_unknown:passed
+[INFO] [1794396946.512684856] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=wrong_sensor_stamp_does_not_match_ego:passed
+[INFO] [1794396946.623377706] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=no_TF_means_no_sensor_candidate:passed
+[INFO] [1794396946.992582577] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=no_route_means_no_sensor_candidate:passed
+[INFO] [1794396947.361987383] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=missing_tick_restarts_stationarity_evidence:passed
+[INFO] [1794396947.792703087] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794396947.796826500] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794396947.805545382] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794396947.806553346] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794396947.841138555] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794396947.843777402] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[INFO] [1794396947.850851297] [zone_manager]: waiting for /map/zones and /ego/state
+OCCLUSION_TRIAL_CASE=LiDAR_zone_Risk_Health_Supervisor_startup_creep_and_child_stop:passed
+REPORT_HTML=/workspace/restore-review-20261111/occlusion_deadline_checks_release/occlusion_trials_lj3gd22y/index.html
+RESULT_DIR=/workspace/restore-review-20261111/occlusion_deadline_checks_release/occlusion_trials_lj3gd22y
+OCCLUSION_TRIAL_CHECK_PASS

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance criteria fixtures; not real CARLA evidence."""
 import unittest
-from replay_full_sensor_bag import summarize_lidar,summarize_aeb
+from replay_full_sensor_bag import summarize_lidar,summarize_aeb,summarize_zone,summarize_stopped_hold
 
 
 def lidar_row(tick,s,gap=.3,present=True):
@@ -50,4 +50,15 @@ class Criteria(unittest.TestCase):
     def test_duplicate_aeb_request_fails(self):
         r=summarize_aeb([aeb_row(10),aeb_row(11,speed=.05,responses=2)],11)
         self.assertEqual(r['through_stop']['invalid_aeb_response_multiplicity_ticks'],[11])
+    def test_stopped_audit_does_not_hide_missing_response_after_stop(self):
+        r=summarize_stopped_hold([aeb_row(10),aeb_row(11,speed=.05),aeb_row(12,speed=.01,responses=0)],12)
+        self.assertFalse(r['checks']['every_AEB_response_once'])
+        self.assertEqual(r['stopped_hold_window']['missing_response_ticks'],[12])
+    def test_zone_partial_route_reports_coverage_and_maximum_independently(self):
+        rows=[lidar_row(1,52.8),lidar_row(2,53.)]
+        for row in rows:row.update(processing_ms=10.,publish_latency_ms=20.,reused_confirmed=False,unknown_stop=False,zone_occlusions=[])
+        r=summarize_zone(rows);self.assertTrue(all(r['checks'].values()))
+        self.assertFalse(r['geometry']['checks']['complete_passing_segment'])
+        rows[-1]['processing_ms']=51.
+        self.assertFalse(summarize_zone(rows)['checks']['processing_target_50ms'])
 if __name__=='__main__':unittest.main()

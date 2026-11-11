@@ -1,0 +1,52 @@
+[
+  {
+    "path": "closed_s3_prop_fe5_det",
+    "bytes": 0,
+    "type": "directory"
+  },
+  {
+    "path": "closed_s3_prop_fe5_det/closed_s3_prop_fe5_det_0.mcap",
+    "bytes": 5530237395,
+    "type": "file"
+  },
+  {
+    "path": "closed_s3_prop_fe5_det/metadata.yaml",
+    "bytes": 10719,
+    "type": "file"
+  },
+  {
+    "path": "closed_s3_prop_fe5.csv",
+    "bytes": 164199,
+    "type": "file"
+  },
+  {
+    "path": "closed_s3_prop_fe5_launch.log",
+    "bytes": 7895,
+    "type": "file"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5_det",
+    "bytes": 0,
+    "type": "directory"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5_det/metadata.yaml",
+    "bytes": 10720,
+    "type": "file"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5_det/closed_s2_d14_aeb_fe5_det_0.mcap",
+    "bytes": 3777109492,
+    "type": "file"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5.csv",
+    "bytes": 117404,
+    "type": "file"
+  },
+  {
+    "path": "fe5_all_20261111.txt",
+    "bytes": 92684,
+    "type": "file"
+  }
+]

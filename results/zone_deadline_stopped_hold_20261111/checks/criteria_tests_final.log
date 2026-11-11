@@ -1,0 +1,17 @@
+test_actual_empty_objects_fail_even_with_braking (__main__.Criteria.test_actual_empty_objects_fail_even_with_braking) ... ok
+test_duplicate_aeb_request_fails (__main__.Criteria.test_duplicate_aeb_request_fails) ... ok
+test_early_bad_confirmed_gap_is_not_skipped (__main__.Criteria.test_early_bad_confirmed_gap_is_not_skipped) ... ok
+test_loss_before_s61_fails (__main__.Criteria.test_loss_before_s61_fails) ... ok
+test_missing_aeb_at_stop_is_reported (__main__.Criteria.test_missing_aeb_at_stop_is_reported) ... ok
+test_negative_speed_magnitude_point15_is_not_stopped (__main__.Criteria.test_negative_speed_magnitude_point15_is_not_stopped) ... ok
+test_normal_retirement_after_s61_is_not_candidate_loss (__main__.Criteria.test_normal_retirement_after_s61_is_not_candidate_loss) ... ok
+test_requested_tick_needs_no_new_TTC_trigger (__main__.Criteria.test_requested_tick_needs_no_new_TTC_trigger) ... ok
+test_stopped_audit_does_not_hide_missing_response_after_stop (__main__.Criteria.test_stopped_audit_does_not_hide_missing_response_after_stop) ... ok
+test_stopping_before_full_pass_does_not_count_as_pass (__main__.Criteria.test_stopping_before_full_pass_does_not_count_as_pass) ... ok
+test_withheld_objects_and_known_aeb_braking_pass (__main__.Criteria.test_withheld_objects_and_known_aeb_braking_pass) ... ok
+test_zone_partial_route_reports_coverage_and_maximum_independently (__main__.Criteria.test_zone_partial_route_reports_coverage_and_maximum_independently) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.044s
+
+OK

@@ -13,7 +13,8 @@ import tempfile
 import traceback
 import rclpy
 from rclpy.parameter import Parameter
-from pp_msgs.msg import SensorHealth,SensorStatus,SpeedRequest,ZoneInfo,TargetSpeed
+from pp_msgs.msg import SensorHealth,SensorStatus,SpeedRequest,ZoneInfo,TargetSpeed,EgoState
+from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import PointCloud2,PointField
 from std_msgs.msg import Bool
 from pp_planning.supervisor_response_grace import ResponseGraceSupervisor
@@ -69,13 +70,19 @@ def risk_harness():
 
 
 def rear_step(h,tick,shift=0.):
-    ego=h.step(tick,cloud=False)
+    # Publish the synthetic sensor before the ego tick's 25 ms publication
+    # budget. The old helper waited 50 ms before supplying any LiDAR input.
+    ego=EgoState(tick=tick,speed=0.,route_s=30.)
+    ego.header.frame_id='map';ego.header.stamp.sec=100;ego.header.stamp.nanosec=tick*50_000_000
+    ego.pose.position.x=30.;ego.pose.orientation.w=1.
+    h.clock_pub.publish(Clock(clock=deepcopy(ego.header.stamp)))
+    h.spin(lambda:h.node.get_clock().now().nanoseconds==h.node.stamp_ns(ego))
     points=[(22.+shift,y,z-1.6) for y in (-2.2,-1.8,-1.4,-1.) for z in (.3,1.8)]
     msg=PointCloud2(header=deepcopy(ego.header),height=1,width=len(points),point_step=12,row_step=len(points)*12)
     msg.header.frame_id='lidar_top'
     msg.fields=[PointField(name=n,offset=i*4,datatype=7,count=1) for i,n in enumerate(('x','y','z'))]
     msg.data=b''.join(struct.pack('<fff',*p) for p in points)
-    h.cloud_pub.publish(msg);h.flush(.04)
+    h.cloud_pub.publish(msg);h.ego_pub.publish(ego);h.flush(.05)
     return ego
 
 
@@ -187,11 +194,13 @@ def run():
         assert not h.node.detector.tracks[1]['candidate']
     exercise('moving_clusters_publish_provisional_without_claiming_stationary',L.LidarHarness,moving)
     def no_cloud(h):
-        h.step(1,cloud=False);assert not h.infos
-    exercise('missing_sensor_does_not_publish_empty_ZoneInfo',L.LidarHarness,no_cloud)
+        h.step(1,cloud=False)
+        assert len(h.infos)==1 and h.infos[0].speed_limit==0. and not h.infos[0].occlusions
+    exercise('missing_sensor_publishes_unknown_stop_not_free_ZoneInfo',L.LidarHarness,no_cloud)
     def invalid_cloud(h):
-        h.step(1,bad=True);assert not h.infos
-    exercise('malformed_sensor_does_not_publish_empty_ZoneInfo',L.LidarHarness,invalid_cloud)
+        h.step(1,bad=True)
+        assert len(h.infos)==1 and h.infos[0].speed_limit==0. and not h.infos[0].occlusions
+    exercise('malformed_sensor_publishes_unknown_stop_not_free_ZoneInfo',L.LidarHarness,invalid_cloud)
     def sensor_chain(h):
         infos=[];h.probe.create_subscription(ZoneInfo,'/planning/zone_info',infos.append,20)
         for tick in range(1,8):

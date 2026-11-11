@@ -1,5 +1,7 @@
 # 생활도로 돌발 위험 대응 자율주행 시스템
 
+**11/11 fe5 CARLA 재시험 후속:** [LiDAR 마감·AEB 정지 응답 수정 결과](results/zone_deadline_stopped_hold_20261111/README.md), [재실행 방법](docs/zone_deadline_stopped_hold_20261111.md). 새 원본 S3 918틱 ZoneInfo 누락·중복 0, 계산 최대 31.96 ms. 새 AEB 첫 TTC→종료 428틱 응답 누락 0. CARLA 락스텝 재시험은 김재원 담당으로 남긴다.
+
 **11/11 추가된 재생용 bag 2개:** [실제 재생 CSV·판정](results/full_sensor_replay_20261111/README.md), [동일 버전 재실행 명령](docs/full_sensor_replay_20261111.md). 판단 코드는 `fe5c7f7` 그대로다. S3는 통과했지만 AEB는 정지 틱 4421부터 응답이 없어 요청 기준 미통과다. 아래 과거 bag의 통과 결과와 구분한다.
 
 **11/11 실제 녹화 재처리 후속 수정:** [Fusion·AEB·LiDAR 수정과 재실행 방법](docs/recorded_replay_20261112.md), [bag별 틱 CSV와 판정](results/recorded_replay_20261112/README.md). 아래 과거 시험 현황과 구분하며, 발표 반영은 동일 커밋의 CARLA 재시험 뒤 결정한다.

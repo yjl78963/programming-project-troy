@@ -1,0 +1,42 @@
+[
+  {
+    "path": "closed_s3_prop_fe5_det/closed_s3_prop_fe5_det_0.mcap",
+    "bytes": 5530237395,
+    "sha256": "8e219a7b4f1601c6523bf446a9a79135d0603a1cdd948b97d029b34cd1069cc8"
+  },
+  {
+    "path": "closed_s3_prop_fe5_det/metadata.yaml",
+    "bytes": 10719,
+    "sha256": "7901e8335e0e8fb5793414fb74ced0348de1c978c85807395497cff71f861991"
+  },
+  {
+    "path": "closed_s3_prop_fe5.csv",
+    "bytes": 164199,
+    "sha256": "14db224d8fe8aa2315254c1b7e5e60e8acb335f8e3b0288d8fab27ab3fd908de"
+  },
+  {
+    "path": "closed_s3_prop_fe5_launch.log",
+    "bytes": 7895,
+    "sha256": "dc4416f4d5f071178462d28b7ec4fb4ed629a4845abbfacfeff9fe4eebd294fe"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5_det/metadata.yaml",
+    "bytes": 10720,
+    "sha256": "bf58160335b8a7e4772cc0335a76a12fe0c5f92996d9d8d4cd28ab8bfa888429"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5_det/closed_s2_d14_aeb_fe5_det_0.mcap",
+    "bytes": 3777109492,
+    "sha256": "2eaac6766f39a016b227ca1dd25b24597f1360b5b6ecb87f638f43a4bccd502d"
+  },
+  {
+    "path": "closed_s2_d14_aeb_fe5.csv",
+    "bytes": 117404,
+    "sha256": "fe9c71a55dfb83f695d3eec1f5d6db420cb3a27286c2cea3b9d8056e411e9eea"
+  },
+  {
+    "path": "fe5_all_20261111.txt",
+    "bytes": 92684,
+    "sha256": "c62a28d4fa67898bed8daa8bdc66e4e7bd954a73e7d5e251efc8dd441fc46eec"
+  }
+]

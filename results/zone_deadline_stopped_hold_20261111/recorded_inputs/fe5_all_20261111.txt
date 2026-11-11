@@ -1,0 +1,1146 @@
+===== closed_s3_prop_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+3601 | 0.0 | -0.0 |  |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+3603 | 0.0 | 0.0 |  | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+3605 | 0.0 | -0.0 |  | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+3606 | 0.0 | -0.0 |  | NO_KNOWN_RESTRICTION | 10.069 | zone | READY
+3689 | 10.19 | 5.205 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+3701 | 13.86 | 7.03 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+3706 | 15.67 | 7.424 |  | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+3762 | 38.2 | 8.028 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+3767 | 40.12 | 7.137 |  | OCCLUSION_STOP_BOUND | 7.271 | risk | READY
+3789 | 45.91 | 4.997 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+3792 | 46.64 | 4.538 |  | OCCLUSION_STOP_BOUND | 4.655 | risk | READY
+3801 | 48.35 | 3.423 |  | OCCLUSION_STOP_BOUND | 3.822 | risk | READY
+3807 | 49.36 | 3.303 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+3809 | 49.68 | 3.102 |  | OCCLUSION_STOP_BOUND | 3.11 | risk | READY
+3821 | 51.19 | 2.208 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+3823 | 51.41 | 2.041 |  | OCCLUSION_STOP_BOUND | 2.06 | risk | READY
+3835 | 52.37 | 1.39 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+3836 | 52.41 | 0.307 |  | OCCLUSION_STOP_BOUND | 1.358 | risk | READY
+3844 | 52.55 | 0.392 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3845 | 52.55 | 0.003 |  | OCCLUSION_STOP_BOUND | 1.251 | risk | RESPONSE_RECOVERED:risk
+3846 | 52.55 | 0.098 |  | OCCLUSION_STOP_BOUND | 1.25 | risk | READY
+3847 | 52.56 | 0.095 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3848 | 52.56 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.245 | risk | RESPONSE_RECOVERED:risk
+3849 | 52.56 | 0.092 |  | OCCLUSION_STOP_BOUND | 1.244 | risk | READY
+3850 | 52.56 | -0.01 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3851 | 52.57 | -0.001 |  | OCCLUSION_STOP_BOUND | 1.242 | risk | RESPONSE_RECOVERED:risk
+3852 | 52.57 | 0.089 |  | OCCLUSION_STOP_BOUND | 1.241 | risk | READY
+3861 | 52.58 | 0.027 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3862 | 52.58 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.232 | risk | RESPONSE_RECOVERED:risk
+3863 | 52.58 | 0.099 |  | OCCLUSION_STOP_BOUND | 1.231 | risk | READY
+3866 | 52.58 | 0.015 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3867 | 52.58 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3868 | 52.58 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+3869 | 52.58 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.227 | risk | RESPONSE_RECOVERED:risk
+3870 | 52.58 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.227 | risk | READY
+3876 | 52.59 | 0.071 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3877 | 52.59 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3878 | 52.59 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.222 | risk | RESPONSE_RECOVERED:risk
+3879 | 52.59 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.222 | risk | READY
+3883 | 52.6 | -0.026 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3884 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.218 | risk | RESPONSE_RECOVERED:risk
+3885 | 52.6 | 0.085 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3886 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.217 | risk | RESPONSE_RECOVERED:risk
+3887 | 52.6 | 0.076 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3888 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.217 | risk | RESPONSE_RECOVERED:risk
+3889 | 52.6 | 0.068 |  | OCCLUSION_STOP_BOUND | 1.217 | risk | READY
+3892 | 52.6 | -0.037 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3893 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.215 | risk | RESPONSE_RECOVERED:risk
+3894 | 52.6 | 0.073 |  | OCCLUSION_STOP_BOUND | 1.215 | risk | READY
+3896 | 52.6 | 0.066 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3897 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.213 | risk | RESPONSE_RECOVERED:risk
+3898 | 52.6 | 0.075 |  | OCCLUSION_STOP_BOUND | 1.213 | risk | READY
+3899 | 52.6 | -0.028 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3900 | 52.6 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.212 | risk | RESPONSE_RECOVERED:risk
+3901 | 52.6 | 0.058 |  | OCCLUSION_STOP_BOUND | 1.212 | risk | READY
+3905 | 52.61 | 0.056 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3906 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.211 | risk | RESPONSE_RECOVERED:risk
+3907 | 52.61 | 0.084 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3908 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.211 | risk | RESPONSE_RECOVERED:risk
+3909 | 52.61 | 0.074 |  | OCCLUSION_STOP_BOUND | 1.21 | risk | READY
+3910 | 52.61 | -0.029 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3911 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3912 | 52.61 | 0.055 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3913 | 52.61 | -0.044 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3914 | 52.61 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3915 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3916 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3917 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3918 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3919 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3920 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3921 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3922 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3923 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3924 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3925 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3926 | 52.61 | -0.055 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3928 | 52.61 | -0.052 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3929 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3930 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3931 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3932 | 52.61 | 0.056 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3933 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3934 | 52.61 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+3935 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3936 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3937 | 52.61 | -0.04 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3938 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3939 | 52.61 | 0.04 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3941 | 52.61 | 0.044 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3942 | 52.61 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.21 | risk | RESPONSE_RECOVERED:risk
+3943 | 52.61 | 0.072 |  | OCCLUSION_STOP_BOUND | 1.21 | risk | READY
+3944 | 52.61 | -0.03 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3945 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3946 | 52.61 | 0.049 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3947 | 52.61 | -0.049 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3948 | 52.61 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | RESPONSE_RECOVERED:risk
+3949 | 52.61 | 0.054 |  | OCCLUSION_STOP_BOUND | 1.209 | risk | READY
+3958 | 52.62 | 0.052 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3959 | 52.62 | 0.001 |  | OCCLUSION_STOP_BOUND | 1.202 | risk | RESPONSE_RECOVERED:risk
+3960 | 52.62 | 0.097 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3961 | 52.62 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3962 | 52.62 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+3963 | 52.62 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.201 | risk | RESPONSE_RECOVERED:risk
+3964 | 52.62 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3965 | 52.62 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3966 | 52.62 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.201 | risk | RESPONSE_RECOVERED:risk
+3967 | 52.62 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3968 | 52.62 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.201 | risk | RESPONSE_RECOVERED:risk
+3969 | 52.62 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3970 | 52.62 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3971 | 52.62 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.201 | risk | RESPONSE_RECOVERED:risk
+3972 | 52.62 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.201 | risk | READY
+3977 | 52.62 | -0.041 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3978 | 52.62 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.2 | risk | RESPONSE_RECOVERED:risk
+3979 | 52.62 | 0.084 |  | OCCLUSION_STOP_BOUND | 1.2 | risk | READY
+3985 | 52.63 | 0.032 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3986 | 52.63 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3987 | 52.63 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.195 | risk | RESPONSE_RECOVERED:risk
+3988 | 52.63 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3989 | 52.63 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+3990 | 52.63 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.195 | risk | RESPONSE_RECOVERED:risk
+3991 | 52.63 | -0.0 |  | OCCLUSION_STOP_BOUND | 1.195 | risk | READY
+3998 | 52.63 | 0.018 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+3999 | 52.63 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4000 | 52.63 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.19 | risk | RESPONSE_RECOVERED:risk
+4001 | 52.63 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.19 | risk | READY
+4007 | 52.64 | 0.015 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4008 | 52.64 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.183 | risk | RESPONSE_RECOVERED:risk
+4009 | 52.64 | 0.092 |  | OCCLUSION_STOP_BOUND | 1.182 | risk | READY
+4011 | 52.65 | 0.081 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4012 | 52.65 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.18 | risk | RESPONSE_RECOVERED:risk
+4013 | 52.65 | 0.086 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4014 | 52.65 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.179 | risk | RESPONSE_RECOVERED:risk
+4015 | 52.65 | 0.078 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4016 | 52.65 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.179 | risk | RESPONSE_RECOVERED:risk
+4017 | 52.65 | 0.069 |  | OCCLUSION_STOP_BOUND | 1.179 | risk | READY
+4021 | 52.65 | 0.061 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4022 | 52.65 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.177 | risk | RESPONSE_RECOVERED:risk
+4023 | 52.65 | 0.084 |  | OCCLUSION_STOP_BOUND | 1.176 | risk | READY
+4024 | 52.65 | -0.019 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4025 | 52.65 | 0.0 |  | OCCLUSION_STOP_BOUND | 1.175 | risk | RESPONSE_RECOVERED:risk
+4026 | 52.65 | 0.066 |  | OCCLUSION_STOP_BOUND | 1.174 | risk | READY
+4048 | 52.89 | 0.794 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4055 | 53.01 | 0.111 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4056 | 53.01 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4057 | 53.01 | 0.111 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4058 | 53.01 | -0.001 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4059 | 53.01 | -0.001 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4060 | 53.01 | -0.001 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4061 | 53.01 | -0.001 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4062 | 53.01 | -0.001 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4063 | 53.01 | -0.001 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4064 | 53.01 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4065 | 53.01 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4066 | 53.01 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4067 | 53.01 | 0.067 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4070 | 53.01 | -0.039 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4071 | 53.01 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4072 | 53.01 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4073 | 53.01 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4074 | 53.01 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4075 | 53.01 | -0.035 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4078 | 53.02 | 0.057 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4079 | 53.02 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4080 | 53.02 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4081 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4082 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4084 | 53.02 | 0.065 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4085 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4086 | 53.02 | 0.068 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4087 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4088 | 53.02 | 0.063 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4089 | 53.02 | -0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4090 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4091 | 53.02 | 0.05 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4093 | 53.02 | 0.05 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4094 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4095 | 53.02 | 0.073 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4096 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4097 | 53.02 | 0.063 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4098 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4099 | 53.02 | 0.06 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4100 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4101 | 53.02 | 0.059 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4104 | 53.02 | -0.043 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4105 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4106 | 53.02 | 0.071 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4108 | 53.02 | 0.064 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4109 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4110 | 53.02 | 0.074 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4111 | 53.02 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4112 | 53.02 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4113 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4114 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4115 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4116 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4117 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4118 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4119 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4120 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4121 | 53.02 | 0.051 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4123 | 53.02 | 0.05 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4124 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4125 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4126 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4127 | 53.02 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4128 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4129 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4130 | 53.02 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4131 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4132 | 53.02 | 0.052 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4134 | 53.02 | 0.051 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4135 | 53.02 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4136 | 53.02 | 0.071 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4139 | 53.02 | -0.036 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4140 | 53.02 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4141 | 53.02 | 0.073 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4145 | 53.03 | 0.063 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4146 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4147 | 53.03 | 0.085 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4150 | 53.03 | -0.026 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4151 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4152 | 53.03 | 0.08 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4153 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4154 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4155 | 53.03 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4156 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4157 | 53.03 | -0.037 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4158 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4159 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4160 | 53.03 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4161 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4162 | 53.03 | -0.055 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4164 | 53.03 | -0.053 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4165 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4166 | 53.03 | 0.061 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4167 | 53.03 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4168 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4169 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4171 | 53.03 | -0.044 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4172 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4173 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4174 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4175 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4176 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4177 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4178 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4182 | 53.03 | -0.043 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4183 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4184 | 53.03 | 0.077 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4185 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4186 | 53.03 | 0.067 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4187 | 53.03 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4188 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4189 | 53.03 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4190 | 53.03 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4191 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4192 | 53.03 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4195 | 53.03 | -0.046 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4196 | 53.03 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4197 | 53.04 | 0.069 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4199 | 53.04 | 0.063 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4200 | 53.04 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4201 | 53.04 | 0.073 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4209 | 53.04 | 0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4210 | 53.04 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4211 | 53.04 | 0.095 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4212 | 53.04 | -0.009 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4213 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4214 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4215 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4216 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4217 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4218 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4219 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4223 | 53.05 | -0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4224 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4225 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4226 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4228 | 53.05 | -0.03 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4229 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4230 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4231 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4232 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4233 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4234 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4236 | 53.05 | 0.055 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4237 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4238 | 53.05 | 0.069 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4239 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4240 | 53.05 | 0.061 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4241 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4242 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4243 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4244 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4245 | 53.05 | -0.04 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4246 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4247 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4248 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4249 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4250 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4251 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4252 | 53.05 | -0.049 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4253 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4254 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4255 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4256 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4257 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4258 | 53.05 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4259 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4260 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4262 | 53.05 | 0.046 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4263 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4264 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4265 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4267 | 53.05 | -0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4268 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4269 | 53.05 | 0.058 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4270 | 53.05 | -0.042 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4271 | 53.05 | 0.055 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4272 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4273 | 53.05 | 0.065 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4275 | 53.05 | 0.06 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4276 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4277 | 53.05 | 0.072 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4278 | 53.05 | -0.03 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4279 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4280 | 53.05 | 0.054 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4281 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4282 | 53.05 | 0.062 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4283 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4284 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4285 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4286 | 53.05 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4287 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4288 | 53.05 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4291 | 53.05 | -0.047 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4292 | 53.05 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4293 | 53.05 | 0.069 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4294 | 53.05 | -0.032 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4295 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4296 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4297 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4298 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4299 | 53.05 | -0.048 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4300 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4301 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4302 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4308 | 53.05 | -0.042 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4309 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4310 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4311 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4312 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4313 | 53.06 | -0.02 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4314 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4315 | 53.06 | 0.055 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4317 | 53.06 | 0.053 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4318 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4319 | 53.06 | 0.072 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4322 | 53.06 | -0.035 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4323 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4324 | 53.06 | 0.073 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4325 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4326 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4327 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4328 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4329 | 53.06 | -0.042 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4330 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4331 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4332 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4333 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4334 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4335 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4336 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4337 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4338 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4339 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4340 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4345 | 53.06 | 0.055 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4346 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4347 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4348 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4349 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4350 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4351 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4352 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4356 | 53.06 | -0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4357 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4358 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4359 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4360 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4361 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4362 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4363 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4364 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4365 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4366 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4367 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4368 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4369 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4370 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4371 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4372 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4373 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4374 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4375 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4376 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4377 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4378 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4379 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4380 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4381 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4382 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4383 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4384 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4385 | 53.06 | 0.051 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4386 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4387 | 53.06 | 0.059 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4389 | 53.06 | 0.056 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4390 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4391 | 53.06 | 0.07 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4392 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4393 | 53.06 | 0.062 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4394 | 53.06 | -0.038 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4395 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4396 | 53.06 | 0.049 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4397 | 53.06 | -0.048 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4398 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4399 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4400 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4401 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4402 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4403 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4404 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4405 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4407 | 53.06 | -0.044 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4408 | 53.06 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4409 | 53.06 | 0.053 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4413 | 53.06 | 0.053 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4414 | 53.06 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4415 | 53.06 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4416 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4417 | 53.06 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4420 | 53.07 | -0.032 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4421 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4422 | 53.07 | 0.069 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4424 | 53.07 | 0.063 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4425 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4426 | 53.07 | 0.075 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4427 | 53.07 | -0.028 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4428 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4429 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4430 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4431 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4432 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4433 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4434 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4435 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4436 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4437 | 53.07 | 0.051 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4438 | 53.07 | -0.047 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4439 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4440 | 53.07 | 0.049 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4443 | 53.07 | -0.048 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4444 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4445 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4446 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4447 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4448 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4449 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4450 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4451 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4452 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4453 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4454 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4455 | 53.07 | 0.053 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4456 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4457 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4458 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4459 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4460 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4461 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4462 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4463 | 53.07 | 0.05 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4465 | 53.07 | 0.05 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4466 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4467 | 53.07 | 0.071 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4468 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4469 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4470 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4471 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4472 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4473 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4474 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4475 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4476 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4478 | 53.07 | -0.045 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4479 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4480 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4481 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4482 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4483 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4486 | 53.07 | 0.055 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4487 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4488 | 53.07 | 0.075 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4489 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4490 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4491 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+4492 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+4493 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=6
+4494 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=7
+4495 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=8
+4496 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4497 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4499 | 53.07 | -0.045 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4500 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4501 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4502 | 53.07 | 0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4503 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4504 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4505 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+4506 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4507 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4508 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4509 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4510 | 53.07 | 0.049 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4511 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4512 | 53.07 | 0.058 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4513 | 53.07 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+4514 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | RESPONSE_RECOVERED:risk
+4515 | 53.07 | -0.0 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+4517 | 53.07 | -0.046 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+4518 | 53.07 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+Duration:          594.080052000s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 918 | Serialization Format: cdr
+                   Topic: /planning/occluder_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 919 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 918 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== closed_s2_d14_aeb_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+7930 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+7934 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+7935 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+8018 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+8030 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+8130 | 53.79 | 7.434 | 4.99 |  | 0.0 | aeb_baseline | READY
+8140 | 55.95 | -0.002 | 2.65 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+8141 | 55.95 | -0.01 | 2.64 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+8142 | 55.95 | -0.013 | 2.63 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+8143 | 55.95 | -0.011 | 2.62 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+8144 | 55.96 | -0.011 | 2.63 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+8145 | 55.96 | -0.01 | 2.65 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=6
+8146 | 55.96 | -0.009 | 2.67 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=7
+8147 | 55.96 | -0.008 | 2.68 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=8
+8148 | 55.96 | -0.007 | 2.69 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=9
+8149 | 55.96 | -0.006 | 2.71 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=10
+8150 | 55.96 | -0.005 | 2.72 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+8230 | 55.96 | -0.0 | 3.59 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+8330 | 55.96 | -0.0 | 4.05 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+8430 | 55.96 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+8530 | 55.96 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+8556 | 55.96 | -0.0 |  |  |  |  | 
+min gt_child_dist = 2.62
+[carla_bridge-1] [INFO] [1794383249.726759145] [carla_bridge]: [event] tick 8143 collision ego hit walker.pedestrian.0009
+Duration:          352.755710032s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 627 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 627 | Serialization Format: cdr
+===== closed_s2_d14_prop_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+12013 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+12015 | 0.0 | 0.0 | 58.7 | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+12017 | 0.0 | -0.0 | 58.7 | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+12018 | 0.0 | -0.0 | 58.7 | NO_KNOWN_RESTRICTION | 10.069 | zone | READY
+12101 | 10.19 | 5.205 | 48.53 | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+12113 | 13.86 | 7.03 | 44.87 | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+12118 | 15.67 | 7.424 | 43.06 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+12174 | 38.2 | 8.028 | 20.7 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+12179 | 40.12 | 7.137 | 18.81 | OCCLUSION_STOP_BOUND | 7.271 | risk | READY
+12201 | 45.91 | 4.997 | 12.97 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+12204 | 46.64 | 4.538 | 12.2 | OCCLUSION_STOP_BOUND | 4.655 | risk | READY
+12213 | 48.35 | 3.423 | 10.34 | OCCLUSION_STOP_BOUND | 3.822 | risk | READY
+12216 | 48.86 | 3.35 | 9.79 | OBSERVATION_UNCERTAIN | 0.0 | risk | READY
+12217 | 49.03 | 3.329 | 9.61 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12256 | 52.61 | 0.729 | 6.5 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12257 | 52.62 | 0.008 | 6.54 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12258 | 52.62 | 0.081 | 6.58 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12275 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12276 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12277 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12280 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12281 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12282 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12309 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12310 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12311 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12312 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+12313 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12314 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12321 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12322 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12323 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12324 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+12325 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12326 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12327 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12328 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12329 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12335 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12336 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12337 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12338 | 52.66 | 0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12339 | 52.66 | 0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12340 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12341 | 52.66 | 0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12342 | 52.66 | 0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12345 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12346 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12347 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12348 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+12350 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12351 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12352 | 52.66 | -0.0 | 6.8 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+12353 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12354 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12355 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12356 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+12357 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+12358 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12359 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12360 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12361 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12362 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12363 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12364 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12365 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12366 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12367 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12370 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12371 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12372 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12373 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12374 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12376 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12377 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12378 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12379 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12380 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12382 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12383 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12384 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12385 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12393 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12394 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12395 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12403 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12404 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12405 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12406 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12407 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12408 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12409 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12410 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12411 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12412 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12413 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12417 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12418 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12419 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12423 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12424 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12425 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12431 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12432 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12433 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12437 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12438 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12439 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12444 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12445 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12446 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12447 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12448 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12458 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12459 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12460 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12463 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12464 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12465 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12466 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12467 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12477 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12478 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12479 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12481 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12482 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12483 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12487 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12488 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12489 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12490 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12491 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12494 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12495 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12496 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12508 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12509 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12510 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12511 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12512 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12513 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12516 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12517 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12518 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12519 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12527 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12528 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12529 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12530 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+12531 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12532 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12533 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12534 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12535 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+12536 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12537 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12538 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12539 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12540 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12547 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12548 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12549 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12550 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12551 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12554 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12555 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12556 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12559 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12560 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12561 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12562 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12563 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12564 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12565 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12566 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+12567 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12568 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12578 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12579 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12580 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12582 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12583 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12584 | 52.66 | -0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12585 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12586 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12588 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12589 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12590 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12594 | 52.66 | 0.0 | 6.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+12595 | 52.66 | 0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+12596 | 52.66 | -0.0 | 6.8 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+12601 | 52.66 | -0.0 | 6.8 |  |  |  | 
+min gt_child_dist = 6.5
+Duration:          354.164157603s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 589 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 589 | Serialization Format: cdr
+                   Topic: /planning/occluder_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 589 | Serialization Format: cdr
+===== closed_s2_d45_prop_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+16092 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+16094 | 0.0 | 0.0 | 58.7 | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+16096 | 0.0 | -0.0 | 58.7 | NO_KNOWN_RESTRICTION | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+16097 | 0.0 | -0.0 | 58.7 | NO_KNOWN_RESTRICTION | 10.069 | zone | READY
+16180 | 10.19 | 5.205 | 48.53 | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+16192 | 13.86 | 7.03 | 44.87 | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+16197 | 15.67 | 7.424 | 43.06 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+16218 | 23.99 | 8.172 | 34.77 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16219 | 24.4 | 8.167 | 34.37 | OCCLUSION_STOP_BOUND | 8.33 | risk | RESPONSE_RECOVERED:risk
+16220 | 24.81 | 8.079 | 33.96 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+16255 | 37.97 | 8.027 | 20.92 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+16260 | 39.9 | 7.189 | 19.03 | OCCLUSION_STOP_BOUND | 7.349 | risk | READY
+16283 | 46.0 | 4.996 | 13.1 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+16286 | 46.73 | 4.56 | 12.41 | OCCLUSION_STOP_BOUND | 4.613 | risk | READY
+16292 | 47.93 | 3.642 | 11.27 | OCCLUSION_STOP_BOUND | 4.037 | risk | READY
+16300 | 49.3 | 3.34 | 9.98 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+16302 | 49.63 | 3.139 | 9.68 | OCCLUSION_STOP_BOUND | 3.141 | risk | READY
+16314 | 51.15 | 2.236 | 8.29 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+16316 | 51.37 | 2.071 | 8.1 | OCCLUSION_STOP_BOUND | 2.086 | risk | READY
+16328 | 52.34 | 1.41 | 7.09 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+16329 | 52.4 | 0.581 | 7.0 | OCCLUSION_STOP_BOUND | 1.369 | risk | READY
+16336 | 52.53 | 0.423 | 6.59 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16337 | 52.53 | 0.003 | 6.55 | OCCLUSION_STOP_BOUND | 1.268 | risk | RESPONSE_RECOVERED:risk
+16338 | 52.53 | 0.097 | 6.51 | OCCLUSION_STOP_BOUND | 1.267 | risk | READY
+16340 | 52.54 | 0.109 | 6.43 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16341 | 52.54 | -0.0 | 6.39 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16342 | 52.54 | -0.001 | 6.36 | OCCLUSION_STOP_BOUND | 1.258 | risk | RESPONSE_RECOVERED:risk
+16343 | 52.54 | -0.001 | 6.33 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16344 | 52.54 | -0.001 | 6.3 | OBSERVATION_UNCERTAIN | 0.0 | risk | RESPONSE_RECOVERED:risk
+16345 | 52.54 | -0.001 | 6.27 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16346 | 52.54 | -0.001 | 6.24 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16347 | 52.54 | -0.001 | 6.21 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16348 | 52.54 | -0.001 | 6.19 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+16349 | 52.55 | -0.0 | 6.17 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+16350 | 52.55 | -0.0 | 6.14 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16351 | 52.55 | -0.0 | 6.12 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+16352 | 52.55 | -0.0 | 6.11 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+16355 | 52.55 | -0.0 | 6.06 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16356 | 52.55 | -0.0 | 6.05 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+16357 | 52.55 | -0.0 | 6.04 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16358 | 52.55 | -0.0 | 6.03 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+16359 | 52.55 | -0.0 | 6.02 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+16363 | 52.55 | -0.0 | 6.01 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16364 | 52.55 | -0.0 | 6.01 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16365 | 52.55 | -0.0 | 6.02 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16366 | 52.55 | -0.0 | 6.02 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16367 | 52.55 | -0.0 | 6.03 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16369 | 52.55 | -0.0 | 6.05 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16370 | 52.55 | -0.0 | 6.06 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16371 | 52.55 | -0.0 | 6.07 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16372 | 52.55 | -0.0 | 6.08 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16373 | 52.55 | -0.0 | 6.1 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16374 | 52.55 | -0.0 | 6.12 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16375 | 52.55 | -0.0 | 6.14 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16376 | 52.55 | -0.0 | 6.16 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16377 | 52.55 | -0.0 | 6.18 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16378 | 52.55 | -0.0 | 6.2 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16379 | 52.55 | -0.0 | 6.23 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16380 | 52.55 | -0.0 | 6.26 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16382 | 52.55 | -0.0 | 6.32 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16383 | 52.55 | -0.0 | 6.35 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16384 | 52.55 | -0.0 | 6.38 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16385 | 52.55 | -0.0 | 6.41 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16388 | 52.55 | -0.0 | 6.52 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16389 | 52.55 | -0.0 | 6.56 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16390 | 52.55 | -0.0 | 6.6 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16391 | 52.55 | -0.0 | 6.65 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16392 | 52.55 | -0.0 | 6.69 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16393 | 52.55 | -0.0 | 6.73 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16394 | 52.55 | -0.0 | 6.78 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16395 | 52.55 | -0.0 | 6.83 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16396 | 52.55 | -0.0 | 6.87 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16397 | 52.55 | -0.0 | 6.89 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16398 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16399 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16400 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16401 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16404 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16405 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16406 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16407 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16412 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16413 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16414 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16415 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16416 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16417 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16418 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16419 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16420 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16421 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16422 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16423 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16424 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16425 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16426 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16428 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16429 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16430 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16436 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16437 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16438 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16440 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16441 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16442 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16443 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16444 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16445 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16446 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16447 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16454 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16455 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16456 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16457 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16459 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16460 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16461 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16463 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16464 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16465 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16470 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16471 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16472 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16473 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16474 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16475 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16477 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16478 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16479 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16480 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16481 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16484 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16485 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16486 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16492 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16493 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16494 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16495 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16496 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16497 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16500 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16501 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16502 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16503 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16504 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16505 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+16506 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+16507 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16508 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16509 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16510 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16511 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16512 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16513 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16514 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16515 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16516 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16517 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16518 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16519 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16520 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16521 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16522 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16523 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16524 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16525 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16526 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16527 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16528 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16529 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16530 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16531 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16532 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16533 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16534 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16535 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16536 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16537 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16538 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16539 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16544 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16545 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16546 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16547 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16552 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16553 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16554 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16555 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+16556 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16557 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16561 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16562 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16563 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16564 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16568 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16569 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16570 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16574 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16575 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16576 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16577 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16578 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16579 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+16580 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+16581 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=6
+16582 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=7
+16583 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=8
+16584 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16585 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16586 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16587 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16588 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16589 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16590 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16591 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16592 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16593 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16594 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16595 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16601 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16602 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16603 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=3
+16604 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=4
+16605 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=5
+16606 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=6
+16607 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16608 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16609 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16610 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16611 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16612 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16613 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16614 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16615 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16616 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16617 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16618 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16619 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16620 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16621 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16624 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16625 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16626 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16627 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16628 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16629 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16630 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16631 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16632 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16635 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16636 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16637 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16638 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16639 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16640 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+16641 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16642 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16645 | 52.55 | 0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16646 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16647 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16650 | 52.55 | -0.0 | 6.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+16651 | 52.55 | -0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | RESPONSE_RECOVERED:risk
+16652 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+16654 | 52.55 | 0.0 | 6.9 | TRACK_NOT_REOBSERVED | 0.0 | risk | READY
+min gt_child_dist = 6.01
+Duration:          353.968747709s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 563 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 564 | Serialization Format: cdr
+                   Topic: /planning/occluder_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 564 | Serialization Format: cdr
+===== closed_s2_d45_aeb_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+19972 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+19976 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+19977 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+20060 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+20072 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+20172 | 53.83 | 8.012 | 5.96 |  | 8.33 | aeb_baseline | READY
+20251 | 85.47 | 7.682 | 27.13 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20252 | 85.85 | 7.562 | 27.5 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+20253 | 86.22 | 7.424 | 27.88 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20254 | 86.59 | 7.214 | 28.24 |  | 8.33 | aeb_baseline | READY
+20256 | 87.29 | 6.91 | 28.94 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20257 | 87.63 | 6.774 | 29.28 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+20258 | 87.97 | 6.613 | 29.61 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20259 | 88.29 | 6.528 | 29.94 |  | 8.33 | aeb_baseline | READY
+20261 | 88.9 | 5.774 | 30.55 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20262 | 89.18 | 5.446 | 30.83 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+20263 | 89.41 | 4.102 | 31.06 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20264 | 89.57 | 2.771 | 31.22 |  | 8.33 | aeb_baseline | READY
+20272 | 90.56 | 2.303 | 32.2 |  | 12.0 | aeb_baseline | READY
+20285 | 92.23 | 3.197 | 33.85 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20286 | 92.39 | 3.282 | 34.02 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+20287 | 92.56 | 3.241 | 34.18 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+20288 | 92.71 | 3.084 | 34.34 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+20289 | 92.86 | 2.878 | 34.48 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+20290 | 93.0 | 2.638 | 34.62 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=6
+20291 | 93.12 | 2.414 | 34.74 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20292 | 93.23 | 2.196 | 34.86 |  | 12.0 | aeb_baseline | READY
+20313 | 95.1 | 2.204 | 36.71 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20314 | 95.22 | 2.236 | 36.82 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20315 | 95.33 | 2.233 | 36.93 |  | 12.0 | aeb_baseline | READY
+20318 | 95.66 | 2.078 | 37.25 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+20319 | 95.76 | 1.996 | 37.36 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+20320 | 95.85 | 1.649 | 37.45 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+20321 | 95.89 | 0.325 | 37.49 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+20322 | 95.89 | 0.009 | 37.49 |  | 12.0 | aeb_baseline | READY
+20372 | 98.04 | 0.701 | 39.62 |  | 12.0 | aeb_baseline | READY
+20383 | 98.34 | 0.005 | 39.92 |  | 12.0 | aeb_baseline | READY
+min gt_child_dist = 2.61
+[carla_bridge-1] [INFO] [1794384465.461328756] [carla_bridge]: [event] tick 20383 route_finished route finished
+Duration:          221.187193113s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 412 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 412 | Serialization Format: cdr
+===== closed_s2_d8_aeb_fe5
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+24103 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+24107 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+24108 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+24191 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+24203 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+24303 | 53.83 | 8.012 | 5.58 |  | 8.33 | aeb_baseline | READY
+24382 | 85.47 | 7.682 | 27.13 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24383 | 85.85 | 7.562 | 27.5 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+24384 | 86.22 | 7.424 | 27.88 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24385 | 86.59 | 7.214 | 28.24 |  | 8.33 | aeb_baseline | READY
+24387 | 87.29 | 6.91 | 28.94 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24388 | 87.63 | 6.774 | 29.28 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+24389 | 87.97 | 6.613 | 29.61 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24390 | 88.29 | 6.528 | 29.94 |  | 8.33 | aeb_baseline | READY
+24392 | 88.9 | 5.774 | 30.55 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24393 | 89.18 | 5.446 | 30.83 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+24394 | 89.41 | 4.102 | 31.06 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24395 | 89.57 | 2.771 | 31.22 |  | 8.33 | aeb_baseline | READY
+24403 | 90.56 | 2.303 | 32.2 |  | 12.0 | aeb_baseline | READY
+24416 | 92.23 | 3.197 | 33.85 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24417 | 92.39 | 3.282 | 34.02 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+24418 | 92.56 | 3.241 | 34.18 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+24419 | 92.71 | 3.084 | 34.34 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+24420 | 92.86 | 2.878 | 34.48 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+24421 | 93.0 | 2.638 | 34.62 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=6
+24422 | 93.12 | 2.414 | 34.74 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24423 | 93.23 | 2.196 | 34.86 |  | 12.0 | aeb_baseline | READY
+24444 | 95.1 | 2.204 | 36.71 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24445 | 95.22 | 2.236 | 36.82 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24446 | 95.33 | 2.233 | 36.93 |  | 12.0 | aeb_baseline | READY
+24449 | 95.66 | 2.078 | 37.25 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+24450 | 95.76 | 1.996 | 37.36 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+24451 | 95.85 | 1.649 | 37.45 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+24452 | 95.89 | 0.325 | 37.49 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+24453 | 95.89 | 0.009 | 37.49 |  | 12.0 | aeb_baseline | READY
+24503 | 98.04 | 0.701 | 39.62 |  | 12.0 | aeb_baseline | READY
+24514 | 98.34 | 0.005 | 39.92 |  | 12.0 | aeb_baseline | READY
+min gt_child_dist = 1.74
+[carla_bridge-1] [INFO] [1794384703.050413481] [carla_bridge]: [event] tick 24514 route_finished route finished
+Duration:          221.190173922s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 412 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 412 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== zonecheck
+closed_s3_prop_fe5.csv: zone_type 값 {'0': 88, '1': 830}
+  스쿨존 830틱 (시작 s 10.19), 최고 29.61 km/h (tick 3732, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d14_aeb_fe5.csv: zone_type 값 {'0': 88, '1': 539}
+  스쿨존 539틱 (시작 s 10.19), 최고 29.61 km/h (tick 8061, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d14_prop_fe5.csv: zone_type 값 {'0': 88, '1': 500, '': 1}
+  스쿨존 500틱 (시작 s 10.19), 최고 29.61 km/h (tick 12144, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d45_prop_fe5.csv: zone_type 값 {'0': 88, '1': 475}
+  스쿨존 475틱 (시작 s 10.19), 최고 29.44 km/h (tick 16217, s 23.59), 30.0 초과 0틱 → PASS
+closed_s2_d45_aeb_fe5.csv: zone_type 값 {'0': 204, '1': 208}
+  스쿨존 208틱 (시작 s 10.19), 최고 29.61 km/h (tick 20103, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d8_aeb_fe5.csv: zone_type 값 {'0': 204, '1': 208}
+  스쿨존 208틱 (시작 s 10.19), 최고 29.61 km/h (tick 24234, s 26.05), 30.0 초과 0틱 → PASS
