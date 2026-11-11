@@ -1,0 +1,316 @@
+{
+  "checked_at_kst": "2026-11-11T16:12:01.543825+09:00",
+  "archive": "pp_share/pp_runs/integ/share_20261111_replay.tar",
+  "archive_sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+  "recording": {
+    "reported_control": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+    "installed_trial": "490797adc00d41da5b64b7ca03b48ee6fe35d556",
+    "workspace_head": "869fd2f",
+    "integration_recovery": false,
+    "evidence": "evidence/replay_version_20261111.txt",
+    "s3_options": "method:=proposed conf:=0.7 response_grace:=true occlusion_creep:=true occluder_source:=map",
+    "aeb_options": "method:=aeb conf:=0.7 response_grace:=true"
+  },
+  "replay": {
+    "decision_commit": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+    "tool_base": "8d7d3d013789f1dba66f20b7068e1778f66d9ebf",
+    "frozen_production_unchanged": true,
+    "p0_trial": true,
+    "response_grace": true,
+    "integration_recovery": true,
+    "individual_nodes_only": true,
+    "supervisor_run": false,
+    "s3_occluder_source": "lidar",
+    "full_RGB_fusion": true,
+    "own_recorded_clock": true,
+    "own_recorded_TF": true,
+    "own_recorded_CameraInfo": true,
+    "aeb_zone_context": "same bag /planning/zone_info; no new map provider",
+    "old_objects_AEB_control_outputs_used": false,
+    "header_synchronized": true,
+    "original_DDS_timing_reproduced": false,
+    "ego_trajectory": "recorded; no counterfactual CARLA motion",
+    "parameters": {
+      "lidar_sparse_recovery": true,
+      "use_sim_time": true,
+      "ego_speed_negative_tolerance": 0.2,
+      "max_tilt": 0.05,
+      "max_yaw_rate": 0.05,
+      "ttc_threshold": 1.5,
+      "fusion_reply_timeout": 0.4,
+      "fusion_max_sensor_delay": 0.3,
+      "ground_provider": "flat_ground(0.)",
+      "feet_provider": "None"
+    }
+  },
+  "results": {
+    "s3": {
+      "status": "passed",
+      "ego_tick_range": [
+        850,
+        1679
+      ],
+      "ego_ticks": 830,
+      "confirmed_tick": 997,
+      "candidate_id": 9,
+      "checked_tick_range": [
+        997,
+        1505
+      ],
+      "checked_ticks": 509,
+      "passing_tick_range": [
+        1100,
+        1505
+      ],
+      "passing_ticks": 406,
+      "s_start_range": [
+        52.0,
+        52.0
+      ],
+      "s_end_range": [
+        58.0,
+        58.0
+      ],
+      "lateral_gap_range": [
+        0.4915763855911801,
+        0.4915763855911801
+      ],
+      "zero_gap_passing_ticks": 0,
+      "missing_candidate_passing_ticks": 0,
+      "normal_retirement": {
+        "tick": 1506,
+        "ego_s": 61.00651940731092
+      }
+    },
+    "aeb": {
+      "status": "failed",
+      "ego_tick_range": [
+        4212,
+        4838
+      ],
+      "ego_ticks": 627,
+      "first_emergency_brake": {
+        "tick": 4407,
+        "stamp_ns": 72564844621,
+        "ego_speed": 8.011591112449631,
+        "aeb_reason": "AEB_UNCONFIRMED_OBJECT_STOP"
+      },
+      "first_TTC": {
+        "tick": 4410,
+        "stamp_ns": 72714844623,
+        "ego_speed": 7.7039481503187135,
+        "ttc": 0.33653903807770164
+      },
+      "first_measured_stop": {
+        "tick": 4421,
+        "stamp_ns": 73264844631,
+        "ego_speed": -0.002346066132777127,
+        "ego_s": 55.94648910030301,
+        "aeb_braking": false,
+        "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+      },
+      "release_events": [
+        {
+          "tick": 4421,
+          "stamp_ns": 73264844631,
+          "ego_speed": -0.002346066132777127,
+          "reason": "STOPPED",
+          "ttc": null
+        }
+      ],
+      "through_stop": {
+        "start_tick": 4410,
+        "end_tick": 4421,
+        "ticks": 12,
+        "contiguous": true,
+        "empty_objects_ticks": [],
+        "withheld_objects_ticks": [
+          4413,
+          4414,
+          4415,
+          4416,
+          4417,
+          4418,
+          4419,
+          4420,
+          4421
+        ],
+        "missing_aeb_response_ticks": [
+          4421
+        ],
+        "invalid_aeb_response_multiplicity_ticks": [
+          4421
+        ],
+        "nonbraking_ticks": [
+          4421
+        ],
+        "first_failure": {
+          "tick": 4421,
+          "stamp_ns": 73264844631,
+          "ego_speed": -0.002346066132777127,
+          "objects_count": null,
+          "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+          "aeb_response_missing": true,
+          "aeb_braking": false,
+          "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+        },
+        "failures": [
+          {
+            "tick": 4421,
+            "stamp_ns": 73264844631,
+            "ego_speed": -0.002346066132777127,
+            "objects_count": null,
+            "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+            "aeb_response_missing": true,
+            "aeb_braking": false,
+            "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+          }
+        ],
+        "passed": false
+      },
+      "through_4424": {
+        "start_tick": 4410,
+        "end_tick": 4424,
+        "ticks": 15,
+        "contiguous": true,
+        "empty_objects_ticks": [],
+        "withheld_objects_ticks": [
+          4413,
+          4414,
+          4415,
+          4416,
+          4417,
+          4418,
+          4419,
+          4420,
+          4421,
+          4422,
+          4423,
+          4424
+        ],
+        "missing_aeb_response_ticks": [
+          4421,
+          4422,
+          4423,
+          4424
+        ],
+        "invalid_aeb_response_multiplicity_ticks": [
+          4421,
+          4422,
+          4423,
+          4424
+        ],
+        "nonbraking_ticks": [
+          4421,
+          4422,
+          4423,
+          4424
+        ],
+        "first_failure": {
+          "tick": 4421,
+          "stamp_ns": 73264844631,
+          "ego_speed": -0.002346066132777127,
+          "objects_count": null,
+          "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+          "aeb_response_missing": true,
+          "aeb_braking": false,
+          "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+        },
+        "failures": [
+          {
+            "tick": 4421,
+            "stamp_ns": 73264844631,
+            "ego_speed": -0.002346066132777127,
+            "objects_count": null,
+            "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+            "aeb_response_missing": true,
+            "aeb_braking": false,
+            "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+          },
+          {
+            "tick": 4422,
+            "stamp_ns": 73314844632,
+            "ego_speed": -0.010274294737694575,
+            "objects_count": null,
+            "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+            "aeb_response_missing": true,
+            "aeb_braking": false,
+            "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+          },
+          {
+            "tick": 4423,
+            "stamp_ns": 73364844633,
+            "ego_speed": -0.01269465926222022,
+            "objects_count": null,
+            "fusion_status": "UNLOCALIZED_DETECTION_GAP_WITHHELD:()",
+            "aeb_response_missing": true,
+            "aeb_braking": false,
+            "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+          },
+          {
+            "tick": 4424,
+            "stamp_ns": 73414844634,
+            "ego_speed": -0.011967400534446563,
+            "objects_count": null,
+            "fusion_status": "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)",
+            "aeb_response_missing": true,
+            "aeb_braking": false,
+            "aeb_reason": "REPLY_DEADLINE:OBJECTS"
+          }
+        ],
+        "passed": false
+      },
+      "moving_only_4410_4420": {
+        "ticks": 11,
+        "empty_objects": 0,
+        "missing_responses": 0,
+        "all_zero_speed_emergency": true
+      },
+      "repeat_csv_bytes_identical": true
+    },
+    "old_20261110_aeb_audit": {
+      "status": "inconclusive",
+      "ticks": [
+        273054,
+        273070
+      ],
+      "reason": "Original execution did not record LiDAR or TF; no full/raw/split bag exists per teammate. New replay bag is a different run."
+    }
+  },
+  "school_zone": {
+    "s3": {
+      "ticks": 686,
+      "over_30_kmh": 0,
+      "max_kmh": 29.610962500177326
+    },
+    "aeb": {
+      "ticks": 540,
+      "over_30_kmh": 0,
+      "max_kmh": 29.610954479229875
+    },
+    "scope": "recorded ego speeds only"
+  },
+  "original_comparison": {
+    "path": "pp_share/pp_runs/integ/c322_more_20261111.txt",
+    "sha256": "fe6b9895a33fb3739ce5f96d02a911034f469457487b930db8838601385051e9",
+    "aeb_min_ground_truth_child_distance_m": 2.62,
+    "aeb_collision_tick": 32621,
+    "source_lines": [
+      303,
+      304
+    ],
+    "scope": "Separate old c322 physical run, not the new bag or fe5 closed-loop result"
+  },
+  "build": {
+    "packages_succeeded": 8,
+    "log": "build.log"
+  },
+  "criteria_tests": {
+    "passed": 10,
+    "log": "criteria_tests.log"
+  },
+  "remaining": [
+    "Stopped + unknown objects has no AEB response at 4421–4424; select a known-response policy in a later decision-code commit and repeat this bag.",
+    "Kim Jaewon CARLA closed-loop retests and new A14 recording remain separate; presentation update awaits those results."
+  ]
+}

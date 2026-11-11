@@ -1,5 +1,7 @@
 # 생활도로 돌발 위험 대응 자율주행 시스템
 
+**11/11 추가된 재생용 bag 2개:** [실제 재생 CSV·판정](results/full_sensor_replay_20261111/README.md), [동일 버전 재실행 명령](docs/full_sensor_replay_20261111.md). 판단 코드는 `fe5c7f7` 그대로다. S3는 통과했지만 AEB는 정지 틱 4421부터 응답이 없어 요청 기준 미통과다. 아래 과거 bag의 통과 결과와 구분한다.
+
 **11/11 실제 녹화 재처리 후속 수정:** [Fusion·AEB·LiDAR 수정과 재실행 방법](docs/recorded_replay_20261112.md), [bag별 틱 CSV와 판정](results/recorded_replay_20261112/README.md). 아래 과거 시험 현황과 구분하며, 발표 반영은 동일 커밋의 CARLA 재시험 뒤 결정한다.
 
 **11/10 AEB audit 후속:** [원본 확보·재녹화 전달문과 명령](docs/aeb_audit_original_request_20261112.md), [추가 재생·분할 입력 검사와 대기 상태](results/aeb_audit_followup_20261112/README.md). 기존 네 기록의 통과 결과는 보존하며, 과거 audit은 같은 실행 원본 수신 전까지 판정 불가로 유지한다.

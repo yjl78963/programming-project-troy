@@ -1,0 +1,26 @@
+[
+  {
+    "remote_path": "pp_runs/integ/share_20261111_replay.tar",
+    "local_path": "/workspace/drive_data/pp_runs/integ/share_20261111_replay.tar",
+    "remote_size": 4748974080,
+    "remote_modified": "2026-11-11T03:35:23.590Z",
+    "remote_md5": "47730a55e82442014969fc0f066a8e69",
+    "md5": "47730a55e82442014969fc0f066a8e69",
+    "sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "downloaded": true,
+    "integrity_verified": true,
+    "checked_at_kst": "2026-11-11T15:47:25.149002+09:00"
+  },
+  {
+    "remote_path": "pp_runs/integ/c322_more_20261111.txt",
+    "local_path": "/workspace/drive_data/pp_runs/integ/c322_more_20261111.txt",
+    "remote_size": 29692,
+    "remote_modified": "2026-11-11T06:28:44.021Z",
+    "remote_md5": "2d10f852f0d98256a5f41b3540f0f8be",
+    "md5": "2d10f852f0d98256a5f41b3540f0f8be",
+    "sha256": "fe6b9895a33fb3739ce5f96d02a911034f469457487b930db8838601385051e9",
+    "downloaded": true,
+    "integrity_verified": true,
+    "checked_at_kst": "2026-11-11T15:43:14.192553+09:00"
+  }
+]
