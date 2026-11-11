@@ -57,9 +57,9 @@ class PartialObservationAeb(SpeedToleranceAeb):
         raw_ttc=result.min_ttc if result is not None else None
         raw_speed=self.raw_ego_speeds.get(key,float(ego.speed))
         hold=self.brake_hold.step(ego.tick,key[1],raw_speed,
-            trigger=bool(result and reason.startswith('AEB_TTC')),safe=safe)
+            trigger=bool(result and reason.startswith('AEB_TTC')),safe=safe,retain_stopped=True)
         if hold.active:
-            reason='AEB_BRAKE_HOLD:'+raw_reason
+            reason=('AEB_STOPPED_HOLD:' if self.brake_hold.stopped else 'AEB_BRAKE_HOLD:')+raw_reason
             result=(replace(result,request_ready=True,speed=0.,emergency=True,reason=reason)
                     if result is not None else Result(True,False,0.,True,None,None,reason))
         if result is not None and not result.request_ready and reason=='PERSON_OBSERVATION_UNCONFIRMED':
@@ -72,6 +72,7 @@ class PartialObservationAeb(SpeedToleranceAeb):
             self.request_pub.pub.publish(SpeedRequest(header=ego.header,tick=ego.tick,source=result.source,
                 speed=float(result.speed),emergency=result.emergency,reason=reason))
         self.brake_info=dict(brake_hold_active=hold.active,brake_hold_safe_count=hold.safe_count,
+            brake_hold_stop_latched=self.brake_hold.stopped,
             brake_hold_transition=hold.reason,raw_aeb_reason=raw_reason,
             brake_hold_empty_is_not_safe=True,brake_hold_raw_ego_speed=raw_speed,
             brake_hold_min_ttc=raw_ttc,

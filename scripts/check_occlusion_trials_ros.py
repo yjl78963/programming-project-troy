@@ -200,40 +200,46 @@ def run():
     exercise('corridor_obstacle_is_not_crept_through',risk_factory,blocked)
 
     def stationary(h):
-        for tick in range(1,5):h.step(tick);assert not h.infos
-        h.step(5);h.spin(lambda:len(h.infos)==1)
-        c=h.infos[0].occlusions[0]
+        for tick in range(1,5):
+            h.step(tick);assert len(h.infos)==tick and not h.infos[-1].occlusions and h.infos[-1].speed_limit==0.
+        h.step(5);h.spin(lambda:len(h.infos)==5)
+        c=h.infos[-1].occlusions[0]
         assert abs(c.s_start-47.)<=1 and abs(c.s_end-53.)<=1 and abs(c.lateral_gap-1.)<=1
         assert h.requests[-1].reason.startswith('lidar:')
     exercise('sensor_TF_to_map_five_frames_candidate_matches_fixture_map',LidarHarness,stationary)
     def moving(h):
         for tick in range(1,7):h.step(tick,dx=tick*.15)
-        assert not h.infos and any('STATIONARITY' in x for x in h.result()['statuses'])
+        assert len(h.infos)==6 and all(not m.occlusions and m.speed_limit==0. for m in h.infos)
     exercise('moving_cluster_never_published_as_stationary',LidarHarness,moving)
     def missing_cloud(h):
         for tick in range(1,7):h.step(tick,cloud=False)
-        assert not h.infos and not h.requests
+        assert len(h.infos)==6 and all(not m.occlusions and m.speed_limit==0. for m in h.infos)
+        assert all(m.speed==0. for m in h.requests)
     exercise('missing_LiDAR_does_not_fall_back_to_map',LidarHarness,missing_cloud)
     def malformed(h):
-        h.step(1,bad=True);assert not h.infos
-        assert any('INVALID_POINTCLOUD_LAYOUT' in x for x in h.result()['statuses'])
+        h.step(1,bad=True);assert len(h.infos)==1 and h.infos[0].speed_limit==0.
+        assert any('INVALID_POINTCLOUD_LAYOUT' in v.value for m in h.statuses for s in m.status for v in s.values)
     exercise('invalid_sensor_layout_is_unknown',LidarHarness,malformed)
     def wrong_stamp(h):
-        h.step(1,wrong_stamp=True);assert not h.infos
+        h.step(1,wrong_stamp=True);assert len(h.infos)==1 and not h.infos[0].occlusions and h.infos[0].speed_limit==0.
     exercise('wrong_sensor_stamp_does_not_match_ego',LidarHarness,wrong_stamp)
     def no_tf(h):
         for tick in range(1,7):h.step(tick)
-        assert not h.infos
+        assert len(h.infos)==6 and all(not m.occlusions and m.speed_limit==0. for m in h.infos)
     exercise('no_TF_means_no_sensor_candidate',lambda:LidarHarness(tf=False),no_tf)
     exercise('no_route_means_no_sensor_candidate',lambda:LidarHarness(route=False),no_tf)
     def gap(h):
         h.step(1);h.step(2);h.step(4);h.step(5);h.step(6);h.step(7)
-        assert not h.infos
-        h.step(8);h.spin(lambda:bool(h.infos));assert h.infos[0].tick==8
+        assert all(not m.occlusions for m in h.infos)
+        h.step(8);h.spin(lambda:bool(h.infos[-1].occlusions));assert h.infos[-1].tick==8
     exercise('missing_tick_restarts_stationarity_evidence',LidarHarness,gap)
     def connected(h):
         for tick in range(1,8):
-            target=h.step(tick);assert target.speed==0. and not target.emergency
+            target=h.step(tick);assert not target.emergency
+            current=[m for m in h.infos if m.tick==tick]
+            assert len(current)==1
+            if tick<5:assert target.speed==0. and current[0].speed_limit==0.
+            else:assert current[0].occlusions and 0.<=target.speed<=8.
         assert h.supervisor.startup_phase=='RUNNING'
         target=h.step(8,route_s=51.,speed=1.)
         assert target.speed==1. and not target.emergency and not h.supervisor.state.latched

@@ -1,0 +1,13 @@
+{
+  "commands": {
+    "s3": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/deadline_final; RECORDED_REPLAY_DOMAIN_ID=98 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_fe5.tar/closed_s3_prop_fe5_det --mode lidar --zone-deadline --working-tree --output-root /workspace/restore-review-20261111/deadline_runs/v3_final_s3'",
+    "aeb": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/deadline_candidate; RECORDED_REPLAY_DOMAIN_ID=98 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_fe5.tar/closed_s2_d14_aeb_fe5_det --mode aeb --working-tree --stopped-hold-audit --output-root /workspace/restore-review-20261111/deadline_runs/new_aeb'",
+    "old_s3": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/deadline_final; RECORDED_REPLAY_DOMAIN_ID=98 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_replay.tar/closed_s3_prop_replay_det --mode lidar --zone-deadline --working-tree --output-root /workspace/restore-review-20261111/deadline_runs/final_old_s3_regression'",
+    "old_aeb": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/deadline_candidate; RECORDED_REPLAY_DOMAIN_ID=97 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_replay.tar/closed_s2_d14_aeb_replay_det --mode aeb --working-tree --stopped-hold-audit --through-tick 4424 --output-root /workspace/restore-review-20261111/deadline_runs/old_aeb_regression'",
+    "baseline_s3": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/fe5_new_bag_replay; RECORDED_REPLAY_DOMAIN_ID=96 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_fe5.tar/closed_s3_prop_fe5_det --mode lidar --zone-deadline --output-root /workspace/restore-review-20261111/deadline_runs/baseline_s3'"
+  },
+  "header_alignment": true,
+  "original_DDS_timing_reproduced": false,
+  "build": "colcon build --symlink-install --packages-select pp_msgs pp_tracking pp_planning pp_safety pp_bridge pp_detection pp_bringup pp_integration",
+  "portable_instructions": "docs/zone_deadline_stopped_hold_20261111.md"
+}

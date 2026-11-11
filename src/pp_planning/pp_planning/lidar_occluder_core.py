@@ -26,12 +26,15 @@ def project_points(route, xyz):
     best = np.full(len(points), np.inf); along = np.zeros(len(points)); lateral = along.copy()
     offset = 0.
     for origin, d, length in zip(route[:-1], delta, lengths):
-        tangent = d / length; diff = points[:, :2] - origin
-        raw = diff @ tangent; clipped = np.clip(raw, 0, length)
-        residual = diff - clipped[:, None] * tangent
-        distance = np.sum(residual * residual, axis=1); select = distance < best
+        tangent = d / length
+        dx,dy=points[:,0]-origin[0],points[:,1]-origin[1]
+        # Two-coordinate arithmetic avoids a BLAS thread fan-out per segment
+        # and the Nx2 temporary/reduction for each point in a large cloud.
+        raw=dx*tangent[0]+dy*tangent[1];clipped=np.clip(raw,0,length)
+        distance=(dx-clipped*tangent[0])**2+(dy-clipped*tangent[1])**2
+        select = distance < best
         best[select] = distance[select]; along[select] = offset + raw[select]
-        lateral[select] = (-diff[:, 0]*tangent[1] + diff[:, 1]*tangent[0])[select]
+        lateral[select] = (-dx*tangent[1] + dy*tangent[0])[select]
         offset += length
     return along, lateral
 
@@ -49,6 +52,28 @@ class Cluster:
     def center(self):
         # The far edge stays fixed when the 0 m forward ROI clips the near edge.
         return (self.end, (self.lateral_min+self.lateral_max)/2)
+
+
+def voxel_extrema(points, ground_z):
+    """0.5 m voxels, retaining real extrema rather than moving the vehicle edge.
+
+    At most six actual samples per voxel preserve XYZ bounds. Split at 1.5 m
+    so low surfaces cannot replace the high support used by recovery.
+    """
+    if not len(points): return points
+    cells = np.floor((points-np.array([0., 0., ground_z]))/.5).astype(np.int64)
+    cells-=cells.min(axis=0)
+    shape=cells.max(axis=0)+1
+    codes=(cells[:,0]*shape[1]+cells[:,1])*shape[2]+cells[:,2]
+    _, inverse = np.unique(codes, return_inverse=True)
+    order = np.argsort(inverse, kind='stable')
+    starts = np.r_[0, np.flatnonzero(np.diff(inverse[order]))+1]
+    # Lexicographic sorts select actual samples at each coordinate extremum.
+    selected=[]
+    for axis in range(3):
+        sorted_indices=np.lexsort((points[:,axis],inverse))
+        selected.extend((sorted_indices[starts],sorted_indices[np.r_[starts[1:]-1,len(points)-1]]))
+    return points[np.unique(np.concatenate(selected))]
 
 
 class LidarOccluders:
@@ -89,6 +114,8 @@ class LidarOccluders:
                 ((lateral >= -self.right-.5) & (lateral <= -self.right+1.5)))
         select = band & (s-ego_s >= 0) & (s-ego_s <= 60)
         p = np.column_stack((s[select], lateral[select], points[select, 2]))
+        roi_points = len(p)
+        p = voxel_extrema(p, ground_z)
         cells = {}
         for i, xy in enumerate(p[:, :2]):
             cell = tuple(np.floor(xy/.5).astype(int)); cells.setdefault(cell, []).append(i)
@@ -193,4 +220,4 @@ class LidarOccluders:
         self.tracks = tracks; self.last = key; self.frames += 1
         return dict(ready=self.frames >= 5 and pending == 0, candidates=tuple(candidates),
                     provisional_candidates=tuple(provisional),cluster_count=len(clusters),
-                    pending_count=pending,filtered_points=len(p))
+                    pending_count=pending,filtered_points=len(p),roi_points=roi_points)

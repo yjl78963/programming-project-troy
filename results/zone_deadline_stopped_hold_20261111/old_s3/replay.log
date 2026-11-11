@@ -1,0 +1,10 @@
+[INFO] [1794396747.240502955] [zone_manager]: waiting for /map/zones and /ego/state
+FULL_SENSOR_PROGRESS lidar 100 830
+FULL_SENSOR_PROGRESS lidar 200 830
+FULL_SENSOR_PROGRESS lidar 300 830
+FULL_SENSOR_PROGRESS lidar 400 830
+FULL_SENSOR_PROGRESS lidar 500 830
+FULL_SENSOR_PROGRESS lidar 600 830
+FULL_SENSOR_PROGRESS lidar 700 830
+FULL_SENSOR_PROGRESS lidar 800 830
+FULL_SENSOR_RESULT passed /workspace/restore-review-20261111/deadline_runs/final_old_s3_regression/summary.json

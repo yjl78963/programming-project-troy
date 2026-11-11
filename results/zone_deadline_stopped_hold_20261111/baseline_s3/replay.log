@@ -1,0 +1,12 @@
+[INFO] [1794395796.526710785] [zone_manager]: waiting for /map/zones and /ego/state
+FULL_SENSOR_PROGRESS lidar 100 918
+FULL_SENSOR_PROGRESS lidar 200 918
+FULL_SENSOR_PROGRESS lidar 300 918
+[WARN] [1794395860.758647882] [zone_manager]: ValueError:REPLY_DEADLINE: zone request withheld
+FULL_SENSOR_PROGRESS lidar 400 918
+FULL_SENSOR_PROGRESS lidar 500 918
+FULL_SENSOR_PROGRESS lidar 600 918
+FULL_SENSOR_PROGRESS lidar 700 918
+FULL_SENSOR_PROGRESS lidar 800 918
+FULL_SENSOR_PROGRESS lidar 900 918
+FULL_SENSOR_RESULT failed /workspace/restore-review-20261111/deadline_runs/baseline_s3/summary.json

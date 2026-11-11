@@ -50,5 +50,28 @@ class BrakeTest(unittest.TestCase):
         for _ in range(3):self.step(safe=True)
         self.assertTrue(self.step(trigger=True).active)
 
+    def retained(self,speed=0.,safe=False,trigger=False,tick=None):
+        self.tick=self.tick+1 if tick is None else tick
+        return self.hold.step(self.tick,1_000_000_000+self.tick*50_000_000,speed,
+            trigger=trigger,safe=safe,retain_stopped=True)
+    def test_stopped_unknown_remains_latched_until_three_safe_ttc(self):
+        self.retained(8.,trigger=True)
+        for v in (-.052,0.,-.002,0.):
+            r=self.retained(v);self.assertTrue(r.active);self.assertEqual(r.reason,'STOPPED_HOLD')
+        self.assertTrue(self.retained(safe=True).active);self.assertTrue(self.retained(safe=True).active)
+        r=self.retained(safe=True);self.assertFalse(r.active);self.assertEqual(r.reason,'SAFE_TTC_3')
+    def test_unknown_resets_stopped_safe_streak_and_duplicate_does_not_advance(self):
+        self.retained(8.,trigger=True);self.retained();self.retained(safe=True)
+        self.retained(safe=True,tick=3);self.assertEqual(self.hold.safe_count,1)
+        self.retained();self.assertEqual(self.hold.safe_count,0)
+        self.retained(safe=True);self.assertEqual(self.hold.safe_count,1)
+    def test_stopped_missing_input_does_not_invent_a_prior_TTC_trigger(self):
+        self.assertFalse(self.retained().active)
+        self.assertFalse(self.retained().active)
+    def test_invalid_speed_does_not_release_stopped_hold(self):
+        self.retained(8.,trigger=True);self.retained()
+        self.assertTrue(self.retained(float('nan'),safe=True).active)
+        self.assertEqual(self.hold.safe_count,0)
+
 
 if __name__=='__main__':unittest.main()

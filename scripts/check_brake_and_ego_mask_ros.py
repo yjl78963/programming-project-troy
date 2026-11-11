@@ -51,8 +51,9 @@ def run():
             assert len(current)==1 and current[0].speed==0. and target.speed==0.
             assert current[0].reason.startswith('AEB_BRAKE_HOLD:')
         target,_=h.step(9,speed=.099,people=[])
-        assert not h.aeb.brake_hold.active and target.speed==8.
-    exercise('TTC_then_empty_lists_never_leak_free_request_until_measured_stop',Q.aeb_harness,empty)
+        assert h.aeb.brake_hold.active and target.speed==0.
+        assert any(m.tick==9 and m.reason.startswith('AEB_STOPPED_HOLD:') for m in h.requests)
+    exercise('TTC_then_empty_lists_hold_zero_even_after_measured_stop',Q.aeb_harness,empty)
     def safe(h):
         h.ready();h.step(5,speed=8.,people=[(5.,0.,0.,0.,3)])
         for tick in (6,7,8):
@@ -71,7 +72,7 @@ def run():
         target,_=h.step(6,speed=-.15,people=[])
         assert target.speed==0. and h.aeb.brake_hold.active
         target,_=h.step(7,speed=-.052,people=[])
-        assert not h.aeb.brake_hold.active
+        assert h.aeb.brake_hold.active and h.aeb.brake_hold.stopped and target.speed==0.
     exercise('hold_stop_uses_raw_magnitude_before_rebound_normalization',Q.aeb_harness,rebound)
     def missing(h):
         h.ready();h.step(5,speed=8.,people=[(5.,0.,0.,0.,3)])
@@ -79,6 +80,20 @@ def run():
         assert target.speed==0. and h.aeb.brake_hold.active and not h.supervisor.state.latched
         assert all(m.speed==0. for m in h.requests if m.tick==6)
     exercise('missing_objects_after_TTC_publish_known_brake_hold',Q.aeb_harness,missing)
+    def stopped_missing(h):
+        h.ready();h.step(5,speed=8.,people=[(5.,0.,0.,0.,3)])
+        for tick in (6,7,8,9):
+            target,_=h.step(tick,speed=-.002,people=None)
+            current=[m for m in h.requests if m.tick==tick]
+            assert len(current)==1 and current[0].speed==0. and current[0].reason.startswith('AEB_STOPPED_HOLD:')
+            assert target.speed==0. and not h.supervisor.state.latched and h.aeb.brake_hold.safe_count==0
+        for tick in (10,11,12):
+            # A reobserved approaching person has a finite, safe TTC even with
+            # stationary ego. A known empty array alone does not count.
+            target,_=h.step(tick,speed=0.,people=[(50.,0.,-3.,0.,3)])
+            assert target.speed==(8. if tick==12 else 0.)
+        assert not h.aeb.brake_hold.active
+    exercise('stopped_unknown_replies_once_and_releases_only_after_three_finite_safe_TTC',Q.aeb_harness,stopped_missing)
     def unlocalized(h):
         for tick in (1,2,3):h.step(tick,empty=True)
         h.step(4,empty=True)

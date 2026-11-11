@@ -1,0 +1,555 @@
+{
+  "closed_s3_prop_fe5_det": {
+    "messages": 15608,
+    "start_log_ns": 1794382520848857098,
+    "end_log_ns": 1794383114928909098,
+    "start_kst": "2026-11-11T16:35:20.848857+09:00",
+    "duration_s": 594.080052,
+    "topics": [
+      {
+        "topic": "/planning/risk_status",
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "count": 918
+      },
+      {
+        "topic": "/planning/occluder_status",
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "count": 919
+      },
+      {
+        "topic": "/map/zones",
+        "type": "pp_msgs/msg/ZoneMap",
+        "count": 1
+      },
+      {
+        "topic": "/tf_static",
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 1
+      },
+      {
+        "topic": "/ego/lidar/points",
+        "type": "sensor_msgs/msg/PointCloud2",
+        "count": 918
+      },
+      {
+        "topic": "/sim/events",
+        "type": "pp_msgs/msg/SimEvent",
+        "count": 2
+      },
+      {
+        "topic": "/ego/state",
+        "type": "pp_msgs/msg/EgoState",
+        "count": 918
+      },
+      {
+        "topic": "/planning/zone_info",
+        "type": "pp_msgs/msg/ZoneInfo",
+        "count": 918
+      },
+      {
+        "topic": "/map/route",
+        "type": "nav_msgs/msg/Path",
+        "count": 1
+      },
+      {
+        "topic": "/ego/camera/front/camera_info",
+        "type": "sensor_msgs/msg/CameraInfo",
+        "count": 918
+      },
+      {
+        "topic": "/ego/camera/front/image_raw",
+        "type": "sensor_msgs/msg/Image",
+        "count": 918
+      },
+      {
+        "topic": "/control/cmd",
+        "type": "pp_msgs/msg/ControlCmd",
+        "count": 918
+      },
+      {
+        "topic": "/tf",
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 918
+      },
+      {
+        "topic": "/clock",
+        "type": "rosgraph_msgs/msg/Clock",
+        "count": 919
+      },
+      {
+        "topic": "/perception/objects",
+        "type": "pp_msgs/msg/ObjectArray",
+        "count": 917
+      },
+      {
+        "topic": "/control/target_speed",
+        "type": "pp_msgs/msg/TargetSpeed",
+        "count": 918
+      },
+      {
+        "topic": "/perception/fusion_status",
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "count": 918
+      },
+      {
+        "topic": "/system/mode",
+        "type": "pp_msgs/msg/DrivingMode",
+        "count": 919
+      },
+      {
+        "topic": "/system/supervisor_response_grace",
+        "type": "std_msgs/msg/String",
+        "count": 913
+      },
+      {
+        "topic": "/perception/detections",
+        "type": "pp_msgs/msg/Detection2DArray",
+        "count": 918
+      },
+      {
+        "topic": "/perception/debug_image",
+        "type": "sensor_msgs/msg/Image",
+        "count": 918
+      }
+    ],
+    "ego_ticks": 918,
+    "tick_range": [
+      3601,
+      4518
+    ],
+    "ego_s_range": [
+      1.9072452002161581e-06,
+      53.070868890171035
+    ],
+    "recorded_risk_reasons": {
+      "SUPERSEDED:WAIT_ZONE_OR_HEALTH": 1,
+      "SUPERSEDED:WAIT_OBJECTS": 1,
+      "PUBLISHED": 644,
+      "NO_REQUEST:WAIT_ZONE_OR_HEALTH": 235,
+      "NO_REQUEST:DEADLINE": 37
+    },
+    "recorded_risk_missing": 272,
+    "recorded_missing_risk_s_range": [
+      52.54983274813401,
+      53.070868890171035
+    ],
+    "recorded_zone_count": 918,
+    "clock_count": 919,
+    "clock_range": [
+      28692562201,
+      74592562885
+    ],
+    "first_static_and_camera": {
+      "/tf_static": {
+        "transforms": [
+          {
+            "header": {
+              "stamp": {
+                "sec": 28,
+                "nanosec": 642562200
+              },
+              "frame_id": "base_link"
+            },
+            "child_frame_id": "camera_front",
+            "transform": {
+              "translation": {
+                "x": 1.5,
+                "y": 0.0,
+                "z": 1.6
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          },
+          {
+            "header": {
+              "stamp": {
+                "sec": 28,
+                "nanosec": 642562200
+              },
+              "frame_id": "base_link"
+            },
+            "child_frame_id": "lidar_top",
+            "transform": {
+              "translation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          },
+          {
+            "header": {
+              "stamp": {
+                "sec": 28,
+                "nanosec": 642562200
+              },
+              "frame_id": "camera_front"
+            },
+            "child_frame_id": "camera_front_optical",
+            "transform": {
+              "translation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": -0.5,
+                "y": 0.4999999999999999,
+                "z": -0.5,
+                "w": 0.5000000000000001
+              }
+            }
+          }
+        ]
+      },
+      "/ego/camera/front/camera_info": {
+        "header": {
+          "stamp": {
+            "sec": 28,
+            "nanosec": 692562201
+          },
+          "frame_id": "camera_front_optical"
+        },
+        "height": 720,
+        "width": 1280,
+        "distortion_model": "plumb_bob",
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "k": [
+          640.0000000000001,
+          0.0,
+          640.0,
+          0.0,
+          640.0000000000001,
+          360.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          640.0000000000001,
+          0.0,
+          640.0,
+          0.0,
+          0.0,
+          640.0000000000001,
+          360.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        }
+      }
+    }
+  },
+  "closed_s2_d14_aeb_fe5_det": {
+    "messages": 10215,
+    "start_log_ns": 1794383132537894045,
+    "end_log_ns": 1794383485293604077,
+    "start_kst": "2026-11-11T16:45:32.537894+09:00",
+    "duration_s": 352.755710032,
+    "topics": [
+      {
+        "topic": "/planning/aeb_status",
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "count": 626
+      },
+      {
+        "topic": "/control/target_speed",
+        "type": "pp_msgs/msg/TargetSpeed",
+        "count": 626
+      },
+      {
+        "topic": "/planning/aeb_ego_speed_normalization",
+        "type": "std_msgs/msg/String",
+        "count": 279
+      },
+      {
+        "topic": "/system/mode",
+        "type": "pp_msgs/msg/DrivingMode",
+        "count": 627
+      },
+      {
+        "topic": "/planning/zone_info",
+        "type": "pp_msgs/msg/ZoneInfo",
+        "count": 627
+      },
+      {
+        "topic": "/system/supervisor_response_grace",
+        "type": "std_msgs/msg/String",
+        "count": 621
+      },
+      {
+        "topic": "/perception/fusion_status",
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "count": 626
+      },
+      {
+        "topic": "/perception/objects",
+        "type": "pp_msgs/msg/ObjectArray",
+        "count": 534
+      },
+      {
+        "topic": "/map/zones",
+        "type": "pp_msgs/msg/ZoneMap",
+        "count": 1
+      },
+      {
+        "topic": "/map/route",
+        "type": "nav_msgs/msg/Path",
+        "count": 1
+      },
+      {
+        "topic": "/ego/camera/front/camera_info",
+        "type": "sensor_msgs/msg/CameraInfo",
+        "count": 627
+      },
+      {
+        "topic": "/ego/camera/front/image_raw",
+        "type": "sensor_msgs/msg/Image",
+        "count": 627
+      },
+      {
+        "topic": "/control/cmd",
+        "type": "pp_msgs/msg/ControlCmd",
+        "count": 626
+      },
+      {
+        "topic": "/ego/state",
+        "type": "pp_msgs/msg/EgoState",
+        "count": 627
+      },
+      {
+        "topic": "/ego/lidar/points",
+        "type": "sensor_msgs/msg/PointCloud2",
+        "count": 627
+      },
+      {
+        "topic": "/sim/events",
+        "type": "pp_msgs/msg/SimEvent",
+        "count": 4
+      },
+      {
+        "topic": "/tf_static",
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 1
+      },
+      {
+        "topic": "/clock",
+        "type": "rosgraph_msgs/msg/Clock",
+        "count": 627
+      },
+      {
+        "topic": "/tf",
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 627
+      },
+      {
+        "topic": "/perception/detections",
+        "type": "pp_msgs/msg/Detection2DArray",
+        "count": 627
+      },
+      {
+        "topic": "/perception/debug_image",
+        "type": "sensor_msgs/msg/Image",
+        "count": 627
+      }
+    ],
+    "ego_ticks": 627,
+    "tick_range": [
+      7930,
+      8556
+    ],
+    "ego_s_range": [
+      1.9072452002161581e-06,
+      55.96280648212802
+    ],
+    "recorded_risk_reasons": {
+      "null": 627
+    },
+    "recorded_risk_missing": 0,
+    "recorded_missing_risk_s_range": null,
+    "recorded_zone_count": 627,
+    "clock_count": 627,
+    "clock_range": [
+      91389848764,
+      122689849230
+    ],
+    "first_static_and_camera": {
+      "/tf_static": {
+        "transforms": [
+          {
+            "header": {
+              "stamp": {
+                "sec": 91,
+                "nanosec": 339848763
+              },
+              "frame_id": "base_link"
+            },
+            "child_frame_id": "camera_front",
+            "transform": {
+              "translation": {
+                "x": 1.5,
+                "y": 0.0,
+                "z": 1.6
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          },
+          {
+            "header": {
+              "stamp": {
+                "sec": 91,
+                "nanosec": 339848763
+              },
+              "frame_id": "base_link"
+            },
+            "child_frame_id": "lidar_top",
+            "transform": {
+              "translation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          },
+          {
+            "header": {
+              "stamp": {
+                "sec": 91,
+                "nanosec": 339848763
+              },
+              "frame_id": "camera_front"
+            },
+            "child_frame_id": "camera_front_optical",
+            "transform": {
+              "translation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": -0.5,
+                "y": 0.4999999999999999,
+                "z": -0.5,
+                "w": 0.5000000000000001
+              }
+            }
+          }
+        ]
+      },
+      "/ego/camera/front/camera_info": {
+        "header": {
+          "stamp": {
+            "sec": 91,
+            "nanosec": 389848764
+          },
+          "frame_id": "camera_front_optical"
+        },
+        "height": 720,
+        "width": 1280,
+        "distortion_model": "plumb_bob",
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "k": [
+          640.0000000000001,
+          0.0,
+          640.0,
+          0.0,
+          640.0000000000001,
+          360.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          640.0000000000001,
+          0.0,
+          640.0,
+          0.0,
+          0.0,
+          640.0000000000001,
+          360.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        }
+      }
+    }
+  }
+}

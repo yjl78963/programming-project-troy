@@ -1,0 +1,26 @@
+[
+  {
+    "remote_path": "pp_runs/integ/fe5_all_20261111.txt",
+    "local_path": "/workspace/drive_data/pp_runs/integ/fe5_all_20261111.txt",
+    "bytes": 92684,
+    "remote_modified": "2026-11-11T08:11:55.397Z",
+    "remote_md5": "62516faad8005def4dfcd33b2da6683d",
+    "md5": "62516faad8005def4dfcd33b2da6683d",
+    "sha256": "c62a28d4fa67898bed8daa8bdc66e4e7bd954a73e7d5e251efc8dd441fc46eec",
+    "downloaded": true,
+    "verified": true,
+    "checked_at_kst": "2026-11-11T20:05:31.976621+09:00"
+  },
+  {
+    "remote_path": "pp_runs/integ/share_20261111_fe5.tar",
+    "local_path": "/workspace/drive_data/pp_runs/integ/share_20261111_fe5.tar",
+    "bytes": 9307760640,
+    "remote_modified": "2026-11-11T08:20:11.176Z",
+    "remote_md5": "85c9409eca00a6f5864940bdd63196cb",
+    "md5": "85c9409eca00a6f5864940bdd63196cb",
+    "sha256": "cc56b94627edd08a81137e84578329620b2ec18018d22927ca38a204e404b7aa",
+    "downloaded": true,
+    "verified": true,
+    "checked_at_kst": "2026-11-11T20:13:10.352110+09:00"
+  }
+]

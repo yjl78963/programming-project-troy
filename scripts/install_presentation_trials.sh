@@ -54,6 +54,7 @@ paths=[
  'scripts/run_brake_and_ego_mask_checks.sh','scripts/replay_recorded_recovery.py','scripts/run_recorded_recovery_replay.sh',
  'scripts/replay_recorded_release.py','scripts/run_recorded_release.sh',
  'scripts/replay_full_sensor_bag.py','scripts/run_full_sensor_replay.sh','scripts/check_full_sensor_criteria.py',
+ 'scripts/check_zone_deadline_ros.py','src/pp_tracking/pp_tracking/fusion_ros_adapter.py',
  'src/pp_tracking/pp_tracking/recorded_fusion.py',
  'scripts/materialize_replay_context.py','scripts/replay_shared_recordings.py','scripts/run_shared_recordings.sh',
  'scripts/replay_sensor_inputs.py','scripts/check_replay_sensor_inputs.py',
