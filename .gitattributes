@@ -1,0 +1,3 @@
+*.pptx -text -filter -diff
+*.pdf -text -filter -diff
+*.xlsx -text -filter -diff

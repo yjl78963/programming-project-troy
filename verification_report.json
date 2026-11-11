@@ -1,0 +1,117 @@
+{
+  "source_brief_sha256": "62c76680e8afd5794a8ca45a8c04b655d603619da8206da63b02e8427ef88f05",
+  "s2_source_values": [
+    [
+      "4.5",
+      "5.74",
+      "2.61",
+      "1.67"
+    ],
+    [
+      "8",
+      "5.94",
+      "1.74",
+      "3.38"
+    ],
+    [
+      "14",
+      "6.50",
+      "2.62",
+      "3.38"
+    ]
+  ],
+  "s2_ppt_values": [
+    [
+      "4.5",
+      "5.74",
+      "2.61",
+      "1.67"
+    ],
+    [
+      "8",
+      "5.94",
+      "1.74",
+      "3.38"
+    ],
+    [
+      "14",
+      "6.50",
+      "2.62",
+      "3.38"
+    ]
+  ],
+  "result_table_notes_match": true,
+  "main18_has_all_integrated_scenarios": true,
+  "s1_qa_exact_end_state": true,
+  "a14_zero_response_latch_counts": "사용자가 명시한 최종 재시험 진단. ba0e315 §4.1의 충돌 사건과 구분해 추가.",
+  "out_of_bounds_shapes": [],
+  "slides": 43,
+  "main_seconds": 600,
+  "media": [
+    {
+      "file": "demo_s3_creep_cb1.mp4",
+      "page": 20,
+      "drive_md5_matches": true,
+      "native_ppt_blob_matches": true,
+      "full_frame_decode": "pass",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 2560,
+            "height": 830
+          }
+        ],
+        "format": {
+          "duration": "30.050000"
+        }
+      }
+    },
+    {
+      "file": "demo_s2_d45_cb1.mp4",
+      "page": 40,
+      "drive_md5_matches": true,
+      "native_ppt_blob_matches": true,
+      "full_frame_decode": "pass",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 2560,
+            "height": 830
+          }
+        ],
+        "format": {
+          "duration": "16.050000"
+        }
+      }
+    },
+    {
+      "file": "demo_s2_d14_cb1.mp4",
+      "page": 41,
+      "drive_md5_matches": true,
+      "native_ppt_blob_matches": true,
+      "full_frame_decode": "pass",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 2560,
+            "height": 830
+          }
+        ],
+        "format": {
+          "duration": "16.050000"
+        }
+      }
+    }
+  ],
+  "powerpoint_click_playback": "Microsoft PowerPoint 미설치로 실제 슬라이드 클릭 재생은 확인하지 못함. MP4 3개는 전 프레임 디코딩 및 PPT 내장 해시 확인 완료.",
+  "requested_original_found": false
+}
