@@ -1,0 +1,42 @@
+{
+  "status": "NOT_ATTESTED_FOR_20261110_AUDIT",
+  "missing": "Same-run historical live parameter dump or contemporaneous capture/configuration evidence",
+  "candidate_configuration_path": "src/pp_bringup/config/sensors.yaml",
+  "candidate_configuration_sha256": "68f37663da4940417127080c5a4e296b762b0919c9928a19d53e32a0b8b32c4e",
+  "configuration_identical_in_commits": [
+    "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+    "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54"
+  ],
+  "candidate_frames": [
+    "base_link",
+    "lidar_top",
+    "camera_front",
+    "camera_front_optical"
+  ],
+  "candidate_mounts": {
+    "camera_front": {
+      "x": 1.5,
+      "y": 0.0,
+      "z": 1.6,
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "lidar_top": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 2.0,
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0
+    }
+  },
+  "candidate_camera": {
+    "width": 1280,
+    "height": 720,
+    "horizontal_fov_degrees": 90.0
+  },
+  "actual_audit_static_TF_supplemented": false,
+  "actual_audit_camera_calibration_verified": false,
+  "note": "Matching current Git configuration alone does not establish historical runtime settings. No sensor-evidence attestation was invented for the old audit."
+}

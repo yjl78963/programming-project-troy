@@ -1,0 +1,19 @@
+{
+  "schema": "troy.verified-sensor-context.v1",
+  "run_id": "REPLACE_WITH_ACTUAL_RECORDING_ID",
+  "bound_bag_sha256": ["REPLACE_WITH_ACTUAL_INPUT_OR_COMPANION_BAG_SHA256"],
+  "sensor_parameters": {
+    "path": "carla_bridge.params.yaml",
+    "sha256": "REPLACE_WITH_ACTUAL_PARAMETER_DUMP_SHA256"
+  },
+  "configuration": {
+    "commit": "REPLACE_WITH_VERIFIED_40_HEX_RECORDING_CONFIG_COMMIT",
+    "path": "src/pp_bringup/config/sensors.yaml",
+    "sha256": "REPLACE_WITH_VERIFIED_CONFIG_BYTES_SHA256"
+  },
+  "recording_evidence": [{
+    "path": "same_run_capture_manifest_or_contemporaneous_log.json",
+    "sha256": "REPLACE_WITH_ACTUAL_EVIDENCE_SHA256",
+    "description": "Explain how this contemporaneous record establishes the parameter dump belongs to the same execution. Current defaults alone are insufficient."
+  }]
+}

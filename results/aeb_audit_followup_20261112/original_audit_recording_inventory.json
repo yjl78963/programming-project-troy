@@ -1,0 +1,207 @@
+{
+  "mcap_recordings_checked": 44,
+  "audit_topics": {
+    "/control/target_speed": 510,
+    "/system/mode": 511,
+    "/system/supervisor_response_grace": 505,
+    "/perception/fusion_status": 510,
+    "/planning/aeb_status": 510,
+    "/planning/aeb_ego_speed_normalization": 207,
+    "/planning/zone_info": 511,
+    "/ego/state": 511,
+    "/sim/events": 4,
+    "/perception/detections": 511
+  },
+  "audit_message_count": 4290,
+  "overlapping_bags": [
+    "/workspace/analysis_report/extracted/share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det/closed_s2_d14_aeb_audit_det_0.mcap"
+  ],
+  "archive_member_bytes": 899708,
+  "archive_member_sha256": "f2942a6c393b943030219f400a759d6a3582c9a4547e017c037c29f59499d973",
+  "extracted_sha256": "f2942a6c393b943030219f400a759d6a3582c9a4547e017c037c29f59499d973",
+  "archive_member_equals_extracted": true,
+  "objects_topic_recorded": false,
+  "audit": [
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273054,
+      "reason": "VELOCITY_UNCONFIRMED",
+      "details": {
+        "tick": "273054",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": "1:0:1:34.113:55.723:37"
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273054,
+      "reason": "REPLY_DEADLINE:OBJECTS",
+      "details": {
+        "tick": "273054",
+        "reason": "REPLY_DEADLINE:OBJECTS",
+        "request_ready": "False"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273056,
+      "reason": "PUBLISHED",
+      "details": {
+        "tick": "273056",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": "1:2:1:34.195:55.896:48"
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273056,
+      "reason": "AEB_TTC",
+      "details": {
+        "tick": "273056",
+        "reason": "AEB_TTC",
+        "request_ready": "True",
+        "inputs_complete": "True",
+        "min_ttc": "0.34358233349755973",
+        "critical_track_id": "1"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273058,
+      "reason": "PUBLISHED",
+      "details": {
+        "tick": "273058",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": "1:4:1:34.210:56.028:70"
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273058,
+      "reason": "AEB_TTC",
+      "details": {
+        "tick": "273058",
+        "reason": "AEB_TTC",
+        "request_ready": "True",
+        "inputs_complete": "True",
+        "min_ttc": "0.3133566193804629",
+        "critical_track_id": "1"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273059,
+      "reason": "POSITION_UNCONFIRMED:((0, 'FOOT_MODEL_UNCONFIRMED'),)",
+      "details": {
+        "tick": "273059",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": "1:0:0:34.210:56.028:70"
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273059,
+      "reason": "REPLY_DEADLINE:OBJECTS",
+      "details": {
+        "tick": "273059",
+        "reason": "REPLY_DEADLINE:OBJECTS",
+        "request_ready": "False"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273066,
+      "reason": "EMPTY_DETECTIONS",
+      "details": {
+        "tick": "273066",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": ""
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273066,
+      "reason": "PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED",
+      "details": {
+        "tick": "273066",
+        "reason": "PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED",
+        "request_ready": "False"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273069,
+      "reason": "EMPTY_DETECTIONS",
+      "details": {
+        "tick": "273069",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": ""
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273069,
+      "reason": "PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED",
+      "details": {
+        "tick": "273069",
+        "reason": "PLANAR_CONSTANT_HEADING_MODEL_EXCEEDED",
+        "request_ready": "False"
+      }
+    },
+    {
+      "topic": "/perception/fusion_status",
+      "tick": 273070,
+      "reason": "POSITION_UNCONFIRMED:((0, 'AMBIGUOUS_DEPTH'),)",
+      "details": {
+        "tick": "273070",
+        "session": "1",
+        "scope": "presentation_flat_ground_range_trial",
+        "range_excluded_count": "0",
+        "range_excluded": "",
+        "range_excluded_reason": "",
+        "tracks": ""
+      }
+    },
+    {
+      "topic": "/planning/aeb_status",
+      "tick": 273070,
+      "reason": "REPLY_DEADLINE:OBJECTS",
+      "details": {
+        "tick": "273070",
+        "reason": "REPLY_DEADLINE:OBJECTS",
+        "request_ready": "False"
+      }
+    }
+  ],
+  "ego_tick_overlap_from_previous_full_inventory": [
+    {
+      "path": "/workspace/analysis_report/extracted/share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det/closed_s2_d14_aeb_audit_det_0.mcap",
+      "first_tick": 272857,
+      "last_tick": 273367
+    }
+  ]
+}

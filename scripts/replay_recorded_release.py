@@ -6,11 +6,13 @@ must come from a named real bag and pass route/TF consistency checks. No pixels,
 point clouds, objects, old AEB outputs or GT are fabricated/fed to the decision nodes.
 """
 import argparse,csv,json,math,subprocess,sys,time
+from datetime import datetime,timezone
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 import numpy as np
 from replay_recorded_recovery import ROOT,Replay,records,source_files,digest,index_recording,ns
+from replay_sensor_inputs import merge_sensor_bags,verified_sensor_context,capture_identity,visible_window
 
 TOPICS={'/ego/state','/clock','/tf','/tf_static','/ego/lidar/points',
         '/ego/camera/front/camera_info','/ego/camera/front/image_raw',
@@ -21,7 +23,8 @@ FIELDS=['bag','scenario','mode','tick','stamp_ns','ego_route_s','ego_speed','sch
  'candidates','zone_info_count','objects_count','objects_state','objects_message_counts',
  'fusion_status','occluder_status','ego_points_removed','aeb_status','raw_aeb_reason',
  'min_ttc','brake_hold_active','brake_hold_safe_count','brake_transition','brake_release_reason',
- 'aeb_request_speeds','aeb_request_emergencies','missing_frame_inputs','in_target_window']
+ 'aeb_request_speeds','aeb_request_emergencies','aeb_braking','missing_frame_inputs','in_target_window',
+ 'objects_publish_state','objects_count_display']
 
 def aux_context(path):
     from rclpy.serialization import deserialize_message
@@ -57,6 +60,14 @@ def consistency(db,context,egos):
         error=max(abs(float(s)-e.route_s) for s,e in zip(along,decoded))
         proof.update(max_ego_route_s_error_m=error,max_ego_lateral_m=float(max(abs(lateral))),route_ego_ticks_checked=len(decoded))
         if error>.5:raise ValueError('AUX_ROUTE_MISMATCH:'+str(error))
+    row=db.execute("select data from inputs where topic='/ego/camera/front/camera_info' order by log_ns,id limit 1").fetchone()
+    if row and '/ego/camera/front/camera_info' in context:
+        from sensor_msgs.msg import CameraInfo
+        actual=deserialize_message(row[0],CameraInfo);reference=context['/ego/camera/front/camera_info']
+        if any(getattr(actual,k)!=getattr(reference,k) for k in ('width','height','distortion_model')) or any(
+                not np.allclose(getattr(actual,k),getattr(reference,k),rtol=0,atol=1e-6) for k in ('k','d','r','p')):
+            raise ValueError('AUX_CAMERA_CALIBRATION_MISMATCH')
+        proof['camera_calibration_same_geometry']=True
     return proof
 
 def blank(args,ego):
@@ -66,7 +77,7 @@ def blank(args,ego):
         candidates=[],zone_info_count=0,objects_count=None,objects_state='not_applicable' if args.mode=='lidar' else 'not_emitted',objects_message_counts=[],
         fusion_status=None,occluder_status=None,ego_points_removed=None,aeb_status=None,raw_aeb_reason=None,
         min_ttc=None,brake_hold_active=False,brake_hold_safe_count=0,brake_transition=None,brake_release_reason=None,
-        aeb_request_speeds=[],aeb_request_emergencies=[],missing_frame_inputs=[],
+        aeb_request_speeds=[],aeb_request_emergencies=[],aeb_braking=None,missing_frame_inputs=[],
         in_target_window=(args.start_tick is None or ego.tick>=args.start_tick) and (args.end_tick is None or ego.tick<=args.end_tick))
 
 def execute(args,out):
@@ -74,19 +85,35 @@ def execute(args,out):
     from pp_msgs.msg import EgoState,ZoneInfo
     from rosgraph_msgs.msg import Clock
     files=source_files(args.bag);hashes={str(p):digest(p) for p in files}
+    capture=capture_identity(args.capture_manifest,hashes) if args.capture_manifest else None
+    visibility=None
+    if args.visible_window:
+        if args.start_tick is not None or args.end_tick is not None:raise ValueError('CHOOSE_VISIBLE_OR_EXPLICIT_WINDOW')
+        args.start_tick,args.end_tick,visibility=visible_window(files)
+    if capture and args.run_id and args.run_id!=capture['run_id']:raise ValueError('CAPTURE_RUN_ID_MISMATCH')
     db,counts,types=index_recording(files,TOPICS,out/'input_index.sqlite3')
+    companion_hashes={};companion_reports=[]
+    if args.sensor_bag:
+        counts,types,companion_hashes,companion_reports=merge_sensor_bags(
+            db,args.sensor_bag,hashes,out/'sensor_alignment.json')
     egos=list(db.execute("select log_ns,stamp_ns,tick,data from inputs where topic='/ego/state' order by log_ns,id"))
     if not egos:raise ValueError('EGO_NOT_RECORDED')
     if len({r[2] for r in egos})!=len(egos):raise ValueError('DUPLICATE_OR_MULTIPLE_SESSION_EGO')
     context,auxhash=(aux_context(args.context_bag) if args.context_bag else ({},{}))
+    sensor_proof=None
+    if args.sensor_evidence:
+        verified,sensor_proof=verified_sensor_context(args.sensor_evidence,{**hashes,**companion_hashes},ROOT)
+        context.update(verified)
     proof=consistency(db,context,egos) if context else {}
     metadata_only=args.mode=='aeb' and '/ego/camera/front/image_raw' not in counts
     required={'/ego/state','/ego/lidar/points','/tf_static'}
     required|={'/map/route','/map/zones'} if args.mode=='lidar' else {'/perception/detections','/planning/zone_info','/ego/camera/front/camera_info'}
     missing=sorted(required-set(counts)-set(context))
     if '/clock' not in counts and not args.clock_from_ego:missing.append('/clock (use --clock-from-ego explicitly)')
-    if '/tf_static' not in counts:missing.append('/tf_static from this recording (auxiliary TF alone is insufficient)')
-    if metadata_only and '/ego/camera/front/camera_info' not in counts and not args.context_bag:missing.append('recorded calibration context for metadata-only Fusion')
+    if '/tf_static' not in counts and sensor_proof is None:
+        missing.append('/tf_static from this recording or --sensor-evidence bound to this run')
+    if metadata_only and '/ego/camera/front/camera_info' not in counts and not args.context_bag and sensor_proof is None:
+        missing.append('recorded calibration context for metadata-only Fusion')
     input_types={k:v for k,v in types.items() if not (args.mode=='lidar' and k in ('/planning/zone_info','/perception/detections','/ego/camera/front/image_raw','/ego/camera/front/camera_info'))}
     for topic,msg in context.items():
         if topic in required and topic not in input_types:
@@ -163,14 +190,18 @@ def execute(args,out):
                         occluder_status=cs.get('reason'),ego_points_removed=cs.get('ego_points_removed'),
                         aeb_status=ab.get('reason'),raw_aeb_reason=ab.get('raw_aeb_reason'),min_ttc=ab.get('brake_hold_min_ttc'),
                         brake_hold_active=hold,brake_hold_safe_count=ab.get('brake_hold_safe_count',0),brake_transition=transition,
-                        aeb_request_speeds=[float(m.speed) for m in requests],aeb_request_emergencies=[m.emergency for m in requests])
+                        aeb_request_speeds=[float(m.speed) for m in requests],aeb_request_emergencies=[m.emergency for m in requests],
+                        aeb_braking=(len(requests)==1 and requests[0].speed==0. and requests[0].emergency) if requests else None)
+                row['objects_publish_state']={'nonempty':'발행','empty':'빈 목록 발행','not_emitted':'미발행',
+                    'not_applicable':'해당 없음','not_run_missing_recorded_inputs':'미실행'}[row['objects_state']]
+                row['objects_count_display']='해당 없음' if row['objects_count'] is None else str(row['objects_count'])
                 value={k:json.dumps(v,separators=(',',':')) if isinstance(v,(list,dict)) else v for k,v in row.items()}
                 writer.writerow(value);stream.flush();rows.append(row)
                 if len(rows)%100==0:print(f'REPLAY_PROGRESS {args.source_label} {len(rows)}/{len(egos)}',flush=True)
     finally:
         if replay is not None:replay.close()
         db.close()
-    for p,h in hashes.items():
+    for p,h in {**hashes,**companion_hashes}.items():
         if digest(Path(p))!=h:raise ValueError('SOURCE_MUTATED:'+p)
     selected=[r for r in rows if r['in_target_window']];checks={};failed=[]
     if not missing:
@@ -184,7 +215,27 @@ def execute(args,out):
             checks['one_AEB_request_per_target_tick']=all(len(r['aeb_request_speeds'])==1 for r in selected)
             checks['hold_brake_never_leaks_free_speed']=all(r['aeb_request_speeds']==[0.] and all(r['aeb_request_emergencies']) for r in selected if r['brake_hold_active'])
             checks['withheld_after_TTC_keeps_braking']=all(r['brake_hold_active'] and r['aeb_request_speeds']==[0.] for r in selected if r['objects_state']=='not_emitted' and any(t['tick']<=r['tick'] for t in starts))
+            checks['whole_recording_active_hold_always_brakes']=all(r['aeb_braking'] for r in rows if r['brake_hold_active'])
+            def release_valid(release):
+                if release['reason']=='STOPPED':return abs(release['ego_speed'])<.1
+                if release['reason']!='SAFE_TTC_3':return False
+                i=next(i for i,r in enumerate(rows) if r['tick']==release['tick']);streak=rows[max(0,i-2):i+1]
+                return len(streak)==3 and all(r['tick']==release['tick']-2+n and
+                    r['raw_aeb_reason']=='NO_TTC_TRIGGER' and r['min_ttc'] not in (None,'None','') and
+                    math.isfinite(float(r['min_ttc'])) and float(r['min_ttc'])>1.5 and
+                    int(r['brake_hold_safe_count'])==n+1 for n,r in enumerate(streak))
+            checks['all_releases_have_valid_reason']=all(release_valid(r) for r in releases)
+            if args.require_stop:
+                stop=next((r for r in rows if starts and r['tick']>=starts[0]['tick'] and abs(r['ego_speed'])<.1),None)
+                checks['measured_stop_recorded_after_TTC']=stop is not None
+                checks['brakes_until_measured_stop']=bool(stop) and all(r['aeb_braking'] for r in rows
+                    if starts[0]['tick']<=r['tick']<stop['tick']) and any(r['tick']==stop['tick'] and r['reason']=='STOPPED' for r in releases)
             failed=[r['tick'] for r in selected if 0 in r['objects_message_counts'] or not r['aeb_status'] or (r['brake_hold_active'] and r['aeb_request_speeds']!=[0.])]
+            failed+= [r['tick'] for r in rows if r['brake_hold_active'] and not r['aeb_braking']]
+            failed+= [r['tick'] for r in releases if not release_valid(r)]
+            if args.require_stop and stop:
+                failed+=[r['tick'] for r in rows if starts[0]['tick']<=r['tick']<stop['tick'] and not r['aeb_braking']]
+            failed=sorted(set(failed))
         else:
             identity=None;tracked=[]
             for row in selected:
@@ -200,14 +251,23 @@ def execute(args,out):
             failed=[t for t,c in tracked if not c or not (c['stationary_confirmed'] and .2<=c['lateral_gap']<=.5 and abs(c['s_start']-52)<=.5 and abs(c['s_end']-58)<=.5)]
     if not args.keep_index:(out/'input_index.sqlite3').unlink(missing_ok=True)
     return dict(status='inconclusive' if missing else 'passed' if all(checks.values()) else 'failed',
-        bag=args.source_label,scenario=args.scenario,mode=args.mode,checks=checks,failed_ticks=failed,blocked_by=missing,
-        source_files_sha256=hashes,auxiliary_context_sha256=auxhash,auxiliary_context_consistency=proof,
+        bag=args.source_label,scenario=args.scenario,mode=args.mode,checks=checks,
+        failed_checks=[k for k,v in checks.items() if not v],failed_ticks=failed,blocked_by=missing,
+        source_files_sha256=hashes,companion_sensor_files_sha256=companion_hashes,companion_alignment=companion_reports,
+        verified_sensor_context=sensor_proof,auxiliary_context_sha256=auxhash,auxiliary_context_consistency=proof,
+        recording_identity=dict(run_id=capture['run_id'] if capture else args.run_id or args.source_label,
+            first_recorded_ego_log_time_utc=datetime.fromtimestamp(egos[0][0]/1e9,timezone.utc).isoformat(),
+            last_recorded_ego_log_time_utc=datetime.fromtimestamp(egos[-1][0]/1e9,timezone.utc).isoformat(),
+            recorded_code_commit=capture if capture else 'unknown unless supplied by verified capture metadata',
+            inspected_tick_window=[args.start_tick,args.end_tick]),
+        visibility_evaluation=visibility,
         primary_topics=counts,primary_CDR_preserved=True,derived_clock='recorded ego.header.stamp' if args.clock_from_ego and '/clock' not in counts else None,
         auxiliary_constant_topics=[t for t in context if t in required and t not in counts],metadata_only_fusion=metadata_only,
         image_pixels_created=False,GT_inputs_used=False,old_decision_outputs_used_as_new=False,
         ROS_nodes_ran=not missing,total_ego_ticks=len(rows),target_ticks=len(selected),
         withheld_target_ticks=[r['tick'] for r in selected if r['objects_state']=='not_emitted'],empty_objects_target_ticks=[r['tick'] for r in selected if 0 in r['objects_message_counts']],
         brake_start_ticks=starts,brake_release_ticks=releases,
+        first_emergency_brake=next((dict(tick=r['tick'],stamp_ns=r['stamp_ns'],reason=r['aeb_status']) for r in rows if r['aeb_braking']),None),
         school_zone_recorded_ticks=school_count,school_zone_over_30_kmh_ticks=school_over,
         school_metric='recorded ego motion, not counterfactual patched vehicle motion',
         ticks_csv=str(csvfile),closed_loop_or_collision_avoidance_validated=False)
@@ -217,6 +277,11 @@ def main():
     p.add_argument('--bag',type=Path,required=True);p.add_argument('--mode',choices=['lidar','aeb'],required=True)
     p.add_argument('--source-label',required=True);p.add_argument('--scenario',required=True)
     p.add_argument('--context-bag',type=Path);p.add_argument('--clock-from-ego',action='store_true')
+    p.add_argument('--sensor-bag',type=Path,action='append',default=[],help='Same-run full/split sensor bag; requires identical ego witnesses')
+    p.add_argument('--sensor-evidence',type=Path,help='Bound same-run evidence and parameter dump for static TF/calibration')
+    p.add_argument('--run-id');p.add_argument('--require-stop',action='store_true',help='Also require recorded stop and braking through that stop')
+    p.add_argument('--capture-manifest',type=Path,help='New recording ID/time/version bound to primary MCAP hashes')
+    p.add_argument('--visible-window',action='store_true',help='Select first-to-last visible tick of the recorded single walker for evaluation only')
     p.add_argument('--start-tick',type=int);p.add_argument('--end-tick',type=int)
     p.add_argument('--keep-index',action='store_true');p.add_argument('--output-root',type=Path,required=True)
     a=p.parse_args();out=a.output_root.expanduser().resolve();out.mkdir(parents=True,exist_ok=True)

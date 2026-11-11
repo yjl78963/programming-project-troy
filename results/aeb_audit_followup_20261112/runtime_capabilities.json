@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-11-11T05:47:08.173226+00:00",
+  "local_CARLA_server_executable_found": false,
+  "python_CARLA_module_available": false,
+  "GPU_device_available": false,
+  "render_device_available": false,
+  "local_RPC_ports_2000_2002_open": false,
+  "configured_remote_CARLA_endpoint": false,
+  "original_recording_PC_access_supplied": false,
+  "new_CARLA_run_started": false,
+  "ROS2_Humble_container_ready": true
+}

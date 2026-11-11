@@ -1,0 +1,7 @@
+[INFO] [1794367255.633374189] [fusion_tracker]: waiting for ROS inputs; scope=recorded_input_replay
+[INFO] [1794367255.636563518] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+REPLAY_PROGRESS actual_20261111_split_transport_regression 100/443
+REPLAY_PROGRESS actual_20261111_split_transport_regression 200/443
+REPLAY_PROGRESS actual_20261111_split_transport_regression 300/443
+REPLAY_PROGRESS actual_20261111_split_transport_regression 400/443
+REPLAY_RESULT=/workspace/restore-review-20261111/aeb_followup/split_transport_final/summary.json passed

@@ -107,7 +107,9 @@ paths=[
  'scripts/run_brake_and_ego_mask_checks.sh','scripts/replay_recorded_recovery.py','scripts/run_recorded_recovery_replay.sh',
  'scripts/replay_recorded_release.py','scripts/run_recorded_release.sh',
  'src/pp_tracking/pp_tracking/recorded_fusion.py',
- 'scripts/materialize_replay_context.py','scripts/replay_shared_recordings.py','scripts/run_shared_recordings.sh']
+ 'scripts/materialize_replay_context.py','scripts/replay_shared_recordings.py','scripts/run_shared_recordings.sh',
+ 'scripts/replay_sensor_inputs.py','scripts/check_replay_sensor_inputs.py',
+ 'scripts/prepare_aeb14_workspace.py','scripts/record_aeb14_retest.py']
 contents={path:read_at(path) for path in paths}
 notes=Path(os.environ.get('P0_BACKUP_ROOT',str(Path.home()/'pp_notes/integration_p0')));notes.mkdir(parents=True,exist_ok=True)
 backup=Path(tempfile.mkdtemp(prefix='install_backup_',dir=notes))

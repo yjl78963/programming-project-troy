@@ -1,0 +1,27 @@
+id: S2
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+route:
+  start_spawn_index: 10
+  length: 100.0
+  step: 2.0
+zones:
+- type: SCHOOL_ZONE
+  s_start: 10.0
+  s_end: 90.0
+  speed_limit: 8.33
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 14.0
+  speed: 2.0
+  cross_distance: 7.0

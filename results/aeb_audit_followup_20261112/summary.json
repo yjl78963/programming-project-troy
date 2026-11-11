@@ -1,0 +1,200 @@
+{
+  "status": "WAITING_FOR_SAME_RUN_ORIGINAL_OR_NEW_RECORDING",
+  "branch": "fix/recorded-replay-20261112",
+  "source_base_commit": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+  "result_commit_resolution": "git log -1 --format=%H -- results/aeb_audit_followup_20261112",
+  "original_audit": {
+    "status": "inconclusive",
+    "verdict_updated": false,
+    "required_ticks": [
+      273054,
+      273070
+    ],
+    "required_header_stamp_ns": [
+      1393246225802,
+      1394046225813
+    ],
+    "same_run_points_received": false,
+    "original_PC_retention_status": "not_yet_confirmed_by_recording_operator"
+  },
+  "remote_check": {
+    "checked_at_utc": "2026-11-11T03:23:48.345759+00:00",
+    "files": 65,
+    "bytes": 8009382513,
+    "new_files": 0,
+    "changed_files": 0,
+    "all_65_MD5_previously_matched": true
+  },
+  "existing_results_preserved": true,
+  "old_result_files": 42,
+  "production_trial_node_files_unchanged": true,
+  "replay_results": [
+    {
+      "name": "audit_pending",
+      "status": "inconclusive",
+      "bag": "share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det",
+      "ego_ticks": 511,
+      "checks": {},
+      "blocked_by": [
+        "/ego/lidar/points",
+        "/tf_static from this recording or --sensor-evidence bound to this run"
+      ],
+      "withheld_ticks": [],
+      "empty_ticks": [],
+      "first_brake": null,
+      "TTC_hold_start": [],
+      "releases": [],
+      "school_over_30_kmh_ticks": 0,
+      "summary": "audit_pending/summary.json",
+      "csv": "audit_pending/ticks.csv",
+      "csv_sha256": "cb3a33619a5b7a3322e07f50b8c65a2e9b142a85bff95d37d98d7b092e7ef587",
+      "raw_csv_sha256": "845a68847b39a2599c26148aab6c0b616f811394b47a34cd05d67565cf63d60b",
+      "presentation_columns_added": "Korean publication state and N/A display; all recorded/new node values preserved"
+    },
+    {
+      "name": "latest_aeb_regression",
+      "status": "passed",
+      "bag": "share_20261111_rec.tar/closed_s2_d14_aeb_rec_det",
+      "ego_ticks": 443,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "target_tick_coverage": true,
+        "zero_empty_objects": true,
+        "nonvacuous_objects": true,
+        "TTC_braking_started": true,
+        "one_AEB_request_per_target_tick": true,
+        "hold_brake_never_leaks_free_speed": true,
+        "withheld_after_TTC_keeps_braking": true,
+        "whole_recording_active_hold_always_brakes": true,
+        "all_releases_have_valid_reason": true,
+        "measured_stop_recorded_after_TTC": true,
+        "brakes_until_measured_stop": true
+      },
+      "blocked_by": [],
+      "withheld_ticks": [
+        1008261,
+        1008262,
+        1008263,
+        1008264,
+        1008265,
+        1008266,
+        1008267,
+        1008268,
+        1008269,
+        1008270
+      ],
+      "empty_ticks": [],
+      "first_brake": {
+        "tick": 1008255,
+        "stamp_ns": 5022246536274,
+        "reason": "AEB_UNCONFIRMED_OBJECT_STOP"
+      },
+      "TTC_hold_start": [
+        {
+          "tick": 1008258,
+          "reason": "TTC_TRIGGERED"
+        }
+      ],
+      "releases": [
+        {
+          "tick": 1008367,
+          "reason": "STOPPED",
+          "ego_speed": 0.07761290679884521,
+          "min_ttc": "None"
+        }
+      ],
+      "school_over_30_kmh_ticks": 0,
+      "summary": "latest_aeb_regression/summary.json",
+      "csv": "latest_aeb_regression/ticks.csv",
+      "csv_sha256": "1188386f7ded817a980d13fa1fe1473bed61ab0afca41d03d181dca3f3e7a2cc",
+      "raw_csv_sha256": "c970c067f2c8c2edbc9d2135fc377a6ccd5364376bf8b51bbb7870aeaf700bb6",
+      "presentation_columns_added": "Korean publication state and N/A display; all recorded/new node values preserved"
+    },
+    {
+      "name": "split_transport_regression",
+      "status": "passed",
+      "bag": "actual_20261111_split_transport_regression",
+      "ego_ticks": 443,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "target_tick_coverage": true,
+        "zero_empty_objects": true,
+        "nonvacuous_objects": true,
+        "TTC_braking_started": true,
+        "one_AEB_request_per_target_tick": true,
+        "hold_brake_never_leaks_free_speed": true,
+        "withheld_after_TTC_keeps_braking": true,
+        "whole_recording_active_hold_always_brakes": true,
+        "all_releases_have_valid_reason": true,
+        "measured_stop_recorded_after_TTC": true,
+        "brakes_until_measured_stop": true
+      },
+      "blocked_by": [],
+      "withheld_ticks": [
+        1008261,
+        1008262,
+        1008263,
+        1008264,
+        1008265,
+        1008266,
+        1008267,
+        1008268,
+        1008269,
+        1008270
+      ],
+      "empty_ticks": [],
+      "first_brake": {
+        "tick": 1008255,
+        "stamp_ns": 5022246536274,
+        "reason": "AEB_UNCONFIRMED_OBJECT_STOP"
+      },
+      "TTC_hold_start": [
+        {
+          "tick": 1008258,
+          "reason": "TTC_TRIGGERED"
+        }
+      ],
+      "releases": [
+        {
+          "tick": 1008367,
+          "reason": "STOPPED",
+          "ego_speed": 0.07761290679884521,
+          "min_ttc": "None"
+        }
+      ],
+      "school_over_30_kmh_ticks": 0,
+      "summary": "split_transport_regression/summary.json",
+      "csv": "split_transport_regression/ticks.csv",
+      "csv_sha256": "325923e259fa8b1cc006721413ac6c0ee5b1cf71a849d2005b7c3e76be870f43",
+      "raw_csv_sha256": "249d5d463fc30a156b993e8092a2cf4dbeda6bdb0d92405e378f2e1df3d42b2c",
+      "presentation_columns_added": "Korean publication state and N/A display; all recorded/new node values preserved"
+    }
+  ],
+  "new_CARLA_run": {
+    "status": "not_recorded",
+    "recording_commit_requested": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+    "control_commit": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+    "actual_run_id": null,
+    "actual_recorded_at": null,
+    "prepared_plan": "recording_plan/capture_manifest.json"
+  },
+  "tests": {
+    "sensor_input_and_provenance_cases": 16,
+    "combined_control_trial_build_packages": 8,
+    "launch_argument_preflight": "passed"
+  },
+  "transfer_request": "../../docs/aeb_audit_original_request_20261112.md",
+  "recording_operator_DM_or_email_sent": false,
+  "github_delivery": {
+    "authorized": true,
+    "repository": "yjl78963/programming-project-troy",
+    "PR": 3,
+    "source_branch": "feat/yongjae-prototype-checkpoint",
+    "status": "Push and PR comment follow this commit; actual links are reported after publication"
+  },
+  "pending_items": [
+    "Same-execution full/raw/split recording covering required ego stamps and actual LiDAR",
+    "Contemporaneous sensor parameters/config evidence if static TF/CameraInfo are missing",
+    "If original PC has no points: new c322bd0 control + fe5c7f7 trial AEB14 capture package"
+  ]
+}

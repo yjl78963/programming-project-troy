@@ -1,0 +1,54 @@
+{
+  "fusion_tracker": [
+    {
+      "topic": "/clock",
+      "type": "rosgraph_msgs.msg._clock.Clock"
+    },
+    {
+      "topic": "/ego/state",
+      "type": "pp_msgs.msg._ego_state.EgoState"
+    },
+    {
+      "topic": "/ego/camera/front/image_raw",
+      "type": "sensor_msgs.msg._image.Image"
+    },
+    {
+      "topic": "/ego/camera/front/camera_info",
+      "type": "sensor_msgs.msg._camera_info.CameraInfo"
+    },
+    {
+      "topic": "/ego/lidar/points",
+      "type": "sensor_msgs.msg._point_cloud2.PointCloud2"
+    },
+    {
+      "topic": "/perception/detections",
+      "type": "pp_msgs.msg._detection2_d_array.Detection2DArray"
+    },
+    {
+      "topic": "/tf",
+      "type": "tf2_msgs.msg._tf_message.TFMessage"
+    },
+    {
+      "topic": "/tf_static",
+      "type": "tf2_msgs.msg._tf_message.TFMessage"
+    }
+  ],
+  "aeb_baseline": [
+    {
+      "topic": "/clock",
+      "type": "rosgraph_msgs.msg._clock.Clock"
+    },
+    {
+      "topic": "/ego/state",
+      "type": "pp_msgs.msg._ego_state.EgoState"
+    },
+    {
+      "topic": "/perception/objects",
+      "type": "pp_msgs.msg._object_array.ObjectArray"
+    },
+    {
+      "topic": "/planning/zone_info",
+      "type": "pp_msgs.msg._zone_info.ZoneInfo"
+    }
+  ]
+}
