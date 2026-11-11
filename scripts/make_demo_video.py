@@ -4,7 +4,8 @@
 Each panel: /perception/debug_image (camera + detector boxes) + an info bar from the integ_watch CSV
 (speed, target, risk reason, supervisor reason, GT distance to the child). The two runs are aligned
 on the pedestrian_trigger event, so the child starts walking at the same moment in both panels.
-A collision event turns the panel border red.
+Scenarios without a child (S3) can be aligned on route position instead: --align-s 45 puts the
+first tick with route_s >= 45 m of each run at t = 0. A collision event turns the panel border red.
 
     python3 scripts/make_demo_video.py \
         --left  ~/pp_runs/integ/video_s2_d45_prop_det --left-csv  ~/pp_runs/integ/video_s2_d45_prop.csv \
@@ -12,6 +13,12 @@ A collision event turns the panel border red.
         --right ~/pp_runs/integ/video_s2_d45_slow_det --right-csv ~/pp_runs/integ/video_s2_d45_slow.csv \
         --right-label "BASELINE B: fixed slow 2 m/s" \
         --out ~/pp_runs/integ/demo_s2_d45.mp4
+
+    # S3 (no child): align on route s, e.g. creep on vs off in front of the van
+    python3 scripts/make_demo_video.py --align-s 45 --before 4 --after 20 \
+        --left  ~/pp_runs/integ/video_s3_creep_c322_det   --left-csv  ~/pp_runs/integ/video_s3_creep_c322.csv \
+        --right ~/pp_runs/integ/video_s3_nocreep_c322_det --right-csv ~/pp_runs/integ/video_s3_nocreep_c322.csv \
+        --out ~/pp_runs/integ/demo_s3_creep.mp4
 
 Needs ROS 2 Humble (rosbag2_py, pp_msgs sourced), OpenCV, numpy. Text is ASCII (cv2.putText).
 """
@@ -46,18 +53,26 @@ def stamp(msg):
 
 
 class Run:
-    def __init__(self, bag, csv_path, label, before, after, scale):
+    def __init__(self, bag, csv_path, label, before, after, scale, align_s=None):
         self.label = label
+        self.rows = {int(r['tick']): r for r in csv.DictReader(open(os.path.expanduser(csv_path)))}
         self.tick_of, self.events = {}, []
         for topic, m in reader(bag, ['/ego/state', '/sim/events']):
             if topic == '/ego/state':
                 self.tick_of[stamp(m)] = m.tick
             else:
                 self.events.append((m.tick, m.event, m.detail))
-        trig = [t for t, e, _ in self.events if e == 'pedestrian_trigger']
-        if not trig:
-            raise SystemExit(f'{bag}: no pedestrian_trigger event')
-        self.trigger = trig[0]
+        if align_s is None:
+            trig = [t for t, e, _ in self.events if e == 'pedestrian_trigger']
+            if not trig:
+                raise SystemExit(f'{bag}: no pedestrian_trigger event (use --align-s for S3)')
+            self.trigger = trig[0]
+        else:
+            past = [t for t, r in sorted(self.rows.items())
+                    if r.get('route_s') not in (None, '', 'nan') and float(r['route_s']) >= align_s]
+            if not past:
+                raise SystemExit(f'{csv_path}: route_s never reaches {align_s} m')
+            self.trigger = past[0]
         self.collision = min((t for t, e, _ in self.events if e == 'collision'), default=None)
         lo, hi = self.trigger - round(before / DT), self.trigger + round(after / DT)
         self.frames = {}
@@ -70,9 +85,9 @@ class Run:
             if m.encoding == 'rgb8':
                 img = img[:, :, ::-1]
             self.frames[tick] = cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
-        self.rows = {int(r['tick']): r for r in csv.DictReader(open(os.path.expanduser(csv_path)))}
         self.last = None
-        print(f'{label}: trigger tick {self.trigger}, collision {self.collision}, '
+        self.anchor = 'child start' if align_s is None else f's = {align_s:g} m'
+        print(f'{label}: anchor ({self.anchor}) tick {self.trigger}, collision {self.collision}, '
               f'{len(self.frames)} frames in window')
 
     def panel(self, k, bar_h):
@@ -90,7 +105,7 @@ class Run:
         em = r.get('target_em') in ('1', 'True', 'true')
         lines = [
             (self.label, (255, 255, 255)),
-            (f't = {k * DT:+.2f} s from child start    speed {f("ego_speed")} m/s    '
+            (f't = {k * DT:+.2f} s from {self.anchor}    speed {f("ego_speed")} m/s    '
              f'target {f("target_v")} m/s' + ('  EMERGENCY' if em else ''),
              (80, 80, 255) if em else (220, 220, 220)),
             (f'risk: {r.get("risk_reason") or "-"}    supervisor: {r.get("mode_reason") or "-"}',
@@ -117,13 +132,15 @@ def main():
         ap.add_argument(f'--{side}-csv', required=True, help='integ_watch CSV of the same run')
         ap.add_argument(f'--{side}-label', default=side)
     ap.add_argument('--out', required=True)
-    ap.add_argument('--before', type=float, default=8.0, help='s before the child starts')
-    ap.add_argument('--after', type=float, default=8.0, help='s after the child starts')
+    ap.add_argument('--before', type=float, default=8.0, help='s before the anchor (child start)')
+    ap.add_argument('--after', type=float, default=8.0, help='s after the anchor (child start)')
+    ap.add_argument('--align-s', type=float, default=None,
+                    help='align on the first tick with route_s >= this [m] instead of pedestrian_trigger')
     ap.add_argument('--scale', type=float, default=0.5, help='image scale (1280x720 -> 640x360)')
     ap.add_argument('--speed', type=float, default=1.0, help='playback speed (1 = real time)')
     a = ap.parse_args()
-    runs = [Run(a.left, a.left_csv, a.left_label, a.before, a.after, a.scale),
-            Run(a.right, a.right_csv, a.right_label, a.before, a.after, a.scale)]
+    runs = [Run(a.left, a.left_csv, a.left_label, a.before, a.after, a.scale, a.align_s),
+            Run(a.right, a.right_csv, a.right_label, a.before, a.after, a.scale, a.align_s)]
     out = os.path.expanduser(a.out)
     raw = out + '.mp4v.mp4'
     first = np.hstack([r.panel(-round(a.before / DT), 110) for r in runs])
