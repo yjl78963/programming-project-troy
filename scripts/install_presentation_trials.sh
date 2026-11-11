@@ -48,7 +48,13 @@ paths=[
  'src/pp_safety/pp_safety/partial_aeb_trial.py',
  'src/pp_tracking/pp_tracking/partial_position_core.py','src/pp_tracking/pp_tracking/partial_fusion.py',
  'src/pp_planning/test/test_lidar_recovery.py','src/pp_tracking/test/test_partial_position.py',
- 'scripts/check_integration_recovery_ros.py','scripts/run_integration_recovery_checks.sh']
+ 'scripts/check_integration_recovery_ros.py','scripts/run_integration_recovery_checks.sh',
+ 'src/pp_safety/pp_safety/aeb_brake_hold.py','src/pp_safety/test/test_aeb_brake_hold.py',
+ 'src/pp_planning/test/test_ego_mask.py','scripts/check_brake_and_ego_mask_ros.py',
+ 'scripts/run_brake_and_ego_mask_checks.sh','scripts/replay_recorded_recovery.py','scripts/run_recorded_recovery_replay.sh',
+ 'scripts/replay_recorded_release.py','scripts/run_recorded_release.sh',
+ 'src/pp_tracking/pp_tracking/recorded_fusion.py',
+ 'scripts/materialize_replay_context.py','scripts/replay_shared_recordings.py','scripts/run_shared_recordings.sh']
 contents={name:read(name) for name in paths}
 for name in contents:
  if (repo/name).is_symlink():raise SystemExit('설치 대상 심볼릭 링크:'+name)

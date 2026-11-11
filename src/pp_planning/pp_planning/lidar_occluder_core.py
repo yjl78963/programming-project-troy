@@ -6,6 +6,15 @@ import numpy as np
 from .occlusion_core import Candidate
 
 
+def exclude_ego_body(points):
+    """Apply the requested body envelope in base_link, before any map projection."""
+    points=np.asarray(points,dtype=float)
+    if points.ndim!=2 or points.shape[1]!=3:raise ValueError('INVALID_BASE_POINTS')
+    body=(np.isfinite(points).all(axis=1)&(points[:,0]>=-2.6)&(points[:,0]<=2.6)
+          &(np.abs(points[:,1])<=1.2))
+    return points[~body],int(body.sum())
+
+
 def project_points(route, xyz):
     route = np.asarray(route, dtype=float)
     points = np.asarray(xyz, dtype=float)
@@ -59,7 +68,7 @@ class LidarOccluders:
     def reset(self):
         self.tracks = {}; self.next_id = 1; self.last = None; self.frames = 0
 
-    def update(self, tick, stamp_ns, route, xyz, ego_s, ground_z):
+    def update(self, tick, stamp_ns, route, xyz, ego_s, ground_z, *, filtered_empty=False):
         if (type(tick) is not int or tick < 0 or type(stamp_ns) is not int or stamp_ns <= 0
                 or not all(math.isfinite(v) for v in (ego_s, ground_z))):
             raise ValueError('INVALID_FRAME')
@@ -68,10 +77,11 @@ class LidarOccluders:
         if self.last and (tick != self.last[0]+1 or not 0 < stamp_ns-self.last[1] <= 250_000_000):
             self.reset()
         points = np.asarray(xyz, dtype=float)
-        if points.ndim != 2 or points.shape[1] != 3 or not 0 < len(points) <= 100000:
+        if (type(filtered_empty) is not bool or points.ndim != 2 or points.shape[1] != 3
+                or len(points)>100000 or (not len(points) and not filtered_empty)):
             raise ValueError('EMPTY_OR_OVERSIZED_LIDAR')
         points = points[np.isfinite(points).all(axis=1)]
-        if not len(points): raise ValueError('NO_FINITE_LIDAR_POINTS')
+        if not len(points) and not filtered_empty: raise ValueError('NO_FINITE_LIDAR_POINTS')
         height = points[:, 2] - ground_z
         points = points[(height >= .3) & (height <= 2.5)]
         s, lateral = project_points(route, points)
@@ -82,19 +92,45 @@ class LidarOccluders:
         cells = {}
         for i, xy in enumerate(p[:, :2]):
             cell = tuple(np.floor(xy/.5).astype(int)); cells.setdefault(cell, []).append(i)
-        clusters = []; remaining = set(cells)
+        # The 2 m sparse-rear recovery must connect vehicle-height structure,
+        # not use a child's low returns as bridges/extensions of a parked car.
+        # 1.5 m is the existing .3 m floor + required 1.2 m vertical extent.
+        support = ({cell:[i for i in indices if p[i,2]-ground_z>=1.5]
+                    for cell,indices in cells.items()} if self.recovery else cells)
+        support = {cell:indices for cell,indices in support.items() if indices}
+        clusters = []; remaining = set(support)
         while remaining:
-            seed = min(remaining); remaining.remove(seed); stack = [seed]; indices = []
+            seed = min(remaining); remaining.remove(seed); stack = [seed]; indices = []; component=[]
             while stack:
-                x, y = stack.pop(); indices.extend(cells[(x, y)])
+                x, y = stack.pop(); component.append((x,y)); indices.extend(support[(x, y)])
                 for dx in range(-4 if self.recovery else -1, 5 if self.recovery else 2):
                     for dy in (-1, 0, 1):
                         adjacent = x+dx, y+dy
                         if adjacent in remaining:
                             if self.recovery:
-                                pairs=np.abs(p[cells[(x,y)],:2,None]-p[cells[adjacent],:2].T[None,:,:])
+                                pairs=np.abs(p[support[(x,y)],:2,None]-p[support[adjacent],:2].T[None,:,:])
                                 if not np.any(np.all(pairs<=np.array([2.,.5])[None,:,None]+1e-9,axis=1)):continue
                             remaining.remove(adjacent); stack.append(adjacent)
+            if self.recovery:
+                # Restore lower surfaces locally; low-only returns cannot grow
+                # the 2 m graph or pull an established vehicle toward a person.
+                nearby=set();members=set(component)
+                for x,y in component:
+                    for dx in (-1,0,1):
+                        for dy in (-1,0,1):
+                            if (x+dx,y+dy) in cells:nearby.add((x+dx,y+dy))
+                indices=[]
+                for x,y in sorted(nearby):
+                    refs=[i for dx in (-1,0,1) for dy in (-1,0,1)
+                          if (x+dx,y+dy) in members for i in support[(x+dx,y+dy)]]
+                    if not refs:continue
+                    high_xy=p[refs,:2]
+                    local=cells[(x,y)]
+                    for offset in range(0,len(local),64):
+                        batch=local[offset:offset+64]
+                        match=np.any(np.all(np.abs(p[batch,:2,None]-high_xy.T[None,:,:])
+                            <=.5+1e-9,axis=1),axis=1)
+                        indices.extend(i for i,ok in zip(batch,match) if ok)
             group = p[indices]; low = group.min(axis=0); high = group.max(axis=0)
             shape = high[0]-low[0] >= 2. or (self.recovery and high[1]-low[1] >= 1.)
             if shape and high[2]-low[2] >= 1.2 and len(group) >= 6:
@@ -103,7 +139,12 @@ class LidarOccluders:
         if len(clusters) > 128: raise ValueError('OCCLUDER_CLUSTER_OVERFLOW')
         tracks = {}; unassigned = set(self.tracks); candidates = []; provisional = []; pending = 0
         for cluster in sorted(clusters, key=lambda c: c.center):
-            center = (cluster.start,cluster.center[1]) if self.recovery else cluster.center
+            # The outer/rear surface can disappear from the forward ROI as ego
+            # passes it. Track the corridor-facing edge, not the shrinking
+            # visible-width midpoint; real displacement of that edge still
+            # invalidates stationarity at the existing .3 m threshold.
+            near_lateral=min((cluster.lateral_min,cluster.lateral_max),key=abs)
+            center = (cluster.start,near_lateral) if self.recovery else cluster.center
             def prior_center(identity):
                 value=self.tracks[identity]['center']
                 if self.recovery and self.tracks[identity].get('candidate') is not None:

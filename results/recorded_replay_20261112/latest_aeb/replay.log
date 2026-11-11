@@ -1,0 +1,7 @@
+[INFO] [1794364494.947362216] [fusion_tracker]: waiting for ROS inputs; scope=recorded_input_replay
+[INFO] [1794364494.950664433] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s2_d14_aeb_rec_det 100/443
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s2_d14_aeb_rec_det 200/443
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s2_d14_aeb_rec_det 300/443
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s2_d14_aeb_rec_det 400/443
+REPLAY_RESULT=/workspace/restore-review-20261111/recorded_release/v4_latest_aeb/summary.json passed

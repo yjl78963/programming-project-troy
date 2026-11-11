@@ -1,0 +1,13 @@
+[INFO] [1794364444.630965421] [zone_manager]: waiting for /map/zones and /ego/state
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 100/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 200/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 300/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 400/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 500/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 600/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 700/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 800/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 900/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 1000/1120
+REPLAY_PROGRESS share_20261110_lidar.tar/closed_s3_prop_lidar_det 1100/1120
+REPLAY_RESULT=/workspace/restore-review-20261111/recorded_release/v4_old_s3/summary.json passed

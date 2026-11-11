@@ -1,0 +1,32 @@
+1008255 AEB_UNCONFIRMED_OBJECT_STOP {'reason': 'AEB_UNCONFIRMED_OBJECT_STOP', 'request_ready': 'True', 'inputs_complete': 'False', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008256 AEB_UNCONFIRMED_OBJECT_STOP {'reason': 'AEB_UNCONFIRMED_OBJECT_STOP', 'request_ready': 'True', 'inputs_complete': 'False', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008257 AEB_UNCONFIRMED_OBJECT_STOP {'reason': 'AEB_UNCONFIRMED_OBJECT_STOP', 'request_ready': 'True', 'inputs_complete': 'False', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008258 AEB_TTC {'reason': 'AEB_TTC', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': '0.34358233349755973', 'critical_track_id': '1'}
+1008259 AEB_TTC {'reason': 'AEB_TTC', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': '0.3171808281459534', 'critical_track_id': '1'}
+1008260 AEB_TTC {'reason': 'AEB_TTC', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': '0.3133566188830563', 'critical_track_id': '1'}
+1008261 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008262 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008263 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008264 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008265 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008266 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008267 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008268 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008269 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008270 RECEIVED_EMPTY {'reason': 'RECEIVED_EMPTY', 'request_ready': 'True', 'inputs_complete': 'True', 'min_ttc': 'None', 'critical_track_id': 'None'}
+1008255 52.23 8.012 6.6 0.0 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008256 52.63 7.999 6.18 0.0 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008257 53.03 7.865 5.78 0.0 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008258 53.42 7.704 5.38 0.0 aeb_baseline READY | PUBLISHED
+1008259 53.79 7.434 4.99 0.0 aeb_baseline READY | PUBLISHED
+1008260 54.16 7.208 4.61 0.0 aeb_baseline READY | PUBLISHED
+1008261 54.51 6.904 4.24 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008262 54.85 6.729 3.89 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008263 55.16 6.131 3.56 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008264 55.45 5.74 3.25 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008265 55.73 5.495 2.95 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008266 56.0 5.222 2.67 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008267 56.25 4.935 2.58 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008268 56.49 4.712 2.6 8.33 aeb_baseline READY | EMPTY_DETECTIONS
+1008269 56.72 4.573 2.62 8.33 aeb_baseline READY | PUBLISHED_PARTIAL_OBJECTS
+1008270 56.95 4.481 2.62 8.33 aeb_baseline READY | EMPTY_DETECTIONS

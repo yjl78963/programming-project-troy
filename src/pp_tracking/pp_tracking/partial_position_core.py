@@ -15,6 +15,7 @@ class PartialPositionFusion(RangeLimitedFusion):
     def __init__(self,*args):
         super().__init__(*args)
         self.anchors={};self.partial_key=None;self.output_tracks=();self.partial_info={};self.output_ready=False
+        self.unlocalized_tick=None
 
     @staticmethod
     def projected(position, ego, optical, camera):
@@ -28,6 +29,7 @@ class PartialPositionFusion(RangeLimitedFusion):
         key=(ego.tick,ego.stamp_ns)
         if self.partial_key and key!=self.partial_key and (key[0]<=self.partial_key[0] or key[1]<=self.partial_key[1]):
             self.anchors.clear()
+            self.unlocalized_tick=None
         self.partial_key=key;self.output_ready=False;self.output_tracks=();self.partial_info={}
         before=deepcopy(self.tracker)
         result=super().update(ego,detections,points,ground,feet,**geometry)
@@ -88,5 +90,15 @@ class PartialPositionFusion(RangeLimitedFusion):
             excluded_unlocalized_boxes=unlocated,last_position_stamp_ns=held_stamps,
             partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
             empty_detection_frame=not boxes,detection_gap_held_ids=sorted(gap_ids))
+        if unlocated:
+            self.unlocalized_tick=ego.tick
+            # Excluded unknown boxes are not a successful empty/free-space observation.
+            return replace(result,valid=False,positions_complete=False,reason='UNLOCALIZED_DETECTIONS_WITHHELD')
+        if (not boxes and self.unlocalized_tick is not None
+                and 0<ego.tick-self.unlocalized_tick<=self.tracker.policy.max_gap_ticks):
+            # A brief detector gap does not resolve the preceding unknown box.
+            self.partial_info['unlocalized_detection_gap_ticks']=ego.tick-self.unlocalized_tick
+            return replace(result,valid=False,positions_complete=False,reason='UNLOCALIZED_DETECTION_GAP_WITHHELD')
+        if boxes or self.unlocalized_tick is not None:self.unlocalized_tick=None
         self.output_ready=True
         return result

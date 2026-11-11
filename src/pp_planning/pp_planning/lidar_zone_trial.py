@@ -20,7 +20,7 @@ from pp_tracking.fusion_ros_adapter import transform, xyz_points
 from .zone_node import ZoneManager
 from .zone_info_node import route_points
 from .zone_core import Zone, evaluate_zone
-from .lidar_occluder_core import LidarOccluders, project_points
+from .lidar_occluder_core import LidarOccluders, project_points, exclude_ego_body
 
 
 class LidarZoneInfoManager(ZoneManager):
@@ -115,9 +115,11 @@ class LidarZoneInfoManager(ZoneManager):
             points = np.asarray(xyz_points(cloud, 100000), dtype=float)
             if points.size == 0: raise ValueError('EMPTY_LIDAR_UNUSABLE')
             points = points @ np.asarray(lidar_to_base.rotation).T + lidar_to_base.translation
+            points,ego_removed=exclude_ego_body(points)
+            filtered_empty=not len(points) and ego_removed>0
             points = points @ np.asarray(base_to_map.rotation).T + base_to_map.translation
             result = self.detector.update(int(ego.tick), self.stamp_ns(ego), route, points,
-                                          ego.route_s, ego.pose.position.z)
+                                          ego.route_s, ego.pose.position.z,filtered_empty=filtered_empty)
             self.processed = self.key
             if not result['ready'] and not self.detector.recovery:
                 # A known stop request, without an invented empty ZoneInfo. Risk remains
@@ -125,7 +127,7 @@ class LidarZoneInfoManager(ZoneManager):
                 self.pub.publish(SpeedRequest(header=ego.header, tick=ego.tick, source='zone',
                     speed=0., emergency=False, reason='LIDAR_STATIONARITY_PENDING'))
                 self.report('LIDAR_STATIONARITY_PENDING', clusters=result['cluster_count'],
-                            pending=result['pending_count']); return
+                            pending=result['pending_count'],ego_points_removed=ego_removed); return
             info = ZoneInfo(header=ego.header, tick=ego.tick, zone_type=limits.zone_type,
                 speed_limit=float(limits.speed_limit), next_speed_limit=float(limits.next_speed_limit),
                 dist_to_next_zone=float(limits.dist_to_next_zone) if limits.dist_to_next_zone is not None else math.inf)
@@ -144,7 +146,8 @@ class LidarZoneInfoManager(ZoneManager):
                 s_end=c.s_end, lateral_gap=c.lateral_gap,
                 stationary_confirmed=c in result['candidates']) for c in candidates]),
                 filtered_points=result['filtered_points'],pending=result['pending_count'],
-                sparse_recovery=self.detector.recovery,assumed_minimum_length=6. if self.detector.recovery else 0.)
+                sparse_recovery=self.detector.recovery,assumed_minimum_length=6. if self.detector.recovery else 0.,
+                ego_points_removed=ego_removed,ego_mask_frame='base_link',ego_mask_x='[-2.6,2.6]',ego_mask_abs_y=1.2)
         except Exception as error:
             self.reject(type(error).__name__+':'+str(error))
 

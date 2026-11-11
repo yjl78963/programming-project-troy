@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "steps": [
+    {
+      "name": "aeb_first",
+      "status": "passed",
+      "case_count": 13,
+      "summary": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/aeb/p0_aeb_h_9bsxgj/summary.json",
+      "summary_sha256": "ae813b54ededa74a9c2f9109d6ccb16c1b27b1d7930771b4b51934c7cde16f31",
+      "log": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/aeb_first.log"
+    },
+    {
+      "name": "aeb_yaw_profile",
+      "status": "passed",
+      "case_count": 9,
+      "summary": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/aeb_yaw/aeb_yaw_2dzk4adx/summary.json",
+      "summary_sha256": "3f583165bb46afb890ac89ec4db4d6f074e12bf8d2385f43b177a39377a82368",
+      "log": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/aeb_yaw_profile.log"
+    },
+    {
+      "name": "presentation",
+      "status": "passed",
+      "case_count": 4,
+      "summary": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/presentation/presentation_ros_wriumxv2/summary.json",
+      "summary_sha256": "ef8e1198bb05a1ea4067a04ed3a4b8820a8e78b144b856535f8c80a8d5c8d810",
+      "log": "/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/presentation.log"
+    }
+  ],
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "C3_inference_run": false,
+  "real_braking_validated": false,
+  "closed_loop_verified": false,
+  "scope": "AEB-first synthetic preparation checks; live closed-loop confirmation remains separate",
+  "source_sha256": {
+    "src/pp_bringup/launch/integ.launch.py": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
+    "src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "src/pp_integration/pp_integration/risk_ctx.py": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d",
+    "src/pp_integration/pp_integration/fusion_ctx.py": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "d38b69c7899f0be2765bf393248af8f03c8f238a5b90c20f72531252d647c0df",
+    "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "51ec23171f2c57745862a6f4885b638c3dad05cb22281c3a4a9fc5859199b3c0",
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "b8771b07b504d6c394ab77f72f9d6003791f2979a233c6cc7f9fdaaf39e3d25a",
+    "src/pp_tracking/pp_tracking/tracking_core.py": "96a858e7b838c23140e465618756d1c091e4eac9a9ed87eabf8c4f539c1d928f",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/pedestrian_core.py": "864302b292cc65ac2f5312d1e5e52fe0109142c70912458fbcd4bb26383ea6a2",
+    "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+    "src/pp_bringup/config/aeb_baseline.yaml": "26889251f1843bdb364fdd3ab23efe3fc3f65129bfaddaddaeb07c07e69efd20",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "54124da5489c99f18160615601dd6a92a0909560e85d578cb68e88ba0ac6c0f8",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_planning/pp_planning/presentation_risk.py": "15b749fdac4908bb9d856aa11c9906ae82961b1b0b74347e526e811664a7e5ba",
+    "src/pp_tracking/pp_tracking/presentation_fusion.py": "79504b6db84e1ea21434dab55c3cc6fd75ccb77a3594596d1ba60069e65cbc4c",
+    "scripts/presentation_baseline.json": "76d43ce6d3e01ea329803083cc72c5b2a83f05d9baf643410b88da9c8925b1c0",
+    "scripts/p0_aeb_baseline.json": "4dc5442f52bae3530c6dbcefa47530fc340492f1e7060188186e813770b711df",
+    "scripts/check_p0_aeb_ros.py": "fc141ba341abae1ba1ae6a9b1aad61ebb1e81e7fcc67112a9475670f1be09ae7",
+    "scripts/check_presentation_ros.py": "810eb924c25805f81a2f20d581d2f6df3ca2eb76875eac3e122214fb5717b077",
+    "scripts/check_aeb_yaw_profile_ros.py": "4f320c8791eef3e7c88b84c41b648d9bc8a8833f6894b29f9b211d0a888d67f0",
+    "src/pp_bringup/config/aeb_straight_trial.yaml": "3c1ab148a05c27dc1713ea9e0493a571cb1c411106f1600ace386cf5e3f9784b",
+    "src/pp_bringup/launch/p0_aeb_trial.launch.py": "304fd649266aea554ff16129af249e9fff39465bc038a8eeaff449aeb40959b7",
+    "scripts/run_presentation_checks.sh": "44b38a2a4ba943c829611f3abedc6e624645cd94c1f339e81420dac5e356f7b8",
+    "scripts/check_research_priority.py": "4baf2a1a166e2ffae629f4689664ded55020592de009c7de6e519a47adbbb273",
+    "src/pp_planning/pp_planning/presentation_yield.py": "68e1d5c3376a369acaf0d308712475538591c3ff42f4b4ac49accb1a7db54a98",
+    "src/pp_tracking/pp_tracking/presentation_range.py": "e49a636f31819894c322c7dd6bbdcb723934efedced1b3d6763fc16dc5dc4e95",
+    "src/pp_planning/test/test_presentation_yield.py": "35e5eafe54543e4c22bbaaf8cc99f240cfed10c9572cd6a14c14741d1ba9b64e",
+    "src/pp_tracking/test/test_presentation_range.py": "8480daae11abcd70307eec1a6c5900306f6357afd73ae3f4b32d5330b33a1ebd",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "542f1a09fdcf6b7e15e30789639da04db9033c9cbc00121a57d59ad3b103f824"
+  },
+  "imported_modules": {
+    "pp_safety.aeb_speed_trial": "/workspace/troy-validation/troy-replay-fix/src/pp_safety/pp_safety/aeb_speed_trial.py",
+    "pp_planning.supervisor_startup_trial": "/workspace/troy-validation/troy-replay-fix/src/pp_planning/pp_planning/supervisor_startup_trial.py",
+    "pp_planning.presentation_risk": "/workspace/troy-validation/troy-replay-fix/src/pp_planning/pp_planning/presentation_risk.py",
+    "pp_tracking.presentation_fusion": "/workspace/troy-validation/troy-replay-fix/src/pp_tracking/pp_tracking/presentation_fusion.py",
+    "pp_integration.risk_ctx": "/workspace/troy-validation/troy-replay-fix/src/pp_integration/pp_integration/risk_ctx.py",
+    "pp_integration.fusion_ctx": "/workspace/troy-validation/troy-replay-fix/src/pp_integration/pp_integration/fusion_ctx.py"
+  },
+  "workspace_git_head": "919e12101f5bfe1c97fffd6250c591e8317c5053",
+  "python": "/usr/bin/python3",
+  "ros_domain_id": 89,
+  "ros_localhost_only": true,
+  "aeb_ros_cases": 13,
+  "aeb_yaw_profile_ros_cases": 9,
+  "presentation_pure_cases": {
+    "timed_yield": 14,
+    "range_omission": 8
+  },
+  "presentation_ros_cases": 4,
+  "source_unchanged": true
+}

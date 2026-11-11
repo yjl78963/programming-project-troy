@@ -1,0 +1,40 @@
+{
+  "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "python_executable": "/usr/bin/python3",
+  "ros_distro": "humble",
+  "ros_version": "2",
+  "installed_modules": {
+    "rclpy": true,
+    "tf2_ros": true,
+    "numpy": true,
+    "yaml": true,
+    "rosbag2_py": true,
+    "mcap": true,
+    "torch": false,
+    "ultralytics": false,
+    "cv2": false,
+    "carla": false
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "PyYAML": "5.4.1",
+    "mcap": "1.3.1",
+    "lz4": "4.4.5",
+    "zstandard": "0.25.0"
+  },
+  "rosbag2_storage_packages": [
+    "rosbag2_storage",
+    "rosbag2_storage_default_plugins"
+  ],
+  "colcon_packages": [
+    "pp_bridge",
+    "pp_bringup",
+    "pp_detection",
+    "pp_integration",
+    "pp_msgs",
+    "pp_planning",
+    "pp_safety",
+    "pp_tracking"
+  ]
+}

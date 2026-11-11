@@ -1,0 +1,62 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.016s
+
+OK
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+OK
+[INFO] [1794364493.496344563] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364493.502290401] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364493.510031440] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364493.512264212] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364493.539469788] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+BRAKE_MASK_CASE=TTC_then_empty_lists_never_leak_free_request_until_measured_stop:passed
+[INFO] [1794364493.924262371] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364493.927458569] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364493.948394097] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364493.949573386] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364493.976961640] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+BRAKE_MASK_CASE=three_current_safe_TTC_frames_release_brake:passed
+[INFO] [1794364494.312833594] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364494.315815303] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364494.325897135] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364494.327063616] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364494.429278847] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+BRAKE_MASK_CASE=nonempty_but_no_valid_TTC_does_not_credit_safe_streak:passed
+[INFO] [1794364494.746549350] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364494.748852316] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364494.758694071] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364494.759488537] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364494.792376758] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+BRAKE_MASK_CASE=hold_stop_uses_raw_magnitude_before_rebound_normalization:passed
+[INFO] [1794364495.077225437] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364495.080579942] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364495.090307797] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364495.091513907] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364495.122827988] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+BRAKE_MASK_CASE=missing_objects_after_TTC_publish_known_brake_hold:passed
+[INFO] [1794364495.960022899] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+[INFO] [1794364495.974434822] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1794364495.976922704] [supervisor]: method=aeb; waiting for /ego/state
+BRAKE_MASK_CASE=unmatched_box_is_withheld_not_empty_and_AEB_stays_braking:passed
+[INFO] [1794364496.850825884] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+[INFO] [1794364496.865101345] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1794364496.868547377] [supervisor]: method=aeb; waiting for /ego/state
+BRAKE_MASK_CASE=short_detector_gap_after_unlocalized_box_is_not_confirmed_empty:passed
+[INFO] [1794364499.001274044] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364499.054800958] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+BRAKE_MASK_CASE=base_link_self_mask_keeps_van_gap_through_s_52_point_74:passed
+[INFO] [1794364499.649862003] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364499.702522665] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+BRAKE_MASK_CASE=valid_body_only_cloud_is_not_a_missing_sensor:passed
+REPORT_HTML=/workspace/restore-review-20261111/release_unit_v4/brake_mask_9hmp12ow/index.html
+RESULT_DIR=/workspace/restore-review-20261111/release_unit_v4/brake_mask_9hmp12ow
+BRAKE_EGO_MASK_ROS_CHECK_PASS

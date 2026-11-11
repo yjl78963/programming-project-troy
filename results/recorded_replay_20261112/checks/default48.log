@@ -1,0 +1,7 @@
+LOG_FILE=/workspace/restore-review-20261111/release_default48_v4/research_priority.RR7gYU.log
+RESEARCH_PRIORITY_STAGE=aeb_first
+RESEARCH_PRIORITY_STAGE=aeb_yaw_profile
+RESEARCH_PRIORITY_STAGE=presentation
+REPORT_HTML=/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc/index.html
+RESULT_DIR=/workspace/restore-review-20261111/release_default48_v4/research_priority_lv5p8eqc
+RESEARCH_PRIORITY_CHECK_PASS
