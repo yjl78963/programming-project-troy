@@ -1,0 +1,15 @@
+{
+  "build": "colcon build --symlink-install --packages-select pp_msgs pp_tracking pp_planning pp_safety pp_bridge pp_detection pp_bringup pp_integration",
+  "execution_folder": "/workspace/restore-review-20261111/fe5_new_bag_replay",
+  "commands": {
+    "s3": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/fe5_new_bag_replay; RECORDED_REPLAY_DOMAIN_ID=96 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_replay.tar/closed_s3_prop_replay_det --mode lidar --output-root /workspace/restore-review-20261111/new_replay_20261111/v1_s3'",
+    "aeb_first_run": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/fe5_new_bag_replay; RECORDED_REPLAY_DOMAIN_ID=97 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_replay.tar/closed_s2_d14_aeb_replay_det --mode aeb --through-tick 4424 --output-root /workspace/restore-review-20261111/new_replay_20261111/v1_aeb'",
+    "aeb": "/workspace/restore-review-20261111/ros bash -c 'cd /workspace/restore-review-20261111/fe5_new_bag_replay; RECORDED_REPLAY_DOMAIN_ID=97 bash scripts/run_full_sensor_replay.sh --bag /workspace/analysis_report/extracted/share_20261111_replay.tar/closed_s2_d14_aeb_replay_det --mode aeb --through-tick 4424 --output-root /workspace/restore-review-20261111/new_replay_20261111/v2_aeb_repeat'"
+  },
+  "exit_codes": {
+    "s3": 0,
+    "aeb_first_run": 1,
+    "aeb": 1
+  },
+  "portable_instructions": "docs/full_sensor_replay_20261111.md"
+}

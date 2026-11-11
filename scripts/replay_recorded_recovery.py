@@ -108,7 +108,7 @@ class Replay:
             self.nodes.append(PartialObservationAeb(parameter_overrides=[p('use_sim_time',True),p('ego_speed_negative_tolerance',.2),p('max_tilt',.05),p('max_yaw_rate',.05)]))
         self.probe=rclpy.create_node('recorded_recovery_probe');self.executor=SingleThreadedExecutor()
         for node in [*self.nodes,self.probe]:self.executor.add_node(node)
-        self.outputs={};self.statuses={};self.pubs={};self.classes={}
+        self.outputs={};self.statuses={};self.status_history={};self.pubs={};self.classes={}
         for topic,kind in types.items():
             qos=QoSProfile(depth=30,reliability=ReliabilityPolicy.RELIABLE,
                 durability=DurabilityPolicy.TRANSIENT_LOCAL if topic in CONTEXT else DurabilityPolicy.VOLATILE)
@@ -121,6 +121,8 @@ class Replay:
                     values={v.key:v.value for v in item.values};tick=values.get('tick')
                     if tick is not None:
                         values['reason']=item.message;self.statuses[(t,int(tick))]=values
+                        self.status_history.setdefault((t,int(tick)),[]).append(dict(
+                            stamp_ns=ns(msg.header.stamp),values=dict(values)))
             self.probe.create_subscription(DiagnosticArray,topic,receive,30)
         deadline=time.monotonic()+4.
         while time.monotonic()<deadline:
