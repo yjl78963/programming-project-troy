@@ -1,5 +1,7 @@
 # 11/12 이전 Fusion·AEB·LiDAR 수정과 실제 녹화 재처리
 
+후속 도구는 [원본 확보·새 녹화 절차](aeb_audit_original_request_20261112.md)를 따른다. 같은 실행의 `--sensor-bag` 연결, 근거를 검증한 `--sensor-evidence` 정적 문맥, 새 녹화의 `--capture-manifest`·가시 구간·정지까지 제동 검사를 추가했다. [후속 결과](../results/aeb_audit_followup_20261112/README.md)는 기존 결과와 별도로 보존한다.
+
 이 문서와 `results/recorded_replay_20261112/`를 포함하는 커밋이 전달할 실행 버전이다. 커밋 번호는 `git log -1 --format=%H -- results/recorded_replay_20261112`로 확인한다. 커밋 자체의 SHA를 그 커밋 내용에 넣을 수 없으므로, 결과는 실행 소스 SHA-256과 이 경로의 Git 이력으로 연결한다. 원격 push와 발표 결과 반영은 하지 않았다.
 
 ## 기준과 실행 경로

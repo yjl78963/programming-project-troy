@@ -1,0 +1,530 @@
+{
+  "checked_at_utc": "2026-11-11T03:23:48.345759+00:00",
+  "remote_files": 65,
+  "remote_bytes": 8009382513,
+  "new_files": [],
+  "changed_files": [],
+  "all_65_MD5_matched_local_at": "2026-11-11T02:58:42.496659+00:00",
+  "listing": [
+    {
+      "Path": "pp_runs/fig_csv_20261108.tgz",
+      "Size": 150326,
+      "ModTime": "2026-11-08T04:56:06.556Z",
+      "Hashes": {
+        "md5": "257b8ff0ff24a16f26715a9b2f7b34b0"
+      }
+    },
+    {
+      "Path": "pp_models/carla_c3_v1.pt",
+      "Size": 5605594,
+      "ModTime": "2026-11-07T13:25:46.462Z",
+      "Hashes": {
+        "md5": "bef3e84a52f062080c25171f05a3e34e"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261111_rec.tar",
+      "Size": 1150382080,
+      "ModTime": "2026-11-10T15:28:35.390Z",
+      "Hashes": {
+        "md5": "8e0041f34636c3b9b667ca354b792048"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_aeb_audit.tar",
+      "Size": 1024000,
+      "ModTime": "2026-11-10T13:04:29.582Z",
+      "Hashes": {
+        "md5": "0969d73ba50790833edff0a2511f2d51"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_lidar.tar",
+      "Size": 550451200,
+      "ModTime": "2026-11-10T12:48:56.833Z",
+      "Hashes": {
+        "md5": "9ba1d46b432c164ad4a7236bc04fb2de"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_video.tar.gz",
+      "Size": 66696,
+      "ModTime": "2026-11-10T10:20:49.844Z",
+      "Hashes": {
+        "md5": "ba0971cd4abfd640facd4cc2c03d38b4"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_cap2.tar.gz",
+      "Size": 500988,
+      "ModTime": "2026-11-10T09:25:06.270Z",
+      "Hashes": {
+        "md5": "e787da66b7b8c87bd48d6edf6f57eef8"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_cap.tar.gz",
+      "Size": 1024696,
+      "ModTime": "2026-11-10T08:56:28.186Z",
+      "Hashes": {
+        "md5": "76b96f7d983ff2acb68763db858a9b46"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/RESULTS_20261110_cap.csv",
+      "Size": 6120,
+      "ModTime": "2026-11-10T08:56:27.612Z",
+      "Hashes": {
+        "md5": "6cb20876b74922ec79c1dbdda60fe7ea"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/RESULTS_20261110.csv",
+      "Size": 6114,
+      "ModTime": "2026-11-10T07:57:40.870Z",
+      "Hashes": {
+        "md5": "8a18cb14825106d3cb5c98a15bd5d590"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261110_grace.tar.gz",
+      "Size": 1461178,
+      "ModTime": "2026-11-10T07:51:47.749Z",
+      "Hashes": {
+        "md5": "ddb6b67be5f767b582408fecf3d86b1e"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/share_20261109_integ.tar.gz",
+      "Size": 1870665,
+      "ModTime": "2026-11-09T13:53:52.422Z",
+      "Hashes": {
+        "md5": "c580f50aa8ed85fc164c910ee78e5d83"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/top_raw.txt",
+      "Size": 546485,
+      "ModTime": "2026-11-07T16:23:40.529Z",
+      "Hashes": {
+        "md5": "3109fa7ed2c42af8b938a33f30793296"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/s2_d25m_r1_5600_launch.log",
+      "Size": 4133,
+      "ModTime": "2026-11-07T16:21:43.606Z",
+      "Hashes": {
+        "md5": "5029e7b45ef9939be518a3f1427bc62b"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/s2_d25m_r1_5600.csv",
+      "Size": 46600,
+      "ModTime": "2026-11-07T16:20:14.659Z",
+      "Hashes": {
+        "md5": "fd060220f37eff6a0e99d382fb2617d9"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/s2_d25m_r025.csv",
+      "Size": 54142,
+      "ModTime": "2026-11-07T16:11:35.170Z",
+      "Hashes": {
+        "md5": "de2a051fa70e79c454dd4921886c943e"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/s2_d25m_r025_launch.log",
+      "Size": 4219,
+      "ModTime": "2026-11-07T16:11:33.570Z",
+      "Hashes": {
+        "md5": "55a981fec0e5801ac589d882b56212b9"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/s2_d25m_r1.csv",
+      "Size": 46505,
+      "ModTime": "2026-11-07T16:09:26.724Z",
+      "Hashes": {
+        "md5": "5249e6fb47dfa66d7dc6a96508d123e5"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/README_handoff.txt",
+      "Size": 4014,
+      "ModTime": "2026-11-05T08:45:15.046Z",
+      "Hashes": {
+        "md5": "0162f04d34971e52dccc66f8c132d1aa"
+      }
+    },
+    {
+      "Path": "pp_runs/demo/demo_s2_d45_cap.mp4",
+      "Size": 13168772,
+      "ModTime": "2026-11-10T10:17:01.528Z",
+      "Hashes": {
+        "md5": "429cce7cf4ec3ea7a0f2f4c8bc1aa355"
+      }
+    },
+    {
+      "Path": "pp_runs/demo/demo_s2_d14_cap.mp4",
+      "Size": 13057841,
+      "ModTime": "2026-11-10T10:16:50.940Z",
+      "Hashes": {
+        "md5": "af76b7dbfe1e638493b858ec66534c9f"
+      }
+    },
+    {
+      "Path": "pp_runs/demo/demo_s2_d45_x2.mp4",
+      "Size": 13015906,
+      "ModTime": "2026-11-08T13:58:48.319Z",
+      "Hashes": {
+        "md5": "27b9b5a14649e2e707951b92399c66a3"
+      }
+    },
+    {
+      "Path": "pp_runs/demo/demo_s2_d45_short.mp4",
+      "Size": 7597377,
+      "ModTime": "2026-11-08T13:58:27.829Z",
+      "Hashes": {
+        "md5": "c3752c3b125d20f7a66eaf2f494ca88e"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/README_pp_bags.txt",
+      "Size": 8029,
+      "ModTime": "2026-11-03T10:17:07.979Z",
+      "Hashes": {
+        "md5": "d0439627e9e98065292c4d1ffa940b59"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_s7_watch.txt",
+      "Size": 1429,
+      "ModTime": "2026-11-08T04:47:41.408Z",
+      "Hashes": {
+        "md5": "df1aafd10c44966c1b4878d77637e64d"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r2_watch.txt",
+      "Size": 1417,
+      "ModTime": "2026-11-08T04:47:41.408Z",
+      "Hashes": {
+        "md5": "6706f7db08010d82d14ea6e8ed7445a1"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/sweep_s7.csv",
+      "Size": 678,
+      "ModTime": "2026-11-08T04:47:41.408Z",
+      "Hashes": {
+        "md5": "28b7b4ec827a7ee4a610bf18e7ffde31"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/sweep_s7_v2.csv",
+      "Size": 407,
+      "ModTime": "2026-11-08T04:47:41.408Z",
+      "Hashes": {
+        "md5": "343d88a891d4283a1461a77e88cb8b7a"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r2.csv",
+      "Size": 62417,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "e41481012a2041f9bfb143aaefb628fc"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r1_watch.txt",
+      "Size": 1348,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "65636841c3d284d6c71f10df4ad7eb36"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r1_feet2_watch.txt",
+      "Size": 1369,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "9f710a134f221442e3010f8e7e99a05e"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_s7.csv",
+      "Size": 130525,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "d52f13c2c1ff166688eef43c00c8d21c"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r1.csv",
+      "Size": 59997,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "4851d8b72706311d540e56b2f64242d0"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/vel_r1_feet2.csv",
+      "Size": 59874,
+      "ModTime": "2026-11-08T04:47:41.407Z",
+      "Hashes": {
+        "md5": "59e7caa19da13a8c42c7a2a0b8cf27e2"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_seed1/meta.yaml",
+      "Size": 1357,
+      "ModTime": "2026-11-03T09:58:37.520Z",
+      "Hashes": {
+        "md5": "c2b0c3e6aad9605de61b54490e610b88"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_seed1/20261103_S2_d8m_vp2_seed1_0.mcap",
+      "Size": 885277418,
+      "ModTime": "2026-11-03T09:58:37.303Z",
+      "Hashes": {
+        "md5": "ceb62310a730e8249bfa374a0d287c8f"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_seed1/metadata.yaml",
+      "Size": 6763,
+      "ModTime": "2026-11-03T09:58:37.302Z",
+      "Hashes": {
+        "md5": "31b40ff05dac413095d82c8ea1737391"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_F1_seed1.record.log",
+      "Size": 368176,
+      "ModTime": "2026-11-05T08:41:04.586Z",
+      "Hashes": {
+        "md5": "a954c9151d0077735d7f67215a94c19d"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_F1_seed1.probe.log",
+      "Size": 3715,
+      "ModTime": "2026-11-05T08:41:04.352Z",
+      "Hashes": {
+        "md5": "43bf7cf8a45751486fe513d5692f9079"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_F1_seed1.launch.log",
+      "Size": 6305,
+      "ModTime": "2026-11-05T08:41:03.218Z",
+      "Hashes": {
+        "md5": "b212c1a861281f0d1dbe2e04eca4f88d"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S6_bus_d33m_vp2_seed1.record.log",
+      "Size": 466403,
+      "ModTime": "2026-11-05T08:40:40.858Z",
+      "Hashes": {
+        "md5": "10399321bf759b91b378ae69ff5422a1"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S6_bus_d33m_vp2_seed1.probe.log",
+      "Size": 12086,
+      "ModTime": "2026-11-05T08:40:40.533Z",
+      "Hashes": {
+        "md5": "33f3216721bcabecee328215a2f7fcc8"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S6_bus_d33m_vp2_seed1.launch.log",
+      "Size": 6333,
+      "ModTime": "2026-11-05T08:40:39.413Z",
+      "Hashes": {
+        "md5": "b835bd5389ca361be6a0f8b6f85b4a65"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_seed1.record.log",
+      "Size": 303416,
+      "ModTime": "2026-11-05T08:40:14.596Z",
+      "Hashes": {
+        "md5": "bd60b564aabcbaf01814379db30bca13"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_seed1.probe.log",
+      "Size": 12055,
+      "ModTime": "2026-11-05T08:40:14.168Z",
+      "Hashes": {
+        "md5": "3019050a9139c7ba55997202178200de"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/logs/20261105_S2_d25m_vp2_seed1.launch.log",
+      "Size": 6530,
+      "ModTime": "2026-11-05T08:40:13.041Z",
+      "Hashes": {
+        "md5": "d0b612b70cfb0a894b944fd7c133db39"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1/meta.yaml",
+      "Size": 1453,
+      "ModTime": "2026-11-05T08:40:14.596Z",
+      "Hashes": {
+        "md5": "28f379054e2cdafc2a465731ff30277b"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1/20261105_S2_d25m_vp2_seed1_0.mcap",
+      "Size": 1624162455,
+      "ModTime": "2026-11-05T08:40:14.196Z",
+      "Hashes": {
+        "md5": "98c9a807f1a8fe2904e7939a85302047"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1/metadata.yaml",
+      "Size": 17139,
+      "ModTime": "2026-11-05T08:40:14.194Z",
+      "Hashes": {
+        "md5": "246cdaa7d210d346cf24a2c817fac48b"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_F1_seed1/meta.yaml",
+      "Size": 1538,
+      "ModTime": "2026-11-05T08:41:04.586Z",
+      "Hashes": {
+        "md5": "a2bf3e70f494abd6f9b9423dc4399686"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_F1_seed1/20261105_S2_d25m_vp2_F1_seed1_0.mcap",
+      "Size": 733756461,
+      "ModTime": "2026-11-05T08:41:04.293Z",
+      "Hashes": {
+        "md5": "fb111ed3c0a500c40698dfd840c09740"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S2_d25m_vp2_F1_seed1/metadata.yaml",
+      "Size": 17733,
+      "ModTime": "2026-11-05T08:41:04.292Z",
+      "Hashes": {
+        "md5": "d0110acdecd80e32c981be6ba7381fbc"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S6_bus_d33m_vp2_seed1/meta.yaml",
+      "Size": 1505,
+      "ModTime": "2026-11-05T08:40:40.858Z",
+      "Hashes": {
+        "md5": "2ee70e9999ddabe886a7ffe8f8286e56"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S6_bus_d33m_vp2_seed1/20261105_S6_bus_d33m_vp2_seed1_0.mcap",
+      "Size": 1747089345,
+      "ModTime": "2026-11-05T08:40:40.542Z",
+      "Hashes": {
+        "md5": "ebd16c8ff3cc2a476ce4f6f283a0316c"
+      }
+    },
+    {
+      "Path": "pp_bags/20261105_handoff/20261105_S6_bus_d33m_vp2_seed1/metadata.yaml",
+      "Size": 17434,
+      "ModTime": "2026-11-05T08:40:40.541Z",
+      "Hashes": {
+        "md5": "87fe78aa1964ac6a6eb00ed6715f293c"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_F1_seed1/meta.yaml",
+      "Size": 1441,
+      "ModTime": "2026-11-03T10:03:50.277Z",
+      "Hashes": {
+        "md5": "5d71b8d819031d5514444fa861f5c484"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_F1_seed1/20261103_S2_d8m_vp2_F1_seed1_0.mcap",
+      "Size": 370884553,
+      "ModTime": "2026-11-03T10:03:50.087Z",
+      "Hashes": {
+        "md5": "94da4c2ac1844ea7bb80a726d400cad1"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d8m_vp2_F1_seed1/metadata.yaml",
+      "Size": 6769,
+      "ModTime": "2026-11-03T10:03:50.086Z",
+      "Hashes": {
+        "md5": "7e9cce62393e97fa036d74a956d60552"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d25m_vp2_seed1/meta.yaml",
+      "Size": 1363,
+      "ModTime": "2026-11-03T09:59:20.065Z",
+      "Hashes": {
+        "md5": "9e36dfbeff6c65ff5a73c9f33bf7099c"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d25m_vp2_seed1/20261103_S2_d25m_vp2_seed1_0.mcap",
+      "Size": 885276966,
+      "ModTime": "2026-11-03T09:59:19.836Z",
+      "Hashes": {
+        "md5": "8b04c773ba03b197180e622b4d46d83c"
+      }
+    },
+    {
+      "Path": "pp_bags/20261103_S2_samples/20261103_S2_d25m_vp2_seed1/metadata.yaml",
+      "Size": 6765,
+      "ModTime": "2026-11-03T09:59:19.836Z",
+      "Hashes": {
+        "md5": "5f7cd524ede17433a84a0b0b4ae29866"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/fp_s7/20261105_S7_d8m_vp2_n2_seed1__carla_c3_v1_t773015.jpg",
+      "Size": 309014,
+      "ModTime": "2026-11-08T04:47:41.413Z",
+      "Hashes": {
+        "md5": "5b1a9644c64ad3d50ff9692bd233033e"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/fp_s7/20261105_S7_d8m_vp2_n2_seed1__carla_c3_v1_t773012.jpg",
+      "Size": 312747,
+      "ModTime": "2026-11-08T04:47:41.412Z",
+      "Hashes": {
+        "md5": "9df1c15f0feee1198c1656223ae54700"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/fp_s7/20261105_S7_d8m_vp2_n2_seed1__carla_c3_v1_t772698.jpg",
+      "Size": 315790,
+      "ModTime": "2026-11-08T04:47:41.412Z",
+      "Hashes": {
+        "md5": "5e836b2358b228f8d88d570abcdae74c"
+      }
+    },
+    {
+      "Path": "pp_runs/integ/integ_20261108/fp_s7/20261105_S7_d8m_vp2_n2_seed1__carla_c3_v1_t773009.jpg",
+      "Size": 308344,
+      "ModTime": "2026-11-08T04:47:41.412Z",
+      "Hashes": {
+        "md5": "cc56d5ccb8b0c5ed19e79092ed79d865"
+      }
+    }
+  ]
+}

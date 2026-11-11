@@ -1,0 +1,30 @@
+{
+  "scope": "Real 11/11 CDR split transport regression; not new CARLA recording, not 11/10 audit",
+  "parent_source_sha256": {
+    "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s2_d14_aeb_rec_det/closed_s2_d14_aeb_rec_det_0.mcap": "bb05130c22bda86644ffbbafbbc2fde42b4d896502d6bda7ce9df575f7c20537"
+  },
+  "derived_files_sha256": {
+    "/workspace/restore-review-20261111/aeb_followup/split_actual_20261111/primary/input.db3": "3fad2be3da9b9c71150b30b965327fc2d1abf5f35d368ad4abc4419bd70db4e6",
+    "/workspace/restore-review-20261111/aeb_followup/split_actual_20261111/companion/input_0.db3": "69ad1f05ddee40456dc9530853caf229261c77ac199bc63383ff935a279e49a5",
+    "/workspace/restore-review-20261111/aeb_followup/split_actual_20261111/companion/input_1.db3": "8b260fc051e84b8267d5fe55ac828b8c51c43f93e00963ec52230f93eeb12d30"
+  },
+  "message_counts": [
+    {
+      "/ego/state": 443,
+      "/planning/zone_info": 443,
+      "/perception/detections": 443
+    },
+    {
+      "/tf_static": 1,
+      "/ego/lidar/points": 222,
+      "/ego/state": 221,
+      "/tf": 222
+    },
+    {
+      "/ego/state": 222,
+      "/ego/lidar/points": 221,
+      "/tf": 221
+    }
+  ],
+  "serialized_messages_modified": false
+}
