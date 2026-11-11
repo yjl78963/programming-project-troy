@@ -59,6 +59,21 @@ class RecoveryTest(unittest.TestCase):
         for ego in (48.,49.,50.,51.,52.,53.,55.):self.assertIn(old,self.step(sparse(),ego=ego)['candidates'])
     def test_default_retains_old_rear_face_rejection(self):
         self.core=LidarOccluders();self.assertFalse(self.confirmed()['candidates'])
+    def test_low_moving_returns_do_not_extend_or_reset_parked_vehicle(self):
+        van=np.vstack([rear(s) for s in (52.,54.,56.)])
+        old=self.confirmed(van)['candidates'][0]
+        # Same two-metre graph connection as the recorded child emerging at
+        # the far end, but no vehicle-height support at that position.
+        for y in (-1.6,-1.3,-1.,-.7):
+            child=np.array([(57.8,y+dy,z) for dy in (0.,.2) for z in (.35,1.0)])
+            result=self.step(np.vstack((van,child)))
+            self.assertEqual(result['candidates'],(old,))
+    def test_outer_surface_disappearing_does_not_move_corridor_facing_edge(self):
+        old=self.confirmed()['candidates'][0]
+        for far in (-2.0,-1.8,-1.6,-1.3):
+            points=np.array([(s,y,z) for s in (52.,54.,56.)
+                for y in np.linspace(far,-1.,5) for z in (.3,1.8)])
+            self.assertIn(old,self.step(points)['candidates'])
 
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,14 @@
+[INFO] [1794364523.677254596] [zone_manager]: waiting for /map/zones and /ego/state
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 100/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 200/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 300/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 400/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 500/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 600/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 700/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 800/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 900/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 1000/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 1100/1200
+REPLAY_PROGRESS share_20261111_rec.tar/closed_s3_prop_rec_det 1200/1200
+REPLAY_RESULT=/workspace/restore-review-20261111/recorded_release/v4_latest_s3/summary.json passed

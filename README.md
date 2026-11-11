@@ -1,5 +1,7 @@
 # 생활도로 돌발 위험 대응 자율주행 시스템
 
+**11/11 실제 녹화 재처리 후속 수정:** [Fusion·AEB·LiDAR 수정과 재실행 방법](docs/recorded_replay_20261112.md), [bag별 틱 CSV와 판정](results/recorded_replay_20261112/README.md). 아래 과거 시험 현황과 구분하며, 발표 반영은 동일 커밋의 CARLA 재시험 뒤 결정한다.
+
 **11/12 발표 전 공유 자료:** [ZIP·실행 방법·남은 작업·발표 초안](shared/presentation_2026-11-12/README.md). control bf12c9e의 실제 11개 보고를 반영했고, 크리프/LiDAR 새 시험 코드와 발표 초안을 준비했다. 새 기능의 실제 재시험 결과는 대기 중이다.
 
 **CARLA 기반 L4 운용 개념의 생활도로 저속 자율주행 · 핵심 기능: 스쿨존 가림 보행자 선제 대응**

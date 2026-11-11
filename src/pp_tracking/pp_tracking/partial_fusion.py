@@ -19,8 +19,9 @@ class PartialStatus:
         for item in msg.status:
             tick=next((int(v.value) for v in item.values if v.key=='tick'),None)
             stamp=msg.header.stamp.sec*10**9+msg.header.stamp.nanosec
-            if core.partial_key==(tick,stamp) and core.output_ready:
+            if core.partial_key==(tick,stamp) and core.partial_info:
                 item.values.extend(KeyValue(key=k,value=json.dumps(v,allow_nan=False)) for k,v in core.partial_info.items())
+                item.values.append(KeyValue(key='object_publish_allowed',value=str(core.output_ready)))
         self.pub.publish(msg)
 
 
@@ -32,6 +33,10 @@ class PartialObservationFusion(PresentationFusion):
 
     def finish(self,ego,reason,output=None,*,preserve=False):
         core=self.core
+        if reason.startswith(('UNLOCALIZED_DETECTIONS_WITHHELD','UNLOCALIZED_DETECTION_GAP_WITHHELD')):
+            # Keep valid measurements used to update the tracker; don't poison it with
+            # a second, conflicting update(None) for this same frame.
+            return super().finish(ego,reason,None,preserve=True)
         if (core.output_ready and core.partial_key==(ego.tick,stamp_ns(ego))
                 and reason in ('PUBLISHED','EMPTY_DETECTIONS','VELOCITY_UNCONFIRMED')):
             output=ObjectArray(header=deepcopy(ego.header),tick=ego.tick)
@@ -40,6 +45,9 @@ class PartialObservationFusion(PresentationFusion):
             for track in core.output_tracks:
                 obj=Object(track_id=track.track_id,class_name=track.class_name,confidence=float(track.confidence),
                            age=track.age,num_points=track.num_points)
+                if track.track_id in unknown:
+                    # Legacy Object has no velocity_unknown field.
+                    obj.confidence=0.;obj.num_points=0
                 velocity=track.velocity if track.velocity is not None else (0.,0.,0.)
                 for axis,p,v in zip(('x','y','z'),track.position,velocity):
                     setattr(obj.position,axis,float(p));setattr(obj.velocity,axis,float(v))

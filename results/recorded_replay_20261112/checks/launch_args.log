@@ -1,0 +1,105 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'response_grace':
+        Explicit trial: bounded risk/AEB response-loss stop before persistent latch
+        (default: 'false')
+
+    'occlusion_creep':
+        Opt-in side-occlusion creep at 1 m/s
+        (default: 'false')
+
+    'occluder_source':
+        map baseline | lidar stationary sensor clusters
+        (default: 'map')
+
+    'integration_recovery':
+        Opt-in Nov 10 retest: rebound tolerance .2, AEB tilt .05, partial position output
+        (default: 'false')
+
+    'mode':
+        bag | carla
+        (default: 'bag')
+
+    'method':
+        proposed | aeb | fixed_slow
+        (default: 'proposed')
+
+    'bag':
+        mode:=bag: bag folder
+        (default: '')
+
+    'rate':
+        mode:=bag: replay rate
+        (default: '1.0')
+
+    'bag_delay':
+        mode:=bag: s to wait for nodes (YOLO load)
+        (default: '8.0')
+
+    'scenario':
+        no description given
+        (default: '/workspace/troy-validation/troy-replay-fix/scenarios/s2_parked_crossing.yaml')
+
+    'controller':
+        no description given
+        (default: 'own')
+
+    'gt':
+        no description given
+        (default: 'false')
+
+    'realtime':
+        no description given
+        (default: 'false')
+
+    'realtime_rate':
+        mode:=carla with realtime:=true: sim speed / wall clock (write 0.25, not 1/4)
+        (default: '1.0')
+
+    'start_delay':
+        mode:=carla: s before the first bridge tick, so YOLO/fusion are loaded (the P0 startup supervisor times out 5 s after the first tick)
+        (default: '10.0')
+
+    'p0_trial':
+        true = PR #3 opt-in startup supervisor + speed-tolerant risk (11/08)
+        (default: 'false')
+
+    'exit_with_bridge':
+        no description given
+        (default: 'true')
+
+    'half':
+        false on the GTX 1060 (slow FP16)
+        (default: 'true')
+
+    'debug_image':
+        no description given
+        (default: 'false')
+
+    'conf':
+        detector confidence; empty = detection.yaml (c3 0.6)
+        (default: '')
+
+    'lane_width':
+        R1/R2 4.0, Town10 3.5
+        (default: '3.5')
+
+    'left_lanes':
+        no description given
+        (default: '1')
+
+    'right_lanes':
+        lanes right of the ego lane (S6 inner lane: 1, with left_lanes:=0)
+        (default: '0')
+
+    'feet_margin_px':
+        box bottom within this many px of the image bottom = feet not visible; -1 = every box visible (11/07 rehearsal)
+        (default: '2.0')
+
+    'rviz':
+        no description given
+        (default: 'false')
+
+    'dds_profile':
+        auto = <repo>/scripts/fastdds_local.xml (8 MB SHM, loopback), none, or a path
+        (default: 'auto')

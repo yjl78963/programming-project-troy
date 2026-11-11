@@ -1,0 +1,1 @@
+[carla_bridge-1] [INFO] [1794322974.281272355] [carla_bridge]: [event] tick 1008267 collision ego hit walker.pedestrian.0009

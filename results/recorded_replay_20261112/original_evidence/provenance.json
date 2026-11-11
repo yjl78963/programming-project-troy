@@ -1,0 +1,9 @@
+{
+  "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+  "members_sha256": {
+    "closed_s2_d14_aeb_rec.csv": "241d34f33cb579029be1a6a4ea636833edc3fc72ddfae68ff6250d991bcb46dc",
+    "rec_diag_20261111.txt": "b0c76f5ac870755ce6ff8dc4ee941915fa3be00558ee8525758405b0d66487f4",
+    "closed_s2_d14_aeb_rec_launch.log": "a5af69c29ba3be0fd4bd8fa44fb9d045afce94b40d763fee14e7fd349770c1cb"
+  },
+  "use": "Original observed failure evidence only; never fed as fresh decision outputs"
+}
