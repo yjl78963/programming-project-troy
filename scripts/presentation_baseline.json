@@ -1,5 +1,5 @@
 {
-  "control_commit": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+  "control_commit": "aa6f5fae3082b3b33dc98022035066c6d2d7b0a5",
   "required_source_sha256": {
     "src/pp_bringup/launch/integ.launch.py": "9487a1e5068825ff802f4eb247d9758eb5dfb2107b0a03c49b19e2c2a8b6b3a8",
     "src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",

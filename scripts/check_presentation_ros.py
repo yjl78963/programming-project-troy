@@ -119,7 +119,7 @@ def run():
         return dict(reason=reason)
     exercise('actual_Fusion_other_position_error_still_withholds',FusionHarness,disagreement)
     return dict(status='passed',case_count=len(cases),cases=cases,synthetic_inputs=True,
-                current_control_provider_commit='f0494ebe590428d60d75705ca570b2e7653aedd4',
+                current_control_provider_commit='aa6f5fae3082b3b33dc98022035066c6d2d7b0a5',
                 C3_inference_run=False,CARLA_closed_loop_run=False,research_PC_results_independently_verified=False)
 
 

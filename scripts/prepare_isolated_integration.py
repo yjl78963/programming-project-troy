@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 
-CONTROL = 'f0494ebe590428d60d75705ca570b2e7653aedd4'
+CONTROL = 'aa6f5fae3082b3b33dc98022035066c6d2d7b0a5'
 REMOTE = 'https://github.com/yjl78963/programming-project-troy.git'
 
 
