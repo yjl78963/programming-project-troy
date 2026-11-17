@@ -1,0 +1,20 @@
+[
+  "ros2",
+  "bag",
+  "play",
+  "/tmp/troy-s3-inputs/extracted/closed_s3_prop_replay_det",
+  "--rate",
+  "5.0",
+  "--delay",
+  "1",
+  "--disable-keyboard-controls",
+  "--topics",
+  "/clock",
+  "/ego/state",
+  "/map/route",
+  "/map/zones",
+  "/planning/zone_info",
+  "/perception/objects",
+  "/ego/camera/front/image_raw",
+  "/ego/lidar/points"
+]

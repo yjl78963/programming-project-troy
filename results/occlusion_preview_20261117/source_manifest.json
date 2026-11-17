@@ -1,0 +1,30 @@
+{
+  "branch": "feat/yongjae-s3-preview-20261117",
+  "base_sha": "e4673b7d68496065e14f5c1126013873575ef5ea",
+  "author": "이용재 <yjl78963@naver.com>",
+  "new_control_sha": "aa6f5fae3082b3b33dc98022035066c6d2d7b0a5",
+  "provider_control_sha": "b9975a494a58b2d9b42fc40c055ad3819501e2b8",
+  "original_preserved_SHA_diff": true,
+  "archive_md5": "47730a55e82442014969fc0f066a8e69",
+  "archive_md5_matches_committed_prior_inventory": true,
+  "no_commit_or_push": true,
+  "CARLA_run": false,
+  "files": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "1f973183fcfa8d1447ae7f6c86ee4f33d2c41590996f2190e18c57dadd621815",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "7691dcc1e7ba8bbcb0c7af37371626f30c8162ec5621c87a1f73ede2584f0cff",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "2272548d91dfc42ec8e54a24134d8c3880164a0da19bedf566cf2eff029ad5f3",
+    "src/pp_planning/test/test_occlusion_preview.py": "17cfbf0f861b301f964656568035d877fec1c999bdb04587e784a97d7a12890a",
+    "scripts/check_occlusion_preview_ros.py": "a8843ece7cbee441b3fb224dac918a2b8c6020ea903a1680520f14180da35842",
+    "scripts/replay_occlusion_preview.py": "ee483bada69a5de40304ea94524692a76e95304db72561658dfdc946957f0ec3"
+  },
+  "unit_tests_passed": 92,
+  "actual_ROS_cases_passed": 7,
+  "launch_cases_passed": 5,
+  "final_bag_report": "bag_final/summary.json",
+  "CSV_LF_normalized_cells_unchanged": [
+    "results/occlusion_preview_20261117/bag_native/ticks.csv",
+    "results/occlusion_preview_20261117/bag_synchronized_initial/ticks.csv",
+    "results/occlusion_preview_20261117/bag_synchronized/ticks.csv",
+    "results/occlusion_preview_20261117/bag_final/ticks.csv"
+  ]
+}

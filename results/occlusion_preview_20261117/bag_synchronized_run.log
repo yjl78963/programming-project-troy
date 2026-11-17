@@ -1,0 +1,71 @@
+[INFO] [1794917565.017741044] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794917565.031743797] [risk_baseline]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794917565.037113512] [risk_baseline]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[INFO] [1794917565.048955554] [risk_preview]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794917565.053329340] [risk_preview]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+ORIGINAL_BAG_PROGRESS 100
+ORIGINAL_BAG_PROGRESS 200
+ORIGINAL_BAG_PROGRESS 300
+ORIGINAL_BAG_PROGRESS 400
+ORIGINAL_BAG_PROGRESS 500
+ORIGINAL_BAG_PROGRESS 600
+ORIGINAL_BAG_PROGRESS 700
+ORIGINAL_BAG_PROGRESS 800
+{
+  "status": "passed",
+  "checks": {
+    "player_exit_zero": true,
+    "all_selected_original_topics_received": true,
+    "all_ego_ticks_paired_once": true,
+    "preview_observed": true,
+    "preview_never_raises_target": true,
+    "current_emergencies_preserved": true,
+    "approach_observed": true,
+    "all_sensor_health_observed": true
+  },
+  "scope": "Recorded Risk-stage inputs and measured Health; fixed ego trajectory; no CARLA counterfactual",
+  "expected": {
+    "/planning/zone_info": 830,
+    "/map/zones": 1,
+    "/clock": 830,
+    "/ego/camera/front/image_raw": 830,
+    "/map/route": 1,
+    "/ego/lidar/points": 830,
+    "/ego/state": 830,
+    "/perception/objects": 830
+  },
+  "received": {
+    "/map/route": 1,
+    "/map/zones": 1,
+    "/clock": 830,
+    "/planning/zone_info": 830,
+    "/perception/objects": 830,
+    "/ego/camera/front/image_raw": 830,
+    "/ego/lidar/points": 830,
+    "/ego/state": 830
+  },
+  "ego_ticks": 830,
+  "paired_ticks": 830,
+  "preview_lower_target_ticks": 81,
+  "first_lower_target_tick": 922,
+  "first_lower_target_s": 6.139112325206054,
+  "approach_emergency": {
+    "baseline": 13,
+    "preview": 13
+  },
+  "healthy_ticks": 830,
+  "bag": "/tmp/troy-s3-inputs/extracted/closed_s3_prop_replay_det",
+  "rate": null,
+  "delivery_mode": "header_synchronized_original_CDR",
+  "recorded_Risk_or_control_outputs_replayed": false,
+  "recorded_zone_and_objects_used_as_Risk_inputs": true,
+  "head": "e4673b7d68496065e14f5c1126013873575ef5ea",
+  "source_sha256": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "e0bed6a84d19df39f154d5c44296652236adc9442226abbbe8d552cb44bca82d",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "a1cdc23152b05687c32e5c9e76a0b8e1b0fedc4c706da244c787540693d5ec8c"
+  },
+  "imports": {
+    "baseline": "/home/jaey/programming-project-troy-reclone-20261117/src/pp_planning/pp_planning/presentation_creep_risk.py",
+    "preview": "/home/jaey/programming-project-troy-reclone-20261117/src/pp_planning/pp_planning/presentation_creep_risk.py"
+  }
+}

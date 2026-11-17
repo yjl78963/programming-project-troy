@@ -50,6 +50,9 @@ def load_control(path):
             raise RuntimeError('response_grace must be true or false')
         creep = LaunchConfiguration('occlusion_creep').perform(context)
         source = LaunchConfiguration('occluder_source').perform(context)
+        preview = LaunchConfiguration('occlusion_preview').perform(context)
+        if preview not in ('true', 'false'):
+            raise RuntimeError('occlusion_preview must be true/false')
         recovery = LaunchConfiguration('integration_recovery').perform(context)
         if recovery not in ('true','false') or (recovery=='true' and flag!='true'):
             raise RuntimeError('integration_recovery must be true/false and requires response_grace:=true')
@@ -76,10 +79,12 @@ def load_control(path):
                 kwargs['arguments']=['-m','pp_tracking.partial_fusion',*kwargs.get('arguments',[])]
             if recovery=='true' and identity in (('pp_integration','risk_evaluator_ctx_p0'),('pp_integration','risk_evaluator_ctx')):
                 kwargs['parameters']=[*kwargs.get('parameters',[]),{'ego_speed_negative_tolerance':.2}]
-            if creep == 'true' and identity in (('pp_integration','risk_evaluator_ctx_p0'), ('pp_integration','risk_evaluator_ctx')):
+            if (creep == 'true' or preview == 'true') and identity in (('pp_integration','risk_evaluator_ctx_p0'), ('pp_integration','risk_evaluator_ctx')):
                 kwargs.pop('package'); kwargs['executable'] = sys.executable
                 kwargs['arguments'] = ['-m', 'pp_planning.presentation_creep_risk', *kwargs.get('arguments', [])]
-                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occlusion_creep_speed': 1.0}]
+                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occlusion_creep_speed': 1.0 if creep == 'true' else 0.,
+                    'occlusion_preview_distance': 40. if preview == 'true' else 0.,
+                    'occlusion_preview_deceleration': 1.5, 'occlusion_preview_step': .5}]
             if source == 'lidar' and identity == ('pp_planning','zone_manager'):
                 kwargs.pop('package'); kwargs['executable'] = sys.executable
                 kwargs['arguments'] = ['-m', 'pp_planning.lidar_zone_trial', *kwargs.get('arguments', [])]
@@ -98,6 +103,8 @@ def load_control(path):
             DeclareLaunchArgument('response_grace', default_value='false',
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
             DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep at 1 m/s'),
+            DeclareLaunchArgument('occlusion_preview', default_value='false',
+                description='Opt-in spatial cap preview: 40 m, 0.5 m steps, 1.5 m/s^2'),
             DeclareLaunchArgument('occluder_source', default_value='map', description='map baseline | lidar stationary sensor clusters'),
             DeclareLaunchArgument('integration_recovery', default_value='false',
                 description='Opt-in Nov 10 retest: rebound tolerance .2, AEB tilt .05, partial position output'),

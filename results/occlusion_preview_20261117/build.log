@@ -1,0 +1,15 @@
+Starting >>> pp_msgs
+--- stderr: pp_msgs
+gmake[2]: Warning: File '/home/jaey/programming-project-troy-reclone-20261117/src/pp_msgs/msg/Actor.msg' has modification time 30935 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+---
+Finished <<< pp_msgs [28.2s]
+Starting >>> pp_tracking
+Starting >>> pp_safety
+Finished <<< pp_safety [1.77s]
+Finished <<< pp_tracking [1.78s]
+Starting >>> pp_planning
+Finished <<< pp_planning [1.45s]
+
+Summary: 4 packages finished [31.7s]
+  1 package had stderr output: pp_msgs

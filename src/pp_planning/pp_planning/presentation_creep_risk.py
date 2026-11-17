@@ -3,7 +3,7 @@ import rclpy
 from diagnostic_msgs.msg import KeyValue
 from rcl_interfaces.msg import SetParametersResult
 
-from .occlusion_creep import CreepCoordinator, validate_speed
+from .occlusion_creep import CreepCoordinator, PreviewPolicy, validate_speed
 from .presentation_risk import PresentationRisk
 
 
@@ -16,7 +16,17 @@ class CreepStatus:
 
     def publish(self, msg):
         for item in msg.status:
-            item.values.append(KeyValue(key='occlusion_creep_speed', value=str(self.node.creep_speed)))
+            item.values.extend([
+                KeyValue(key='occlusion_creep_speed', value=str(self.node.creep_speed)),
+                KeyValue(key='occlusion_preview_distance', value=str(self.node.preview.distance)),
+                KeyValue(key='occlusion_preview_deceleration', value=str(self.node.preview.deceleration)),
+                KeyValue(key='occlusion_preview_step', value=str(self.node.preview.step))])
+            result = getattr(self.node.core, 'last_occlusion', None)
+            tick = next((v.value for v in item.values if v.key == 'tick'), None)
+            if result is not None and tick == str(getattr(self.node.core, 'last_occlusion_tick', None)):
+                item.values.extend([
+                    KeyValue(key='occlusion_current_cap', value=str(result.stop_cap)),
+                    KeyValue(key='occlusion_preview_bound', value=str(result.v_allowed))])
         self.pub.publish(msg)
 
 
@@ -25,16 +35,24 @@ class PresentationCreepRisk(PresentationRisk):
         super().__init__(**kwargs)
         self.declare_parameter('occlusion_creep_speed', 0.)
         self.creep_speed = validate_speed(self.get_parameter('occlusion_creep_speed').value)
+        for name, default in (('occlusion_preview_distance', 0.),
+                              ('occlusion_preview_deceleration', 1.5),
+                              ('occlusion_preview_step', .5)):
+            self.declare_parameter(name, default)
+        self.preview = PreviewPolicy(*(self.get_parameter(name).value for name in
+            ('occlusion_preview_distance', 'occlusion_preview_deceleration', 'occlusion_preview_step')))
         self.ensure_trial()
         self.status_pub = CreepStatus(self.status_pub, self)
         self.add_on_set_parameters_callback(lambda values: SetParametersResult(
-            successful=not any(p.name == 'occlusion_creep_speed' for p in values),
+            successful=not any(p.name in ('occlusion_creep_speed', 'occlusion_preview_distance',
+                'occlusion_preview_deceleration', 'occlusion_preview_step') for p in values),
             reason='Restart risk_evaluator to change creep policy'))
 
     def ensure_trial(self):
         super().ensure_trial()
-        if hasattr(self, 'creep_speed') and not isinstance(self.core, CreepCoordinator):
-            coordinator = CreepCoordinator(self.braking, self.pedestrian, creep_speed=self.creep_speed)
+        if hasattr(self, 'preview') and not isinstance(self.core, CreepCoordinator):
+            coordinator = CreepCoordinator(self.braking, self.pedestrian,
+                creep_speed=self.creep_speed, preview=self.preview)
             coordinator.__dict__.update(self.core.__dict__)
             self.core = coordinator
 
