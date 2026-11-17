@@ -1,0 +1,53 @@
+[INFO] [1794918813.960811614] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918813.969672329] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918813.984362550] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918813.987615283] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918814.092923476] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918814.097991255] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+PREVIEW_ROS_CASE preview passed
+[INFO] [1794918814.315159712] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918814.322699421] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918814.338419423] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918814.341104492] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918814.375379960] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918814.378706104] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+PREVIEW_ROS_CASE disabled passed
+[INFO] [1794918814.680656692] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918814.688312084] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918814.702159362] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918814.704098807] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918814.742096896] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918814.745634650] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+PREVIEW_ROS_CASE child passed
+[INFO] [1794918815.027095735] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918815.034645453] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918815.049463014] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918815.051470949] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918815.084904640] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918815.088117349] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+[WARN] [1794918815.975814996] [risk_evaluator]: WAIT_OBJECTS
+PREVIEW_ROS_CASE missing passed
+[INFO] [1794918816.235303502] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918816.242884496] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918816.256643561] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918816.258780274] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918816.294131617] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918816.297454358] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+PREVIEW_ROS_CASE emergency passed
+[INFO] [1794918816.589453510] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918816.597460049] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918816.621493171] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918816.623471670] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918816.660184728] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918816.663496782] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+PREVIEW_ROS_CASE frozen passed
+[INFO] [1794918816.895603191] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918816.903141222] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794918816.916541158] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794918816.918491852] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794918816.952953813] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918816.956374484] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+[WARN] [1794918817.225992569] [zone_manager]: SESSION_CHANGED_REPUBLISH_MAP: zone request withheld
+[WARN] [1794918817.226333711] [zone_manager]: ZONE_MAP_NOT_RECEIVED: zone request withheld
+[WARN] [1794918817.227296793] [health_monitor]: SESSION_CHANGED: receipt caches cleared
+PREVIEW_ROS_CASE rewind passed

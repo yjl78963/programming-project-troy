@@ -1,0 +1,77 @@
+[INFO] [1794918772.269267338] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794918772.281078678] [risk_baseline]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918772.285360817] [risk_baseline]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[INFO] [1794918772.296070382] [risk_preview]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794918772.299319579] [risk_preview]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+ORIGINAL_BAG_PROGRESS 100
+ORIGINAL_BAG_PROGRESS 200
+ORIGINAL_BAG_PROGRESS 300
+ORIGINAL_BAG_PROGRESS 400
+ORIGINAL_BAG_PROGRESS 500
+ORIGINAL_BAG_PROGRESS 600
+ORIGINAL_BAG_PROGRESS 700
+ORIGINAL_BAG_PROGRESS 800
+{
+  "status": "passed",
+  "checks": {
+    "player_exit_zero": true,
+    "all_selected_original_topics_received": true,
+    "all_ego_ticks_paired_once": true,
+    "preview_observed": true,
+    "approach_observed": true,
+    "all_sensor_health_observed": true,
+    "ordinary_targets_not_raised": true,
+    "no_added_emergency": true,
+    "tolerance_effect_observed": true,
+    "rescued_target_within_original_cap": true,
+    "rescued_ticks_within_distance_budget": true
+  },
+  "scope": "Recorded Risk-stage inputs and measured Health; fixed ego trajectory; no CARLA counterfactual",
+  "expected": {
+    "/planning/zone_info": 830,
+    "/map/zones": 1,
+    "/clock": 830,
+    "/ego/camera/front/image_raw": 830,
+    "/map/route": 1,
+    "/ego/lidar/points": 830,
+    "/ego/state": 830,
+    "/perception/objects": 830
+  },
+  "received": {
+    "/map/route": 1,
+    "/map/zones": 1,
+    "/clock": 830,
+    "/planning/zone_info": 830,
+    "/perception/objects": 830,
+    "/ego/camera/front/image_raw": 830,
+    "/ego/lidar/points": 830,
+    "/ego/state": 830
+  },
+  "ego_ticks": 830,
+  "paired_ticks": 830,
+  "preview_lower_target_ticks": 81,
+  "distance_tolerance": 1.0,
+  "rescued_emergency_ticks": 14,
+  "max_rescued_extra_stopping_distance": 0.6519957133134788,
+  "first_lower_target_tick": 922,
+  "first_lower_target_s": 6.139112325206054,
+  "approach_emergency": {
+    "baseline": 13,
+    "preview": 0
+  },
+  "healthy_ticks": 830,
+  "bag": "/tmp/troy-s3-inputs/extracted/closed_s3_prop_replay_det",
+  "rate": null,
+  "delivery_mode": "header_synchronized_original_CDR",
+  "recorded_Risk_or_control_outputs_replayed": false,
+  "recorded_zone_and_objects_used_as_Risk_inputs": true,
+  "head": "c616273e44a397f515d0efb60b0145553b9d4f8a",
+  "source_sha256": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "2581c5ef0b1f85e656355f14ab201c39d9d5a0593049e6613c6cdd2617e247d7",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "cb428a72ac00b0f73ca7177d045f981e007ab4755bb5cffb8f749621f5ae3377"
+  },
+  "imports": {
+    "baseline": "/home/jaey/programming-project-troy-reclone-20261117/src/pp_planning/pp_planning/presentation_creep_risk.py",
+    "preview": "/home/jaey/programming-project-troy-reclone-20261117/src/pp_planning/pp_planning/presentation_creep_risk.py"
+  }
+}

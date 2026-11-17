@@ -35,7 +35,7 @@ TOPICS = {'/clock':Clock, '/ego/state':EgoState, '/map/route':Route,
           '/ego/lidar/points':PointCloud2}
 
 
-def run(bag, output, rate, synchronized=False):
+def run(bag, output, rate, synchronized=False, distance_tolerance=0.):
     root = Path.cwd()
     if output.resolve().is_relative_to(bag.resolve()):
         raise ValueError('Audit output must be outside the original bag')
@@ -49,7 +49,7 @@ def run(bag, output, rate, synchronized=False):
     health = HealthMonitor(parameter_overrides=[Parameter('use_sim_time',value=True)])
     nodes = [health]
     received = Counter(); egos = {}; zone_counts = Counter(); object_counts = Counter()
-    health_by_tick = {}; requests = {k:{} for k in ('baseline','preview')}; statuses = {k:{} for k in requests}
+    health_by_tick = {}; zones = {}; requests = {k:{} for k in ('baseline','preview')}; statuses = {k:{} for k in requests}
     for label, distance in (('baseline',0.),('preview',40.)):
         node = PresentationCreepRisk(cli_args=['--ros-args', '-r', '__node:=risk_'+label,
             '-r', '/planning/speed_requests:=/audit/'+label+'/requests',
@@ -59,6 +59,7 @@ def run(bag, output, rate, synchronized=False):
                 Parameter('zone_config',value=str(root/'src/pp_bringup/config/zone_manager.yaml')),
                 Parameter('occlusion_creep_speed',value=1.),
                 Parameter('occlusion_preview_distance',value=distance),
+                Parameter('occlusion_distance_tolerance',value=distance_tolerance if label=='preview' else 0.),
                 Parameter('ego_speed_negative_tolerance',value=.2)])
         nodes.append(node)
     probe = rclpy.create_node('preview_bag_probe');nodes.append(probe)
@@ -66,7 +67,8 @@ def run(bag, output, rate, synchronized=False):
     def receive(topic, msg):
         received[topic] += 1
         if topic=='/ego/state':egos[msg.tick]=msg
-        elif topic=='/planning/zone_info':zone_counts[msg.tick]+=1
+        elif topic=='/planning/zone_info':
+            zone_counts[msg.tick]+=1;zones[msg.tick]=msg
         elif topic=='/perception/objects':object_counts[msg.tick]+=1
     for topic, kind in TOPICS.items():
         qos = QoSProfile(depth=50,reliability=ReliabilityPolicy.RELIABLE,
@@ -177,10 +179,35 @@ def run(bag, output, rate, synchronized=False):
             current_emergencies_preserved=all(r['preview_emergency']==r['baseline_emergency'] for r in pairs),
             approach_observed=bool(approach),
             all_sensor_health_observed=len(health_by_tick)==expected['/ego/state'])
-        report=dict(status='passed' if all(checks.values()) else 'failed',checks=checks,
+        if distance_tolerance:
+            rescued=[r for r in pairs if r['baseline_emergency'] and not r['preview_emergency']]
+            checks.pop('preview_never_raises_target')
+            checks.pop('current_emergencies_preserved')
+            checks['ordinary_targets_not_raised']=all(r['preview_speed']<=r['baseline_speed']+1e-9 for r in pairs if not r['baseline_emergency'])
+            checks['no_added_emergency']=all(not r['preview_emergency'] or r['baseline_emergency'] for r in pairs)
+            checks['tolerance_effect_observed']=bool(rescued)
+            checks['rescued_target_within_original_cap']=all(r['preview_speed']<=float(r['preview_cap'])+1e-9 for r in rescued)
+            excess=[];budget_valid=True
+            policy=nodes[2].braking
+            for r in rescued:
+                ego=egos[r['tick']]
+                needed=ego.speed*policy.reaction_time+ego.speed*ego.speed/(2.*policy.a_brake)
+                for c in zones[r['tick']].occlusions:
+                    if c.cleared or ego.route_s-policy.rear_offset-policy.pass_margin>c.s_end:continue
+                    point=c.s_start if c.lateral_gap==0 else c.s_end
+                    budget=point-ego.route_s-policy.front_offset-policy.stop_margin
+                    if c.lateral_gap>0:
+                        budget=max(budget,nodes[2].creep_speed*policy.reaction_time+nodes[2].creep_speed**2/(2.*policy.a_brake))
+                    over=max(0.,needed-budget);excess.append(over)
+                    budget_valid=budget_valid and over<=(distance_tolerance if c.lateral_gap>0 else 0.)+1e-9
+            checks['rescued_ticks_within_distance_budget']=budget_valid and bool(excess)
+        else:
+            rescued=[];excess=[]
+        report=dict(status='passed'  if all(checks.values()) else 'failed',checks=checks,
             scope='Recorded Risk-stage inputs and measured Health; fixed ego trajectory; no CARLA counterfactual',
             expected=expected,received=dict(received),ego_ticks=len(rows),paired_ticks=len(pairs),
-            preview_lower_target_ticks=len(changed),
+            preview_lower_target_ticks=len(changed),distance_tolerance=distance_tolerance,
+            rescued_emergency_ticks=len(rescued),max_rescued_extra_stopping_distance=max(excess) if excess else None,
             first_lower_target_tick=changed[0]['tick'] if changed else None,
             first_lower_target_s=changed[0]['ego_s'] if changed else None,
             approach_emergency={label:sum(bool(r[label+'_emergency']) for r in approach) for label in requests},
@@ -211,6 +238,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--bag',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--rate',type=float,default=5.)
     p.add_argument('--synchronized',action='store_true',help='Replay original CDR with a header-stamp barrier')
+    p.add_argument('--distance-tolerance',type=float,default=0.)
     a=p.parse_args()
+    if not 0<=a.distance_tolerance<=1.:p.error('distance-tolerance must be 0..1 m')
     if not 0<a.rate<=10.:p.error('rate must be >0 and <=10')
-    raise SystemExit(run(a.bag,a.output,a.rate,a.synchronized))
+    raise SystemExit(run(a.bag,a.output,a.rate,a.synchronized,a.distance_tolerance))
