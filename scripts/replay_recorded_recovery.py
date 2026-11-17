@@ -50,11 +50,39 @@ def records(files,topics):
                     if identity in kinds:
                         name,kind=kinds[identity];yield name,kind,bytes(data),int(stamp)
         else:
-            from mcap.reader import make_reader
+            try:
+                from mcap.reader import make_reader
+            except ModuleNotFoundError as error:
+                if error.name not in ('mcap', 'mcap.reader'):
+                    raise
+                # Humble's native MCAP plugin can read the same original CDR
+                # without requiring a second Python MCAP implementation.
+                yield from native_mcap_records(path, topics)
+                continue
             with path.open('rb') as f:
                 for schema,channel,msg in make_reader(f).iter_messages(topics=topics):
                     if schema is None or channel.message_encoding!='cdr':raise ValueError('TYPED_CDR_REQUIRED')
                     yield channel.topic,schema.name,bytes(msg.data),int(msg.log_time)
+
+
+def native_mcap_records(path, topics):
+    import rosbag2_py
+    reader = rosbag2_py.SequentialReader()
+    reader.open(rosbag2_py.StorageOptions(uri=str(path), storage_id='mcap'),
+                rosbag2_py.ConverterOptions('cdr', 'cdr'))
+    kinds = {}
+    for metadata in reader.get_all_topics_and_types():
+        if metadata.name in topics:
+            if metadata.serialization_format != 'cdr':
+                raise ValueError('TYPED_CDR_REQUIRED')
+            kinds[metadata.name] = metadata.type
+    reader.set_filter(rosbag2_py.StorageFilter(topics=sorted(kinds)))
+    if not kinds:
+        return
+    while reader.has_next():
+        name, data, stamp = reader.read_next()
+        if name in kinds:
+            yield name, kinds[name], bytes(data), int(stamp)
 
 
 def ns(stamp):return stamp.sec*10**9+stamp.nanosec

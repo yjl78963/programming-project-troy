@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-COLLECTOR_REVISION = '09a53bc0dc39ea3620a1dab4bf37324c6b845a9a'
+COLLECTOR_REVISION = '2aa8cb2ccea5c7262b858ae0df4fb4625761e6c5'
 COLLECTOR_SHA256 = 'bfae97678512e8b2e7a7d57e20929f508250bc6f6630f98ee98bcd16282ba827'
 MODEL_SHA256 = 'ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41'
 TORCH = 'https://download-r2.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=92af92c569de5da937dd1afb45ecfdd598ec1254cf2e49e3d698cb24d71aae14'

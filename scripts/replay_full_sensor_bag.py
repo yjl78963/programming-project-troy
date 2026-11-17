@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay self-contained real sensor bags into unchanged fe5c7f7 decision nodes.
+"""Replay self-contained real sensor bags into mapped fe5c7f7 (ff70033) decision baseline.
 
 Replay is header-synchronized, one ego frame at a time. Original CDR/clock values
 are preserved; original DDS arrival delays and counterfactual CARLA motion are not.
@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from replay_recorded_recovery import ROOT,Replay,digest,index_recording,source_files,ns
 
-DECISION='fe5c7f71044b6075a42b0c3632b164a4b0fbe182'
+DECISION='ff7003319c189e13d9430897b4e5b4caebbd573a'
 BASE={'/clock','/tf','/tf_static','/ego/state','/ego/lidar/points'}
 CONSTANT={'/tf_static','/map/route','/map/zones'}
 INPUTS={'lidar':BASE|{'/map/route','/map/zones'},
@@ -37,7 +37,7 @@ def decision_hashes(working_tree=False):
             raw=subprocess.check_output(['git','show',DECISION+':'+rel],cwd=ROOT)
             h=hashlib.sha256(raw).hexdigest()
             actual=digest(ROOT/rel)
-            if not working_tree and actual!=h:raise ValueError('DECISION_SOURCE_DIFFERS_FROM_FE5:'+rel)
+            if not working_tree and actual!=h:raise ValueError('DECISION_SOURCE_DIFFERS_FROM_PIN:'+rel)
             expected[rel]=actual
     return expected
 

@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 
 URL = 'https://downloads.carlasim.com/Linux/CARLA_0.9.15.tar.gz'
 RELEASE = 'https://github.com/carla-simulator/carla/releases/tag/0.9.15'
-GPU_REVISION = 'bc99becc9ab474458fc895d5ef337053b6f2d71b'
+GPU_REVISION = 'fb0bead05a1a281fc7f7ad9506590fed4c7360c5'
 GPU_SHA = '43659de777ba38b58057bae2b659a7686eb2a3266559b2384d8055ebe23e9811'
 KIND = 'managed_carla_0_9_15_v1'
 GIB = 1024**3

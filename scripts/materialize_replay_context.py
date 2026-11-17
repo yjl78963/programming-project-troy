@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-PIN = 'c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54'
+PIN = 'b9975a494a58b2d9b42fc40c055ad3819501e2b8'
 PATHS = ['src/pp_integration', 'src/pp_bringup/launch/integ.launch.py']
 
 

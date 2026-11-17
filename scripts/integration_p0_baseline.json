@@ -1,5 +1,5 @@
 {
-  "baseline_commit": "acb285f878ffbf653402de169894edefbb7495f5",
+  "baseline_commit": "a658f176e2e3dd87f7eb641b6cd1f0e95121c7b9",
   "required_source_sha256": {
     "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
     "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",

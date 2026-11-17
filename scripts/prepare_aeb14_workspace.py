@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import subprocess
 
-CONTROL='c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54'
-TRIAL='fe5c7f71044b6075a42b0c3632b164a4b0fbe182'
+CONTROL='b9975a494a58b2d9b42fc40c055ad3819501e2b8'
+TRIAL='ff7003319c189e13d9430897b4e5b4caebbd573a'
 ROOTS=['src/pp_bridge','src/pp_bringup','src/pp_detection','src/pp_integration']
 
 

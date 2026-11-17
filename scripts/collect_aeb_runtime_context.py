@@ -13,7 +13,10 @@ import subprocess
 import sys
 import tempfile
 
-VERIFIED_RELEASE = 'd08ad5876a8197c1c97cbf3cfcffe8e9abd20e46'
+VERIFIED_RELEASE = 'de2cf75129b841ac4340c1eb9313fa5991e78b30'
+# Historical reports retain their original revision; the mapped commit has the
+# identical tree (see results/closeout_20261118/commit_pin_audit.json).
+LEGACY_VERIFIED_RELEASE = 'd08ad5876a8197c1c97cbf3cfcffe8e9abd20e46'
 
 
 def require(value, reason):
@@ -38,7 +41,7 @@ def inside(path, root):
 
 def prior_results(path):
     prior = read_json(path)
-    require(prior.get('status') == 'passed' and prior.get('revision') == VERIFIED_RELEASE,
+    require(prior.get('status') == 'passed' and prior.get('revision') in (VERIFIED_RELEASE, LEGACY_VERIFIED_RELEASE),
             'PREVIOUS_RELEASE_NOT_VERIFIED')
     require(prior.get('original_source_unchanged') is True and prior.get('synthetic_inputs') is True
             and prior.get('CARLA_started') is False, 'PREVIOUS_SCOPE_OR_SOURCE_CHANGED')
@@ -73,7 +76,8 @@ def prior_results(path):
     after = read_json(workspace.parent/'original_after.json')
     require(before == after, 'PREVIOUS_ORIGINAL_SNAPSHOT_MISMATCH')
     return prior, dict(status='verified', cases=48, stages=records, source_files_verified=len(sources),
-                       top_summary_sha256=sha(path), child_summary_sha256=sha(child_path)), after
+                       top_summary_sha256=sha(path), child_summary_sha256=sha(child_path),
+                       recorded_revision=prior['revision'], mapped_revision=VERIFIED_RELEASE), after
 
 
 def source_snapshot(root, names):
