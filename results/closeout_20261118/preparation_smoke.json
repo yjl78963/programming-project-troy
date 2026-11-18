@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "cases": 4,
+  "skipped": [],
+  "scope": "Local Git/provider preparation and saved evidence; no GPU/CARLA install or original AEB replay"
+}

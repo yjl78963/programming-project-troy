@@ -65,7 +65,7 @@ class SensorInputs(unittest.TestCase):
         p=self.root/'evidence.json'
         d=dict(schema='troy.verified-sensor-context.v1',run_id='synthetic-fixture',bound_bag_sha256=list(self.hashes.values()),
             sensor_parameters=dict(path=params.name,sha256=digest(params)),
-            configuration=dict(commit='fe5c7f71044b6075a42b0c3632b164a4b0fbe182',path='src/pp_bringup/config/sensors.yaml',sha256=digest(config)),
+            configuration=dict(commit='ff7003319c189e13d9430897b4e5b4caebbd573a',path='src/pp_bringup/config/sensors.yaml',sha256=digest(config)),
             recording_evidence=[dict(path=note.name,sha256=digest(note),description='Explicit synthetic fixture only')])
         p.write_text(json.dumps(d));return p,d
     def test_bound_sensor_parameters_reconstruct_expected_constant_geometry(self):
