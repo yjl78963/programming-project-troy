@@ -1,0 +1,3159 @@
+{
+  "status": "profiled",
+  "cases": [
+    {
+      "point_count": 1000,
+      "frames": 12,
+      "status_counts": {
+        "PUBLISHED": 12
+      },
+      "final_drain_wall": {
+        "samples": 12,
+        "p95_ms": 10.759253,
+        "maximum_ms": 10.759253,
+        "over_40ms": 0,
+        "over_50ms": 0
+      },
+      "final_drain_thread_cpu": {
+        "samples": 12,
+        "p95_ms": 10.756044,
+        "maximum_ms": 10.756044,
+        "over_40ms": 0,
+        "over_50ms": 0
+      },
+      "measurements": [
+        {
+          "tick": 3,
+          "wall_ns": 2857668,
+          "thread_cpu_ns": 2856701,
+          "stages": {
+            "decode": {
+              "wall_ns": 107549,
+              "thread_cpu_ns": 107547,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1192964,
+              "thread_cpu_ns": 1193613,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1584769,
+              "thread_cpu_ns": 1585139,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 527065,
+              "thread_cpu_ns": 528331
+            }
+          }
+        },
+        {
+          "tick": 4,
+          "wall_ns": 2993452,
+          "thread_cpu_ns": 2987615,
+          "stages": {
+            "decode": {
+              "wall_ns": 137844,
+              "thread_cpu_ns": 136529,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1225875,
+              "thread_cpu_ns": 1226023,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1631048,
+              "thread_cpu_ns": 1630636,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 396134,
+              "thread_cpu_ns": 397054
+            }
+          }
+        },
+        {
+          "tick": 5,
+          "wall_ns": 2617890,
+          "thread_cpu_ns": 2616454,
+          "stages": {
+            "decode": {
+              "wall_ns": 130728,
+              "thread_cpu_ns": 130669,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1168661,
+              "thread_cpu_ns": 1168680,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1558601,
+              "thread_cpu_ns": 1558564,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 341181,
+              "thread_cpu_ns": 341810
+            }
+          }
+        },
+        {
+          "tick": 6,
+          "wall_ns": 2610464,
+          "thread_cpu_ns": 2609690,
+          "stages": {
+            "decode": {
+              "wall_ns": 109857,
+              "thread_cpu_ns": 109947,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1174350,
+              "thread_cpu_ns": 1174505,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1535879,
+              "thread_cpu_ns": 1536014,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 365787,
+              "thread_cpu_ns": 366641
+            }
+          }
+        },
+        {
+          "tick": 7,
+          "wall_ns": 2597592,
+          "thread_cpu_ns": 2595978,
+          "stages": {
+            "decode": {
+              "wall_ns": 97529,
+              "thread_cpu_ns": 97448,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1167017,
+              "thread_cpu_ns": 1166807,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1553084,
+              "thread_cpu_ns": 1553056,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 364760,
+              "thread_cpu_ns": 365451
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "wall_ns": 7882618,
+          "thread_cpu_ns": 7880844,
+          "stages": {
+            "decode": {
+              "wall_ns": 269700,
+              "thread_cpu_ns": 269387,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 3692459,
+              "thread_cpu_ns": 3693124,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 4793620,
+              "thread_cpu_ns": 4793661,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 1081764,
+              "thread_cpu_ns": 1084364
+            }
+          }
+        },
+        {
+          "tick": 9,
+          "wall_ns": 3001804,
+          "thread_cpu_ns": 3000091,
+          "stages": {
+            "decode": {
+              "wall_ns": 124750,
+              "thread_cpu_ns": 124321,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1306053,
+              "thread_cpu_ns": 1306317,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1727068,
+              "thread_cpu_ns": 1727043,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 431575,
+              "thread_cpu_ns": 432490
+            }
+          }
+        },
+        {
+          "tick": 10,
+          "wall_ns": 3170479,
+          "thread_cpu_ns": 3168574,
+          "stages": {
+            "decode": {
+              "wall_ns": 152348,
+              "thread_cpu_ns": 152428,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1235005,
+              "thread_cpu_ns": 1235200,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1820455,
+              "thread_cpu_ns": 1820036,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 373250,
+              "thread_cpu_ns": 374050
+            }
+          }
+        },
+        {
+          "tick": 11,
+          "wall_ns": 2433122,
+          "thread_cpu_ns": 2432465,
+          "stages": {
+            "decode": {
+              "wall_ns": 92544,
+              "thread_cpu_ns": 92496,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1115438,
+              "thread_cpu_ns": 1115624,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1474922,
+              "thread_cpu_ns": 1475047,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 326657,
+              "thread_cpu_ns": 327294
+            }
+          }
+        },
+        {
+          "tick": 12,
+          "wall_ns": 2610205,
+          "thread_cpu_ns": 2562503,
+          "stages": {
+            "decode": {
+              "wall_ns": 103806,
+              "thread_cpu_ns": 103816,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1156746,
+              "thread_cpu_ns": 1156847,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1522678,
+              "thread_cpu_ns": 1522843,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 401874,
+              "thread_cpu_ns": 356553
+            }
+          }
+        },
+        {
+          "tick": 13,
+          "wall_ns": 2535401,
+          "thread_cpu_ns": 2533763,
+          "stages": {
+            "decode": {
+              "wall_ns": 99874,
+              "thread_cpu_ns": 99889,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 1147920,
+              "thread_cpu_ns": 1148062,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 1511540,
+              "thread_cpu_ns": 1511532,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 339010,
+              "thread_cpu_ns": 339742
+            }
+          }
+        },
+        {
+          "tick": 14,
+          "wall_ns": 10759253,
+          "thread_cpu_ns": 10756044,
+          "stages": {
+            "decode": {
+              "wall_ns": 441599,
+              "thread_cpu_ns": 441361,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 5411218,
+              "thread_cpu_ns": 5412108,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 7076746,
+              "thread_cpu_ns": 7075388,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 909074,
+              "thread_cpu_ns": 910222
+            }
+          }
+        }
+      ],
+      "objects_published": 12,
+      "stage_wall": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 7.076746,
+          "maximum_ms": 7.076746,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 0.441599,
+          "maximum_ms": 0.441599,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 1.081764,
+          "maximum_ms": 1.081764,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 5.411218,
+          "maximum_ms": 5.411218,
+          "over_40ms": 0,
+          "over_50ms": 0
+        }
+      },
+      "stage_thread_cpu": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 7.075388,
+          "maximum_ms": 7.075388,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 0.441361,
+          "maximum_ms": 0.441361,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 1.084364,
+          "maximum_ms": 1.084364,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 5.412108,
+          "maximum_ms": 5.412108,
+          "over_40ms": 0,
+          "over_50ms": 0
+        }
+      },
+      "semantic_outputs": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "PUBLISHED_PARTIAL_OBJECTS",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[1]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:1:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:2:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:3:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:4:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 5,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "5",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:5:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 6,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "6",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:6:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 7,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "7",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:7:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 8,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "8",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:8:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 9,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "9",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:9:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 10,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "10",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:10:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 11,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "11",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:11:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 12,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "12",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:12:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 13,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "13",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:13:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 14,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "14",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:14:1:110.000:20.000:3"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 1,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.0,
+                "age": 1,
+                "points": 0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 3,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 4,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 5,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 6,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 7,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 8,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 9,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 10,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 11,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 12,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 13,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 14,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "point_count": 10000,
+      "frames": 12,
+      "status_counts": {
+        "PUBLISHED": 12
+      },
+      "final_drain_wall": {
+        "samples": 12,
+        "p95_ms": 15.025855,
+        "maximum_ms": 15.025855,
+        "over_40ms": 0,
+        "over_50ms": 0
+      },
+      "final_drain_thread_cpu": {
+        "samples": 12,
+        "p95_ms": 15.024586,
+        "maximum_ms": 15.024586,
+        "over_40ms": 0,
+        "over_50ms": 0
+      },
+      "measurements": [
+        {
+          "tick": 3,
+          "wall_ns": 14386514,
+          "thread_cpu_ns": 14351819,
+          "stages": {
+            "decode": {
+              "wall_ns": 1311187,
+              "thread_cpu_ns": 1277771,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10942979,
+              "thread_cpu_ns": 10943662,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11522809,
+              "thread_cpu_ns": 11522374,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 399618,
+              "thread_cpu_ns": 400312
+            }
+          }
+        },
+        {
+          "tick": 4,
+          "wall_ns": 14374942,
+          "thread_cpu_ns": 14305842,
+          "stages": {
+            "decode": {
+              "wall_ns": 1595494,
+              "thread_cpu_ns": 1528828,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10748484,
+              "thread_cpu_ns": 10750029,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11159140,
+              "thread_cpu_ns": 11158796,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 385369,
+              "thread_cpu_ns": 386069
+            }
+          }
+        },
+        {
+          "tick": 5,
+          "wall_ns": 13981255,
+          "thread_cpu_ns": 13978921,
+          "stages": {
+            "decode": {
+              "wall_ns": 1517917,
+              "thread_cpu_ns": 1519468,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10482582,
+              "thread_cpu_ns": 10483418,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 10884609,
+              "thread_cpu_ns": 10884125,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 413665,
+              "thread_cpu_ns": 414377
+            }
+          }
+        },
+        {
+          "tick": 6,
+          "wall_ns": 14491341,
+          "thread_cpu_ns": 14489721,
+          "stages": {
+            "decode": {
+              "wall_ns": 2072645,
+              "thread_cpu_ns": 2075020,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10511143,
+              "thread_cpu_ns": 10511412,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 10888686,
+              "thread_cpu_ns": 10887936,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 408864,
+              "thread_cpu_ns": 409675
+            }
+          }
+        },
+        {
+          "tick": 7,
+          "wall_ns": 13747217,
+          "thread_cpu_ns": 13694978,
+          "stages": {
+            "decode": {
+              "wall_ns": 982731,
+              "thread_cpu_ns": 983639,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10815903,
+              "thread_cpu_ns": 10817969,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11291623,
+              "thread_cpu_ns": 11291655,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 406679,
+              "thread_cpu_ns": 407098
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "wall_ns": 13065776,
+          "thread_cpu_ns": 13064785,
+          "stages": {
+            "decode": {
+              "wall_ns": 944833,
+              "thread_cpu_ns": 945343,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10453649,
+              "thread_cpu_ns": 10454962,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 10833529,
+              "thread_cpu_ns": 10833764,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 383931,
+              "thread_cpu_ns": 384696
+            }
+          }
+        },
+        {
+          "tick": 9,
+          "wall_ns": 15025855,
+          "thread_cpu_ns": 15024586,
+          "stages": {
+            "decode": {
+              "wall_ns": 930894,
+              "thread_cpu_ns": 931216,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 12386527,
+              "thread_cpu_ns": 12388388,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 12780610,
+              "thread_cpu_ns": 12780701,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 389657,
+              "thread_cpu_ns": 390326
+            }
+          }
+        },
+        {
+          "tick": 10,
+          "wall_ns": 13276299,
+          "thread_cpu_ns": 13223223,
+          "stages": {
+            "decode": {
+              "wall_ns": 1010337,
+              "thread_cpu_ns": 1011482,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10599740,
+              "thread_cpu_ns": 10548534,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 10970546,
+              "thread_cpu_ns": 10918852,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 398561,
+              "thread_cpu_ns": 399233
+            }
+          }
+        },
+        {
+          "tick": 11,
+          "wall_ns": 13731580,
+          "thread_cpu_ns": 13693564,
+          "stages": {
+            "decode": {
+              "wall_ns": 960536,
+              "thread_cpu_ns": 960986,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 11074736,
+              "thread_cpu_ns": 11040319,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11478795,
+              "thread_cpu_ns": 11442163,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 391917,
+              "thread_cpu_ns": 392471
+            }
+          }
+        },
+        {
+          "tick": 12,
+          "wall_ns": 13352270,
+          "thread_cpu_ns": 13350531,
+          "stages": {
+            "decode": {
+              "wall_ns": 1041704,
+              "thread_cpu_ns": 1043645,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10527965,
+              "thread_cpu_ns": 10528278,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 10919195,
+              "thread_cpu_ns": 10918930,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 392453,
+              "thread_cpu_ns": 393209
+            }
+          }
+        },
+        {
+          "tick": 13,
+          "wall_ns": 13263319,
+          "thread_cpu_ns": 13147987,
+          "stages": {
+            "decode": {
+              "wall_ns": 945739,
+              "thread_cpu_ns": 882500,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10699572,
+              "thread_cpu_ns": 10650429,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11085349,
+              "thread_cpu_ns": 11035458,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 386395,
+              "thread_cpu_ns": 387074
+            }
+          }
+        },
+        {
+          "tick": 14,
+          "wall_ns": 13739180,
+          "thread_cpu_ns": 13702204,
+          "stages": {
+            "decode": {
+              "wall_ns": 1248820,
+              "thread_cpu_ns": 1249308,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 10586116,
+              "thread_cpu_ns": 10552389,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 11016748,
+              "thread_cpu_ns": 10981551,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 405150,
+              "thread_cpu_ns": 405925
+            }
+          }
+        }
+      ],
+      "objects_published": 12,
+      "stage_wall": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 12.78061,
+          "maximum_ms": 12.78061,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 2.072645,
+          "maximum_ms": 2.072645,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 0.413665,
+          "maximum_ms": 0.413665,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 12.386527,
+          "maximum_ms": 12.386527,
+          "over_40ms": 0,
+          "over_50ms": 0
+        }
+      },
+      "stage_thread_cpu": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 12.780701,
+          "maximum_ms": 12.780701,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 2.07502,
+          "maximum_ms": 2.07502,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 0.414377,
+          "maximum_ms": 0.414377,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 12.388388,
+          "maximum_ms": 12.388388,
+          "over_40ms": 0,
+          "over_50ms": 0
+        }
+      },
+      "semantic_outputs": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "PUBLISHED_PARTIAL_OBJECTS",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[1]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:1:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:2:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:3:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:4:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 5,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "5",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:5:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 6,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "6",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:6:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 7,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "7",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:7:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 8,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "8",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:8:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 9,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "9",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:9:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 10,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "10",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:10:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 11,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "11",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:11:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 12,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "12",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:12:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 13,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "13",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:13:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 14,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "14",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:14:1:110.000:20.000:3"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 1,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.0,
+                "age": 1,
+                "points": 0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 3,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 4,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 5,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 6,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 7,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 8,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 9,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 10,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 11,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 12,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 13,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 14,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "point_count": 50000,
+      "frames": 12,
+      "status_counts": {
+        "PUBLISHED": 12
+      },
+      "final_drain_wall": {
+        "samples": 12,
+        "p95_ms": 98.138074,
+        "maximum_ms": 98.138074,
+        "over_40ms": 12,
+        "over_50ms": 12
+      },
+      "final_drain_thread_cpu": {
+        "samples": 12,
+        "p95_ms": 98.100573,
+        "maximum_ms": 98.100573,
+        "over_40ms": 12,
+        "over_50ms": 12
+      },
+      "measurements": [
+        {
+          "tick": 3,
+          "wall_ns": 63652366,
+          "thread_cpu_ns": 63521211,
+          "stages": {
+            "decode": {
+              "wall_ns": 4187606,
+              "thread_cpu_ns": 4189135,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 56607228,
+              "thread_cpu_ns": 56478660,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57023266,
+              "thread_cpu_ns": 56892984,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 398227,
+              "thread_cpu_ns": 399020
+            }
+          }
+        },
+        {
+          "tick": 4,
+          "wall_ns": 64604679,
+          "thread_cpu_ns": 64555401,
+          "stages": {
+            "decode": {
+              "wall_ns": 4397101,
+              "thread_cpu_ns": 4399783,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 57136210,
+              "thread_cpu_ns": 57088916,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57550387,
+              "thread_cpu_ns": 57501017,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 450656,
+              "thread_cpu_ns": 451374
+            }
+          }
+        },
+        {
+          "tick": 5,
+          "wall_ns": 72962545,
+          "thread_cpu_ns": 72766512,
+          "stages": {
+            "decode": {
+              "wall_ns": 6958453,
+              "thread_cpu_ns": 6960202,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 61072489,
+              "thread_cpu_ns": 60971251,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 61576120,
+              "thread_cpu_ns": 61470786,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 871814,
+              "thread_cpu_ns": 785834
+            }
+          }
+        },
+        {
+          "tick": 6,
+          "wall_ns": 68483942,
+          "thread_cpu_ns": 68300023,
+          "stages": {
+            "decode": {
+              "wall_ns": 7231325,
+              "thread_cpu_ns": 7233736,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 57145785,
+              "thread_cpu_ns": 57003843,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57560875,
+              "thread_cpu_ns": 57416245,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 409975,
+              "thread_cpu_ns": 410573
+            }
+          }
+        },
+        {
+          "tick": 7,
+          "wall_ns": 98138074,
+          "thread_cpu_ns": 98100573,
+          "stages": {
+            "decode": {
+              "wall_ns": 4222148,
+              "thread_cpu_ns": 4188498,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 89575188,
+              "thread_cpu_ns": 89577469,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 90115186,
+              "thread_cpu_ns": 90115350,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 612247,
+              "thread_cpu_ns": 612820
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "wall_ns": 67955581,
+          "thread_cpu_ns": 67688612,
+          "stages": {
+            "decode": {
+              "wall_ns": 4571011,
+              "thread_cpu_ns": 4573737,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 59801047,
+              "thread_cpu_ns": 59610367,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 60410273,
+              "thread_cpu_ns": 60217171,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 429444,
+              "thread_cpu_ns": 430131
+            }
+          }
+        },
+        {
+          "tick": 9,
+          "wall_ns": 65334438,
+          "thread_cpu_ns": 65187316,
+          "stages": {
+            "decode": {
+              "wall_ns": 4901832,
+              "thread_cpu_ns": 4903900,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 56833995,
+              "thread_cpu_ns": 56690275,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57243864,
+              "thread_cpu_ns": 57097433,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 409194,
+              "thread_cpu_ns": 409923
+            }
+          }
+        },
+        {
+          "tick": 10,
+          "wall_ns": 65546620,
+          "thread_cpu_ns": 65429604,
+          "stages": {
+            "decode": {
+              "wall_ns": 5788767,
+              "thread_cpu_ns": 5759514,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 56514085,
+              "thread_cpu_ns": 56432743,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 56958098,
+              "thread_cpu_ns": 56857545,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 482808,
+              "thread_cpu_ns": 483638
+            }
+          }
+        },
+        {
+          "tick": 11,
+          "wall_ns": 62572991,
+          "thread_cpu_ns": 62430495,
+          "stages": {
+            "decode": {
+              "wall_ns": 4005584,
+              "thread_cpu_ns": 4007056,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 55247405,
+              "thread_cpu_ns": 55106829,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 55798659,
+              "thread_cpu_ns": 55656304,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 498886,
+              "thread_cpu_ns": 500629
+            }
+          }
+        },
+        {
+          "tick": 12,
+          "wall_ns": 85530302,
+          "thread_cpu_ns": 85258258,
+          "stages": {
+            "decode": {
+              "wall_ns": 4312293,
+              "thread_cpu_ns": 4314597,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 75369964,
+              "thread_cpu_ns": 75103691,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 75870270,
+              "thread_cpu_ns": 75601124,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 759551,
+              "thread_cpu_ns": 761174
+            }
+          }
+        },
+        {
+          "tick": 13,
+          "wall_ns": 64456385,
+          "thread_cpu_ns": 64254486,
+          "stages": {
+            "decode": {
+              "wall_ns": 4321257,
+              "thread_cpu_ns": 4331373,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 56676743,
+              "thread_cpu_ns": 56538479,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57126123,
+              "thread_cpu_ns": 56985078,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 391810,
+              "thread_cpu_ns": 392542
+            }
+          }
+        },
+        {
+          "tick": 14,
+          "wall_ns": 66925935,
+          "thread_cpu_ns": 66873656,
+          "stages": {
+            "decode": {
+              "wall_ns": 6224806,
+              "thread_cpu_ns": 6226231,
+              "calls": 1
+            },
+            "projection_support_inclusive": {
+              "wall_ns": 57458419,
+              "thread_cpu_ns": 57410184,
+              "calls": 1
+            },
+            "core_update_inclusive": {
+              "wall_ns": 57979096,
+              "thread_cpu_ns": 57928836,
+              "calls": 1
+            },
+            "finish_publish": {
+              "wall_ns": 400432,
+              "thread_cpu_ns": 401177
+            }
+          }
+        }
+      ],
+      "objects_published": 12,
+      "stage_wall": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 90.115186,
+          "maximum_ms": 90.115186,
+          "over_40ms": 12,
+          "over_50ms": 12
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 7.231325,
+          "maximum_ms": 7.231325,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 0.871814,
+          "maximum_ms": 0.871814,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 89.575188,
+          "maximum_ms": 89.575188,
+          "over_40ms": 12,
+          "over_50ms": 12
+        }
+      },
+      "stage_thread_cpu": {
+        "core_update_inclusive": {
+          "samples": 12,
+          "p95_ms": 90.11535,
+          "maximum_ms": 90.11535,
+          "over_40ms": 12,
+          "over_50ms": 12
+        },
+        "decode": {
+          "samples": 12,
+          "p95_ms": 7.233736,
+          "maximum_ms": 7.233736,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "finish_publish": {
+          "samples": 12,
+          "p95_ms": 0.785834,
+          "maximum_ms": 0.785834,
+          "over_40ms": 0,
+          "over_50ms": 0
+        },
+        "projection_support_inclusive": {
+          "samples": 12,
+          "p95_ms": 89.577469,
+          "maximum_ms": 89.577469,
+          "over_40ms": 12,
+          "over_50ms": 12
+        }
+      },
+      "semantic_outputs": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "PUBLISHED_PARTIAL_OBJECTS",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[1]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:1:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:2:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:3:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:4:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 5,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "5",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:5:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 6,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "6",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:6:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 7,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "7",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:7:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 8,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "8",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:8:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 9,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "9",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:9:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 10,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "10",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:10:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 11,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "11",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:11:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 12,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "12",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:12:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 13,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "13",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:13:1:110.000:20.000:3"
+            }
+          },
+          {
+            "tick": 14,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "14",
+              "session": "1",
+              "scope": "synthetic_fixture",
+              "position_unconfirmed_ids": "[]",
+              "velocity_unconfirmed_ids": "[]",
+              "excluded_unlocalized_boxes": "[]",
+              "last_position_stamp_ns": "{}",
+              "partial_issues": "[]",
+              "position_model": "\"LAST_CONFIRMED_POSITION_ZERO_VELOCITY\"",
+              "empty_detection_frame": "false",
+              "detection_gap_held_ids": "[]",
+              "object_publish_allowed": "True",
+              "range_excluded_count": "0",
+              "range_excluded": "",
+              "range_excluded_reason": "",
+              "tracks": "1:14:1:110.000:20.000:3"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 1,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.0,
+                "age": 1,
+                "points": 0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 3,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 4,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 5,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 6,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 7,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 8,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 9,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 10,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 11,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 12,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 13,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.0,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.0,
+                "confidence": 0.8999999761581421,
+                "age": 14,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "synthetic_inputs": true,
+  "sequential_injection": true,
+  "decoder": "record_unpack",
+  "unique_points": false,
+  "stage_scope": "core_update includes projection_support; stages are nested, not additive; finish includes ROS publish calls only",
+  "clocks": {
+    "wall": "perf_counter_ns",
+    "CPU": "thread_time_ns"
+  },
+  "scope": "Final Fusion drain call: validation/conversion/core/publish; excludes DDS/input waits, prior drain attempts, detector, Risk, control",
+  "whole_pipeline_20hz_validated": false,
+  "original_sensor_bag_replayed": false,
+  "source_sha256": {
+    "src/pp_tracking/pp_tracking/fusion_ros_adapter.py": "96f79138ff533f4cd9bc17ff9c3c7b332402512c4b967449af3c1ab65b3e7705",
+    "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "51ec23171f2c57745862a6f4885b638c3dad05cb22281c3a4a9fc5859199b3c0",
+    "src/pp_tracking/pp_tracking/tracking_core.py": "96a858e7b838c23140e465618756d1c091e4eac9a9ed87eabf8c4f539c1d928f",
+    "src/pp_tracking/pp_tracking/recorded_fusion.py": "a1008354bbdb0aa8c9abcd0d8b5d155aa1ea06fa5d8d31cfe8216e476fc39d44",
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "b8771b07b504d6c394ab77f72f9d6003791f2979a233c6cc7f9fdaaf39e3d25a",
+    "src/pp_tracking/pp_tracking/__init__.py": "71636e5d49ba35ace80a53cf0dc8e11eb9b4dd75f04a73c32db6b2f8be4768f2",
+    "src/pp_tracking/pp_tracking/presentation_fusion.py": "79504b6db84e1ea21434dab55c3cc6fd75ccb77a3594596d1ba60069e65cbc4c",
+    "src/pp_tracking/pp_tracking/partial_position_core.py": "3989c05d593bdc21b95785a7db0e74c88b7c09a15a1c8baed5d0e23bc9ef12fb",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "b9a1aaebee4b1edfad463df5f51bdbfcaea6dd7d61a6f0f8c2a65fe05ce7cd79",
+    "src/pp_tracking/pp_tracking/partial_fusion.py": "4fa82570da6e5d4afa9929e94b3d85bf65fb854d4eaa9679d4a03b2290aefb22",
+    "src/pp_tracking/pp_tracking/presentation_range.py": "e49a636f31819894c322c7dd6bbdcb723934efedced1b3d6763fc16dc5dc4e95",
+    "src/pp_planning/pp_planning/pedestrian_core.py": "864302b292cc65ac2f5312d1e5e52fe0109142c70912458fbcd4bb26383ea6a2",
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": "d48da3007c09145fc327c6dcf03aeae406e2854d865ea2dcdf6a75b4d76ed846",
+    "src/pp_planning/pp_planning/response_grace.py": "27d52a8c5a8cc8a4e317dff09b352cc863a86b8b3eac9bcf142d1c8c39eb26eb",
+    "src/pp_planning/pp_planning/occlusion_creep.py": "2079df7a6fc20698b4d6e281a1449284b17dbefde9fcc352bfa145aed6d7a7db",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "cb428a72ac00b0f73ca7177d045f981e007ab4755bb5cffb8f749621f5ae3377",
+    "src/pp_planning/pp_planning/presentation_yield.py": "68e1d5c3376a369acaf0d308712475538591c3ff42f4b4ac49accb1a7db54a98",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "a28a04dbcd4af9e9bc3f5b27987e0b36d4928b4535258b57466ded1b7c0993a4",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/risk_node.py": "786ec2043459881e0e83f001044504d4954959454e62b72981e37eff76d8e2b2",
+    "src/pp_planning/pp_planning/presentation_risk.py": "15b749fdac4908bb9d856aa11c9906ae82961b1b0b74347e526e811664a7e5ba",
+    "src/pp_planning/pp_planning/supervisor_core.py": "7d6fd081e7529e11b0ff9dd70b615cd704a06fc5644e88432d2bb4ff05e5ef0e",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "440858e5be3f64bac5201bbe4a50bcfe100463dbd63e5a723e3b80664d8843f8",
+    "src/pp_planning/pp_planning/supervisor_state.py": "e0b802f21a83fdbf93bbc46658a9d46d75650a7527655f97aa7712a373137d30",
+    "src/pp_planning/pp_planning/zone_info_node.py": "9b001cad5845f0857733520c7cf049487002572b4b5bb9f84f0d7f6ed36a981c",
+    "src/pp_planning/pp_planning/risk_ros_adapter.py": "f252c02ef9a6084d93933d5aa058f0fab0ff271e0b93177cc341302fe770aed8",
+    "src/pp_planning/pp_planning/zone_core.py": "ad50b3a0e560c37a39e1c18f96477f78fd60be833954ec5b03bc964aa177b994",
+    "src/pp_planning/pp_planning/risk_core.py": "8751f851ab305de73a4e31bdf62c1a6e0d169631bd36cf1eeb31bf0246e0b70a",
+    "src/pp_planning/pp_planning/occlusion_core.py": "d1ddcc31310e6f3a12bed82b7cc1368ca0c9283a2d0c27c083bec887719297bb",
+    "src/pp_planning/pp_planning/supervisor_node.py": "fbc8f96688231b7497fb30882f98f39396cffc1b91ff9f2a8f3af87887bc5c3a",
+    "src/pp_planning/pp_planning/__init__.py": "9f8ad3f41d7aa9aab451ceaa9ecd3ff829fdc5fadf6c31c30929a4873f4ad8a2",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "a9ff09a4fe3c290e1d66025573c2ca74bde8721f16ddff4ee77319cd0b4dd5cf",
+    "src/pp_planning/pp_planning/risk_context_trial.py": "d22155d39e04d1e134f26e10ee1a31f3d6c97f5716c815a2ac7bddc07764d833",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_planning/pp_planning/zone_node.py": "04562a288be8ef43ed9028c8aed9608d677032cbebd37597d79e475766795ff3",
+    "src/pp_safety/pp_safety/partial_aeb_trial.py": "63e6ef718ba3c1bbbfcf7bcdb4e45ce4843647ee28f535e66dd3b8086b7f8197",
+    "src/pp_safety/pp_safety/aeb_attitude_audit.py": "dae80a621f0fb0c93c2a651e624aa292ab10d3c554eed7f78358150f07400473",
+    "src/pp_safety/pp_safety/aeb_node.py": "bc840fac814bc9b675015e46a2b83523bfd2d9e1fdcce3c380c78121f4cd465b",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_safety/pp_safety/health_node.py": "654078523fb53f4963b93ff690f2d39671123aaa26f340a6b846b6d1d5ef775a",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "54124da5489c99f18160615601dd6a92a0909560e85d578cb68e88ba0ac6c0f8",
+    "src/pp_safety/pp_safety/health_core.py": "805384fe044d31090f92fb246522a115155c35b0117ddd841a7e88305c403b41",
+    "src/pp_safety/pp_safety/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pp_safety/pp_safety/aeb_brake_hold.py": "70cdf78f488259a0b4c96cc2360ca79d09c5f52cdcf9a359979f44fd8ffbdc03"
+  }
+}

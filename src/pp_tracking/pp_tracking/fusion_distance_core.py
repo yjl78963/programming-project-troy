@@ -149,16 +149,26 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
         return invalid(str(error))
     hits, shared, seen = [[] for _ in boxes], [0 for _ in boxes], set()
     for point in cloud:
-        if not all(finite(v) for v in point) or point in seen:
+        # A previously accepted XYZ tuple is already finite. Invalid unhashable
+        # coordinates still follow the finite-value rejection below.
+        try:
+            duplicate = point in seen
+        except TypeError:
+            duplicate = False
+        if duplicate or not all(finite(v) for v in point):
             continue
         seen.add(point)
         base = lidar_to_base.apply(point)
         height = sum(a*b for a, b in zip(ground.normal, base)) + ground.offset
         distance = math.hypot(*base)
-        optical = base_to_optical.apply(base)
-        if (not all(finite(v) for v in base + optical) or not finite(height)
+        # Range/ground rejection does not need the optical transform. Keep the
+        # same arithmetic and inclusive boundaries for every retained point.
+        if (not all(finite(v) for v in base) or not finite(height)
                 or not p.min_height < height <= p.max_height
-                or not p.min_range <= distance <= p.max_range or optical[2] <= p.min_depth):
+                or not p.min_range <= distance <= p.max_range):
+            continue
+        optical = base_to_optical.apply(base)
+        if not all(finite(v) for v in optical) or optical[2] <= p.min_depth:
             continue
         u = camera.fx*optical[0]/optical[2] + camera.cx
         v = camera.fy*optical[1]/optical[2] + camera.cy

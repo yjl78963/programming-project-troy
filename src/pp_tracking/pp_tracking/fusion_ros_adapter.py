@@ -75,9 +75,30 @@ def xyz_array(msg, maximum):
 
 
 def xyz_points(msg, maximum):
+    """Decode a validated point record at once, preserving XYZ order and padding."""
     by_name, sizes = xyz_layout(msg, maximum)
-    readers = [(struct.Struct(('>' if msg.is_bigendian else '<')+sizes[by_name[n].datatype][0]),
-                by_name[n].offset) for n in ('x', 'y', 'z')]
-    return tuple(tuple(reader.unpack_from(msg.data, row*msg.row_step+col*msg.point_step+offset)[0]
-                       for reader, offset in readers)
-                 for row in range(msg.height) for col in range(msg.width))
+    if not msg.width:
+        return ()
+    ordered = sorted(by_name, key=lambda name: by_name[name].offset)
+    parts = ['>' if msg.is_bigendian else '<']
+    offset = 0
+    for name in ordered:
+        field = by_name[name]
+        if field.offset > offset:
+            parts.append(str(field.offset-offset)+'x')
+        code, size = sizes[field.datatype]
+        parts.append(code)
+        offset = field.offset+size
+    if msg.point_step > offset:
+        parts.append(str(msg.point_step-offset)+'x')
+    reader = struct.Struct(''.join(parts))
+    data = memoryview(msg.data)
+    records = []
+    width_bytes = msg.width*msg.point_step
+    for row in range(msg.height):
+        start = row*msg.row_step
+        records.extend(reader.iter_unpack(data[start:start+width_bytes]))
+    if ordered == ['x', 'y', 'z']:
+        return tuple(records)
+    x, y, z = (ordered.index(name) for name in ('x', 'y', 'z'))
+    return tuple((point[x], point[y], point[z]) for point in records)
