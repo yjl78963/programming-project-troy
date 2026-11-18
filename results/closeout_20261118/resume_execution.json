@@ -1,0 +1,36 @@
+{
+  "status": "local_work_complete_pending_real_inputs",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "checkpoint": "8b5d2168040d6e96b77f87cd7720713051ced591",
+  "implementation_commit": "523562e74e8be34699957df662448edf40d18efc",
+  "build": {
+    "full_packages_passed": 7,
+    "final_tracking_packages_passed": 1
+  },
+  "validation": {
+    "decoder_tests": 5,
+    "layout_combinations": 96,
+    "core_tests": 60,
+    "seeded_equivalence_scenes": 1000,
+    "ROS_cases": 33
+  },
+  "evidence": [
+    "fusion_final_regressions.json",
+    "fusion_optimization_comparison.json",
+    "fusion_projection_equivalence.json",
+    "evaluation_provenance_audit.json"
+  ],
+  "next": [
+    "Read docs/evaluation_provenance_20261118.md and verify available same-run source paths/hashes",
+    "Connect P05 real geometry/monotonic receipts when supplied; preserve UNKNOWN until then",
+    "Replay original closed_s2_d14_aeb_replay_det when available; CARLA/S7/S1/curved/cleared and wire agreement remain"
+  ],
+  "P09_incomplete": true,
+  "whole_pipeline_20hz_validated": false,
+  "original_bag_replayed": false,
+  "full_external_refresh_performed": false,
+  "published": false,
+  "pr_comment_posted": false,
+  "active_session_processes": false
+}
