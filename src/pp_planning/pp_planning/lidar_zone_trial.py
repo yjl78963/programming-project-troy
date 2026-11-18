@@ -43,7 +43,7 @@ class LidarZoneInfoManager(ZoneManager):
         self.future=None;self.job=None;self.completed=None;self.generation=0
         self.confirmed=();self.confirmed_tick=None;self.frame_context=None;self.frame_reports={}
         self.route_msg=None;self.route_digest=None;self.route=None;self.clouds={};self.processed=None
-        reliable=QoSProfile(depth=20,reliability=ReliabilityPolicy.RELIABLE)
+        reliable=QoSProfile(depth=5,reliability=ReliabilityPolicy.RELIABLE)
         latched=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.destroy_publisher(self.pub)
         self.pub=self.create_publisher(SpeedRequest,'/planning/speed_requests',reliable)

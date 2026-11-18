@@ -50,7 +50,7 @@ class FusionTracker(Node):
         self.pending = self.last_key = self.done = self.wait_reason = None
         self.session = 1
         self.caches = {name: {} for name in ('image', 'info', 'points', 'detections')}
-        reliable = QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE)
+        reliable = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         sensor = QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.pub = self.create_publisher(ObjectArray, '/perception/objects', reliable)
         self.status_pub = self.create_publisher(DiagnosticArray, '/perception/fusion_status', reliable)

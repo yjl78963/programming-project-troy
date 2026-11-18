@@ -49,7 +49,7 @@ class RiskEvaluator(Node):
         self.caches = {n: {} for n in ('zone', 'objects', 'health')}
         self.route = self.pending = self.last_key = self.done = self.last_error = None
         self.wait_reason = None
-        qos = QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE)
+        qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.request_pub = self.create_publisher(SpeedRequest, '/planning/speed_requests', qos)

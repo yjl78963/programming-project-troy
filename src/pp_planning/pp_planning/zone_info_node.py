@@ -61,7 +61,7 @@ class ZoneInfoManager(SpeedManager):
         self.geometry = dict(ego_half_width=p('ego_half_width'), margin=p('occlusion_margin'), rear_buffer=p('occlusion_rear_buffer'))
         evaluate_occlusions(((0, 0), (1, 0)), (), 0, **self.geometry)
         self.route_msg = self.obstacle_msg = None
-        qos = QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE)
+        qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.info_pub = self.create_publisher(ZoneInfo, '/planning/zone_info', qos)

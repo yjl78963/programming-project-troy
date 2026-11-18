@@ -36,7 +36,7 @@ class HealthMonitor(Node):
         self.samples = {}
         self.last_seen = self.last_ego = self.last_received = None
         self.last_ros = self.signature = None
-        reliable = QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE)
+        reliable = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         sensor_qos = QoSProfile(depth=20, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.pub = self.create_publisher(SensorHealth, '/system/health', reliable)
         self.create_subscription(EgoState, '/ego/state', self.on_ego, reliable)

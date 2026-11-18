@@ -1,0 +1,687 @@
+{
+  "status": "passed",
+  "endpoints": [
+    {
+      "node": "risk_evaluator",
+      "direction": "publisher",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "publisher",
+      "topic": "/planning/risk",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "publisher",
+      "topic": "/planning/ego_speed_normalization",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "publisher",
+      "topic": "/planning/risk_status",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "subscription",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "subscription",
+      "topic": "/perception/objects",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "risk_evaluator",
+      "direction": "subscription",
+      "topic": "/system/health",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "publisher",
+      "topic": "/system/health",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/camera/front/image_raw",
+      "depth": 20,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/lidar/points",
+      "depth": 20,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "publisher",
+      "topic": "/control/target_speed",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "publisher",
+      "topic": "/system/mode",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/health",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/estop",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/reset",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "publisher",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "publisher",
+      "topic": "/planning/aeb_status",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "publisher",
+      "topic": "/planning/aeb_ego_speed_normalization",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "subscription",
+      "topic": "/perception/objects",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "aeb_baseline",
+      "direction": "subscription",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "publisher",
+      "topic": "/system/health",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/camera/front/image_raw",
+      "depth": 20,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "health_monitor",
+      "direction": "subscription",
+      "topic": "/ego/lidar/points",
+      "depth": 20,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "publisher",
+      "topic": "/control/target_speed",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "publisher",
+      "topic": "/system/mode",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/health",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/estop",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "supervisor",
+      "direction": "subscription",
+      "topic": "/system/reset",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "publisher",
+      "topic": "/perception/objects",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "publisher",
+      "topic": "/perception/fusion_status",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "subscription",
+      "topic": "/ego/camera/front/image_raw",
+      "depth": 5,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "subscription",
+      "topic": "/ego/camera/front/camera_info",
+      "depth": 5,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "subscription",
+      "topic": "/ego/lidar/points",
+      "depth": 5,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "fusion_tracker",
+      "direction": "subscription",
+      "topic": "/perception/detections",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/speed_requests",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/zone_info",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "publisher",
+      "topic": "/planning/occluder_status",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "subscription",
+      "topic": "/ego/state",
+      "depth": 5,
+      "reliability": "RELIABLE",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    },
+    {
+      "node": "zone_manager",
+      "direction": "subscription",
+      "topic": "/ego/lidar/points",
+      "depth": 5,
+      "reliability": "BEST_EFFORT",
+      "live_graph_reliability_verified": true,
+      "discovered_depths": [
+        0
+      ],
+      "depth_evidence": "local rclpy endpoint; remote depth=0 is unspecified by this RMW"
+    }
+  ],
+  "delivery_cases": [
+    "Risk/Zone/Health/Supervisor normal and urgent delivery",
+    "AEB/Zone/Health/Supervisor TTC delivery",
+    "Fusion objects/status delivery",
+    "LiDAR ZoneInfo delivery"
+  ],
+  "synthetic_inputs": true,
+  "actual_ROS_graph": true,
+  "sensor_qos_preserved": true,
+  "CARLA_closed_loop_run": false
+}

@@ -33,7 +33,7 @@ class AebNode(Node):
             raise ValueError('INVALID_AEB_CONFIGURATION')
         self.pending, self.objects, self.zones = OrderedDict(), {}, {}
         self.last = None
-        qos = QoSProfile(depth=20, reliability=ReliabilityPolicy.RELIABLE)
+        qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         self.request_pub = self.create_publisher(SpeedRequest, '/planning/speed_requests', qos)
         self.status_pub = self.create_publisher(DiagnosticArray, '/planning/aeb_status', qos)
         self.create_subscription(EgoState, '/ego/state', self.on_ego, qos)
