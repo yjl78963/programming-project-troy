@@ -1,0 +1,105 @@
+{
+  "status": "checkpoint",
+  "stop_requested": true,
+  "incomplete": true,
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "parent_commit": "d6a6c8dd8164d6554e1317620cfae0d916400feb",
+  "prior_checkpoint": "63db15074090155ffc270d5b7d016b6b02de1aa0",
+  "completed_commits": [
+    "1b186cd",
+    "5d2b3fd",
+    "b6f1fe5",
+    "d6a6c8d"
+  ],
+  "processes_stopped": [],
+  "active_session_processes": false,
+  "latest_response_recovery_cases": 16,
+  "regressions": {
+    "metrics": {
+      "path": "/home/jaey/pp_notes/closeout_20261118/metrics/driving_metrics_fc9ugzeq/summary.json",
+      "sha256": "d8184b4b6eb1f6094edcbf641814fdf6366e101e23a12876d31cab8c1c18b40b",
+      "status": "passed",
+      "cases": 18,
+      "names": []
+    },
+    "driving_bags": {
+      "path": "/home/jaey/pp_notes/closeout_20261118/driving_bags/driving_bag_check_xp5azvu2/summary.json",
+      "sha256": "0717ddf0a1ca9d610469d7fefca49302491f0037e568e297ac0f7400b31bebdc",
+      "status": "passed",
+      "cases": 19,
+      "names": []
+    },
+    "presentation": {
+      "path": "/home/jaey/pp_notes/closeout_20261118/presentation/presentation_ros_6447jskl/summary.json",
+      "sha256": "c1a0c23190cdae06e065079d1cd2698d1ce0c0bfb95bc4ed4835f8e74af2c14b",
+      "status": "passed",
+      "cases": 4,
+      "names": [
+        "current_team_providers_P0_and_one_second_lost_track_release",
+        "missing_ROS_objects_resets_clearance_streak",
+        "actual_Fusion_omits_only_validated_outside_range_and_publishes_child",
+        "actual_Fusion_other_position_error_still_withholds"
+      ]
+    },
+    "yaw": {
+      "path": "/home/jaey/pp_notes/closeout_20261118/yaw/aeb_yaw_l1pnnleu/summary.json",
+      "sha256": "6b25c4033d7bbfb7f49d7963b620a2fca7f28703adaa3d774ae9d7b693e8c1ea",
+      "status": "passed",
+      "cases": 9,
+      "names": [
+        "legacy_0_01_reproduces_reported_request_loss_and_latch",
+        "reported_negative_spike_keeps_request_and_next_tick_running",
+        "positive_spike_and_both_inclusive_0_05_boundaries_respond",
+        "reported_yaw_still_delivers_confirmed_TTC_braking",
+        "just_above_positive_limit_still_rejected",
+        "just_below_negative_limit_still_rejected",
+        "tilt_limit_0_02_is_unchanged",
+        "nonfinite_yaw_still_rejected",
+        "only_yaw_limit_overridden_and_runtime_policy_frozen"
+      ]
+    },
+    "integration_recovery": {
+      "path": "/home/jaey/pp_notes/closeout_20261118/integration_recovery/integration_recovery_ifa6npz8/summary.json",
+      "sha256": "c57eed2cc98f4a4b04db014bf74528ae771298817293fc06a07dc3831b0e78eb",
+      "status": "passed",
+      "cases": 14,
+      "names": [
+        "Supervisor_rebound_inclusive_point_two_and_raw_copy",
+        "Supervisor_true_reverse_still_latches",
+        "rebound_recovers_after_transient_loss_and_policy_is_frozen",
+        "estop_is_not_released_by_rebound_normalization",
+        "Risk_and_Supervisor_share_rebound_boundary",
+        "AEB_point_0303_pitch_and_rebound_now_publish",
+        "AEB_pitch_above_point_05_still_withheld",
+        "AEB_first_observation_uncertainty_returns_stop_not_missing",
+        "rear_face_provisional_ZoneInfo_every_tick_then_same_confirmed_ID",
+        "moving_clusters_publish_provisional_without_claiming_stationary",
+        "missing_sensor_publishes_unknown_stop_not_free_ZoneInfo",
+        "malformed_sensor_publishes_unknown_stop_not_free_ZoneInfo",
+        "provisional_LiDAR_Risk_Supervisor_no_response_gap_and_child_priority",
+        "Fusion_to_AEB_to_Supervisor_partial_hold_and_recovery"
+      ]
+    }
+  },
+  "original_s1_csv_audit": "s1_stop_audit.json",
+  "fusion_profile": "current_fusion_profile.json",
+  "working_scope": "S1 analysis and Fusion measurement complete; P05/P09 implementation and final rebuild incomplete",
+  "pending": [
+    "Final colcon build after QoS/source changes and source/checkpoint review",
+    "P09 split Fusion timing by decode/projection/core and plan safe optimization; current synthetic 50k points p95 160.470718ms",
+    "P01 AEB original replay: rclone invalid_grant; Drive raw download 413 at256MiB for4.75GB archive",
+    "CARLA creep speed grid, S7, S1 cloud/TF sensor cause, curved AEB and same-run geometry",
+    "P05 front clearance/processing provenance, P08 wire agreement, P10 positive visibility proof, P12/P13 integration/agreement"
+  ],
+  "inputs": {
+    "csv_archive": "/home/jaey/pp_notes/closeout_20261118/share_20261111_csv.tar.gz",
+    "csv_drive_id": "1Tatm9WT-O6Vot_PYW8TcTXqzO7JU83eN",
+    "aeb_archive_drive_id": "1zuvG8QgxaULVG-SWOR3BlE1xH0YKXv2M",
+    "aeb_archive_size": 4748974080,
+    "runtime_provider": "/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration",
+    "control_pin": "b9975a494a58b2d9b42fc40c055ad3819501e2b8"
+  },
+  "published": false,
+  "pr_comment_posted": false
+}

@@ -123,7 +123,8 @@ class ResponseGraceSupervisor(StartupSupervisor):
                 missing_count=self.grace.count,limit_ticks=self.grace.limit,
                 healthy_count=self.grace.healthy_count,recovery_ticks=self.grace.recovery_ticks,
                 elapsed_sim_ns=0 if self.grace.first_ns is None else max(0,stamp-self.grace.first_ns),
-                grace_active=bool(self.grace.count and not self.state.latched),
+                grace_active=bool(self.grace.status=='hold' and not self.state.latched),
+                recovery_pending=bool(self.grace.status=='recovering' and not self.state.latched),
                 latched=self.state.latched,reason=output.reason)
             if self.speed_observation and self.speed_observation['tick']==ego.tick:
                 data.update(ego_speed_normalization={k:v for k,v in self.speed_observation.items()
@@ -131,7 +132,7 @@ class ResponseGraceSupervisor(StartupSupervisor):
             self.grace_pub.publish(String(data=json.dumps(data,allow_nan=False)))
 
     def publish_mode(self, ego, mode, reason):
-        if (reason=='ZONE_INFO_UPDATED' and self.grace.count and not self.state.latched):
+        if (reason=='ZONE_INFO_UPDATED' and self.grace.status=='hold' and not self.state.latched):
             reason=self.last_grace_reason+'; ZONE_INFO_UPDATED'
         super().publish_mode(ego,mode,reason)
 

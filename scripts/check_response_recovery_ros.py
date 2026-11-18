@@ -19,6 +19,9 @@ def run():
                     for tick in range(6,10):
                         target,_=h.frame(tick);assert target.speed==3. and not h.node.state.latched
                         assert h.node.grace.count==1 and h.node.grace.healthy_count==tick-5
+                        h.spin(lambda:any(d['tick']==tick for d in h.diagnostics))
+                        observation=next(d for d in reversed(h.diagnostics) if d['tick']==tick)
+                        assert not observation['grace_active'] and observation['recovery_pending']
                     h.frame(10);assert h.node.grace.count==0
                     h.missing(11);assert h.node.grace.count==1
                 elif case=='repeated':
