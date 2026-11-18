@@ -1,6 +1,7 @@
 """Delegate the known team launch with explicitly selected trial adapters."""
 import hashlib
 import importlib.util
+import math
 from pathlib import Path
 import sys
 
@@ -50,6 +51,9 @@ def load_control(path):
             raise RuntimeError('response_grace must be true or false')
         creep = LaunchConfiguration('occlusion_creep').perform(context)
         source = LaunchConfiguration('occluder_source').perform(context)
+        creep_speed = float(LaunchConfiguration('occlusion_creep_speed').perform(context))
+        if not math.isfinite(creep_speed) or not 0 <= creep_speed <= 3.:
+            raise RuntimeError('occlusion_creep_speed must be finite and 0..3 m/s')
         preview = LaunchConfiguration('occlusion_preview').perform(context)
         tolerance = LaunchConfiguration('occlusion_envelope_tolerance').perform(context)
         if tolerance not in ('true', 'false'):
@@ -85,7 +89,7 @@ def load_control(path):
             if (creep == 'true' or preview == 'true' or tolerance == 'true') and identity in (('pp_integration','risk_evaluator_ctx_p0'), ('pp_integration','risk_evaluator_ctx')):
                 kwargs.pop('package'); kwargs['executable'] = sys.executable
                 kwargs['arguments'] = ['-m', 'pp_planning.presentation_creep_risk', *kwargs.get('arguments', [])]
-                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occlusion_creep_speed': 1.0 if creep == 'true' else 0.,
+                kwargs['parameters'] = [*kwargs.get('parameters', []), {'occlusion_creep_speed': creep_speed if creep == 'true' else 0.,
                     'occlusion_preview_distance': 40. if preview == 'true' else 0.,
                     'occlusion_preview_deceleration': 1.5, 'occlusion_preview_step': .5,
                     'occlusion_distance_tolerance': 1. if tolerance == 'true' else 0.}]
@@ -106,7 +110,9 @@ def load_control(path):
         return LaunchDescription([
             DeclareLaunchArgument('response_grace', default_value='false',
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
-            DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep at 1 m/s'),
+            DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep (default 1 m/s)'),
+            DeclareLaunchArgument('occlusion_creep_speed', default_value='1.0',
+                description='Experimental side-occlusion cap 0..3 m/s; requires occlusion_creep:=true'),
             DeclareLaunchArgument('occlusion_preview', default_value='false',
                 description='Opt-in spatial cap preview: 40 m, 0.5 m steps, 1.5 m/s^2'),
             DeclareLaunchArgument('occlusion_envelope_tolerance', default_value='false',

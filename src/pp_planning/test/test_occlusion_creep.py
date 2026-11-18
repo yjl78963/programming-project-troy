@@ -57,7 +57,7 @@ class CreepTest(unittest.TestCase):
             self.assertFalse(r.valid)
 
     def test_bad_policy_value_rejected(self):
-        for x in (-1.,1.01,float('nan'),True):
+        for x in (-1.,3.01,float('nan'),True):
             with self.assertRaises(ValueError):self.calc(creep=x)
 
     def run_core(self, people=(), rule=False, objects=True, sensor=None):

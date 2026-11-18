@@ -8,8 +8,8 @@ from .zone_core import finite
 
 
 def validate_speed(speed):
-    if not finite(speed) or not 0 <= speed <= 1.0:
-        raise ValueError('occlusion_creep_speed must be 0..1.0 m/s')
+    if not finite(speed) or not 0 <= speed <= 3.0:
+        raise ValueError('occlusion_creep_speed must be 0..3.0 m/s (explicit experimental setting)')
     return float(speed)
 
 
