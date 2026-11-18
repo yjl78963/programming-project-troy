@@ -3,11 +3,13 @@ import math
 
 
 class ResponseGrace:
-    def __init__(self, ticks=10, seconds=.5, max_gap=.25):
+    def __init__(self, ticks=10, seconds=.5, max_gap=.25, recovery_ticks=1):
         if (type(ticks) is not int or not 1 <= ticks <= 10
                 or not math.isfinite(seconds) or not 0 < seconds <= .5
-                or not math.isfinite(max_gap) or max_gap <= 0):
+                or not math.isfinite(max_gap) or max_gap <= 0
+                or type(recovery_ticks) is not int or not 1 <= recovery_ticks <= 5):
             raise ValueError('INVALID_RESPONSE_GRACE_POLICY')
+        self.recovery_ticks = recovery_ticks
         self.limit = ticks
         self.duration_ns = round(seconds*1e9)
         self.max_gap_ns = round(max_gap*1e9)
@@ -15,6 +17,7 @@ class ResponseGrace:
 
     def reset(self):
         self.count = 0
+        self.healthy_count = 0
         self.first_ns = None
         self.last_key = None
         self.status = 'ready'
@@ -33,8 +36,9 @@ class ResponseGrace:
         if not self._valid_next(tick,stamp):
             self.status = 'invalid'
             return self.status
-        if not self.count:
+        if self.first_ns is None:
             self.first_ns = stamp
+        self.healthy_count = 0
         self.count += 1
         self.last_key = tick,stamp
         self.status = ('expired' if self.count > self.limit or stamp-self.first_ns >= self.duration_ns else 'hold')
@@ -48,12 +52,20 @@ class ResponseGrace:
         if self.count and not self._valid_next(tick,stamp):
             self.status = 'invalid'
             return self.status
-        if self.count and stamp-self.first_ns > self.duration_ns:
+        if self.first_ns is not None and stamp-self.first_ns > self.duration_ns:
             self.status = 'expired'
             return self.status
         recovered = bool(self.count)
-        self.count = 0
+        # Simulated duration bounds each uninterrupted loss burst. The missing
+        # tick budget spans bursts until enough consecutive valid frames arrive.
         self.first_ns = None
         self.last_key = tick,stamp
+        if recovered:
+            self.healthy_count += 1
+            if self.healthy_count < self.recovery_ticks:
+                self.status = 'recovering'
+                return self.status
+        self.count = 0
+        self.healthy_count = 0
         self.status = 'recovered' if recovered else 'ready'
         return self.status

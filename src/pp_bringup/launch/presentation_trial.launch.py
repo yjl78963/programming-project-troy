@@ -49,6 +49,9 @@ def load_control(path):
         flag = LaunchConfiguration('response_grace').perform(context)
         if flag not in ('true', 'false'):
             raise RuntimeError('response_grace must be true or false')
+        recovery_ticks = int(LaunchConfiguration('response_grace_recovery_ticks').perform(context))
+        if not 1 <= recovery_ticks <= 5 or (flag != 'true' and recovery_ticks != 1):
+            raise RuntimeError('response_grace_recovery_ticks must be 1..5 and requires response_grace:=true')
         creep = LaunchConfiguration('occlusion_creep').perform(context)
         source = LaunchConfiguration('occluder_source').perform(context)
         creep_speed = float(LaunchConfiguration('occlusion_creep_speed').perform(context))
@@ -72,6 +75,8 @@ def load_control(path):
                     raise RuntimeError('RESPONSE_GRACE_SUPERVISOR_ENTRYPOINT_CHANGED')
                 arguments[1] = 'pp_planning.supervisor_response_grace'
                 kwargs['arguments'] = arguments
+                kwargs['parameters'] = [*kwargs.get('parameters', []),
+                    {'response_grace_recovery_ticks': recovery_ticks}]
                 if recovery=='true':
                     kwargs['parameters']=[*kwargs.get('parameters',[]),{'response_grace_negative_tolerance':.2}]
             identity = kwargs.get('package'), kwargs.get('executable')
@@ -110,6 +115,8 @@ def load_control(path):
         return LaunchDescription([
             DeclareLaunchArgument('response_grace', default_value='false',
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
+            DeclareLaunchArgument('response_grace_recovery_ticks', default_value='1',
+                description='Opt-in consecutive healthy frames before missing-budget reset: 1..5'),
             DeclareLaunchArgument('occlusion_creep', default_value='false', description='Opt-in side-occlusion creep (default 1 m/s)'),
             DeclareLaunchArgument('occlusion_creep_speed', default_value='1.0',
                 description='Experimental side-occlusion cap 0..3 m/s; requires occlusion_creep:=true'),

@@ -39,6 +39,22 @@ def launch_cases():
             else:
                 assert 'pp_planning.presentation_creep_risk' not in risk.get('arguments',[])
             cases.append(dict(enabled=enabled, speed=speed, status='passed'))
+        for method in ('proposed', 'aeb'):
+            for recovery in ('1', '5'):
+                context.launch_configurations.update(method=method, response_grace='true',
+                    response_grace_recovery_ticks=recovery, occlusion_creep_speed='1.')
+                with patch.object(trial, 'Node', lambda *a, **kw:kw):
+                    actions = control._pipeline(context)
+                supervisor = next(a for a in actions if isinstance(a,dict) and a.get('name')=='supervisor')
+                params = {k:v for d in supervisor['parameters'] if isinstance(d,dict) for k,v in d.items()}
+                assert params['response_grace_recovery_ticks']==int(recovery)
+                cases.append(dict(method=method, recovery_ticks=int(recovery), status='passed'))
+        for recovery, enabled in (('0','true'), ('6','true'), ('5','false')):
+            context.launch_configurations.update(response_grace_recovery_ticks=recovery,response_grace=enabled)
+            try: control._pipeline(context)
+            except RuntimeError: pass
+            else: raise AssertionError('Invalid recovery policy accepted')
+        context.launch_configurations.update(response_grace_recovery_ticks='1',response_grace='false')
         for speed in ('nan', 'inf', '-.1', '3.01'):
             context.launch_configurations['occlusion_creep_speed']=speed
             try: control._pipeline(context)

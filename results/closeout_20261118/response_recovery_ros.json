@@ -1,0 +1,4589 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "method": "proposed",
+      "case": "five",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 7,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 8,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 9,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 10,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=2/5"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=3/5"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=4/5"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERED:risk"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 2,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=2/5",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 3,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=3/5",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 4,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=4/5",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERED:risk",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "repeated",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 8,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 10,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 12,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 14,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 16,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 18,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 20,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 22,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 24,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=2"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=3"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=4"
+          },
+          {
+            "tick": 12,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 13,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=5"
+          },
+          {
+            "tick": 14,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 15,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=6"
+          },
+          {
+            "tick": 16,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 17,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=7"
+          },
+          {
+            "tick": 18,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 19,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=8"
+          },
+          {
+            "tick": 20,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 21,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=9"
+          },
+          {
+            "tick": 22,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 23,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=10"
+          },
+          {
+            "tick": 24,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 25,
+            "mode": 2,
+            "reason": "INPUT_MISSING_LATCH:risk;count=11;budget=expired"
+          },
+          {
+            "tick": 26,
+            "mode": 2,
+            "reason": "INPUT_MISSING_LATCH:risk;count=11;budget=expired"
+          }
+        ],
+        "latched": true,
+        "missing_count": 11,
+        "grace_status": "expired",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "proposed",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=2",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "proposed",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "proposed",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=3",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "proposed",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 11,
+            "stamp_ns": 100550000000,
+            "method": "proposed",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=4",
+            "ego_speed_normalization": {
+              "tick": 11,
+              "stamp_ns": 100550000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 12,
+            "stamp_ns": 100600000000,
+            "method": "proposed",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 12,
+              "stamp_ns": 100600000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 13,
+            "stamp_ns": 100650000000,
+            "method": "proposed",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=5",
+            "ego_speed_normalization": {
+              "tick": 13,
+              "stamp_ns": 100650000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 14,
+            "stamp_ns": 100700000000,
+            "method": "proposed",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 14,
+              "stamp_ns": 100700000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 15,
+            "stamp_ns": 100750000000,
+            "method": "proposed",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=6",
+            "ego_speed_normalization": {
+              "tick": 15,
+              "stamp_ns": 100750000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 16,
+            "stamp_ns": 100800000000,
+            "method": "proposed",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 16,
+              "stamp_ns": 100800000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 17,
+            "stamp_ns": 100850000000,
+            "method": "proposed",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=7",
+            "ego_speed_normalization": {
+              "tick": 17,
+              "stamp_ns": 100850000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 18,
+            "stamp_ns": 100900000000,
+            "method": "proposed",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 18,
+              "stamp_ns": 100900000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 19,
+            "stamp_ns": 100950000000,
+            "method": "proposed",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=8",
+            "ego_speed_normalization": {
+              "tick": 19,
+              "stamp_ns": 100950000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 20,
+            "stamp_ns": 101000000000,
+            "method": "proposed",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 20,
+              "stamp_ns": 101000000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 21,
+            "stamp_ns": 101050000000,
+            "method": "proposed",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=9",
+            "ego_speed_normalization": {
+              "tick": 21,
+              "stamp_ns": 101050000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 22,
+            "stamp_ns": 101100000000,
+            "method": "proposed",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 22,
+              "stamp_ns": 101100000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 23,
+            "stamp_ns": 101150000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=10",
+            "ego_speed_normalization": {
+              "tick": 23,
+              "stamp_ns": 101150000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 24,
+            "stamp_ns": 101200000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 24,
+              "stamp_ns": 101200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 25,
+            "stamp_ns": 101250000000,
+            "method": "proposed",
+            "missing_count": 11,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": true,
+            "reason": "INPUT_MISSING_LATCH:risk;count=11;budget=expired",
+            "ego_speed_normalization": {
+              "tick": 25,
+              "stamp_ns": 101250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "duplicate",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=2"
+          }
+        ],
+        "latched": false,
+        "missing_count": 2,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "long_burst",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 15,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 16,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 17,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 18,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 19,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=2"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=3"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=4"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=5"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=6"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=7"
+          },
+          {
+            "tick": 12,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=8"
+          },
+          {
+            "tick": 13,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=9"
+          },
+          {
+            "tick": 14,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=10"
+          },
+          {
+            "tick": 15,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 16,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=2/5"
+          },
+          {
+            "tick": 17,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=3/5"
+          },
+          {
+            "tick": 18,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=4/5"
+          },
+          {
+            "tick": 19,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERED:risk"
+          }
+        ],
+        "latched": false,
+        "missing_count": 0,
+        "grace_status": "recovered",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 50000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=2",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "proposed",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 100000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=3",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "proposed",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 150000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=4",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "proposed",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 200000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=5",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "proposed",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 250000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=6",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 11,
+            "stamp_ns": 100550000000,
+            "method": "proposed",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 300000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=7",
+            "ego_speed_normalization": {
+              "tick": 11,
+              "stamp_ns": 100550000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 12,
+            "stamp_ns": 100600000000,
+            "method": "proposed",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 350000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=8",
+            "ego_speed_normalization": {
+              "tick": 12,
+              "stamp_ns": 100600000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 13,
+            "stamp_ns": 100650000000,
+            "method": "proposed",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 400000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=9",
+            "ego_speed_normalization": {
+              "tick": 13,
+              "stamp_ns": 100650000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 14,
+            "stamp_ns": 100700000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 450000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=10",
+            "ego_speed_normalization": {
+              "tick": 14,
+              "stamp_ns": 100700000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 15,
+            "stamp_ns": 100750000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 15,
+              "stamp_ns": 100750000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 16,
+            "stamp_ns": 100800000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 2,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=2/5",
+            "ego_speed_normalization": {
+              "tick": 16,
+              "stamp_ns": 100800000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 17,
+            "stamp_ns": 100850000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 3,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=3/5",
+            "ego_speed_normalization": {
+              "tick": 17,
+              "stamp_ns": 100850000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 18,
+            "stamp_ns": 100900000000,
+            "method": "proposed",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 4,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=4/5",
+            "ego_speed_normalization": {
+              "tick": 18,
+              "stamp_ns": 100900000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "gap",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 8,
+            "mode": 2,
+            "reason": "RESPONSE_GRACE_RECOVERY_INVALID"
+          }
+        ],
+        "latched": true,
+        "missing_count": 1,
+        "grace_status": "invalid",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "fault",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          }
+        ],
+        "latched": true,
+        "missing_count": 1,
+        "grace_status": "recovering",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "reset",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESET_REJECTED:RESPONSE_GRACE_PENDING_NEXT_FRAME"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "recovering",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "proposed",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:risk;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "proposed",
+      "case": "frozen",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "risk"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:risk;count=1"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "proposed",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "five",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 8,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 9,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 10,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=2/5"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=3/5"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=4/5"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERED:aeb_baseline"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 2,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=2/5",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 3,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=3/5",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 4,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=4/5",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERED:aeb_baseline",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "repeated",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 8,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 10,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 12,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 14,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 16,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 18,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 20,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 22,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 24,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=2"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=3"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=4"
+          },
+          {
+            "tick": 12,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 13,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=5"
+          },
+          {
+            "tick": 14,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 15,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=6"
+          },
+          {
+            "tick": 16,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 17,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=7"
+          },
+          {
+            "tick": 18,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 19,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=8"
+          },
+          {
+            "tick": 20,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 21,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=9"
+          },
+          {
+            "tick": 22,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 23,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=10"
+          },
+          {
+            "tick": 24,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 25,
+            "mode": 2,
+            "reason": "INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired"
+          },
+          {
+            "tick": 26,
+            "mode": 2,
+            "reason": "INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired"
+          }
+        ],
+        "latched": true,
+        "missing_count": 11,
+        "grace_status": "expired",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "aeb",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=2",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "aeb",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "aeb",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=3",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "aeb",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 11,
+            "stamp_ns": 100550000000,
+            "method": "aeb",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=4",
+            "ego_speed_normalization": {
+              "tick": 11,
+              "stamp_ns": 100550000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 12,
+            "stamp_ns": 100600000000,
+            "method": "aeb",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 12,
+              "stamp_ns": 100600000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 13,
+            "stamp_ns": 100650000000,
+            "method": "aeb",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=5",
+            "ego_speed_normalization": {
+              "tick": 13,
+              "stamp_ns": 100650000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 14,
+            "stamp_ns": 100700000000,
+            "method": "aeb",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 14,
+              "stamp_ns": 100700000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 15,
+            "stamp_ns": 100750000000,
+            "method": "aeb",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=6",
+            "ego_speed_normalization": {
+              "tick": 15,
+              "stamp_ns": 100750000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 16,
+            "stamp_ns": 100800000000,
+            "method": "aeb",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 16,
+              "stamp_ns": 100800000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 17,
+            "stamp_ns": 100850000000,
+            "method": "aeb",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=7",
+            "ego_speed_normalization": {
+              "tick": 17,
+              "stamp_ns": 100850000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 18,
+            "stamp_ns": 100900000000,
+            "method": "aeb",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 18,
+              "stamp_ns": 100900000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 19,
+            "stamp_ns": 100950000000,
+            "method": "aeb",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=8",
+            "ego_speed_normalization": {
+              "tick": 19,
+              "stamp_ns": 100950000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 20,
+            "stamp_ns": 101000000000,
+            "method": "aeb",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 20,
+              "stamp_ns": 101000000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 21,
+            "stamp_ns": 101050000000,
+            "method": "aeb",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=9",
+            "ego_speed_normalization": {
+              "tick": 21,
+              "stamp_ns": 101050000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 22,
+            "stamp_ns": 101100000000,
+            "method": "aeb",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 22,
+              "stamp_ns": 101100000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 23,
+            "stamp_ns": 101150000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=10",
+            "ego_speed_normalization": {
+              "tick": 23,
+              "stamp_ns": 101150000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 24,
+            "stamp_ns": 101200000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 24,
+              "stamp_ns": 101200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 25,
+            "stamp_ns": 101250000000,
+            "method": "aeb",
+            "missing_count": 11,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": true,
+            "reason": "INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired",
+            "ego_speed_normalization": {
+              "tick": 25,
+              "stamp_ns": 101250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "duplicate",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=2"
+          }
+        ],
+        "latched": false,
+        "missing_count": 2,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "long_burst",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 15,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 16,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 17,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 18,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 19,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=2"
+          },
+          {
+            "tick": 7,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=3"
+          },
+          {
+            "tick": 8,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=4"
+          },
+          {
+            "tick": 9,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=5"
+          },
+          {
+            "tick": 10,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=6"
+          },
+          {
+            "tick": 11,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=7"
+          },
+          {
+            "tick": 12,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=8"
+          },
+          {
+            "tick": 13,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=9"
+          },
+          {
+            "tick": 14,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=10"
+          },
+          {
+            "tick": 15,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 16,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=2/5"
+          },
+          {
+            "tick": 17,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=3/5"
+          },
+          {
+            "tick": 18,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=4/5"
+          },
+          {
+            "tick": 19,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERED:aeb_baseline"
+          }
+        ],
+        "latched": false,
+        "missing_count": 0,
+        "grace_status": "recovered",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 2,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 50000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=2",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 7,
+            "stamp_ns": 100350000000,
+            "method": "aeb",
+            "missing_count": 3,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 100000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=3",
+            "ego_speed_normalization": {
+              "tick": 7,
+              "stamp_ns": 100350000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 8,
+            "stamp_ns": 100400000000,
+            "method": "aeb",
+            "missing_count": 4,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 150000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=4",
+            "ego_speed_normalization": {
+              "tick": 8,
+              "stamp_ns": 100400000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 9,
+            "stamp_ns": 100450000000,
+            "method": "aeb",
+            "missing_count": 5,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 200000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=5",
+            "ego_speed_normalization": {
+              "tick": 9,
+              "stamp_ns": 100450000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 10,
+            "stamp_ns": 100500000000,
+            "method": "aeb",
+            "missing_count": 6,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 250000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=6",
+            "ego_speed_normalization": {
+              "tick": 10,
+              "stamp_ns": 100500000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 11,
+            "stamp_ns": 100550000000,
+            "method": "aeb",
+            "missing_count": 7,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 300000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=7",
+            "ego_speed_normalization": {
+              "tick": 11,
+              "stamp_ns": 100550000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 12,
+            "stamp_ns": 100600000000,
+            "method": "aeb",
+            "missing_count": 8,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 350000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=8",
+            "ego_speed_normalization": {
+              "tick": 12,
+              "stamp_ns": 100600000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 13,
+            "stamp_ns": 100650000000,
+            "method": "aeb",
+            "missing_count": 9,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 400000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=9",
+            "ego_speed_normalization": {
+              "tick": 13,
+              "stamp_ns": 100650000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 14,
+            "stamp_ns": 100700000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 450000000,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=10",
+            "ego_speed_normalization": {
+              "tick": 14,
+              "stamp_ns": 100700000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 15,
+            "stamp_ns": 100750000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 15,
+              "stamp_ns": 100750000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 16,
+            "stamp_ns": 100800000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 2,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=2/5",
+            "ego_speed_normalization": {
+              "tick": 16,
+              "stamp_ns": 100800000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 17,
+            "stamp_ns": 100850000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 3,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=3/5",
+            "ego_speed_normalization": {
+              "tick": 17,
+              "stamp_ns": 100850000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 18,
+            "stamp_ns": 100900000000,
+            "method": "aeb",
+            "missing_count": 10,
+            "limit_ticks": 10,
+            "healthy_count": 4,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=4/5",
+            "ego_speed_normalization": {
+              "tick": 18,
+              "stamp_ns": 100900000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "gap",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 8,
+            "mode": 2,
+            "reason": "RESPONSE_GRACE_RECOVERY_INVALID"
+          }
+        ],
+        "latched": true,
+        "missing_count": 1,
+        "grace_status": "invalid",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "fault",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 7,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          }
+        ],
+        "latched": true,
+        "missing_count": 1,
+        "grace_status": "recovering",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "reset",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          },
+          {
+            "tick": 6,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5"
+          },
+          {
+            "tick": 6,
+            "mode": 0,
+            "reason": "RESET_REJECTED:RESPONSE_GRACE_PENDING_NEXT_FRAME"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "recovering",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 5,
+            "stamp_ns": 100250000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1",
+            "ego_speed_normalization": {
+              "tick": 5,
+              "stamp_ns": 100250000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          },
+          {
+            "tick": 6,
+            "stamp_ns": 100300000000,
+            "method": "aeb",
+            "missing_count": 1,
+            "limit_ticks": 10,
+            "healthy_count": 1,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": true,
+            "latched": false,
+            "reason": "RESPONSE_RECOVERING:aeb_baseline;healthy=1/5",
+            "ego_speed_normalization": {
+              "tick": 6,
+              "stamp_ns": 100300000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    },
+    {
+      "method": "aeb",
+      "case": "frozen",
+      "status": "passed",
+      "observations": {
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false,
+            "source": "supervisor"
+          },
+          {
+            "tick": 4,
+            "speed": 3.0,
+            "emergency": false,
+            "source": "aeb_baseline"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "source": "supervisor"
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 0,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 0,
+            "reason": "INPUT_MISSING_GRACE:aeb_baseline;count=1"
+          }
+        ],
+        "latched": false,
+        "missing_count": 1,
+        "grace_status": "hold",
+        "diagnostics": [
+          {
+            "tick": 4,
+            "stamp_ns": 100200000000,
+            "method": "aeb",
+            "missing_count": 0,
+            "limit_ticks": 10,
+            "healthy_count": 0,
+            "recovery_ticks": 5,
+            "elapsed_sim_ns": 0,
+            "grace_active": false,
+            "latched": false,
+            "reason": "READY",
+            "ego_speed_normalization": {
+              "tick": 4,
+              "stamp_ns": 100200000000,
+              "raw_speed": 0.0,
+              "used_speed": 0.0
+            },
+            "negative_tolerance": 0.05
+          }
+        ],
+        "reply_timeout": 0.12
+      }
+    }
+  ],
+  "synthetic_inputs": true,
+  "actual_ROS_nodes": true,
+  "recovery_ticks": 5,
+  "missing_tick_limit": 10,
+  "burst_seconds": 0.5,
+  "CARLA_closed_loop_run": false
+}

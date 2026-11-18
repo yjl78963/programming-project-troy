@@ -20,6 +20,7 @@ class ResponseGraceSupervisor(StartupSupervisor):
         super().__init__(**kwargs)
         self.declare_parameter('response_grace_ticks',10)
         self.declare_parameter('response_grace_seconds',.5)
+        self.declare_parameter('response_grace_recovery_ticks',1)
         self.declare_parameter('response_grace_negative_tolerance',.05)
         self.negative_tolerance=self.get_parameter('response_grace_negative_tolerance').value
         if (type(self.negative_tolerance) not in (int,float) or not math.isfinite(self.negative_tolerance)
@@ -27,11 +28,12 @@ class ResponseGraceSupervisor(StartupSupervisor):
             raise ValueError('INVALID_RESPONSE_GRACE_NEGATIVE_TOLERANCE')
         self.speed_observation=None
         self.grace = ResponseGrace(self.get_parameter('response_grace_ticks').value,
-            self.get_parameter('response_grace_seconds').value,self.state.max_sample_gap)
+            self.get_parameter('response_grace_seconds').value,self.state.max_sample_gap,
+            self.get_parameter('response_grace_recovery_ticks').value)
         self.grace_pub = self.create_publisher(String,'/system/supervisor_response_grace',5)
         self.last_grace_reason = ''
         self.add_on_set_parameters_callback(lambda values:SetParametersResult(
-            successful=not any(p.name in ('response_grace_ticks','response_grace_seconds','response_grace_negative_tolerance') for p in values),
+            successful=not any(p.name in ('response_grace_ticks','response_grace_seconds','response_grace_recovery_ticks','response_grace_negative_tolerance') for p in values),
             reason='Restart supervisor to change response grace'))
 
     def record_header(self, kind, msg, source=''):
@@ -104,19 +106,22 @@ class ResponseGraceSupervisor(StartupSupervisor):
                 return self.invalid('RESPONSE_GRACE_RECOVERY_'+status.upper())
             if status=='hold':
                 return Decision(0.,True,'supervisor','normal',self.last_grace_reason)
+            if status=='recovering':
+                return replace(decision,reason=f'RESPONSE_RECOVERING:{selected};healthy={self.grace.healthy_count}/{self.grace.recovery_ticks}')
             if status=='recovered':
                 return replace(decision,reason='RESPONSE_RECOVERED:'+str(selected))
         return decision
 
     def publish(self, output, ego):
         reason=output.target.reason if output.target is not None else output.reason
-        if reason.startswith(('INPUT_MISSING_GRACE:','RESPONSE_RECOVERED:')) and not self.state.latched:
+        if reason.startswith(('INPUT_MISSING_GRACE:','RESPONSE_RECOVERED:','RESPONSE_RECOVERING:')) and not self.state.latched:
             output=replace(output,reason=reason)
         super().publish(output,ego)
         if self.startup_phase=='RUNNING' and ego is not None:
             stamp=self.stamp_ns(ego)
             data=dict(tick=ego.tick,stamp_ns=stamp,method=self.method,
                 missing_count=self.grace.count,limit_ticks=self.grace.limit,
+                healthy_count=self.grace.healthy_count,recovery_ticks=self.grace.recovery_ticks,
                 elapsed_sim_ns=0 if self.grace.first_ns is None else max(0,stamp-self.grace.first_ns),
                 grace_active=bool(self.grace.count and not self.state.latched),
                 latched=self.state.latched,reason=output.reason)

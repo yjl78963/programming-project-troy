@@ -21,11 +21,12 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class Harness(S.Harness):
-    def __init__(self, method='proposed', deadline=.12, startup_timeout=5.):
+    def __init__(self, method='proposed', deadline=.12, startup_timeout=5., recovery_ticks=1):
         def factory(**kwargs):
             overrides=kwargs.pop('parameter_overrides',[])
             return ResponseGraceSupervisor(parameter_overrides=[*overrides,
-                Parameter('reply_timeout',value=deadline),Parameter('startup_timeout',value=startup_timeout)],**kwargs)
+                Parameter('reply_timeout',value=deadline),Parameter('startup_timeout',value=startup_timeout),
+                Parameter('response_grace_recovery_ticks',value=recovery_ticks)],**kwargs)
         S.Supervisor=factory
         super().__init__(method)
         self.diagnostics=[]
