@@ -1,5 +1,5 @@
 {
-  "status": "local_work_complete_pending_real_inputs",
+  "status": "stopped_by_user_checkpoint",
   "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
   "branch": "feat/yongjae-project-closeout-20261118",
   "checkpoint": "8b5d2168040d6e96b77f87cd7720713051ced591",
@@ -22,15 +22,72 @@
     "evaluation_provenance_audit.json"
   ],
   "next": [
-    "Read docs/evaluation_provenance_20261118.md and verify available same-run source paths/hashes",
-    "Connect P05 real geometry/monotonic receipts when supplied; preserve UNKNOWN until then",
-    "Replay original closed_s2_d14_aeb_replay_det when available; CARLA/S7/S1/curved/cleared and wire agreement remain"
+    "P09: optimize scalar transform/projection for 88 actual frames with detections; preserve gates, numeric boundaries, support and partial/hold semantics",
+    "Repeat original-bag CSV equivalence and compare wall/CPU; whole-pipeline 20Hz remains unvalidated",
+    "P05 same-run geometry/pipeline clock and P02 reviewed scenarios/CARLA remain external dependencies"
   ],
   "P09_incomplete": true,
   "whole_pipeline_20hz_validated": false,
-  "original_bag_replayed": false,
+  "original_bag_replayed": true,
   "full_external_refresh_performed": false,
   "published": false,
   "pr_comment_posted": false,
-  "active_session_processes": false
+  "active_session_processes": false,
+  "latest_execution_date_KST": "2026-11-27",
+  "original_AEB_replay": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "total_ego_ticks": 627,
+    "TTC_through_end_ticks": 429,
+    "stopped_hold_ticks": 418,
+    "result_path": "results/aeb_original_replay_20261127/summary.json"
+  },
+  "latest_external_refresh": {
+    "date_KST": "2026-11-27",
+    "Gmail_PR_remote_checked": true,
+    "Drive_rclone_authentication_restored": true,
+    "original_archive_hashes_match": true
+  },
+  "recorded_Fusion_profile": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "frames": 627,
+    "CSV_compared_fields": 39,
+    "differing_frames": 0,
+    "drain_mean_ms": 231.14319623444976,
+    "drain_p95_ms": 265.782948,
+    "over_50ms": 627,
+    "result_path": "results/fusion_recorded_profile_20261127/profile.json"
+  },
+  "fusion_empty_detection_optimization": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "source_sha256": {
+      "src/pp_tracking/pp_tracking/fusion_distance_core.py": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e",
+      "src/pp_tracking/test/test_fusion_empty_detection.py": "1d1252e86b907e265c9e8e121ca2005370030ee27b7547d9a61636b635c43e20",
+      "scripts/profile_recorded_fusion.py": "b42114f7c6461759361c60900f974df1c9d7e5757522a847e0cfa0b6533b4487",
+      "scripts/test_recorded_fusion_profile.py": "4c37e043f95d3b9c4f427030d9d1304f88bd0ddfd564508744f718930e4b995f"
+    },
+    "result_path": "results/fusion_empty_detection_20261127/profile.json",
+    "unit_tests": 93,
+    "tool_tests": 5,
+    "ROS_cases": 29,
+    "equivalence_scenes": 1000,
+    "real_frames": 627,
+    "differing_frames": 0,
+    "performance": {
+      "empty_detection_frames": 539,
+      "empty_p95_ms": 25.681044,
+      "empty_over_50ms": 0,
+      "all_mean_ms": 47.64470940350878,
+      "all_p95_ms": 237.616833,
+      "all_over_50ms": 88
+    },
+    "storage": "Local checkpoint commit containing checkpoint_20261127.json"
+  },
+  "stop_requested": true,
+  "checkpoint_record": "results/closeout_20261118/checkpoint_20261127.json",
+  "checkpoint_commit_locator": "git log -1 --format=%H -- results/closeout_20261118/checkpoint_20261127.json",
+  "checkpoint_parent": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+  "next_first_command": "git -C /home/jaey/programming-project-troy-closeout-20261118 status --short --branch"
 }

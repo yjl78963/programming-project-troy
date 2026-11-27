@@ -147,6 +147,11 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
             return invalid('INVALID_POINT_LAYOUT')
     except (TypeError, ValueError, AttributeError) as error:
         return invalid(str(error))
+    # No box can own a support point in a received-empty detection frame.
+    # Keep all metadata/layout checks above. Restrict the shortcut to decoded
+    # builtin floats; other numeric types retain the scalar failure behavior.
+    if not boxes and all(type(value) is float for point in cloud for value in point):
+        return Result(True, True, (), 'COMPLETE')
     hits, shared, seen = [[] for _ in boxes], [0 for _ in boxes], set()
     for point in cloud:
         # A previously accepted XYZ tuple is already finite. Invalid unhashable

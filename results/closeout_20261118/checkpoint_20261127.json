@@ -1,0 +1,99 @@
+{
+  "stop_requested_by_user": true,
+  "date_KST": "2026-11-27",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "parent_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+  "checkpoint_commit_locator": "git log -1 --format=%H -- results/closeout_20261118/checkpoint_20261127.json",
+  "completed": [
+    "Original AEB 627-frame replay, archive/MCAP/source hashes verified",
+    "Recorded Fusion profiler and unprofiled 39-field CSV comparison",
+    "Empty-detection float-cloud shortcut with all existing input validation and non-float numeric behavior preserved"
+  ],
+  "implementation_files": [
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py",
+    "src/pp_tracking/test/test_fusion_empty_detection.py",
+    "scripts/profile_recorded_fusion.py",
+    "scripts/test_recorded_fusion_profile.py"
+  ],
+  "result_directories": [
+    "results/aeb_original_replay_20261127",
+    "results/fusion_recorded_profile_20261127",
+    "results/fusion_empty_detection_20261127"
+  ],
+  "validation": {
+    "pp_tracking_build": "passed",
+    "tracking_unit_tests": 93,
+    "profiler_unit_tests": 5,
+    "equivalence_scenes": 1000,
+    "Fusion_ROS_cases": 15,
+    "integration_recovery_ROS_cases": 14,
+    "real_sensor_frames": 627,
+    "CSV_fields_compared": 39,
+    "differing_frames": 0,
+    "AEB_response_missing_or_duplicate_after_TTC": 0,
+    "AEB_TTC_through_end_ticks": 429,
+    "stopped_hold_ticks": 418
+  },
+  "performance": {
+    "empty_detection_frames": 539,
+    "empty_p95_ms": 25.681044,
+    "empty_over_50ms": 0,
+    "all_mean_ms": 47.64470940350878,
+    "all_p95_ms": 237.616833,
+    "all_over_50ms": 88
+  },
+  "next_first_command": "git -C /home/jaey/programming-project-troy-closeout-20261118 status --short --branch",
+  "resume_order": [
+    "Read the latest checkpoint section in docs/progress_2026-11-05.md and results/fusion_empty_detection_20261127/README.md",
+    "Target only with-detection transform/projection cost (88 actual frames remain above 50ms); preserve point support, boundaries, numeric failures and partial/hold semantics",
+    "After implementation, run affected unit/equivalence/ROS checks and original-bag CSV comparison with explicit changed-source declaration",
+    "Keep P05 geometry/whole-pipeline clock and P02 reviewed scenarios/offset/baseline/CARLA as external dependencies"
+  ],
+  "unstarted_implementation": "With-detection projection optimization has not started",
+  "validation_remaining": [
+    "With-detection 50ms improvement and whole-pipeline 20Hz",
+    "CARLA closed-loop collision/bumper clearance and creep speed grid",
+    "P05 same-run geometry and whole-pipeline monotonic receipts"
+  ],
+  "local_inputs": {
+    "archive": "/home/jaey/pp_notes/aeb_replay_20261127/share_20261111_replay.tar",
+    "archive_md5": "47730a55e82442014969fc0f066a8e69",
+    "archive_sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "AEB_bag": "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det",
+    "providers": "/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration",
+    "latest_runtime_results": "/home/jaey/pp_notes/aeb_replay_20261127/empty_detection_work/recorded_profile"
+  },
+  "environment_commands": [
+    "source /opt/ros/humble/setup.bash",
+    "source install/setup.bash",
+    "export PYTHONPATH=\"$PWD/src/pp_planning:$PWD/src/pp_tracking:$PWD/src/pp_safety:/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration:${PYTHONPATH:-}\"",
+    "export ROS_DOMAIN_ID=99 ROS_LOCALHOST_ONLY=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1",
+    "export ROS_LOG_DIR=/home/jaey/pp_notes/aeb_replay_20261127/empty_detection_work/ros_logs",
+    "export FASTRTPS_DEFAULT_PROFILES_FILE=\"$PWD/scripts/fastdds_local.xml\""
+  ],
+  "processes": {
+    "remaining_task_processes": [],
+    "latest_replay_exit_code": 0,
+    "temporary_input_index_removed": true
+  },
+  "storage": "Local Git checkpoint commit containing this record; locate SHA with checkpoint_commit_locator",
+  "push_performed": false,
+  "PR_comment_posted": false,
+  "preserved_other_worktree": {
+    "path": "/home/jaey/programming-project-troy-reclone-20261117",
+    "branch": "feat/yongjae-s3-preview-20261117",
+    "HEAD": "af6710efa5df996306893d353cf7d1358487462e",
+    "existing_modified_files": [
+      "scripts/check_presentation_ros.py",
+      "scripts/prepare_isolated_integration.py",
+      "scripts/presentation_baseline.json"
+    ],
+    "existing_index_empty": true
+  },
+  "excluded": [
+    "Raw bag/archive",
+    "build/install/runtime ROS logs and temporary SQLite indexes",
+    "Credentials and authentication configuration"
+  ]
+}

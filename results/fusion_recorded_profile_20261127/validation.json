@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "execution_date_KST": "2026-11-27",
+  "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "request_url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6916006715",
+  "request_author_verified": "kkjjww62",
+  "Gmail_after_20261117_new_messages": 0,
+  "PR_review_count": 0,
+  "remote_trial": "d3037b5121fcc2ad847603a21c8b3d414bd20d95",
+  "remote_control": "ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed",
+  "Drive_latest_related_file": "pp_runs/integ/closed_s3_prop_taper.csv",
+  "Drive_latest_related_modified_KST": "2026-11-16 21:03:56",
+  "Drive_original": {
+    "path": "gdrive:pp_share/pp_runs/integ/share_20261111_replay.tar",
+    "url": "https://drive.google.com/file/d/1zuvG8QgxaULVG-SWOR3BlE1xH0YKXv2M/view",
+    "size": 4748974080,
+    "modified_UTC": "2026-11-11T03:35:23.590Z",
+    "md5": "47730a55e82442014969fc0f066a8e69",
+    "sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "local_md5_and_sha256_match": true,
+    "authentication_restored": true
+  },
+  "unit_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest discover -s scripts -p test_recorded_fusion_profile.py -v",
+    "passed": 4,
+    "note": "Initial read-only sandbox could not create temporary CSV; rerun with filesystem permission passed."
+  },
+  "AST_parse_files": 2,
+  "profile_checks": {
+    "replay_passed": true,
+    "original_bag_matches_baseline": true,
+    "every_frame_profiled": true,
+    "every_frame_completed": true,
+    "CSV_semantics_match_unprofiled_baseline": true
+  },
+  "baseline_artifacts_unchanged": true,
+  "production_decision_sources_unchanged": true,
+  "actual_sensor_frames": 627,
+  "active_Fusion_drain_calls": 627,
+  "CSV_compared_fields": 39,
+  "profiled_replay_checks": {
+    "TTC_trigger_observed": true,
+    "measured_stop_observed": true,
+    "every_AEB_response_once": true,
+    "complete_end_coverage": true,
+    "active_hold_always_zero_emergency": true,
+    "releases_only_on_three_safe_TTC": true,
+    "all_recorded_input_CDR_replayed": true,
+    "all_frame_inputs_present": true,
+    "all_input_barriers_ready": true
+  },
+  "performance_target_50ms_met": false,
+  "whole_pipeline_20hz_validated": false,
+  "input_index_removed": true,
+  "runtime": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "Python": "3.10.12",
+    "ROS": "humble",
+    "ROS_DOMAIN_ID": 99,
+    "ROS_LOCALHOST_ONLY": 1
+  },
+  "runtime_source_sha256": {
+    "/home/jaey/programming-project-troy-closeout-20261118/src/pp_bringup/config/fusion_tracker.yaml": "8781394ef361290ad16084778372f50eeba1e053e8ca6e3ea70b4819634623dc",
+    "/home/jaey/programming-project-troy-closeout-20261118/scripts/fastdds_local.xml": "038e757366865cf0f3ad12311c1d696da67e2dc12dc4c77306a6c9273efdfef1",
+    "/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d"
+  },
+  "source_files_sha256": {
+    "scripts/profile_recorded_fusion.py": "f5e681153ab6de8a748af4fcfc1f987b984a9dae090a68d18a9f64f4d64ae2f6",
+    "scripts/test_recorded_fusion_profile.py": "83929bbfe236f62f16222266efaa308a0b5e7cb1cb05eb33caed2de62365b244"
+  },
+  "artifact_sha256": {
+    "profile.json": "2d86570eb585f24c287dc5ad99157d1d5aff805d21f2e302f54643fe104e4615",
+    "summary.json": "cec1c9eb622df73d3f845b4c3c82cb804badb2b563fa0ead23e64298bcf24c80",
+    "ticks.csv": "9043f1483017ad980d7c3a862b093e63581e7931959c1ca1febe1c20852ef1ac",
+    "execution.log": "c9573cac459736279bc4945ab2c89b90427831a4e87feb0b8f12a64c111a890f"
+  },
+  "commit_created": false,
+  "pushed": false,
+  "PR_comment_posted": false
+}
