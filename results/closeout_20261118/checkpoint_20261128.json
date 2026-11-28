@@ -1,0 +1,94 @@
+{
+  "stop_requested_by_user": true,
+  "date_KST": "2026-11-28",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "parent_HEAD": "c611edc4a2dc479e865e565b41ca955c14170bdb",
+  "checkpoint_commit_locator": "git log -1 --format=%H -- results/closeout_20261118/checkpoint_20261128.json",
+  "completed": [
+    "Ordered binary64 batch projection and late support-point deduplication",
+    "C-iterator float validation and fromiter cloud conversion",
+    "pp_tracking build, 98 unit tests, 1000 checkpoint scenes and 1000 arbitrary rotation scenes",
+    "15 Fusion ROS cases and 14 integration recovery ROS cases",
+    "627 original sensor frames, 39 CSV fields identical, all active Fusion callbacks below 50ms"
+  ],
+  "implementation_in_progress": null,
+  "implementation_files": [
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py",
+    "src/pp_tracking/test/test_fusion_batch_projection.py",
+    "src/pp_tracking/package.xml"
+  ],
+  "result_directory": "results/fusion_batch_projection_20261128",
+  "validation": {
+    "tracking_unit_tests": 98,
+    "checkpoint_scenes": 1000,
+    "additional_rotation_scenes": 1000,
+    "Fusion_ROS_cases": 15,
+    "integration_ROS_cases": 14,
+    "original_frames": 627,
+    "compared_CSV_fields": 39,
+    "differing_frames": 0,
+    "TTC_response_ticks": 429,
+    "response_missing_or_duplicate": 0,
+    "stopped_hold_ticks": 418
+  },
+  "performance": {
+    "all_mean_ms": 15.046798577352472,
+    "all_p95_ms": 37.748467,
+    "all_maximum_ms": 43.487646,
+    "all_over_50ms": 0,
+    "with_detections_p95_ms": 41.577377,
+    "scope": "Instrumented active Fusion callbacks, not the whole pipeline"
+  },
+  "next_first_command": "git -C /home/jaey/programming-project-troy-closeout-20261118 status --short --branch",
+  "resume_order": [
+    "Read latest checkpoint and results/fusion_batch_projection_20261128/README.md; reuse unchanged valid checks",
+    "P05: connect verified same-run ego/pedestrian geometry and whole-pipeline monotonic receipts when available",
+    "P02: run creep grid once reviewed 2/3m scenarios, 0.5m offset, lateral gap, unoccluded baseline and CARLA are available",
+    "P09: validate general Fusion on lab PC at 1x, p95<=40ms/SUPERSEDED0, then whole-pipeline 20Hz"
+  ],
+  "validation_remaining": [
+    "Whole-pipeline 20Hz and lab general Fusion p95<=40ms/SUPERSEDED0",
+    "CARLA closed-loop collisions, bumper clearance and creep grid",
+    "Same-run geometry/whole-pipeline clock; S1 sensor cause, S7, curves, cleared and wire agreements"
+  ],
+  "local_inputs": {
+    "archive": "/home/jaey/pp_notes/aeb_replay_20261127/share_20261111_replay.tar",
+    "archive_md5": "47730a55e82442014969fc0f066a8e69",
+    "archive_sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "bag": "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det",
+    "providers": "/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration",
+    "runtime_results": "/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_profile"
+  },
+  "environment_commands": [
+    "source /opt/ros/humble/setup.bash",
+    "source install/setup.bash",
+    "export PYTHONPATH=\"$PWD/src/pp_planning:$PWD/src/pp_tracking:$PWD/src/pp_safety:/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration:${PYTHONPATH:-}\"",
+    "export ROS_DOMAIN_ID=99 ROS_LOCALHOST_ONLY=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1",
+    "export ROS_LOG_DIR=/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/ros_logs",
+    "export FASTRTPS_DEFAULT_PROFILES_FILE=\"$PWD/scripts/fastdds_local.xml\""
+  ],
+  "processes": {
+    "remaining_task_processes": [],
+    "all_session_tools_completed": true,
+    "latest_replay_exit_code": 0,
+    "temporary_input_index_removed": true
+  },
+  "storage": "Local Git checkpoint commit containing this record; use checkpoint_commit_locator",
+  "push_performed": false,
+  "PR_comment_posted": false,
+  "preserved_other_worktree": {
+    "path": "/home/jaey/programming-project-troy-reclone-20261117",
+    "HEAD": "af6710efa5df996306893d353cf7d1358487462e",
+    "existing_modified_files": [
+      "scripts/check_presentation_ros.py",
+      "scripts/prepare_isolated_integration.py",
+      "scripts/presentation_baseline.json"
+    ]
+  },
+  "excluded": [
+    "Raw bag/archive",
+    "build/install/runtime ROS logs and temporary SQLite index",
+    "Credentials and authentication"
+  ]
+}

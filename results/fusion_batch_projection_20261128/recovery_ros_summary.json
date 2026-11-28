@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "case_count": 14,
+  "cases": [
+    {
+      "name": "Supervisor_rebound_inclusive_point_two_and_raw_copy",
+      "status": "passed"
+    },
+    {
+      "name": "Supervisor_true_reverse_still_latches",
+      "status": "passed"
+    },
+    {
+      "name": "rebound_recovers_after_transient_loss_and_policy_is_frozen",
+      "status": "passed"
+    },
+    {
+      "name": "estop_is_not_released_by_rebound_normalization",
+      "status": "passed"
+    },
+    {
+      "name": "Risk_and_Supervisor_share_rebound_boundary",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_point_0303_pitch_and_rebound_now_publish",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_pitch_above_point_05_still_withheld",
+      "status": "passed"
+    },
+    {
+      "name": "AEB_first_observation_uncertainty_returns_stop_not_missing",
+      "status": "passed"
+    },
+    {
+      "name": "rear_face_provisional_ZoneInfo_every_tick_then_same_confirmed_ID",
+      "status": "passed"
+    },
+    {
+      "name": "moving_clusters_publish_provisional_without_claiming_stationary",
+      "status": "passed"
+    },
+    {
+      "name": "missing_sensor_publishes_unknown_stop_not_free_ZoneInfo",
+      "status": "passed"
+    },
+    {
+      "name": "malformed_sensor_publishes_unknown_stop_not_free_ZoneInfo",
+      "status": "passed"
+    },
+    {
+      "name": "provisional_LiDAR_Risk_Supervisor_no_response_gap_and_child_priority",
+      "status": "passed"
+    },
+    {
+      "name": "Fusion_to_AEB_to_Supervisor_partial_hold_and_recovery",
+      "status": "passed"
+    }
+  ],
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "actual_reported_scenes_replayed": false,
+  "control_reference": "bf12c9e",
+  "source_sha256": {
+    "src/pp_planning/pp_planning/supervisor_response_grace.py": "d48da3007c09145fc327c6dcf03aeae406e2854d865ea2dcdf6a75b4d76ed846",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "a28a04dbcd4af9e9bc3f5b27987e0b36d4928b4535258b57466ded1b7c0993a4",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "54124da5489c99f18160615601dd6a92a0909560e85d578cb68e88ba0ac6c0f8",
+    "src/pp_safety/pp_safety/partial_aeb_trial.py": "63e6ef718ba3c1bbbfcf7bcdb4e45ce4843647ee28f535e66dd3b8086b7f8197",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "a9ff09a4fe3c290e1d66025573c2ca74bde8721f16ddff4ee77319cd0b4dd5cf",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "440858e5be3f64bac5201bbe4a50bcfe100463dbd63e5a723e3b80664d8843f8",
+    "src/pp_tracking/pp_tracking/partial_position_core.py": "3989c05d593bdc21b95785a7db0e74c88b7c09a15a1c8baed5d0e23bc9ef12fb",
+    "src/pp_tracking/pp_tracking/partial_fusion.py": "4fa82570da6e5d4afa9929e94b3d85bf65fb854d4eaa9679d4a03b2290aefb22",
+    "scripts/check_integration_recovery_ros.py": "45a77dde9b102f7faf705c63c1d2df8e95c431d7edec131975ff8a23d8c30e30"
+  },
+  "integration_provider_sha256": {
+    "pp_tracking.fusion_node": "b9a1aaebee4b1edfad463df5f51bdbfcaea6dd7d61a6f0f8c2a65fe05ce7cd79",
+    "pp_integration.context": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d",
+    "pp_integration.fusion_ctx": "1bfe1ee63215c6dd3142db3be339c049f9d00d6e0352c6abcb6dbc10a01cf359",
+    "pp_integration.risk_ctx": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d"
+  }
+}

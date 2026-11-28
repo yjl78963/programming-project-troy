@@ -1,0 +1,32 @@
+[INFO] [1795868702.272849770] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS nominal_and_arrival_order
+[INFO] [1795868702.384128746] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS received_empty
+[INFO] [1795868702.448893122] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS missing_each_input
+[INFO] [1795868704.210739978] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS invalid_frames_and_layouts
+[INFO] [1795868705.035500929] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS unknown_context
+[INFO] [1795868705.164008522] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS unknown_feet
+[INFO] [1795868705.249612276] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS missing_tf
+[INFO] [1795868705.724224104] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS late_within_budget
+[INFO] [1795868705.977649057] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS deadline_and_duplicate_ego
+[INFO] [1795868706.701073643] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS loss_and_new_id
+[INFO] [1795868707.287524122] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS big_endian_row_padding
+[INFO] [1795868707.383028021] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS nan_and_no_support
+[INFO] [1795868707.498173044] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS session_restart
+[INFO] [1795868707.665451233] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS clock_not_ready
+[INFO] [1795868708.245589899] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+PASS slow_compute_and_locked_configuration
+RESULT_DIR=/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/fusion_ros/fusion_ros_s4dpd3gp
+FUSION_ROS_CHECK_PASS

@@ -1,9 +1,17 @@
 """Pinhole/LiDAR support estimates, not object centers, tracks or ROS messages."""
 
 from dataclasses import dataclass
+from itertools import chain, repeat
 import math
+from operator import is_
 from statistics import median
+import sys
 from typing import Optional, Tuple
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
 
 
 def finite(value):
@@ -103,6 +111,116 @@ def validate_transform(tf, source, target):
         raise ValueError('REFLECTION_NOT_ROTATION')
 
 
+def _project_scalar_cloud(cloud, camera, lidar_to_base, base_to_optical, ground, p, boxes=None):
+    """Compatibility path, including non-float numeric failures."""
+    seen = set()
+    for point in cloud:
+        # A previously accepted XYZ tuple is already finite. Invalid unhashable
+        # coordinates still follow the finite-value rejection below.
+        try:
+            duplicate = point in seen
+        except TypeError:
+            duplicate = False
+        if duplicate or not all(finite(v) for v in point):
+            continue
+        seen.add(point)
+        base = lidar_to_base.apply(point)
+        height = sum(a*b for a, b in zip(ground.normal, base)) + ground.offset
+        distance = math.hypot(*base)
+        # Range/ground rejection does not need the optical transform. Keep the
+        # same arithmetic and inclusive boundaries for every retained point.
+        if (not all(finite(v) for v in base) or not finite(height)
+                or not p.min_height < height <= p.max_height
+                or not p.min_range <= distance <= p.max_range):
+            continue
+        optical = base_to_optical.apply(base)
+        if not all(finite(v) for v in optical) or optical[2] <= p.min_depth:
+            continue
+        u = camera.fx*optical[0]/optical[2] + camera.cx
+        v = camera.fy*optical[1]/optical[2] + camera.cy
+        if not 0 <= u < camera.width or not 0 <= v < camera.height:
+            continue
+        yield u, v, optical[2], base, distance
+
+
+def _all_builtin_floats(cloud):
+    # C iterators avoid a Python generator invocation for every coordinate;
+    # identity checks keep bool/int/subclass and unusual numeric behavior out.
+    return all(map(is_, map(type, chain.from_iterable(cloud)), repeat(float)))
+
+
+def _can_batch_project(cloud, camera, lidar_to_base, base_to_optical, ground, p):
+    # Python 3.12 changed sum(float) to compensated summation. This path matches
+    # the ordered binary64 additions used by the Humble/Python 3.10 scalar code.
+    if (np is None or sys.version_info >= (3, 12) or not cloud
+            or type(lidar_to_base) is not Transform or type(base_to_optical) is not Transform):
+        return False
+    values = (camera.fx, camera.fy, camera.cx, camera.cy, ground.offset,
+              p.min_height, p.max_height, p.min_range, p.max_range, p.min_depth,
+              *ground.normal, *lidar_to_base.translation, *base_to_optical.translation,
+              *(v for row in lidar_to_base.rotation for v in row),
+              *(v for row in base_to_optical.rotation for v in row))
+    return (camera.width <= 2**31 and camera.height <= 2**31
+            and all(type(v) is float for v in values)
+            and _all_builtin_floats(cloud))
+
+
+def _project_float_cloud(cloud, camera, lidar_to_base, base_to_optical, ground, p, boxes=None):
+    """Batch independent operations; keep scalar operation order and hypot.
+
+    Do not use dot/matmul/FMA or NumPy norm: their reduction/rounding can change
+    inclusive gates, cluster membership, or the representative support point.
+    """
+    xyz = np.fromiter(chain.from_iterable(cloud), dtype=np.float64,
+                      count=3*len(cloud)).reshape(-1, 3)
+    xyz = xyz[np.isfinite(xyz).all(axis=1)]
+    if not len(xyz):
+        return
+
+    def transform(points, tf):
+        return np.column_stack([
+            ((0.0 + row[0]*points[:, 0]) + row[1]*points[:, 1])
+            + row[2]*points[:, 2] + t
+            for row, t in zip(tf.rotation, tf.translation)])
+
+    # Finite source floats may still overflow during transformation/projection;
+    # scalar arithmetic rejects those results without raising a NumPy warning.
+    with np.errstate(over='ignore', invalid='ignore', divide='ignore', under='ignore'):
+        base = transform(xyz, lidar_to_base)
+        n = ground.normal
+        height = ((0.0 + n[0]*base[:, 0]) + n[1]*base[:, 1]) + n[2]*base[:, 2] + ground.offset
+        keep = (np.isfinite(base).all(axis=1) & np.isfinite(height)
+                & (p.min_height < height) & (height <= p.max_height))
+        xyz, base = xyz[keep], base[keep]
+        # math.hypot uses a different accuracy algorithm from NumPy sqrt/sum.
+        distance = np.fromiter((math.hypot(*point) for point in base.tolist()),
+                               dtype=np.float64, count=len(base))
+        keep = (p.min_range <= distance) & (distance <= p.max_range)
+        xyz, base, distance = xyz[keep], base[keep], distance[keep]
+        optical = transform(base, base_to_optical)
+        keep = np.isfinite(optical).all(axis=1) & (optical[:, 2] > p.min_depth)
+        xyz, base, distance, optical = xyz[keep], base[keep], distance[keep], optical[keep]
+        u = camera.fx*optical[:, 0]/optical[:, 2] + camera.cx
+        v = camera.fy*optical[:, 1]/optical[:, 2] + camera.cy
+        keep = (0 <= u) & (u < camera.width) & (0 <= v) & (v < camera.height)
+        if boxes is not None:
+            owned = np.zeros(len(u), dtype=bool)
+            for box in boxes:
+                owned |= ((box.xmin <= u) & (u < box.xmax)
+                          & (box.ymin <= v) & (v < box.ymax))
+            keep &= owned
+        # Identical finite XYZ always pass/fail the same numeric gates. Dedup
+        # only possible support points, retaining their first original index
+        # (and its zero signs), rather than sorting the entire sensor cloud.
+        indices = np.flatnonzero(keep)
+        _, first = np.unique(xyz[indices], axis=0, return_index=True)
+        indices = indices[np.sort(first)]
+        for pixel_u, pixel_v, depth, point, radius in zip(
+                u[indices].tolist(), v[indices].tolist(), optical[indices, 2].tolist(),
+                base[indices].tolist(), distance[indices].tolist()):
+            yield pixel_u, pixel_v, depth, tuple(point), radius
+
+
 def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, policy):
     """Inputs must already be synchronized; points are unique XYZ in ROS lidar_top.
 
@@ -150,38 +268,16 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
     # No box can own a support point in a received-empty detection frame.
     # Keep all metadata/layout checks above. Restrict the shortcut to decoded
     # builtin floats; other numeric types retain the scalar failure behavior.
-    if not boxes and all(type(value) is float for point in cloud for value in point):
+    if not boxes and _all_builtin_floats(cloud):
         return Result(True, True, (), 'COMPLETE')
-    hits, shared, seen = [[] for _ in boxes], [0 for _ in boxes], set()
-    for point in cloud:
-        # A previously accepted XYZ tuple is already finite. Invalid unhashable
-        # coordinates still follow the finite-value rejection below.
-        try:
-            duplicate = point in seen
-        except TypeError:
-            duplicate = False
-        if duplicate or not all(finite(v) for v in point):
-            continue
-        seen.add(point)
-        base = lidar_to_base.apply(point)
-        height = sum(a*b for a, b in zip(ground.normal, base)) + ground.offset
-        distance = math.hypot(*base)
-        # Range/ground rejection does not need the optical transform. Keep the
-        # same arithmetic and inclusive boundaries for every retained point.
-        if (not all(finite(v) for v in base) or not finite(height)
-                or not p.min_height < height <= p.max_height
-                or not p.min_range <= distance <= p.max_range):
-            continue
-        optical = base_to_optical.apply(base)
-        if not all(finite(v) for v in optical) or optical[2] <= p.min_depth:
-            continue
-        u = camera.fx*optical[0]/optical[2] + camera.cx
-        v = camera.fy*optical[1]/optical[2] + camera.cy
-        if not 0 <= u < camera.width or not 0 <= v < camera.height:
-            continue
+    hits, shared = [[] for _ in boxes], [0 for _ in boxes]
+    project = _project_float_cloud if _can_batch_project(
+        cloud, camera, lidar_to_base, base_to_optical, ground, p) else _project_scalar_cloud
+    for u, v, depth, base, distance in project(
+            cloud, camera, lidar_to_base, base_to_optical, ground, p, boxes):
         owners = [i for i, b in enumerate(boxes) if b.xmin <= u < b.xmax and b.ymin <= v < b.ymax]
         if len(owners) == 1:
-            hits[owners[0]].append((optical[2], base, distance))
+            hits[owners[0]].append((depth, base, distance))
         elif len(owners) > 1:
             for i in owners:
                 shared[i] += 1

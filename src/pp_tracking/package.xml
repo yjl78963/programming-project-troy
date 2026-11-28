@@ -4,6 +4,7 @@
   <maintainer email="maintainer@example.com">Project Troy</maintainer><license>TBD</license>
   <export><build_type>ament_python</build_type></export>
   <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
   <exec_depend>pp_msgs</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
