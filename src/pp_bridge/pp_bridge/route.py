@@ -71,8 +71,28 @@ class Route:
                                   z=tf.location.z + dz)
         return loc, wp
 
+    def drive_xy(self, offset_left=0.0):
+        """Route points shifted `offset_left` m to the left of the lane centre (+ = left).
+        Used as the ego's driving line (route.ego_offset, R1: pass a van that sticks into the
+        lane). Scenario placement and route_s still use the lane centre."""
+        if not offset_left:
+            return list(self.xy)
+        out = []
+        for w in self.wps:
+            tf = w.transform
+            r = tf.get_right_vector()
+            out.append((tf.location.x - r.x * offset_left, tf.location.y - r.y * offset_left))
+        return out
+
     def project(self, x, y):
-        """Route distance s of point (x, y) in CARLA coords (searches near the last result)."""
+        """Route distance s of point (x, y) in CARLA coords (searches near the last result).
+
+        Before the first point / after the last point, s is extended along the first / last
+        segment (s < 0 before the start, s > length past the end) instead of being clamped.
+        Same definition as pp_planning RouteProjector, so /ego/state.route_s matches the
+        projection of the ego pose onto /map/route (11/07 rehearsal: EGO_ROUTE_MISMATCH past the
+        route end when route_s was clamped at the length).
+        """
         n = len(self.xy)
         lo = max(0, self._hint - 10)
         hi = min(n - 1, self._hint + 60)
@@ -81,10 +101,13 @@ class Route:
             (x0, y0), (x1, y1) = self.xy[i], self.xy[i + 1]
             dx, dy = x1 - x0, y1 - y0
             seg2 = dx * dx + dy * dy
-            t = 0.0 if seg2 == 0 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / seg2))
+            raw = 0.0 if seg2 == 0 else ((x - x0) * dx + (y - y0) * dy) / seg2
+            t = max(0.0, min(1.0, raw))
             px, py = x0 + t * dx, y0 + t * dy
             d2 = (x - px) ** 2 + (y - py) ** 2
             if d2 < best_d2:
+                if (i == 0 and raw < 0.0) or (i == n - 2 and raw > 1.0):
+                    t = raw  # extend beyond the route ends
                 best_d2, best_i = d2, i
                 best_s = self.cum[i] + t * math.sqrt(seg2)
         self._hint = best_i

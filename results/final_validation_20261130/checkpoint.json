@@ -1,0 +1,93 @@
+{
+  "status": "WIP_checkpoint_user_stopped",
+  "saved_at_utc": "2026-11-30T12:46:48.252445+00:00",
+  "worktree": "/home/jaey/programming-project-troy-final-20261130",
+  "branch": "feat/yongjae-final-validation-20261130",
+  "parent_head": "419b3cc4ffa2a0f4a2f4e6718e2c634d417f77c3",
+  "commit_locator": "git log -1 --format=%H -- docs/progress/yongjae.md",
+  "deadline": "2026-12-17",
+  "control_head": "ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed",
+  "control_taper_commit": "dddc7a4",
+  "preview_commit": "c616273e44a397f515d0efb60b0145553b9d4f8a",
+  "tolerance_commit": "af6710efa5df996306893d353cf7d1358487462e",
+  "checks": {
+    "colcon_packages": 8,
+    "colcon_status": "passed",
+    "build_seconds": 37.3,
+    "build_command": "source /opt/ros/humble/setup.bash; /home/jaey/pp_venvs/detector_gpu_aeb_5pcikvjt/bin/python -m colcon build --symlink-install --base-paths src --event-handlers console_cohesion+",
+    "build_logs": "/home/jaey/programming-project-troy-final-20261130/log/latest_build",
+    "runner_py_compile": "passed",
+    "tracked_diff_check": "passed",
+    "actual_CARLA_runs": 0,
+    "new_ROS_regressions_run": 0
+  },
+  "measurements": {
+    "S3": null,
+    "S2_4_5m": null,
+    "S2_8m": null,
+    "S2_14m": null,
+    "S7": null
+  },
+  "processes": {
+    "owned_curl_pid": 11235,
+    "signal": "SIGINT",
+    "exit_code": 130,
+    "remaining_task_processes": [],
+    "CARLA_started": false
+  },
+  "download": {
+    "path": "/home/jaey/pp_notes/final_validation_20261130/CARLA_0.9.15.tar.gz",
+    "complete": false,
+    "bytes": 6501986304,
+    "sha256_partial": "61a5b23bb9e09e41e0530d24822410ad43256f7fbc72397f73e3eafd2735adce",
+    "expected_total_bytes_from_HTTP_HEAD": 8386636048,
+    "url": "https://downloads.carlasim.com/Linux/CARLA_0.9.15.tar.gz",
+    "hash_scope": "Partial local download; not an upstream checksum",
+    "resume_command": "curl --fail --location --retry 2 --continue-at - --max-time 1200 --output /home/jaey/pp_notes/final_validation_20261130/CARLA_0.9.15.tar.gz https://downloads.carlasim.com/Linux/CARLA_0.9.15.tar.gz"
+  },
+  "environment": {
+    "GPU": "NVIDIA GeForce GTX 1650 Ti",
+    "VRAM_MiB": 4096,
+    "driver": "580.178.04",
+    "GPU_python": "/home/jaey/pp_venvs/detector_gpu_aeb_5pcikvjt/bin/python",
+    "GPU_report_sha256": "8310ea7c79a79363e92684793dd20039a0679434689d6d363b58da17225b2d10",
+    "local_libomp": "/home/jaey/pp_notes/final_validation_20261130/runtime_libs/extracted/usr/lib/llvm-14/lib",
+    "preparer": "/home/jaey/pp_notes/final_validation_20261130/prepare_carla_server_verified_legacy.py",
+    "system_packages_changed": false,
+    "server_installed": false,
+    "server_RPC_2000_listening": false
+  },
+  "known_incomplete": [
+    "run_final_carla_validation.py expects ego role ego; current bridge uses ego_vehicle: must correct before execution",
+    "Python -c launch wrapper must propagate ros2cli main return code using SystemExit",
+    "No offline tick/event/bumper evaluator or video exporter yet; capture paths are planned only",
+    "No new ROS/launch regression on combined worktree; no actual live parameter dumps yet",
+    "Timed yield policy inspected only; no new release-policy changes before S3/S2 gates pass"
+  ],
+  "next_first_command": "curl --fail --location --retry 2 --continue-at - --max-time 1200 --output /home/jaey/pp_notes/final_validation_20261130/CARLA_0.9.15.tar.gz https://downloads.carlasim.com/Linux/CARLA_0.9.15.tar.gz",
+  "resume_order": [
+    "Resume official CARLA archive download; verify complete size, gzip CRC and installation",
+    "Run server/C3 GPU smoke using local libomp and --archive",
+    "Finish and verify collector, live parameter selection, same-run geometry and offline metrics",
+    "Commit functional preparation; run S3 baseline/latest matched conditions and investigate failures",
+    "Only after S3 pass run S2 4.5/8/14m with post-stop collision observation",
+    "Only after prerequisite passes review release/reobservation, run S7; keep MRM/MRC operator-reset latch"
+  ],
+  "preserved_worktrees": {
+    "/home/jaey/programming-project-troy-reclone-20261117": {
+      "head": "af6710efa5df996306893d353cf7d1358487462e",
+      "status": "## feat/yongjae-s3-preview-20261117\n M scripts/check_presentation_ros.py\n M scripts/prepare_isolated_integration.py\n M scripts/presentation_baseline.json\n",
+      "unstaged_diff_sha256": "7b40a95ca2cf9c24ae6116f0eb34b4be190ba22022aea6c31a7bce9f16232498",
+      "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jaey/programming-project-troy-closeout-20261118": {
+      "head": "419b3cc4ffa2a0f4a2f4e6718e2c634d417f77c3",
+      "status": "## feat/yongjae-project-closeout-20261118...origin/feat/yongjae-prototype-checkpoint [ahead 11]\n",
+      "unstaged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "push_performed": false,
+  "PR_posted": false,
+  "merge_performed": false
+}

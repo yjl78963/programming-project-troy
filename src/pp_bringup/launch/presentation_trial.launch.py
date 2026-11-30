@@ -113,6 +113,9 @@ def load_control(path):
     original_description = control.generate_launch_description
     def description():
         return LaunchDescription([
+            DeclareLaunchArgument('cap_guard_taper', default_value='0.0',
+                description='Forwarded to CARLA bridge: 0.0 baseline, 1.0 throttle taper'),
+            DeclareLaunchArgument('carla_pythonapi', default_value='~/carla/PythonAPI/carla'),
             DeclareLaunchArgument('response_grace', default_value='false',
                 description='Explicit trial: bounded risk/AEB response-loss stop before persistent latch'),
             DeclareLaunchArgument('response_grace_recovery_ticks', default_value='1',

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pp_integration</name>
+  <version>0.1.0</version>
+  <description>Integration runners: start pp_tracking / pp_planning nodes with the context providers agreed for the 11/11 integration (flat ground, S2 road edge, no crosswalk rule)</description>
+  <maintainer email="kkjjww62@gmail.com">Kim Jaewon</maintainer>
+  <license>TBD</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>pp_msgs</exec_depend>
+  <exec_depend>pp_tracking</exec_depend>
+  <exec_depend>pp_planning</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
