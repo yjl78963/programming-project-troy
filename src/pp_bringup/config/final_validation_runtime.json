@@ -1,0 +1,15 @@
+{
+  "schema": "troy.final.runtime.v1",
+  "model_name": "carla_c3_v1.pt",
+  "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+  "native_projection_required": true,
+  "native_source_sha256": "7ad63d5a4fa70d5cb33e87168b3bf58a1e10327093a4d6f736a426b12439d954",
+  "official_S7_sha256": "298eca7517226e06e3805cbad2ac971496cc5900be6558436d14589b89922499",
+  "CARLA_closed_loop_verified": false,
+  "decisions_sha256": "2d42e9c2822d8a14bf5c897f31a6f2d48485b8b80ef6c7f461c9a2751e0eb4b1",
+  "active_S7_sha256": "042605092eb0c424f46ce8939202f4148c0e3bcbde55ff4c5552ebdb7e5c1e76",
+  "default_recovery_ticks": 5,
+  "default_positive_clearance": true,
+  "default_aeb_model": "swept",
+  "version": "final_closeout_v2"
+}

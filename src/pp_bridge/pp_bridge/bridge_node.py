@@ -38,7 +38,7 @@ from .controller import Gains, OwnController
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
-from .scenario import ParkedCrossing
+from .scenario import ParkedCrossing, initialize_scenario_velocity
 from .traffic import Traffic
 from .weather import SceneWeather
 
@@ -158,6 +158,7 @@ class CarlaBridge(Node):
         self.weather = None
         self.base_lights = 0
         self.traffic = None
+        self.evaluation_capture = None
 
     # ── callbacks ─────────────────────────────────────────
     def _on_cmd(self, msg):
@@ -623,6 +624,8 @@ class CarlaBridge(Node):
 
     # ── main loop ─────────────────────────────────────────
     def run(self):
+        from .evaluation_capture import EvaluationCapture
+        self.evaluation_capture = EvaluationCapture.from_environment()
         p = self.p
         n, misses, self.timeouts, self.hazard_on = 0, 0, 0, False
         self.route_s = 0.0
@@ -636,8 +639,10 @@ class CarlaBridge(Node):
             end = time.monotonic() + p('start_delay')
             while time.monotonic() < end:
                 rclpy.spin_once(self, timeout_sec=0.05)
+        initialize_scenario_velocity(self.ego,self.own,self.carla,self.scn)
         while rclpy.ok():
             frame = self.world.tick()
+            evaluation_start_ns = time.monotonic_ns() if self.evaluation_capture else 0
             snap = self.world.get_snapshot()
             sim_t = snap.timestamp.elapsed_seconds
             stamp = to_time_msg(sim_t)
@@ -659,6 +664,7 @@ class CarlaBridge(Node):
             if sim_start is None:
                 sim_start = sim_t
             self._update_faults(stamp, frame, sim_t - sim_start)
+            decision_start_ns=time.monotonic_ns() if self.evaluation_capture else None
             if 'camera' in got and not self._dropped('camera_front'):
                 self.pub_img.publish(self._image_msg(got['camera'], stamp))
                 self.camera_info.header.stamp = stamp
@@ -695,7 +701,16 @@ class CarlaBridge(Node):
                     self._event(stamp, frame, 'pedestrian_trigger', wid, gap,
                                 f'gap {gap:.2f} m, ego {v_fwd:.2f} m/s')
 
-            self._apply(self._wait_command(frame), frame, stamp)
+            command = self._wait_command(frame)
+            decision_end_ns=time.monotonic_ns() if self.evaluation_capture else None
+            self._apply(command, frame, stamp)
+            if self.evaluation_capture:
+                evaluation_end_ns = time.monotonic_ns()
+                self.evaluation_capture.record(self, snap, stamp, actors,
+                    evaluation_start_ns, evaluation_end_ns,
+                    command is not None and int(command.tick) == int(frame),
+                    visibility_available='inst' in got,decision_start_ns=decision_start_ns,decision_end_ns=decision_end_ns,
+                    perception_inputs_current=('camera' in got and 'lidar' in got and not self._dropped('camera_front') and not self._dropped('lidar_top')))
 
             if p('follow_spectator'):
                 back = tf.location - tf.get_forward_vector() * 10 + self.carla.Location(z=5)
@@ -735,6 +750,11 @@ class CarlaBridge(Node):
             self.get_logger().info(f'scenario summary: {self.scenario.summary()}')
 
     def cleanup(self):
+        if self.evaluation_capture is not None:
+            try:
+                self.evaluation_capture.close()
+            except Exception as error:
+                self.get_logger().error(f'evaluation receipt close failed: {error}')
         try:
             if self.traffic is not None:
                 self.traffic.destroy()

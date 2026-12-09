@@ -78,7 +78,7 @@ def sensor_frame(msg, ego):
     return Frame(ego.tick, any(not s.ok or s.ticks_since_last > 0 for s in sensors.values()), True)
 
 
-def object_frame(msg, ego, route, *, min_confidence, min_points, min_age, road_provider=None):
+def object_frame(msg, ego, route, *, min_confidence, min_points, min_age, road_provider=None,ego_lateral_offset=0.):
     header(msg, ego)
     ids, people = set(), []
     known_classes = ('person', 'car', 'bus', 'truck', 'bicycle', 'motorcycle', 'sports ball')
@@ -94,5 +94,5 @@ def object_frame(msg, ego, route, *, min_confidence, min_points, min_age, road_p
         reliable = (obj.confidence >= min_confidence and obj.num_points >= min_points
                     and obj.age >= min_age)
         edge, toward = road_provider(obj, ego) if road_provider is not None else (None, None)
-        people.append(Pedestrian(obj.track_id, s, lateral, vs, vl, reliable, edge, toward))
+        people.append(Pedestrian(obj.track_id, s, lateral-ego_lateral_offset, vs, vl, reliable, edge, toward))
     return Frame(ego.tick, tuple(people), True)

@@ -13,3 +13,6 @@ __pycache__/
 *.onnx
 *.engine
 runs/
+
+# Native build outputs are rebuilt on each target host
+*.so

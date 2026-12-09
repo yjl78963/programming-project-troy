@@ -110,7 +110,7 @@ def index_recording(files,topics,target):
 
 
 class Replay:
-    def __init__(self,mode,types,*,metadata_only=False):
+    def __init__(self,mode,types,*,metadata_only=False,positive_clearance=False):
         import rclpy
         from rclpy.parameter import Parameter
         from rclpy.executors import SingleThreadedExecutor
@@ -123,7 +123,7 @@ class Replay:
         self.nodes=[]
         if mode=='lidar':
             from pp_planning.lidar_zone_trial import LidarZoneInfoManager
-            self.nodes.append(LidarZoneInfoManager(parameter_overrides=[p('use_sim_time',True),p('lidar_sparse_recovery',True)]))
+            self.nodes.append(LidarZoneInfoManager(parameter_overrides=[p('use_sim_time',True),p('lidar_sparse_recovery',True),p('positive_clearance',positive_clearance)]))
         else:
             from pp_tracking.partial_fusion import PartialObservationFusion
             if metadata_only:

@@ -1,0 +1,50 @@
+# S2 on road environment R1 (residential street narrowed by a parked van to effectively one lane): Town02.
+# Town01/02 lanes are 4.0 m with a shoulder on the right (scripts/list_spawn_points.py, 11/05).
+# R2 vs R1 is the lane intrusion of the parked van: R2 0.3 m (room to pass), R1 0.7 m (tight).
+# 11/05: intrusion 0.6 m with the ego on the lane centre got stuck behind the van (mirrors),
+# so R1 drives 0.5 m left of the lane centre (route.ego_offset, needs controller:=own).
+id: S2
+variant: R1
+road_env: R1
+town: Town02
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
+
+weather:                  # 11/06: no block = map/server weather (fresh Town01 came up with rain 40, wetness 80)
+  label: clear            # same values as the Town10 S2 evaluation runs (11/03 log), so only the road differs
+  preset: ClearNoon
+  sun_altitude_angle: 45.0
+  cloudiness: 20.0
+  precipitation: 0.0
+  precipitation_deposits: 0.0
+  wetness: 0.0
+  fog_density: 2.0
+  street_lights: auto
+  ego_headlights: auto
+
+route:
+  start_spawn_index: 21   # road 12 lane -1, straight ~170 m
+  length: 100.0
+  step: 2.0
+  ego_offset: 0.5        # m left of the lane centre (own controller only)
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.7   # 4.0 m lane -> 3.3 m left; bridge logs the box clearance on the ego line
+  spawn_dz: 0.05
+  physics: false        # 11/06: with physics the van slid 0.88 m on the shoulder and the ego hit it
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 9.5    # 11/06: child reaches the ego side 0.34 s after the ego front passes the
+                           # crossing line, same as Town10 S2 (8 m here gave ~0.53 s: wider lane + ego offset)
+  speed: 2.0
+  cross_distance: 7.0

@@ -125,6 +125,9 @@ class AebNode(Node):
                                  -s*obj.velocity.x+c*obj.velocity.y, reliable=reliable))
         return people
 
+    def evaluate_people(self,ego,objects,zone):
+        return evaluate(self.people(ego,objects),zone.speed_limit,frame_id='base_link',policy=self.policy)
+
     def drain(self):
         for tick, (ego, received) in list(self.pending.items()):
             try:
@@ -149,8 +152,7 @@ class AebNode(Node):
                 objects, zone = self.objects[tick][0], self.zones[tick][0]
                 if zone.zone_type not in (0, 1, 2):
                     raise ValueError('INVALID_ZONE_TYPE')
-                result = evaluate(self.people(ego, objects), zone.speed_limit,
-                                  frame_id='base_link', policy=self.policy)
+                result = self.evaluate_people(ego,objects,zone)
                 if result.request_ready:
                     request = SpeedRequest()
                     request.header, request.tick = ego.header, tick

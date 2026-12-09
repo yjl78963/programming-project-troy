@@ -1,0 +1,27 @@
+test_collision_count_and_validation (__main__.DrivingMetricTests) ... ok
+test_collision_positive_survives_partial_log (__main__.DrivingMetricTests) ... ok
+test_conditions_and_reused_run_id_rejected (__main__.DrivingMetricTests) ... ok
+test_empty_partial_collision_log_is_unknown (__main__.DrivingMetricTests) ... ok
+test_hand_calculated_values (__main__.DrivingMetricTests) ... ok
+test_hold_boundary_and_short_hold (__main__.DrivingMetricTests) ... ok
+test_invalid_policy_rejected (__main__.DrivingMetricTests) ... ok
+test_invalid_values_rejected (__main__.DrivingMetricTests) ... ok
+test_missing_collision_log_is_unknown (__main__.DrivingMetricTests) ... ok
+test_missing_stop_clearance_blocks_minimum (__main__.DrivingMetricTests) ... ok
+test_numeric_overflow_rejected (__main__.DrivingMetricTests) ... ok
+test_p95_nearest_rank_and_large_epoch (__main__.DrivingMetricTests) ... ok
+test_partial_processing_blocks_mean_and_percentile (__main__.DrivingMetricTests) ... ok
+test_signed_clearance_not_clamped_safe (__main__.DrivingMetricTests) ... ok
+test_stop_hold_not_one_slow_sample (__main__.DrivingMetricTests) ... ok
+test_three_method_time_arithmetic (__main__.DrivingMetricTests) ... ok
+test_time_rewind_duplicate_tick_and_gap_rejected (__main__.DrivingMetricTests) ... ok
+test_unfinished_is_not_fast_completion (__main__.DrivingMetricTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.004s
+
+OK
+SYNTHETIC_METRICS: AEB duration=2.000s clearance=2.000m mean=30.000ms p95=50.000ms
+SYNTHETIC_TIME_ARITHMETIC: proposed=+20.000% fixed_slow=+50.000%; NOT algorithm results
+RESULT_DIR=/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/driving_metrics_trt0_a6i
+DRIVING_METRICS_CORE_CHECK_PASS

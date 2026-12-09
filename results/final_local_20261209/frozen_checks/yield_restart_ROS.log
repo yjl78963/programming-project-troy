@@ -1,0 +1,22 @@
+[INFO] [1796802704.709082604] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1796802704.714650140] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1796802704.723652976] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1796802704.726388245] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1796802704.758140444] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1796802704.763479277] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS two_children_stop_release_restart_restop passed
+[INFO] [1796802707.434643788] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1796802707.438760649] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1796802707.459459225] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1796802707.461251383] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1796802707.492169798] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1796802707.495290149] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS first_release_same_tick_second_child_still_yields passed
+[INFO] [1796802708.818566707] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1796802708.822772898] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1796802708.833848734] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1796802708.835404647] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1796802708.938028533] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1796802708.941171186] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+[WARN] [1796802709.799868184] [health_monitor]: tick=12; ego=OK; camera_front:MISSING_TICKS, lidar_top:OK
+S2_S7_ROS sensor_latch_survives_positive_pedestrian_release passed

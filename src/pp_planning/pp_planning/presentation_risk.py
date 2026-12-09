@@ -1,5 +1,7 @@
 """Current team providers + P0 speed tolerance + optional timed clearance trial."""
 import hashlib
+import json
+import math
 
 import rclpy
 from diagnostic_msgs.msg import KeyValue
@@ -22,6 +24,8 @@ class ReleaseStatus:
         state = self.node.core.pedestrians
         for item in msg.status:
             item.values.extend([KeyValue(key='released_track_ids',value=','.join(map(str,getattr(state,'released_ids',())))),
+                KeyValue(key='held_track_ids',value=','.join(map(str,state.held))),
+                KeyValue(key='release_evidence',value=json.dumps(getattr(state,'release_evidence',{}),allow_nan=False,sort_keys=True)),
                 KeyValue(key='release_model',value='LAST_OBSERVATION_NO_PREDICTION_1S')])
         self.pub.publish(msg)
 
@@ -29,6 +33,9 @@ class ReleaseStatus:
 class PresentationRisk(RiskEvaluatorCtx, SpeedToleranceRisk):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.declare_parameter('ego_lateral_offset',0.)
+        self.ego_lateral_offset=float(self.get_parameter('ego_lateral_offset').value)
+        if not math.isfinite(self.ego_lateral_offset) or abs(self.ego_lateral_offset)>1.:raise ValueError('INVALID_EGO_LATERAL_OFFSET')
         self.status_pub = ReleaseStatus(self.status_pub,self)
 
     def ensure_trial(self):

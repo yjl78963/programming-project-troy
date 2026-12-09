@@ -1,5 +1,13 @@
 # 인터페이스 구현 대조와 미해결 항목
 
+## 2026-12-09 최종 전달본의 적용 기준
+
+아래 본문은 초기 체크포인트의 역사 기록이다. 현재 설치·실행은 [최종 통합 전달](final_handoff_20261209.md), 요청별 종료 판단은 [범위 종료 기록](final_scope_closure_20261209.md), 고정 결정은 scripts/final_experiment_policy.py를 따른다. 아래의 “map만 구현”, “provider 미연결”, “첫 관측 전체 보류”, “추가 구현 필요”는 현재 최종 profile의 상태를 뜻하지 않는다.
+
+현재 최종 profile은 센서 LiDAR 후보+양의 ray E2, 제공자 연결, 미확정 Object 센티널(confidence=0,num_points=0), 관측 기반 양보, 5정상틱 회복, bounded swept AEB를 활성화한다. 메시지 필드 추가 없이 현재 소스 전체의 생산자/소비자를 함께 설치한다. Risk/AEB는 센티널 속도를 정상 정지로 쓰지 않는다. 센서 best-effort와 제어 reliable/keep-last5, 같은 호스트 SHM을 사용하며 전체 기기 네트워크 새 계약을 확정하지 않는다. Supervisor MRM은 자동 만료로 풀지 않는다. 지원 밖 조건은 미확인 보호 처리한다. 실제 전체50ms 및 물리 성능은 CARLA 결과로 확인한다.
+
+## 과거 체크포인트 기록
+
 공동 인터페이스 원본은 [interface_agreement.md](interface_agreement.md)다.
 이 문서는 `b3a2a26`의 합의서·실제 `pp_msgs/msg/*.msg`와 이용재 프로토타입을 대조한 구현 기록이다.
 기존 Word 문서와 초기 제안보다 공동 원본이 우선한다. 이 체크포인트는 공동 합의서와 메시지 타입을 변경하지 않는다.

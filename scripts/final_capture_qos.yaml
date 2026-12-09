@@ -1,0 +1,30 @@
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 100
+/map/route:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/map/zones:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/map/static_obstacles:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/sim/events:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 100
+/sim/fault:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 100

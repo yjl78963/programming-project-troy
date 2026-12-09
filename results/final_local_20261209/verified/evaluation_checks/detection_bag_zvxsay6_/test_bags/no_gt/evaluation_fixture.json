@@ -1,0 +1,5 @@
+{
+  "origin": "synthetic_handcount",
+  "gt_visibility_confirmed": true,
+  "note": "Constructed ROS messages; no image or model inference"
+}

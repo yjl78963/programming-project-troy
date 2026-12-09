@@ -23,12 +23,15 @@ FIELDS=['bag','scenario','tick','stamp_ns','ego_s','ego_speed','school_zone','ov
  'aeb_response_missing','aeb_response_count','aeb_braking','aeb_reason','raw_aeb_reason','ttc',
  'brake_hold_active','safe_ttc_streak','brake_transition','aeb_request_speeds','aeb_emergencies',
  'input_barrier_ready','missing_frame_inputs','zone_source','processing_ms','publish_latency_ms',
- 'response_wait_ms','reused_confirmed','unknown_stop','zone_occlusions']
+ 'response_wait_ms','reused_confirmed','unknown_stop','zone_occlusions','thread_cpu_ms','wall_minus_thread_cpu_ms']
 
 
 def decision_hashes(working_tree=False):
     import hashlib
     expected={}
+    if working_tree:
+        return {str(p.relative_to(ROOT)):digest(p) for folder in ('pp_planning','pp_tracking','pp_safety')
+                for p in (ROOT/'src'/folder/folder).rglob('*') if p.is_file() and p.suffix in ('.py','.c','.h')}
     for folder in ['pp_planning','pp_tracking','pp_safety']:
         prefix='src/'+folder+'/'+folder
         paths=subprocess.check_output(['git','ls-tree','-r','--name-only',DECISION,'--',prefix],cwd=ROOT,text=True).splitlines()
@@ -39,6 +42,8 @@ def decision_hashes(working_tree=False):
             actual=digest(ROOT/rel)
             if not working_tree and actual!=h:raise ValueError('DECISION_SOURCE_DIFFERS_FROM_PIN:'+rel)
             expected[rel]=actual
+    native=ROOT/'src/pp_planning/pp_planning/_lidar_projection.c'
+    if working_tree and native.exists():expected[str(native.relative_to(ROOT))]=digest(native)
     return expected
 
 
@@ -64,6 +69,8 @@ def summarize_zone(rows):
         zone_publication_count=sum(r['zone_info_messages'] for r in rows),input_tick_count=len(rows),
         missing_zone_ticks=missing,duplicate_zone_ticks=duplicates,
         processing=stats(timings),publish_latency=stats(delays),
+        processing_thread_cpu=stats([r['thread_cpu_ms'] for r in rows if r.get('thread_cpu_ms') is not None]),
+        processing_wall_minus_thread_cpu=stats([r['wall_minus_thread_cpu_ms'] for r in rows if r.get('wall_minus_thread_cpu_ms') is not None]),
         processing_over_50ms_ticks=[r['tick'] for r in rows if r['processing_ms'] is not None and r['processing_ms']>50.],
         reused_confirmed_ticks=[r['tick'] for r in rows if r['reused_confirmed']],
         unknown_stop_ticks=[r['tick'] for r in rows if r['unknown_stop']],
@@ -192,13 +199,23 @@ def run(args,out):
         if topic=='/tf_static':static_edges.update((t.header.frame_id,t.child_frame_id) for t in deserialize_message(data,TFMessage).transforms)
     required_edges={('base_link','lidar_top')}|({('base_link','camera_front'),('camera_front','camera_front_optical')} if args.mode=='aeb' else set())
     if not required_edges<=static_edges:raise ValueError('INCOMPLETE_OWN_STATIC_TF_GRAPH')
-    replay=Replay(args.mode,types,metadata_only=False);sent=Counter();frame_info=[]
+    replay=Replay(args.mode,types,metadata_only=False,positive_clearance=getattr(args,'positive_clearance',False));sent=Counter();frame_info=[]
     try:
         for s,data in extra_clocks:
             if s<=egos[0][1]:replay.send('/clock',data);sent['/clock']+=1
         for topic,stamp,data in constants:replay.send(topic,data);sent[topic]+=1
         replay.flush(.03)
+        input_period=getattr(args,'input_period_ms',0.)/1000.
+        drain=getattr(args,'post_publish_drain_ms',25.)
+        if not math.isfinite(drain) or not 0<=drain<=1000:raise ValueError('INVALID_DRAIN_PERIOD')
+        if not math.isfinite(input_period) or not 0<=input_period<=1.:raise ValueError('INVALID_INPUT_PERIOD')
+        last_input_wall=None;input_intervals=[]
         for log,stamp,tick,data in egos:
+            if last_input_wall is not None:
+                remaining=input_period-(time.monotonic()-last_input_wall)
+                if remaining>0:time.sleep(remaining)
+                input_intervals.append((time.monotonic()-last_input_wall)*1000.)
+            last_input_wall=time.monotonic()
             ego=deserialize_message(data,EgoState)
             packets=list(db.execute("select topic,data from inputs where stamp_ns=? and topic not in ('/ego/state','/tf_static','/map/route','/map/zones') order by id",(stamp,)))
             for topic,packet in packets:
@@ -219,7 +236,7 @@ def run(args,out):
                 replay.executor.spin_once(timeout_sec=.002)
                 if latest_status(replay,terminal,tick,stamp):break
             response_wait_ms=(time.monotonic()-ego_sent)*1000.
-            replay.flush(.025)
+            replay.flush(getattr(args,'post_publish_drain_ms',25.)/1000.)
             required=INPUTS[args.mode]-CONSTANT-{'/ego/state','/clock'}
             has_clock=any(t=='/clock' for t,b in packets)
             missing_frame=sorted((required-present)|({'/clock'} if not has_clock else set()))
@@ -254,6 +271,8 @@ def run(args,out):
                 aeb_request_speeds=[float(m.speed) for m in requests],aeb_emergencies=[m.emergency for m in requests],input_barrier_ready=ready,missing_frame_inputs=missing_frame,
                 zone_source=oc.get('zone_source'),processing_ms=float(oc['processing_ms']) if oc.get('processing_ms') not in (None,'None') else None,
                 publish_latency_ms=float(oc['publish_latency_ms']) if oc.get('publish_latency_ms') not in (None,'None') else response_wait_ms if infos else None,
+                thread_cpu_ms=float(oc['thread_cpu_ms']) if oc.get('thread_cpu_ms') not in (None,'None') else None,
+                wall_minus_thread_cpu_ms=float(oc['wall_minus_thread_cpu_ms']) if oc.get('wall_minus_thread_cpu_ms') not in (None,'None') else None,
                 response_wait_ms=response_wait_ms,reused_confirmed=oc.get('reused_confirmed')=='True',unknown_stop=oc.get('unknown_stop')=='True',
                 zone_occlusions=[dict(id=c.obstacle_id,s_start=c.s_start,s_end=c.s_end,lateral_gap=c.lateral_gap,cleared=c.cleared) for m in infos for c in m.occlusions]))
         end=args.through_tick if args.through_tick is not None else rows[-1]['tick']
@@ -275,10 +294,17 @@ def run(args,out):
                 p=Path(module.__file__).resolve()
                 if not p.is_relative_to(ROOT):raise ValueError('DECISION_MODULE_OUTSIDE_VERIFIED_CHECKOUT:'+str(p))
                 rel=str(p.relative_to(ROOT))
+                if name=='pp_planning._lidar_projection':
+                    native='src/pp_planning/pp_planning/_lidar_projection.c'
+                    if getattr(module,'SOURCE_SHA256',None)!=expected.get(native):raise ValueError('NATIVE_SOURCE_MISMATCH')
+                    imported[name]=dict(path=rel,sha256=digest(p),compiled_source_sha256=module.SOURCE_SHA256)
+                    continue
                 if rel not in expected or digest(p)!=expected[rel]:raise ValueError('IMPORTED_DECISION_CODE_MISMATCH:'+rel)
                 imported[name]=dict(path=rel,sha256=expected[rel])
         report.update(status='passed' if all(report['checks'].values()) else 'failed',bag=str(args.bag),mode=args.mode,
             decision_commit=DECISION if not args.working_tree else 'working_tree_source_sha256',
+            requested_input_period_ms=getattr(args,'input_period_ms',0.),post_publish_drain_ms=getattr(args,'post_publish_drain_ms',25.),
+            observed_input_period_ms=dict(minimum=min(input_intervals) if input_intervals else None,maximum=max(input_intervals) if input_intervals else None,mean=sum(input_intervals)/len(input_intervals) if input_intervals else None),
             decision_parent_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             artifact_commit_locator='git log -1 --format=%H -- results/zone_deadline_stopped_hold_20261111',
             decision_source_sha256=expected,imported_decision_modules=imported,
@@ -305,6 +331,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--bag',type=Path,required=True);p.add_argument('--mode',choices=['lidar','aeb'],required=True)
     p.add_argument('--output-root',type=Path,required=True);p.add_argument('--through-tick',type=int);p.add_argument('--keep-index',action='store_true')
     p.add_argument('--working-tree',action='store_true',help='Explicitly verify and record patched source hashes instead of requiring fe5 bytes')
+    p.add_argument('--positive-clearance',action='store_true')
+    p.add_argument('--post-publish-drain-ms',type=float,default=25.,help='Keep default for historical replay; 0 avoids an extra 25ms drain in a paced run')
+    p.add_argument('--input-period-ms',type=float,default=0.,help='Optional minimum wall input period; 50ms models 20Hz arrivals, not original DDS delays')
     p.add_argument('--zone-deadline',action='store_true');p.add_argument('--stopped-hold-audit',action='store_true')
     a=p.parse_args();out=a.output_root.resolve();out.mkdir(parents=True,exist_ok=False)
     try:r=run(a,out)

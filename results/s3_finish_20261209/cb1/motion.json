@@ -1,0 +1,476 @@
+{
+  "schema": "troy.s3.motion.v1",
+  "clock_source": "declared_tick_period",
+  "gates_m": {
+    "approach": [
+      38.0,
+      52.6
+    ],
+    "creep": [
+      52.9,
+      61.0
+    ],
+    "school": [
+      10.0,
+      90.0
+    ]
+  },
+  "declared_tick_period_s": 0.05,
+  "stop_speed_mps": 0.1,
+  "creep_cap_mps": 1.0,
+  "rows": 847,
+  "first_tick": 1123,
+  "last_tick": 1969,
+  "stages": {
+    "approach": {
+      "gates_m": [
+        38.0,
+        52.6
+      ],
+      "sample_count": 79,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 1287,
+        "after_tick": 1288,
+        "fraction": 0.5609756097560946,
+        "time_ns": 8228048780.487804
+      },
+      "end_crossing": {
+        "before_tick": 1366,
+        "after_tick": 1367,
+        "fraction": 0.6666666666667456,
+        "time_ns": 12183333333.333338
+      },
+      "interpolated_duration_s": 3.955284552845533,
+      "sample_speed_mean_mps": 3.7157468354430407,
+      "sample_speed_min_mps": 1.256,
+      "sample_speed_max_mps": 8.018,
+      "stop_entry_ticks": [],
+      "abrupt_one_tick_stop_events": [],
+      "low_speed_ticks": [],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [
+        1288,
+        1289,
+        1290,
+        1291,
+        1292,
+        1315,
+        1333,
+        1334,
+        1335,
+        1352,
+        1353,
+        1366
+      ],
+      "envelope_emergency_count": 12,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 17.140000000000004,
+      "max_speed_difference_tick": 1317
+    },
+    "creep": {
+      "gates_m": [
+        52.9,
+        61.0
+      ],
+      "sample_count": 412,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 1381,
+        "after_tick": 1382,
+        "fraction": 0.6666666666666666,
+        "time_ns": 12933333333.333334
+      },
+      "end_crossing": {
+        "before_tick": 1793,
+        "after_tick": 1794,
+        "fraction": 0.5,
+        "time_ns": 33525000000.0
+      },
+      "interpolated_duration_s": 20.591666666666665,
+      "sample_speed_mean_mps": 0.39471601941747586,
+      "sample_speed_min_mps": 0.012,
+      "sample_speed_max_mps": 0.959,
+      "stop_entry_ticks": [
+        1386,
+        1408,
+        1431,
+        1454,
+        1476,
+        1479,
+        1481,
+        1498,
+        1520,
+        1543,
+        1551,
+        1567,
+        1590,
+        1598,
+        1613,
+        1635,
+        1658,
+        1681,
+        1704,
+        1708,
+        1710,
+        1712,
+        1728,
+        1751,
+        1774
+      ],
+      "abrupt_one_tick_stop_events": [
+        {
+          "tick": 1386,
+          "previous_speed": 0.934,
+          "speed": 0.018
+        },
+        {
+          "tick": 1408,
+          "previous_speed": 0.911,
+          "speed": 0.018
+        },
+        {
+          "tick": 1431,
+          "previous_speed": 0.927,
+          "speed": 0.012
+        },
+        {
+          "tick": 1454,
+          "previous_speed": 0.959,
+          "speed": 0.013
+        },
+        {
+          "tick": 1476,
+          "previous_speed": 0.91,
+          "speed": 0.019
+        },
+        {
+          "tick": 1498,
+          "previous_speed": 0.936,
+          "speed": 0.018
+        },
+        {
+          "tick": 1520,
+          "previous_speed": 0.901,
+          "speed": 0.018
+        },
+        {
+          "tick": 1543,
+          "previous_speed": 0.927,
+          "speed": 0.012
+        },
+        {
+          "tick": 1567,
+          "previous_speed": 0.941,
+          "speed": 0.012
+        },
+        {
+          "tick": 1590,
+          "previous_speed": 0.933,
+          "speed": 0.012
+        },
+        {
+          "tick": 1613,
+          "previous_speed": 0.914,
+          "speed": 0.018
+        },
+        {
+          "tick": 1635,
+          "previous_speed": 0.903,
+          "speed": 0.018
+        },
+        {
+          "tick": 1658,
+          "previous_speed": 0.926,
+          "speed": 0.018
+        },
+        {
+          "tick": 1681,
+          "previous_speed": 0.914,
+          "speed": 0.019
+        },
+        {
+          "tick": 1704,
+          "previous_speed": 0.958,
+          "speed": 0.019
+        },
+        {
+          "tick": 1728,
+          "previous_speed": 0.921,
+          "speed": 0.012
+        },
+        {
+          "tick": 1751,
+          "previous_speed": 0.928,
+          "speed": 0.019
+        },
+        {
+          "tick": 1774,
+          "previous_speed": 0.921,
+          "speed": 0.018
+        }
+      ],
+      "low_speed_ticks": [
+        1386,
+        1408,
+        1431,
+        1454,
+        1476,
+        1477,
+        1479,
+        1481,
+        1482,
+        1483,
+        1498,
+        1520,
+        1543,
+        1551,
+        1567,
+        1590,
+        1598,
+        1613,
+        1635,
+        1658,
+        1681,
+        1704,
+        1708,
+        1710,
+        1712,
+        1713,
+        1728,
+        1751,
+        1774
+      ],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [],
+      "envelope_emergency_count": 0,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 18.919999999999998,
+      "max_speed_difference_tick": 1454
+    },
+    "school": {
+      "gates_m": [
+        10.0,
+        90.0
+      ],
+      "sample_count": 701,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 1213,
+        "after_tick": 1214,
+        "fraction": 0.19230769230769387,
+        "time_ns": 4509615384.615385
+      },
+      "end_crossing": {
+        "before_tick": 1914,
+        "after_tick": 1915,
+        "fraction": 0.9428571428571533,
+        "time_ns": 39597142857.14286
+      },
+      "interpolated_duration_s": 35.087527472527476,
+      "sample_speed_mean_mps": 2.2764893009985734,
+      "sample_speed_min_mps": 0.012,
+      "sample_speed_max_mps": 8.225,
+      "stop_entry_ticks": [
+        1386,
+        1408,
+        1431,
+        1454,
+        1476,
+        1479,
+        1481,
+        1498,
+        1520,
+        1543,
+        1551,
+        1567,
+        1590,
+        1598,
+        1613,
+        1635,
+        1658,
+        1681,
+        1704,
+        1708,
+        1710,
+        1712,
+        1728,
+        1751,
+        1774
+      ],
+      "abrupt_one_tick_stop_events": [
+        {
+          "tick": 1386,
+          "previous_speed": 0.934,
+          "speed": 0.018
+        },
+        {
+          "tick": 1408,
+          "previous_speed": 0.911,
+          "speed": 0.018
+        },
+        {
+          "tick": 1431,
+          "previous_speed": 0.927,
+          "speed": 0.012
+        },
+        {
+          "tick": 1454,
+          "previous_speed": 0.959,
+          "speed": 0.013
+        },
+        {
+          "tick": 1476,
+          "previous_speed": 0.91,
+          "speed": 0.019
+        },
+        {
+          "tick": 1498,
+          "previous_speed": 0.936,
+          "speed": 0.018
+        },
+        {
+          "tick": 1520,
+          "previous_speed": 0.901,
+          "speed": 0.018
+        },
+        {
+          "tick": 1543,
+          "previous_speed": 0.927,
+          "speed": 0.012
+        },
+        {
+          "tick": 1567,
+          "previous_speed": 0.941,
+          "speed": 0.012
+        },
+        {
+          "tick": 1590,
+          "previous_speed": 0.933,
+          "speed": 0.012
+        },
+        {
+          "tick": 1613,
+          "previous_speed": 0.914,
+          "speed": 0.018
+        },
+        {
+          "tick": 1635,
+          "previous_speed": 0.903,
+          "speed": 0.018
+        },
+        {
+          "tick": 1658,
+          "previous_speed": 0.926,
+          "speed": 0.018
+        },
+        {
+          "tick": 1681,
+          "previous_speed": 0.914,
+          "speed": 0.019
+        },
+        {
+          "tick": 1704,
+          "previous_speed": 0.958,
+          "speed": 0.019
+        },
+        {
+          "tick": 1728,
+          "previous_speed": 0.921,
+          "speed": 0.012
+        },
+        {
+          "tick": 1751,
+          "previous_speed": 0.928,
+          "speed": 0.019
+        },
+        {
+          "tick": 1774,
+          "previous_speed": 0.921,
+          "speed": 0.018
+        }
+      ],
+      "low_speed_ticks": [
+        1386,
+        1408,
+        1431,
+        1454,
+        1476,
+        1477,
+        1479,
+        1481,
+        1482,
+        1483,
+        1498,
+        1520,
+        1543,
+        1551,
+        1567,
+        1590,
+        1598,
+        1613,
+        1635,
+        1658,
+        1681,
+        1704,
+        1708,
+        1710,
+        1712,
+        1713,
+        1728,
+        1751,
+        1774
+      ],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [
+        1288,
+        1289,
+        1290,
+        1291,
+        1292,
+        1315,
+        1333,
+        1334,
+        1335,
+        1352,
+        1353,
+        1366
+      ],
+      "envelope_emergency_count": 12,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 21.459999999999997,
+      "max_speed_difference_tick": 1367
+    }
+  },
+  "checks": {
+    "approach_envelope_emergency_zero": false,
+    "approach_measured_deceleration_le_3": null,
+    "creep_stop_entries_zero": false,
+    "creep_measured_speed_le_cap": true
+  },
+  "route_finished": null,
+  "collision_log_complete": null,
+  "collision_observed": null,
+  "front_clearance_m": null,
+  "whole_pipeline_processing_ms": null,
+  "traversal_increase_vs_unoccluded_pct": null,
+  "scenario_passed": null,
+  "qualifications": [
+    "Linear gate interpolation is an estimate; no time is extrapolated from an unfinished segment.",
+    "Legacy CSV time requires an explicit declared tick period; its speed-difference deceleration is not recorded EgoState.accel.",
+    "Sample mean speed is not a time-weighted mean and gate duration differs from number_of_rows times dt.",
+    "Missing risk emergencies remain unknown. Observer latency_ms is never used as pipeline processing time.",
+    "Motion CSV alone cannot prove collision-free driving, route_finished, bbox clearance or the unoccluded +20% target."
+  ],
+  "label": "cb1",
+  "source": {
+    "path": "/home/jaey/pp_notes/closeout_20261118/share_20261111_csv.tar.gz",
+    "archive_sha256": "08ee57b8e6f54a113d804681c342c5e6328074eb279ba4442fb007f875f5a601",
+    "member": "closed_s3_prop_cb1.csv",
+    "csv_sha256": "dda2a6fe660def961b285e3719e2a8d88c3a51b7765735fbaedbd17fa0733826"
+  },
+  "analyzer_sha256": "e2e559a8de61b022d12c7e1b718240a66b969bef2bf4648af9a2e8f8627e1324"
+}

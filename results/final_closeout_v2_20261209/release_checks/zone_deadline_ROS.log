@@ -1,0 +1,11 @@
+[INFO] [1796810819.540183591] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1796810820.091811925] [zone_manager]: SESSION_CHANGED_REPUBLISH_MAP: zone request withheld
+ZONE_DEADLINE_CASE confirmed_snapshot_deadline_late_result_no_duplicates_and_rewind passed
+[INFO] [1796810820.151847526] [zone_manager]: waiting for /map/zones and /ego/state
+ZONE_DEADLINE_CASE no_confirmed_startup_is_known_stop_not_free_space passed
+[INFO] [1796810820.344794251] [zone_manager]: waiting for /map/zones and /ego/state
+ZONE_DEADLINE_CASE sensor_arriving_after_publication_updates_next_snapshot_once passed
+[INFO] [1796810820.764619524] [zone_manager]: waiting for /map/zones and /ego/state
+ZONE_DEADLINE_CASE missing_TF_cannot_invent_candidate passed
+[INFO] [1796810820.873140331] [zone_manager]: waiting for /map/zones and /ego/state
+ZONE_DEADLINE_CASE missing_route_cannot_invent_candidate passed

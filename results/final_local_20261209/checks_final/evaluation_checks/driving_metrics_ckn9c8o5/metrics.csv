@@ -1,0 +1,4 @@
+run_id,method,origin,scenario_id,condition_id,seed,completed,scope,recorded_duration_s,traversal_time_s,collision_event_count,collision_observed,sampled_stop_clearance_m,sampled_max_decel_mps2,sampled_max_abs_jerk_mps3,processing_mean_ms,processing_p95_ms,traversal_increase_vs_aeb_pct
+synthetic_proposed,proposed,synthetic,synthetic_stop,fixture_conditions_v1,7,True,synthetic_arithmetic_only,2.4,2.4,0,False,2.0,3.3333333333333335,5.555555555555556,30.0,50.0,19.999999999999996
+synthetic_aeb,aeb,synthetic,synthetic_stop,fixture_conditions_v1,7,True,synthetic_arithmetic_only,2.0,2.0,0,False,2.0,4.0,8.0,30.0,50.0,0.0
+synthetic_fixed_slow,fixed_slow,synthetic,synthetic_stop,fixture_conditions_v1,7,True,synthetic_arithmetic_only,3.0,3.0,0,False,2.0,2.6666666666666665,3.5555555555555554,30.0,50.0,50.0

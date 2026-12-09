@@ -52,13 +52,13 @@ def obstacle_boxes(msg):
 class ZoneInfoManager(SpeedManager):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        extra = dict(ego_half_width=1.0, occlusion_margin=0.0, occluder_source='map', occlusion_rear_buffer=0.0)
+        extra = dict(ego_half_width=1.0, occlusion_margin=0.0, occluder_source='map', occlusion_rear_buffer=0.0,ego_lateral_offset=0.0)
         for name, value in extra.items():
             self.declare_parameter(name, value)
         p = lambda name: self.get_parameter(name).value
         if p('occluder_source') != 'map':
             raise ValueError('Only occluder_source=map is implemented')
-        self.geometry = dict(ego_half_width=p('ego_half_width'), margin=p('occlusion_margin'), rear_buffer=p('occlusion_rear_buffer'))
+        self.geometry = dict(ego_lateral_offset=p('ego_lateral_offset'),ego_half_width=p('ego_half_width'), margin=p('occlusion_margin'), rear_buffer=p('occlusion_rear_buffer'))
         evaluate_occlusions(((0, 0), (1, 0)), (), 0, **self.geometry)
         self.route_msg = self.obstacle_msg = None
         qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)

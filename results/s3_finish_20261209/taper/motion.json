@@ -1,0 +1,182 @@
+{
+  "schema": "troy.s3.motion.v1",
+  "clock_source": "declared_tick_period",
+  "gates_m": {
+    "approach": [
+      38.0,
+      52.6
+    ],
+    "creep": [
+      52.9,
+      61.0
+    ],
+    "school": [
+      10.0,
+      90.0
+    ]
+  },
+  "declared_tick_period_s": 0.05,
+  "stop_speed_mps": 0.1,
+  "creep_cap_mps": 1.0,
+  "rows": 643,
+  "first_tick": 5871,
+  "last_tick": 6513,
+  "stages": {
+    "approach": {
+      "gates_m": [
+        38.0,
+        52.6
+      ],
+      "sample_count": 85,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 6031,
+        "after_tick": 6032,
+        "fraction": 0.5,
+        "time_ns": 8025000000.0
+      },
+      "end_crossing": {
+        "before_tick": 6116,
+        "after_tick": 6117,
+        "fraction": 0.3333333333333333,
+        "time_ns": 12266666666.666666
+      },
+      "interpolated_duration_s": 4.241666666666666,
+      "sample_speed_mean_mps": 3.446270588235295,
+      "sample_speed_min_mps": 0.125,
+      "sample_speed_max_mps": 8.028,
+      "stop_entry_ticks": [],
+      "abrupt_one_tick_stop_events": [],
+      "low_speed_ticks": [],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [
+        6032,
+        6033,
+        6034,
+        6035,
+        6036,
+        6059,
+        6060,
+        6061,
+        6077,
+        6078,
+        6091,
+        6092,
+        6105
+      ],
+      "envelope_emergency_count": 13,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 21.659999999999997,
+      "max_speed_difference_tick": 6106
+    },
+    "creep": {
+      "gates_m": [
+        52.9,
+        61.0
+      ],
+      "sample_count": 213,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 6125,
+        "after_tick": 6126,
+        "fraction": 0.2499999999999556,
+        "time_ns": 12712499999.999998
+      },
+      "end_crossing": {
+        "before_tick": 6338,
+        "after_tick": 6339,
+        "fraction": 0.6666666666667456,
+        "time_ns": 23383333333.333336
+      },
+      "interpolated_duration_s": 10.670833333333338,
+      "sample_speed_mean_mps": 0.7589953051643193,
+      "sample_speed_min_mps": 0.72,
+      "sample_speed_max_mps": 0.844,
+      "stop_entry_ticks": [],
+      "abrupt_one_tick_stop_events": [],
+      "low_speed_ticks": [],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [],
+      "envelope_emergency_count": 0,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 0.4400000000000004,
+      "max_speed_difference_tick": 6131
+    },
+    "school": {
+      "gates_m": [
+        10.0,
+        90.0
+      ],
+      "sample_count": 500,
+      "gate_interval_complete": true,
+      "start_crossing": {
+        "before_tick": 5958,
+        "after_tick": 5959,
+        "fraction": 0.26923076923077055,
+        "time_ns": 4363461538.461538
+      },
+      "end_crossing": {
+        "before_tick": 6458,
+        "after_tick": 6459,
+        "fraction": 0.2857142857142741,
+        "time_ns": 29364285714.285713
+      },
+      "interpolated_duration_s": 25.000824175824174,
+      "sample_speed_mean_mps": 3.200749999999993,
+      "sample_speed_min_mps": 0.125,
+      "sample_speed_max_mps": 8.225,
+      "stop_entry_ticks": [],
+      "abrupt_one_tick_stop_events": [],
+      "low_speed_ticks": [],
+      "target_missing_ticks": [],
+      "risk_emergency_missing_ticks": [],
+      "envelope_emergency_ticks": [
+        6032,
+        6033,
+        6034,
+        6035,
+        6036,
+        6059,
+        6060,
+        6061,
+        6077,
+        6078,
+        6091,
+        6092,
+        6105
+      ],
+      "envelope_emergency_count": 13,
+      "max_measured_deceleration_mps2": null,
+      "max_speed_difference_deceleration_mps2": 21.659999999999997,
+      "max_speed_difference_tick": 6106
+    }
+  },
+  "checks": {
+    "approach_envelope_emergency_zero": false,
+    "approach_measured_deceleration_le_3": null,
+    "creep_stop_entries_zero": true,
+    "creep_measured_speed_le_cap": true
+  },
+  "route_finished": null,
+  "collision_log_complete": null,
+  "collision_observed": null,
+  "front_clearance_m": null,
+  "whole_pipeline_processing_ms": null,
+  "traversal_increase_vs_unoccluded_pct": null,
+  "scenario_passed": null,
+  "qualifications": [
+    "Linear gate interpolation is an estimate; no time is extrapolated from an unfinished segment.",
+    "Legacy CSV time requires an explicit declared tick period; its speed-difference deceleration is not recorded EgoState.accel.",
+    "Sample mean speed is not a time-weighted mean and gate duration differs from number_of_rows times dt.",
+    "Missing risk emergencies remain unknown. Observer latency_ms is never used as pipeline processing time.",
+    "Motion CSV alone cannot prove collision-free driving, route_finished, bbox clearance or the unoccluded +20% target."
+  ],
+  "label": "taper",
+  "source": {
+    "path": "/home/jaey/pp_notes/s3_finish_20261209/closed_s3_prop_taper.csv",
+    "csv_sha256": "400c3410b343f03768cfd818168c7eea67961bfa463cf0a97509cc4855e28145"
+  },
+  "analyzer_sha256": "e2e559a8de61b022d12c7e1b718240a66b969bef2bf4648af9a2e8f8627e1324"
+}

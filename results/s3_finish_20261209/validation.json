@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "s3_tests": 12,
+  "capture_regression_tests": 18,
+  "new_CARLA_run": false,
+  "source_files_unchanged": true,
+  "original_input_sha256": {
+    "/home/jaey/pp_notes/closeout_20261118/share_20261111_csv.tar.gz": "08ee57b8e6f54a113d804681c342c5e6328074eb279ba4442fb007f875f5a601",
+    "/home/jaey/pp_notes/s3_finish_20261209/closed_s3_prop_taper.csv": "400c3410b343f03768cfd818168c7eea67961bfa463cf0a97509cc4855e28145"
+  },
+  "tool_sha256": {
+    "scripts/analyze_s3_motion.py": "e2e559a8de61b022d12c7e1b718240a66b969bef2bf4648af9a2e8f8627e1324",
+    "scripts/test_s3_motion.py": "e8bf1a39961b52c530bc2ed694ab2c9a6b635a054974906c3d8c095b5ea311c7",
+    "scripts/plot_s3_motion.py": "814199f6e814102c3e559a7da66144ab198357f9d94241e0db1d83e5a443de5a",
+    "scripts/evaluate_final_carla_capture.py": "2196e8044e8698964a90350e2305ca1bf7546183c599b8e518b2e80e9d3afeaf",
+    "scripts/test_final_carla_capture.py": "9f512818080092fd25d4ca21661c6a26e845432ee0f10713a8a0bee7a41f0ec2"
+  },
+  "syntax_files": 5,
+  "reference_csv_dt_s": 0.05,
+  "legacy_times_are_declared_dt_estimates": true,
+  "checks": {
+    "cb1_approach_12": true,
+    "taper_approach_13": true,
+    "taper_creep_no_stop_entries": true,
+    "no_creep_incomplete_gate_stays_unknown": true
+  }
+}

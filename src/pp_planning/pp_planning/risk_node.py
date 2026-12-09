@@ -130,7 +130,7 @@ class RiskEvaluator(Node):
                     coverage = rear
             rule = self.rule_provider(ego) if self.rule_provider is not None else None
             people = (None if sensor.data else object_frame(objects, ego, self.route,
-                       road_provider=self.road_provider, **self.quality))
+                       road_provider=self.road_provider,ego_lateral_offset=getattr(self,'ego_lateral_offset',0.), **self.quality))
             frames = (zone_frame(zone, ego, coverage), people, Frame(ego.tick, rule, type(rule) is bool), sensor)
         except Exception as error:
             if not expired:

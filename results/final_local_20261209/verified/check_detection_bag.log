@@ -1,0 +1,40 @@
+test_bad_position_rejected (__main__.AdapterTests) ... ok
+test_bag_roundtrip (__main__.AdapterTests) ... [INFO] [1796798526.680695869] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/positive/positive_0.db3' for READ_WRITE.
+[INFO] [1796798526.726715854] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/positive/positive_0.db3' for READ_ONLY.
+ok
+test_duplicate_rejected (__main__.AdapterTests) ... [INFO] [1796798526.731308965] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/duplicate/duplicate_0.db3' for READ_WRITE.
+[INFO] [1796798526.747915147] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/duplicate/duplicate_0.db3' for READ_ONLY.
+ok
+test_frame_names_rejected (__main__.AdapterTests) ... ok
+test_missing_detection_incomplete (__main__.AdapterTests) ... [INFO] [1796798526.752449827] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/missing_detection/missing_detection_0.db3' for READ_WRITE.
+[INFO] [1796798526.767695999] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/missing_detection/missing_detection_0.db3' for READ_ONLY.
+ok
+test_missing_is_none (__main__.AdapterTests) ... ok
+test_no_gt_topic_incomplete (__main__.AdapterTests) ... [INFO] [1796798526.772100699] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/no_gt/no_gt_0.db3' for READ_WRITE.
+[INFO] [1796798526.784643541] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/no_gt/no_gt_0.db3' for READ_ONLY.
+ok
+test_non_walker_not_person_gt (__main__.AdapterTests) ... ok
+test_orphan_rejected (__main__.AdapterTests) ... [INFO] [1796798526.788274076] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/orphan/orphan_0.db3' for READ_WRITE.
+[INFO] [1796798526.804004221] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/orphan/orphan_0.db3' for READ_ONLY.
+ok
+test_planar_map_distance (__main__.AdapterTests) ... ok
+test_received_empty_truth_counts_fp (__main__.AdapterTests) ... ok
+test_ros_messages_match_hand_counts (__main__.AdapterTests) ... ok
+test_scan_limit_not_complete (__main__.AdapterTests) ... [INFO] [1796798526.809936077] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/limit/limit_0.db3' for READ_WRITE.
+[INFO] [1796798526.823539335] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/limit/limit_0.db3' for READ_ONLY.
+[INFO] [1796798526.830247262] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/limit/limit_0.db3' for READ_ONLY.
+[INFO] [1796798526.836916220] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/limit/limit_0.db3' for READ_ONLY.
+ok
+test_tick_and_stamp_rejected (__main__.AdapterTests) ... ok
+test_visibility_unknown_blocks_metrics (__main__.AdapterTests) ... [INFO] [1796798526.841122965] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/unknown_visibility/unknown_visibility_0.db3' for READ_WRITE.
+[INFO] [1796798526.858444907] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/unknown_visibility/unknown_visibility_0.db3' for READ_ONLY.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.238s
+
+OK
+[INFO] [1796798526.866431708] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_/test_bags/positive/positive_0.db3' for READ_ONLY.
+SYNTHETIC_BAG_EXAMPLE: TP=3 FP=3 FN=2; recall=0.600
+RESULT_DIR=/home/jaey/programming-project-troy-final-20261130/results/final_local_20261209/verified/evaluation_checks/detection_bag_zvxsay6_
+DETECTION_BAG_CHECK_PASS

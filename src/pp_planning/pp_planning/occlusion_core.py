@@ -35,10 +35,11 @@ class OcclusionResult:
     source: str = 'map'
 
 
-def evaluate_occlusions(route, obstacles, ego_s, *, ego_half_width, margin, rear_buffer=0.0):
+def evaluate_occlusions(route, obstacles, ego_s, *, ego_half_width, margin, rear_buffer=0.0,ego_lateral_offset=0.0):
     if not finite(ego_half_width) or ego_half_width <= 0 or not finite(margin) or margin < 0:
         raise ValueError('ego_half_width must be positive; margin must be nonnegative')
 
+    if not finite(ego_lateral_offset):raise ValueError('INVALID_EGO_LATERAL_OFFSET')
     # REAR_COVERAGE_SUPPORT
     if not finite(rear_buffer) or rear_buffer < 0:
         raise ValueError('invalid rear_buffer')
@@ -88,7 +89,7 @@ def evaluate_occlusions(route, obstacles, ego_s, *, ego_half_width, margin, rear
             half_s = c * box.length / 2 + s * box.width / 2 + margin
             half_l = s * box.length / 2 + c * box.width / 2 + margin
             low_s, high_s = center_s - half_s, center_s + half_s
-            gap = max(0.0, abs(center_l) - half_l - ego_half_width)
+            gap = max(0.0, abs(center_l-ego_lateral_offset) - half_l - ego_half_width)
             if not all(finite(v) for v in (center_s, center_l, half_s, half_l, low_s, high_s, gap)):
                 return invalid('INVALID_GEOMETRY')
             if high_s < 0 or low_s > length:

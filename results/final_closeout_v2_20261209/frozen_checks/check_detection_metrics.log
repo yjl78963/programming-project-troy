@@ -1,0 +1,28 @@
+test_background_frame_counts_fp (__main__.MetricTests) ... ok
+test_class_and_confidence_filter (__main__.MetricTests) ... ok
+test_duplicate_or_rewound_frames_rejected (__main__.MetricTests) ... ok
+test_duplicate_prediction (__main__.MetricTests) ... ok
+test_empty_dataset_incomplete (__main__.MetricTests) ... ok
+test_first_detection_per_id (__main__.MetricTests) ... ok
+test_hand_count_totals (__main__.MetricTests) ... ok
+test_hidden_gt_has_no_eligible_target (__main__.MetricTests) ... ok
+test_invalid_data_rejected (__main__.MetricTests) ... ok
+test_invalid_policy_rejected (__main__.MetricTests) ... ok
+test_iou_geometry (__main__.MetricTests) ... ok
+test_maximum_cardinality_not_greedy (__main__.MetricTests) ... ok
+test_missing_gt_blocks_metrics (__main__.MetricTests) ... ok
+test_missing_prediction_is_not_empty (__main__.MetricTests) ... ok
+test_multiple_people (__main__.MetricTests) ... ok
+test_no_denominator_is_null (__main__.MetricTests) ... ok
+test_one_prediction_cannot_hit_two_people (__main__.MetricTests) ... ok
+test_partial_input_blocks_summary (__main__.MetricTests) ... ok
+test_range_and_visibility_boundaries (__main__.MetricTests) ... ok
+test_received_empty_is_fn (__main__.MetricTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+SYNTHETIC_EXAMPLE: TP=3 FP=3 FN=2; precision=0.500 recall=0.600 f1=0.545455
+RESULT_DIR=/home/jaey/programming-project-troy-final-20261130/results/final_closeout_v2_20261209/frozen_checks/evaluation_checks/detection_metrics_mrmlpbdt
+DETECTION_METRICS_CORE_CHECK_PASS

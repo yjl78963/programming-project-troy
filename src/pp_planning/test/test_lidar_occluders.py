@@ -90,4 +90,14 @@ class LidarTest(unittest.TestCase):
         self.assertFalse(self.step(ego=56.01)['candidates'])
 
 
+class OffsetGeometryTest(unittest.TestCase):
+    def test_gap_tracks_actual_driving_line_not_lane_centre(self):
+        outputs=[]
+        for offset in (0.,.5,-.5):
+            model=LidarOccluders(ego_lateral_offset=offset)
+            for tick in range(1,6):
+                result=model.update(tick,100_000_000_000+tick*50_000_000,((0.,0.),(100.,0.)),vehicle(),30.,0.)
+            outputs.append(result['candidates'][0].lateral_gap)
+        self.assertEqual(outputs,[1.,1.5,.5])
+
 if __name__=='__main__':unittest.main()

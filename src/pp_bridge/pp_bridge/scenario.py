@@ -33,6 +33,18 @@ occluder keys:
 import math
 
 
+def initialize_scenario_velocity(ego,controller,carla,cfg):
+    """Identical initial condition for every method; not a planning input."""
+    value=cfg.get('initial_ego_speed_mps',0.)
+    if type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=8.33:
+        raise ValueError('INVALID_INITIAL_EGO_SPEED')
+    if value:
+        forward=ego.get_transform().get_forward_vector()
+        ego.apply_control(carla.VehicleControl(throttle=0.,brake=0.,hand_brake=False))
+        ego.set_target_velocity(carla.Vector3D(x=forward.x*value,y=forward.y*value,z=forward.z*value))
+        if controller is not None:controller.reset(value)
+    return float(value)
+
 class ParkedCrossing:
     def __init__(self, carla, world, route, cfg, logger):
         self.carla = carla

@@ -1,9 +1,21 @@
 """Sensor-only stationary clusters in route coordinates. No map obstacles or GT."""
 from dataclasses import dataclass
 import math
+import hashlib
+from pathlib import Path
 import numpy as np
 
 from .occlusion_core import Candidate
+
+try:
+    from . import _lidar_projection as _native_projection
+    if _native_projection.SOURCE_SHA256 != hashlib.sha256(Path(__file__).with_name('_lidar_projection.c').read_bytes()).hexdigest():
+        _native_projection = None  # Stale builds cannot silently change projection.
+except (ImportError, OSError):
+    _native_projection = None
+
+PROJECTION_BACKEND = 'native_verified' if _native_projection is not None else 'numpy_fallback'
+
 
 
 def exclude_ego_body(points):
@@ -23,17 +35,33 @@ def project_points(route, xyz):
         raise ValueError('INVALID_ROUTE_OR_POINTS')
     delta = np.diff(route, axis=0); lengths = np.linalg.norm(delta, axis=1)
     if np.any(lengths <= 1e-6): raise ValueError('INVALID_ROUTE')
+    if _native_projection is not None:
+        along = np.zeros(len(points)); lateral = along.copy()
+        _native_projection.project(route, points, delta/lengths[:,None], lengths, along, lateral)
+        return along, lateral
     best = np.full(len(points), np.inf); along = np.zeros(len(points)); lateral = along.copy()
     offset = 0.
-    for origin, d, length in zip(route[:-1], delta, lengths):
+    for index, (origin, d, length) in enumerate(zip(route[:-1], delta, lengths)):
         tangent = d / length
         dx,dy=points[:,0]-origin[0],points[:,1]-origin[1]
         # Two-coordinate arithmetic avoids a BLAS thread fan-out per segment
         # and the Nx2 temporary/reduction for each point in a large cloud.
-        raw=dx*tangent[0]+dy*tangent[1];clipped=np.clip(raw,0,length)
+        raw=dx*tangent[0]+dy*tangent[1]
+        # Direct ufuncs avoid the per-segment np.clip dispatch stack.
+        clipped=np.maximum(raw,0.);np.minimum(clipped,length,out=clipped)
         distance=(dx-clipped*tangent[0])**2+(dy-clipped*tangent[1])**2
         select = distance < best
-        best[select] = distance[select]; along[select] = offset + raw[select]
+        if not np.any(select):
+            offset += length
+            continue
+        # Match bridge.Route.project and Risk RouteProjector: extend only
+        # before the first / after the last segment, never past an internal
+        # vertex. Segment selection still uses distance to finite segments.
+        # Distance already consumed clipped; reuse its buffer for endpoint extension.
+        projected = clipped
+        if index == 0: projected[raw < 0] = raw[raw < 0]
+        if index == len(lengths)-1: projected[raw > length] = raw[raw > length]
+        best[select] = distance[select]; along[select] = offset + projected[select]
         lateral[select] = (-dx*tangent[1] + dy*tangent[0])[select]
         offset += length
     return along, lateral
@@ -66,8 +94,8 @@ def voxel_extrema(points, ground_z):
     shape=cells.max(axis=0)+1
     codes=(cells[:,0]*shape[1]+cells[:,1])*shape[2]+cells[:,2]
     _, inverse = np.unique(codes, return_inverse=True)
-    order = np.argsort(inverse, kind='stable')
-    starts = np.r_[0, np.flatnonzero(np.diff(inverse[order]))+1]
+    # unique labels are contiguous; counts give the same group boundaries.
+    starts = np.r_[0, np.cumsum(np.bincount(inverse))[:-1]]
     # Lexicographic sorts select actual samples at each coordinate extremum.
     selected=[]
     for axis in range(3):
@@ -77,12 +105,14 @@ def voxel_extrema(points, ground_z):
 
 
 class LidarOccluders:
-    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False):
+    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False,ego_lateral_offset=0.):
         if (not 2 <= lane_width <= 5 or type(left_lanes) is not int or left_lanes < 0
                 or type(right_lanes) is not int or right_lanes < 0
                 or not math.isfinite(ego_half_width) or ego_half_width <= 0
                 or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool):
             raise ValueError('INVALID_ROAD_GEOMETRY')
+        if not math.isfinite(ego_lateral_offset) or abs(ego_lateral_offset)>lane_width/2-ego_half_width:raise ValueError('INVALID_EGO_LATERAL_OFFSET')
+        self.ego_lateral_offset=ego_lateral_offset
         self.left = (left_lanes+.5)*lane_width
         self.right = (right_lanes+.5)*lane_width
         self.half_width = ego_half_width
@@ -191,8 +221,8 @@ class LidarOccluders:
             candidate = old.get('candidate')
             if candidate is not None and math.dist(center, old['anchor']) >= .3:
                 candidate = None; history = [center]; stationary = False
-            gap = max(0., min(abs(cluster.lateral_min), abs(cluster.lateral_max))-self.half_width)
-            if cluster.lateral_min <= 0 <= cluster.lateral_max: gap = 0.
+            gap = max(0., min(abs(cluster.lateral_min-self.ego_lateral_offset), abs(cluster.lateral_max-self.ego_lateral_offset))-self.half_width)
+            if cluster.lateral_min <= self.ego_lateral_offset <= cluster.lateral_max: gap = 0.
             start=math.floor(cluster.start/.5)*.5
             end=math.ceil(max(cluster.end,start+6. if self.recovery else cluster.end)/.5)*.5
             if self.recovery:

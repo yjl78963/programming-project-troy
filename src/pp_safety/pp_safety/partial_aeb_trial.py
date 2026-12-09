@@ -24,7 +24,7 @@ class HoldStatus:
     def __getattr__(self,name):return getattr(self.pub,name)
     def publish(self,msg):
         for item in msg.status:
-            item.values.extend(KeyValue(key=k,value=str(v)) for k,v in self.node.brake_info.items())
+            item.values.extend(KeyValue(key=k,value=str(v)) for k,v in {**self.node.brake_info,**getattr(self.node,'curve_info',{})}.items())
         self.pub.publish(msg)
 
 

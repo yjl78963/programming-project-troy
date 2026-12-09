@@ -1,0 +1,24 @@
+test_actual_box_transforms_and_same_process_receipt (__main__.BridgeReceiptTests) ... ok
+test_opt_in_disabled_creates_no_file (__main__.BridgeReceiptTests) ... ok
+test_custom_scenario_and_comparison_method (__main__.CaptureRunnerTests) ... ok
+test_invalid_arguments_and_custom_missing_scenario (__main__.CaptureRunnerTests) ... ok
+test_nested_ros_parameter_dump_and_mismatched_live_settings (__main__.CaptureRunnerTests) ... ok
+test_plan_does_not_create_output_or_start_subprocess (__main__.CaptureRunnerTests) ... ok
+test_ros_cli_exit_code_propagates (__main__.CaptureRunnerTests) ... ok
+test_stop_only_owns_created_process_group (__main__.CaptureRunnerTests) ... ok
+test_front_edge_distance_is_not_center_distance (__main__.GeometryEvidenceTests) ... ok
+test_missing_finish_and_poststop_collision_not_hidden (__main__.GeometryEvidenceTests) ... ok
+test_missing_geometry_stays_unknown (__main__.GeometryEvidenceTests) ... ok
+test_missing_one_receipt_prevents_aggregate_timing_clearance (__main__.GeometryEvidenceTests) ... ok
+test_missing_start_duplicate_ego_and_orphan_event_rejected (__main__.GeometryEvidenceTests) ... ok
+test_receipt_timestamp_mismatch_rejected (__main__.GeometryEvidenceTests) ... ok
+test_rotated_offaxis_box_uses_edges_and_corners (__main__.GeometryEvidenceTests) ... ok
+test_run_clock_role_and_duplicate_receipt_guards (__main__.GeometryEvidenceTests) ... ok
+test_touching_containment_and_nonfinite (__main__.GeometryEvidenceTests) ... ok
+test_real_cdr_missing_receipts_video_and_hash_guard (__main__.SerializedBagTests) ... [INFO] [1796789986.878525110] [rosbag2_storage]: Opened database '/tmp/tmp4whuiy9c/bag/bag_0.db3' for READ_WRITE.
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.595s
+
+OK
