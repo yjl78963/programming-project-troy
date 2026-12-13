@@ -13,11 +13,11 @@ from pp_integration.rule_stop_core import RuleStopCore  # noqa: E402
 DT = 0.05
 
 
-def drive(core, v0=8.33, s0=0.0, ticks=1200, limit=8.33, occl=None):
+def drive(core, v0=8.33, s0=0.0, ticks=1200, limit=8.33, occl=None, bus=True):
     s, v, t, log = s0, v0, 0.0, []
     for _ in range(ticks):
         if occl:
-            core.observe_occlusions(s, occl)
+            core.observe_occlusions(s, occl, bus)
         cap, reason, events = core.update(t, s, v)
         target = min(limit, cap if cap is not None else limit)
         a = max(-3.0, min(1.5, (target-v)/DT))
@@ -59,9 +59,9 @@ def main():
     cap, reason, events = core.update(0.0, 10.0, 8.0)
     ok &= check('crosswalk: overrun is MISSED, no cap', cap is None and events and events[0][3] == 'MISSED')
 
-    # 6: bus (length 11 m) in the next lane from s=60..71, gap 1.2 m
+    # 6: bus seen by the camera, LiDAR candidate (fixed 6 m extent) in the next lane at s=60, gap 2.8 m
     core = RuleStopCore()
-    log = drive(core, occl=[(7, 60.0, 71.0, 1.2)])
+    log = drive(core, occl=[(7, 60.0, 66.0, 2.8)])
     holds = [r for r in log if r[4] and 'SCHOOL_BUS_HOLD' in r[4]]
     passes = [r for r in log if r[4] and 'SCHOOL_BUS_PASS' in r[4]]
     ok &= check('bus: stops before the bus rear', bool(holds) and holds[0][1]+2.4 <= 60.0,
@@ -69,12 +69,19 @@ def main():
     ok &= check('bus: hold about 3 s', 2.9 <= len(holds)*DT <= 3.2, f'{len(holds)*DT:.2f} s')
     vmax = max(r[2] for r in passes) if passes else None
     ok &= check('bus: passes at <= 10 km/h', passes and vmax <= 2.78+0.08, f'{vmax}')
-    ok &= check('bus: slow cap ends after the rear bumper passes s_end+2',
-                passes and passes[-1][1]-2.4 <= 73.0 + 0.5)
-    # van (5 m) or vehicle in own lane (gap 0) -> not a bus
+    ok &= check('bus: slow cap ends after the rear bumper passes bus rear+12+2',
+                passes and passes[-1][1]-2.4 <= 74.0 + 0.5, f'{passes[-1][1]-2.4:.1f}' if passes else '')
+    # camera saw no bus, or the obstacle is in the ego lane (gap 0) -> no stop
     core = RuleStopCore()
-    core.observe_occlusions(0.0, [(1, 60.0, 65.0, 1.2), (2, 60.0, 72.0, 0.0)])
-    ok &= check('bus: van-sized / own-lane obstacles ignored', not core.stops)
+    core.observe_occlusions(0.0, [(1, 60.0, 66.0, 2.8)], False)
+    core.observe_occlusions(0.0, [(2, 60.0, 66.0, 0.0)], True)
+    ok &= check('bus: no camera bus / own-lane obstacle -> no stop', not core.stops)
+    # only the nearest candidate, once
+    core = RuleStopCore()
+    core.observe_occlusions(20.0, [(1, 70.0, 76.0, 2.8), (2, 60.0, 66.0, 2.8)], True)
+    core.observe_occlusions(21.0, [(1, 70.0, 76.0, 2.8), (2, 60.0, 66.0, 2.8)], True)
+    ok &= check('bus: nearest candidate only, one bus at a time',
+                [s.key for s in core.stops] == [('SCHOOL_BUS', 2)], str([s.key for s in core.stops]))
     print('ALL PASS' if ok else 'SOME FAILED')
     return 0 if ok else 1
 

@@ -101,8 +101,8 @@ def write_s5(path, town, length, spawn, r):
 # Written by scripts/find_crosswalks.py --scan {length:g} (first unsignalled crosswalk found on {town}).
 # Crosswalk s {r['near']}..{r['far']} m, stop line {r['stop_s']} m (1 m before it).
 # Run with pp_bringup demo.launch.py (rule_stops:=true). rule_stops:=false = no rule (comparison).
-id: S5
-variant: crosswalk
+id: S5CW
+variant: crosswalk           # S5 in the 11/16 plan; S5 in the final matrix is the weather set
 road_env: CW
 town: {town}
 seed: 1

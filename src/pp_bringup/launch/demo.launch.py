@@ -14,7 +14,9 @@ from pathlib import Path
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
 
 RISK_MODULES = ('pp_planning.presentation_creep_risk', 'pp_planning.presentation_risk',
                 'pp_integration.risk_ctx', 'pp_integration.risk_ctx_p0')
@@ -35,8 +37,9 @@ def _load_trial():
                                    *arguments[2:]]
             kwargs['parameters'] = [*kwargs.get('parameters', []), {
                 'rule_scenario': LaunchConfiguration('scenario'),
-                'school_bus': PythonExpression(["'", LaunchConfiguration('school_bus'), "' == 'true'"]),
-                'rule_decel': PythonExpression([LaunchConfiguration('rule_decel')]),
+                # launch_ros parses substituted strings as YAML: 'true' -> bool, '1.5' -> float
+                'school_bus': LaunchConfiguration('school_bus'),
+                'rule_decel': LaunchConfiguration('rule_decel'),
             }]
         return original_node(*args, **kwargs)
     return trial, rule_node
@@ -53,7 +56,19 @@ def generate_launch_description():
         DeclareLaunchArgument('school_bus', default_value='true'),
         DeclareLaunchArgument('rule_decel', default_value='1.5',
                               description='m/s^2, approach profile to the stop line'),
+        DeclareLaunchArgument('rule_model', default_value='~/pp_models/yolo11n.pt',
+                              description='camera rule detector weights (stock COCO: bus)'),
+        DeclareLaunchArgument('rule_classes', default_value="['bus']"),
         _Switch(trial, rule_node),
+        # camera rule detector: our yolo_detector a second time, separate weights and topic
+        Node(package='pp_detection', executable='yolo_detector', name='rule_detector',
+             output='screen', condition=IfCondition(LaunchConfiguration('rule_stops')),
+             parameters=[{'use_sim_time': True, 'model': LaunchConfiguration('rule_model'),
+                          'classes': LaunchConfiguration('rule_classes'),
+                          'imgsz': 640, 'conf': 0.4, 'half': True, 'min_box_height': 20.0,
+                          'publish_debug_image': False, 'log_every': 200}],
+             remappings=[('/perception/detections', '/perception/rule_detections'),
+                         ('/perception/debug_image', '/perception/rule_debug_image')]),
         *description.entities,
     ])
 

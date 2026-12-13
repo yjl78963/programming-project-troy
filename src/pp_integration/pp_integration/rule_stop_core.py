@@ -36,7 +36,7 @@ class RuleStop:
 
 class RuleStopCore:
     def __init__(self, *, decel=1.5, stop_margin=0.5, v_stop=0.1, front=2.4, rear=2.4,
-                 overrun=1.5, lookahead=60.0, bus_min_length=8.0, bus_max_gap=3.5,
+                 overrun=1.5, lookahead=60.0, bus_length=12.0, bus_max_gap=4.0, bus_window=50.0,
                  bus_stop_gap=2.0, bus_dwell=3.0, bus_pass_speed=2.78, bus_pass_margin=2.0):
         for name, value in dict(decel=decel, stop_margin=stop_margin, v_stop=v_stop, front=front,
                                 rear=rear, overrun=overrun, lookahead=lookahead).items():
@@ -44,7 +44,7 @@ class RuleStopCore:
                 raise ValueError(f'INVALID_RULE_PARAMETER:{name}')
         self.decel, self.stop_margin, self.v_stop = decel, stop_margin, v_stop
         self.front, self.rear, self.overrun, self.lookahead = front, rear, overrun, lookahead
-        self.bus = dict(min_length=bus_min_length, max_gap=bus_max_gap, stop_gap=bus_stop_gap,
+        self.bus = dict(length=bus_length, window=bus_window, max_gap=bus_max_gap, stop_gap=bus_stop_gap,
                         dwell=bus_dwell, pass_speed=bus_pass_speed, pass_margin=bus_pass_margin)
         self.stops = []
         self.seen_bus = set()
@@ -55,26 +55,36 @@ class RuleStopCore:
         self.stops.append(RuleStop(kind, float(stop_s), float(dwell), pass_speed, pass_until_s,
                                    key=(kind, round(float(stop_s), 1))))
 
-    def observe_occlusions(self, ego_s, occlusions):
-        """occlusions: iterable of (obstacle_id, s_start, s_end, lateral_gap) from LiDAR
-        stationary candidates (/planning/zone_info). A stationary vehicle at least bus_min_length
-        long beside the ego lane (0 < gap <= bus_max_gap) and still ahead is taken as a stopped
-        bus. Returns the stops added on this call."""
-        added = []
+    def observe_occlusions(self, ego_s, occlusions, bus_seen):
+        """occlusions: iterable of (obstacle_id, s_start, s_end, lateral_gap) from the LiDAR
+        stationary candidates (/planning/zone_info). bus_seen: the camera rule detector saw a bus
+        in enough recent frames. The LiDAR candidate extent is a fixed 6 m (lidar_occluder_core
+        recovery), so the *camera* says "bus" and the LiDAR says *where*: the nearest stationary
+        candidate beside the ego lane (0 < gap <= bus_max_gap) still ahead of the front bumper
+        becomes the stop, its rear edge s_start the reference. Returns the stops added."""
+        if not bus_seen or any(st.kind == 'SCHOOL_BUS' and st.state not in (DONE, MISSED)
+                               for st in self.stops):
+            return []      # one bus at a time: the camera still sees the bus being handled
+        best = None
         for oid, s_start, s_end, gap in occlusions:
             if oid in self.seen_bus or not all(map(math.isfinite, (s_start, s_end, gap))):
                 continue
-            if s_end-s_start < self.bus['min_length'] or not 0 < gap <= self.bus['max_gap']:
+            if not 0 < gap <= self.bus['max_gap']:
                 continue
             stop_s = s_start-self.bus['stop_gap']
-            if stop_s < ego_s+self.front:    # already alongside: too late to stop before it
-                continue
-            self.seen_bus.add(oid)
-            stop = RuleStop('SCHOOL_BUS', stop_s, self.bus['dwell'], self.bus['pass_speed'],
-                            s_end+self.bus['pass_margin'], key=('SCHOOL_BUS', oid))
-            self.stops.append(stop)
-            added.append(stop)
-        return added
+            if stop_s < ego_s+self.front or s_start > ego_s+self.front+self.bus['window']:
+                continue     # already alongside (too late), or too far to match the camera
+            if best is None or s_start < best[1]:
+                best = (oid, s_start, s_end)
+        if best is None:
+            return []
+        oid, s_start, s_end = best
+        self.seen_bus.add(oid)
+        far = max(s_end, s_start+self.bus['length'])
+        stop = RuleStop('SCHOOL_BUS', s_start-self.bus['stop_gap'], self.bus['dwell'],
+                        self.bus['pass_speed'], far+self.bus['pass_margin'], key=('SCHOOL_BUS', oid))
+        self.stops.append(stop)
+        return [stop]
 
     def update(self, t, ego_s, speed):
         """t: sim time (s). Returns (cap m/s or None, reason or None, transitions list)."""
