@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Checks for pp_integration/rule_stop_core.py (scenarios 5, 6). No ROS, no CARLA.
+
+A point-mass car follows the cap with |a| <= 3 m/s^2 at 20 Hz (the controller's d_max).
+    python3 scripts/check_rule_stop_core.py
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'pp_integration'))
+from pp_integration.rule_stop_core import RuleStopCore  # noqa: E402
+
+DT = 0.05
+
+
+def drive(core, v0=8.33, s0=0.0, ticks=1200, limit=8.33, occl=None):
+    s, v, t, log = s0, v0, 0.0, []
+    for _ in range(ticks):
+        if occl:
+            core.observe_occlusions(s, occl)
+        cap, reason, events = core.update(t, s, v)
+        target = min(limit, cap if cap is not None else limit)
+        a = max(-3.0, min(1.5, (target-v)/DT))
+        v = max(0.0, v+a*DT)
+        s += v*DT
+        t += DT
+        log.append((t, s, v, cap, reason, events))
+    return log
+
+
+def check(name, ok, detail=''):
+    print(('PASS ' if ok else 'FAIL ') + name + (f'  ({detail})' if detail else ''))
+    return ok
+
+
+def main():
+    ok = True
+    # 5: crosswalk stop line at s=80 (front bumper); must stop within 0.0..2.0 m before it
+    core = RuleStopCore()
+    core.add_static('CROSSWALK', 80.0, 2.0)
+    log = drive(core)
+    holds = [r for r in log if r[4] and 'HOLD' in r[4]]
+    stop_front = holds[0][1]+2.4 if holds else None
+    ok &= check('crosswalk: stops', bool(holds))
+    ok &= check('crosswalk: stop position 0..2 m before line',
+                stop_front is not None and 78.0 <= stop_front <= 80.0, f'front at {stop_front}')
+    hold_time = len(holds)*DT
+    ok &= check('crosswalk: hold about 2 s', 1.9 <= hold_time <= 2.2, f'{hold_time:.2f} s')
+    ok &= check('crosswalk: goes on and passes the line', log[-1][1]+2.4 > 85.0, f's={log[-1][1]:.1f}')
+    peak = max(abs(b[2]-a[2])/DT for a, b in zip(log, log[1:]) if a[1] < 78)
+    ok &= check('crosswalk: decel within the 3 m/s^2 car limit', peak <= 3.0+1e-6, f'{peak:.2f}')
+    first_cap = next(r for r in log if r[3] is not None and r[3] < 8.33)
+    ok &= check('crosswalk: braking starts 20-30 m before the line',
+                20.0 <= 80.0-(first_cap[1]+2.4) <= 30.0, f'{80.0-(first_cap[1]+2.4):.1f} m')
+
+    # overrun: car already past the line -> MISSED, no cap
+    core = RuleStopCore()
+    core.add_static('CROSSWALK', 10.0, 2.0)
+    cap, reason, events = core.update(0.0, 10.0, 8.0)
+    ok &= check('crosswalk: overrun is MISSED, no cap', cap is None and events and events[0][3] == 'MISSED')
+
+    # 6: bus (length 11 m) in the next lane from s=60..71, gap 1.2 m
+    core = RuleStopCore()
+    log = drive(core, occl=[(7, 60.0, 71.0, 1.2)])
+    holds = [r for r in log if r[4] and 'SCHOOL_BUS_HOLD' in r[4]]
+    passes = [r for r in log if r[4] and 'SCHOOL_BUS_PASS' in r[4]]
+    ok &= check('bus: stops before the bus rear', bool(holds) and holds[0][1]+2.4 <= 60.0,
+                f'front at {holds[0][1]+2.4:.1f}' if holds else '')
+    ok &= check('bus: hold about 3 s', 2.9 <= len(holds)*DT <= 3.2, f'{len(holds)*DT:.2f} s')
+    vmax = max(r[2] for r in passes) if passes else None
+    ok &= check('bus: passes at <= 10 km/h', passes and vmax <= 2.78+0.08, f'{vmax}')
+    ok &= check('bus: slow cap ends after the rear bumper passes s_end+2',
+                passes and passes[-1][1]-2.4 <= 73.0 + 0.5)
+    # van (5 m) or vehicle in own lane (gap 0) -> not a bus
+    core = RuleStopCore()
+    core.observe_occlusions(0.0, [(1, 60.0, 65.0, 1.2), (2, 60.0, 72.0, 0.0)])
+    ok &= check('bus: van-sized / own-lane obstacles ignored', not core.stops)
+    print('ALL PASS' if ok else 'SOME FAILED')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
