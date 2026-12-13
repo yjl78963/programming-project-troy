@@ -1,0 +1,54 @@
+[
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/received_02/smoke_0p1",
+    "source_code_head": "0831a11db02ea523c3e1e659ceb995de388b4d7d",
+    "entries": 16,
+    "suite": "smoke",
+    "planned_realtime_rate": 0.1,
+    "planned_half": "false",
+    "cross_distance": 10.0,
+    "crossing_end_spacing": 0.75,
+    "status": "prepared_only",
+    "CARLA_runs": 0,
+    "execution_blocked_by": "lab regression gates"
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/received_02/rt1_half_false",
+    "source_code_head": "0831a11db02ea523c3e1e659ceb995de388b4d7d",
+    "entries": 16,
+    "suite": "smoke",
+    "planned_realtime_rate": 1.0,
+    "planned_half": "false",
+    "cross_distance": 10.0,
+    "crossing_end_spacing": 0.75,
+    "status": "prepared_only",
+    "CARLA_runs": 0,
+    "execution_blocked_by": "lab regression gates"
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/received_02/rt1_half_true",
+    "source_code_head": "0831a11db02ea523c3e1e659ceb995de388b4d7d",
+    "entries": 16,
+    "suite": "smoke",
+    "planned_realtime_rate": 1.0,
+    "planned_half": "true",
+    "cross_distance": 10.0,
+    "crossing_end_spacing": 0.75,
+    "status": "prepared_only",
+    "CARLA_runs": 0,
+    "execution_blocked_by": "lab regression gates"
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/received_02/comparison48",
+    "source_code_head": "0831a11db02ea523c3e1e659ceb995de388b4d7d",
+    "entries": 48,
+    "suite": "comparison",
+    "planned_realtime_rate": 0.1,
+    "planned_half": "false",
+    "cross_distance": 10.0,
+    "crossing_end_spacing": 0.75,
+    "status": "prepared_only",
+    "CARLA_runs": 0,
+    "execution_blocked_by": "lab regression gates"
+  }
+]

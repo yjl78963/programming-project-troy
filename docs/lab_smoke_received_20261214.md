@@ -46,11 +46,24 @@ half false/true 비교는 두 S2/S3 쌍의 시나리오/소스/모델/half외 �
 
 코드 커밋: `5a05c98` review/S1, `13a0ba6` 초기 held 이전, `6dea5bd` 미확정ID·복사본 종점 분리, `84b9d38` 실제 점군 기반 G 수정. 최종 소스는 진행 기록의 마지막 커밋과 파일별 해시를 따른다. 중간 prepared-only batch는 수정 전 소스라 실행하지 않는다. `received_02`에 새로 생성한 batch만 사용한다.
 
+최종 코드 기준 `0831a11db02ea523c3e1e659ceb995de388b4d7d`. 그 소스의 파일별 해시가 received_final_checks와 일치함을 확인했다. `/home/jaey/pp_notes/lab_smoke_20261214/received_02/`에 smoke_0p1/rt1_half_false/rt1_half_true 각16개, comparison48 48개를 새로 생성했다. seed1·반복1·cross_distance10·end spacing0.75m. `batch_preparation_received.json`에 code SHA와 예정 rate/half·미실행 상태를 기록했다. S7 `--plan` returncode0, 출력 capture 폴더 미생성도 확인했다.
+
 comparison은 확정 문서의16조건×3방식×seed1×반복1=48회다. 현재 S6 새 충돌/여유, S2/S7 재출발, S1 실속도, S1/S3 R1 완주 제약과 영향 조건 회귀가 남아 있어 **실행 보류**다.
 
 ## 연구실 재수집·review·comparison
 
 수정 소스를 연구실의 별도 작업폴더에 적용·빌드한다. C3 모델 hash/native_verified, Epic 서버, 해당 domain의 단독 사용, 맵별 재시작/잔여 actor 정리는 기존 절차를 유지한다. 아래 출력 경로가 이미 있으면 삭제하지 말고 새 suffix로 준비한다.
+
+로컬 전달본은 `/home/jaey/pp_notes/lab_smoke_20261214/troy-smoke-fix-20261214.bundle`이다. 모델·bag·인증정보·빌드 출력은 포함하지 않는다. 파일을 연구실로 전달한 뒤 기존 작업본을 덮어쓰지 않고 다음처럼 설치한다.
+
+```bash
+git clone -b feat/yongjae-lab-smoke-20261214 /전달한/경로/troy-smoke-fix-20261214.bundle "$HOME/troy-smoke-fix-20261214"
+cd "$HOME/troy-smoke-fix-20261214"
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --base-paths src --event-handlers console_cohesion+
+source install/setup.bash
+/usr/bin/python3 -B scripts/run_final_local_checks.py --output results/lab_install_checks_01
+```
 
 ```bash
 source /opt/ros/humble/setup.bash

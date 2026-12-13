@@ -11,6 +11,8 @@
 
 재개 첫 명령 `cd /home/jaey/programming-project-troy-smoke-20261214 && git status --short --branch`. 다음은 위 최신 문서의 연구실 s2_8→s7→s6_van/bus 명령이다. 중간 prepared-only batch는 보존하고 received_02만 사용한다. 로컬 커밋, push/병합/팀메시지 없음.
 
+준비 완료 기준 코드 `0831a11db02ea523c3e1e659ceb995de388b4d7d`, received_final_checks의 소스 해시와 일치. received_02에16/16/16/48개 batch 생성·S7 dry plan0(실행폴더 미생성), `batch_preparation_received.json`에 기록했다. 로컬 전달 bundle은 pp_notes/lab_smoke_20261214/troy-smoke-fix-20261214.bundle. 마지막 체크포인트 커밋은 문서/준비 영수증만 바꾸며 온라인 소스는 동일하다. 연구실 설치·수집 명령은 최신 문서 그대로 따른다.
+
 ---
 
 ## 2026-12-14 연구실 smoke 후속 체크포인트
