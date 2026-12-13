@@ -1,5 +1,6 @@
 """Bounded ZoneInfo publication; sensor calculation never blocks the ROS executor."""
 from concurrent.futures import ThreadPoolExecutor
+from pp_tracking.pipeline_timing import measure
 import hashlib
 import json
 import math
@@ -113,6 +114,7 @@ class LidarZoneInfoManager(ZoneManager):
         if changed and hasattr(self,'status_pub'):self.report(reason)
 
     @staticmethod
+    @measure('zone.worker')
     def calculate(detector,ego,cloud,route,lidar_to_base,base_to_map,positive_clearance=False):
         started=time.perf_counter();cpu_started=time.thread_time()
         def measured(result,error):
@@ -211,6 +213,9 @@ class LidarZoneInfoManager(ZoneManager):
         values=dict(candidates=json.dumps([dict(id=c.obstacle_id,s_start=c.s_start,s_end=c.s_end,
             lateral_gap=c.lateral_gap,stationary_confirmed=c in confirmed,cleared=bool(self.positive_clearance and fresh and c.obstacle_id in result.get('cleared_ids',[]))) for c in candidates]),
             positive_clearance_enabled=self.positive_clearance,
+            candidate_diagnostics=json.dumps({k:result.get(k) for k in
+                ('rejection_counts','rejection_examples','finite_points','height_points',
+                 'support_cells','lane_band_left_m','lane_band_right_m')}) if fresh else '{}',
             clearance_evidence=json.dumps(result.get('clearance_evidence',{})) if fresh else '{}',
             filtered_points=result['filtered_points'] if fresh else 0,roi_points=result['roi_points'] if fresh else 0,
             pending=result['pending_count'] if fresh else 0,sparse_recovery=self.detector.recovery,

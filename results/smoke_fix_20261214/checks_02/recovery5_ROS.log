@@ -1,0 +1,34 @@
+[INFO] [1797192623.442271778] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed five passed
+[INFO] [1797192624.214478181] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed repeated passed
+[INFO] [1797192626.834140564] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed duplicate passed
+[INFO] [1797192627.528966755] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed long_burst passed
+[INFO] [1797192629.658141639] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed gap passed
+[INFO] [1797192630.120771715] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed fault passed
+[INFO] [1797192630.592750506] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797192631.000150132] [supervisor]: RESET_REJECTED:RESPONSE_GRACE_PENDING_NEXT_FRAME
+RESPONSE_RECOVERY_ROS proposed reset passed
+[INFO] [1797192631.011821503] [supervisor]: method=proposed; waiting for /ego/state
+RESPONSE_RECOVERY_ROS proposed frozen passed
+[INFO] [1797192631.382140302] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb five passed
+[INFO] [1797192632.153079209] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb repeated passed
+[INFO] [1797192634.770529670] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb duplicate passed
+[INFO] [1797192635.461085182] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb long_burst passed
+[INFO] [1797192637.589999963] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb gap passed
+[INFO] [1797192638.052266099] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb fault passed
+[INFO] [1797192638.513661818] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1797192638.920914241] [supervisor]: RESET_REJECTED:RESPONSE_GRACE_PENDING_NEXT_FRAME
+RESPONSE_RECOVERY_ROS aeb reset passed
+[INFO] [1797192638.931364854] [supervisor]: method=aeb; waiting for /ego/state
+RESPONSE_RECOVERY_ROS aeb frozen passed

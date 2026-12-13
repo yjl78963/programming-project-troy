@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, replace
 from typing import Optional
+from pp_tracking.pipeline_timing import measure
 
 from .pedestrian_core import PedestrianYield
 from .risk_core import evaluate_occlusion_risk
@@ -51,6 +52,7 @@ class RiskCoordinator:
         return (isinstance(frame, Frame) and type(frame.tick) is int
                 and frame.tick == tick and frame.fresh is True)
 
+    @measure('risk.base_compute')
     def evaluate(self, tick, ego_s, ego_speed, zone, objects, rules, *, sensor=None):
         def finish(value):
             self.last_tick, self.last_result = tick, value

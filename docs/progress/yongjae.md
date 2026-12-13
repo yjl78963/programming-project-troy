@@ -1,3 +1,29 @@
+## 2026-12-14 연구실 smoke 후속 체크포인트
+
+새 작업본 `/home/jaey/programming-project-troy-smoke-20261214`, 기준 `85cb88022874638b4efa2b8b533a290da45738b3`. 기존 final/closeout와 실험 원본은 보존했다. 상세 원인·한계·연구실 재수집/review/48회 명령은 `docs/lab_smoke_followup_20261214.md`에 있다.
+
+브랜치 `feat/yongjae-lab-smoke-20261214`. `5a05c98` 평가/S1, `13a0ba6` held ID수정. 노드 계측/후속 도구와 증거는 마지막 체크포인트 커밋에 포함한다. 계측 활성 ROS4사례 통과(risk/supervisor9종 stage 기록, detector/Fusion/실제 LiDAR worker 성능은 미측정). `/home/jaey/pp_notes/lab_smoke_20261214/`에 16/16/16/48개 prepared-only batch 생성, CARLA실행0회.
+
+- review 영면적 GT 호출 경로와 ID별 held 고착을 코드/합성 입력으로 확인·수정. visible_pixels 누락·역전 bbox는 계속 오류. 정지 후보 기준과 판단 안전 조건은 완화하지 않았다.
+- held ID 이전은 최근 관측·1m·속도/위치 연속·후보 유일성을 요구한다. 옛 held를 제거하고 새 실측에서 해제 1초를 다시 센다. ID 불변·다른 보행자·복수 후보·sensor latch 회귀 통과.
+- S1 설정 buffer_distance=5m 한 경로만 적용. 실제 front-face 경로 투영/실속도 평가 추가. 원본 시나리오 YAML은 유지하고 새 batch 복사본에만 --cross-distance10을 제공한다. 실제 도로 바깥0.5m 이동은 현장 형상 검증 대기다.
+- S6 후보 제외 진단, S3/입력 grace 전후 분석기, 선택적인 노드별 wall/thread CPU span과 통계·bridge 연결을 준비했다. S6 후보 확대, S3 안전장치 해제, 프레임 생략은 하지 않았다.
+- 8패키지 빌드 성공. `results/smoke_fix_20261214/checks_final/validation.json`: 필수 검사 전체 PASS, Python 검사587건·합성 ROS35사례. 새 ID변경 ROS 사례 포함. 최초 진단 JSON 직렬화 실패 로그 checks_01과 수정 후 checks_02도 보존했다.
+- smoke 원본과 12/13 light 묶음 3개 모두 접근하지 못했다. rclone invalid_grant, 연결 Drive 검색/하위 목록에서도 자료 미발견. 사용자 보고 수치는 직접 검증으로 바꾸지 않았다. CARLA 실행0회·원본 재review0건. s6_van 충돌·s3_r1 emergency/99.3m 정지·S1 212m 정지 원인·840ms 발생 단계는 미확정이며 comparison 실행을 막는 제약이다.
+
+재개 첫 명령:
+
+```bash
+cd /home/jaey/programming-project-troy-smoke-20261214
+git status --short --branch
+git log -4 --oneline
+cat docs/lab_smoke_followup_20261214.md
+```
+
+자료 접근 복구 → SHA256/안전한 tar 목록 확인 → 원본 밖 추출 → smoke16건 별도 review → s2fix/rt1/rt1half 타임라인 분석 → s6_van/bus 원본 후보·충돌 이동 관계 → s2_8/s7 새 batch 현장 회귀 → S1/S3 및 영향 조건 → 별도1배속/half 비교 → 선행 통과 뒤 comparison48회 순서다. 기존 검사 결과는 영향이 없으면 재사용한다. 원격 push·PR·팀 메시지 없음. 로컬 커밋 SHA는 `git log -1 --format=%H`로 확인한다.
+
+---
+
 ## 2026-12-09 사용자 요청에 따른 GitHub·Drive 게시
 
 사용자가 오늘 작업의 GitHub 커밋·push와 Drive 공유 폴더 업로드를 요청했다. 최종 검증 브랜치 feat/yongjae-final-validation-20261130에 구현·결과·문서를 커밋한다. 기존 PR3은 closed이며 그 브랜치를 덮어쓰지 않는다.

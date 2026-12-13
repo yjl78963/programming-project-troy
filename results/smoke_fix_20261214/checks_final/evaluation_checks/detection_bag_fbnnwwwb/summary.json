@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "scope": "Synthetic ROS message and sqlite3 bag adapter check",
+  "real_model_performance_evaluated": false,
+  "tests_run": 15,
+  "failures": 0,
+  "errors": 0,
+  "example": {
+    "status": "complete",
+    "policy": {
+      "iou_threshold": 0.5,
+      "confidence_threshold": 0.25,
+      "max_range_m": 30.0,
+      "min_visible_pixels": 40
+    },
+    "coverage": {
+      "input_frames": 5,
+      "evaluated_frames": 5,
+      "missing_gt_frames": 0,
+      "missing_prediction_frames": 0
+    },
+    "gt_exclusions": [],
+    "gt_excluded_count": 0,
+    "counts_on_complete_frames": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 2,
+      "ignored_predictions": 1,
+      "eligible_gt": 5
+    },
+    "metrics": {
+      "precision": 0.5,
+      "recall": 0.6,
+      "f1": 0.5454545454545454
+    },
+    "per_object": [
+      {
+        "gt_id": 1,
+        "first_eligible_tick": 1,
+        "first_detection": {
+          "tick": 1,
+          "stamp_ns": 1100000000,
+          "distance_m": 10.0,
+          "delay_ticks": 0,
+          "delay_seconds": 0.0
+        }
+      },
+      {
+        "gt_id": 2,
+        "first_eligible_tick": 1,
+        "first_detection": {
+          "tick": 3,
+          "stamp_ns": 1300000000,
+          "distance_m": 20.0,
+          "delay_ticks": 2,
+          "delay_seconds": 0.2
+        }
+      },
+      {
+        "gt_id": 4,
+        "first_eligible_tick": 5,
+        "first_detection": null
+      }
+    ],
+    "frames": [
+      {
+        "tick": 1,
+        "stamp_ns": 1100000000,
+        "status": "evaluated",
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "ignored_predictions": 0,
+        "eligible_gt": 2,
+        "matches": [
+          {
+            "prediction_index": 0,
+            "gt_id": 1
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "stamp_ns": 1200000000,
+        "status": "evaluated",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "ignored_predictions": 0,
+        "eligible_gt": 0,
+        "matches": []
+      },
+      {
+        "tick": 3,
+        "stamp_ns": 1300000000,
+        "status": "evaluated",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "ignored_predictions": 0,
+        "eligible_gt": 2,
+        "matches": [
+          {
+            "prediction_index": 0,
+            "gt_id": 1
+          },
+          {
+            "prediction_index": 1,
+            "gt_id": 2
+          }
+        ]
+      },
+      {
+        "tick": 4,
+        "stamp_ns": 1400000000,
+        "status": "evaluated",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_predictions": 1,
+        "eligible_gt": 0,
+        "matches": []
+      },
+      {
+        "tick": 5,
+        "stamp_ns": 1500000000,
+        "status": "evaluated",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "ignored_predictions": 0,
+        "eligible_gt": 1,
+        "matches": []
+      }
+    ],
+    "source_bag": "/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/checks_final/evaluation_checks/detection_bag_fbnnwwwb/test_bags/positive",
+    "selected_topic_counts": {
+      "/ego/state": 5,
+      "/sim/gt/actors": 5,
+      "/perception/detections": 5
+    },
+    "complete_scan": true,
+    "gt_visibility_confirmed": true,
+    "blocking_reasons": [],
+    "scope": "Recorded person detections versus GT; no YOLO inference or control publishing",
+    "origin": "synthetic_handcount_fixture",
+    "real_model_performance_evaluated": false
+  }
+}

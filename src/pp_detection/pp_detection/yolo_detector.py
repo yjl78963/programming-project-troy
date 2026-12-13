@@ -7,6 +7,7 @@
 - Optional /perception/debug_image (boxes drawn) for RViz / demo videos.
 """
 import array
+from pp_tracking.pipeline_timing import measure
 import logging
 import os
 import time
@@ -99,6 +100,7 @@ class YoloDetector(Node):
             _, old = self.pending.popitem(last=False)
             self.process(old, 0)
 
+    @measure('detector.process')
     def process(self, msg, tick):
         p = self.p
         t0 = time.monotonic()
