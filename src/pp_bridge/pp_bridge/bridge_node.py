@@ -38,7 +38,7 @@ from .controller import Gains, OwnController
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
-from .scenario import ParkedCrossing, initialize_scenario_velocity
+from .scenario import MultiScene, ParkedCrossing, initialize_scenario_velocity
 from .traffic import Traffic
 from .weather import SceneWeather
 
@@ -196,7 +196,7 @@ class CarlaBridge(Node):
         rc = self.scn['route']
         spawn_tf = self.map.get_spawn_points()[rc['start_spawn_index']]
         self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0),
-                           lane_shift=int(rc.get('lane_shift', 0)))
+                           lane_shift=int(rc.get('lane_shift', 0)), turns=rc.get('turns'))
         start_wp = self.route.wps[0]
         # route.ego_offset: ego drives this many m left (+) of the lane centre (R1, own only)
         self.ego_offset = float(rc.get('ego_offset', 0.0))
@@ -221,7 +221,11 @@ class CarlaBridge(Node):
                                   if self.ego_offset else ''))
 
         # scenario actors
-        if self.scn.get('occluder'):
+        if self.scn.get('events'):   # one-lap route: several occluder / pedestrian events
+            self.scenario = MultiScene(carla, self.world, self.route, self.scn, self.get_logger())
+            self.scenario.spawn()
+            self._log_clearance('as placed', self.scenario.occluder_lateral)
+        elif self.scn.get('occluder'):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
             self._log_clearance('as placed', self.scenario.occluder_lateral)

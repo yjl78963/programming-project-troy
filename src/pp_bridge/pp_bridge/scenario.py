@@ -293,3 +293,51 @@ class ParkedCrossing:
                     a.destroy()
                 except RuntimeError:
                     pass
+
+
+class MultiScene:
+    """Several ParkedCrossing events on one route (one-lap demo route, Kim Jaewon 12/14).
+
+    Scenario key `events`: a list of {name, occluder, pedestrian | pedestrians}, each the same
+    keys as a single-event scenario. Same interface as ParkedCrossing for the bridge; the side
+    clearance log uses the first event."""
+
+    def __init__(self, carla, world, route, cfg, logger):
+        self.items = []
+        for i, ev in enumerate(cfg['events']):
+            sub = {k: v for k, v in cfg.items() if k not in ('events', 'occluder', 'pedestrian', 'pedestrians')}
+            sub.update({k: ev[k] for k in ('occluder', 'pedestrian', 'pedestrians') if k in ev})
+            sub['id'] = f'{cfg.get("id", "LAP")}:{ev.get("name", i)}'
+            self.items.append(ParkedCrossing(carla, world, route, sub, logger))
+
+    def spawn(self):
+        for item in self.items:
+            if item.cfg.get('occluder'):
+                item.spawn()
+
+    def __getattr__(self, name):
+        # occluder_lateral / occluder_width / occluder_settled_lateral / occluder_front_s / walker
+        items = self.__dict__.get('items') or []
+        if not items:
+            raise AttributeError(name)
+        return getattr(items[0], name)
+
+    def check_settled(self):
+        for item in self.items:
+            item.check_settled()
+
+    def update(self, frame, sim_time, ego_front_s, ego_speed=0.0):
+        new = []
+        for item in self.items:
+            new += item.update(frame, sim_time, ego_front_s, ego_speed)
+        return new
+
+    def static_obstacles(self):
+        return [o for item in self.items for o in item.static_obstacles()]
+
+    def summary(self):
+        return {'events': [dict(name=item.cfg['id'], **item.summary()) for item in self.items]}
+
+    def destroy(self):
+        for item in self.items:
+            item.destroy()

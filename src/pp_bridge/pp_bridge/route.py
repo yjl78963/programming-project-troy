@@ -7,10 +7,30 @@ def _yaw_diff_deg(a, b):
     return abs(d)
 
 
+def _choose(options, wp, turn):
+    """Branch toward `turn`: look 15 m down each option and compare the heading change
+    (CARLA yaw grows clockwise seen from above, so a right turn is a positive change)."""
+    yaw = wp.transform.rotation.yaw
+
+    def change(w):
+        far = w.next(15.0)
+        end = far[0] if far else w
+        return (end.transform.rotation.yaw - yaw + 180.0) % 360.0 - 180.0
+    if turn == 'right':
+        return max(options, key=change)
+    if turn == 'left':
+        return min(options, key=change)
+    if turn == 'straight':
+        return min(options, key=lambda w: abs(change(w)))
+    raise ValueError(f'route.turns: {turn!r} is not left / right / straight')
+
+
 class Route:
-    def __init__(self, carla, cmap, start_location, length, step=2.0, lane_shift=0):
+    def __init__(self, carla, cmap, start_location, length, step=2.0, lane_shift=0, turns=None):
         """lane_shift: lanes to the left (+) / right (-) of the start lane, same direction only
-        (S6: ego in the inner lane, large vehicle stopped in the outer lane)."""
+        (S6: ego in the inner lane, large vehicle stopped in the outer lane).
+        turns: choices at successive branch points, each 'left' | 'right' | 'straight'; after
+        the list (or without it) the straightest branch, as before (one-lap route, 12/14)."""
         self.carla = carla
         wp = cmap.get_waypoint(start_location, project_to_road=True,
                                lane_type=carla.LaneType.Driving)
@@ -22,6 +42,7 @@ class Route:
                                    f'next to road {wp.road_id} lane {wp.lane_id}')
             wp = nb
         self.start_lane = (wp.road_id, wp.lane_id)
+        self.turns_used = []     # [(route s of the branch point, choice)]
         wps = [wp]
         total = 0.0
         while total < length:
@@ -29,8 +50,12 @@ class Route:
             if not nxt:
                 break
             yaw = wp.transform.rotation.yaw
-            nxt.sort(key=lambda w: _yaw_diff_deg(w.transform.rotation.yaw, yaw))
-            wp = nxt[0]
+            if len(nxt) > 1 and turns and len(self.turns_used) < len(turns):
+                wp = _choose(nxt, wp, turns[len(self.turns_used)])
+                self.turns_used.append((round(total, 1), turns[len(self.turns_used)]))
+            else:
+                nxt.sort(key=lambda w: _yaw_diff_deg(w.transform.rotation.yaw, yaw))
+                wp = nxt[0]
             total += wps[-1].transform.location.distance(wp.transform.location)
             wps.append(wp)
         self.wps = wps
