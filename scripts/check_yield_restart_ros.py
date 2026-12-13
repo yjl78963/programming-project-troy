@@ -21,7 +21,8 @@ def run():
     for name in ('two_children_stop_release_restart_restop',
                  'first_release_same_tick_second_child_still_yields',
                  'sensor_latch_survives_positive_pedestrian_release',
-                 'held_id_change_migrates_then_releases'):
+                 'held_id_change_migrates_then_releases',
+                 'held_id_change_after_immature_frames'):
         h=P.RiskHarness();tick=0
         def step(people=(),speed=0.,camera=True):
             nonlocal tick
@@ -41,8 +42,15 @@ def run():
             for _ in range(3):step()
             assert step().speed==1.
             assert step([child()]).speed==0.
-            if name=='held_id_change_migrates_then_releases':
-                assert step([child(8,y=.95)]).speed==0.
+            if name in ('held_id_change_migrates_then_releases','held_id_change_after_immature_frames'):
+                if name=='held_id_change_after_immature_frames':
+                    for y in (.95,.90,.85):
+                        immature=child(8,y=y);immature.age=1
+                        assert step([immature]).speed==0.
+                        assert set(h.risk.core.pedestrians.held)=={7,8}
+                    assert step([child(8,y=.8)]).speed==0.
+                else:
+                    assert step([child(8,y=.95)]).speed==0.
                 assert set(h.risk.core.pedestrians.held)=={8}
                 step([child(8,y=-2.)])
                 for _ in range(19):assert step().speed==0.

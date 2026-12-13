@@ -97,6 +97,32 @@ class RebindTests(unittest.TestCase):
         self.frame([self.person(2, .45)])
         for _ in range(30):self.assertEqual(self.frame([]).held_ids, (2,))
 
+    def test_lab_new_id_is_initially_unreliable_before_confirmation(self):
+        from dataclasses import replace
+        self.frame([self.person(1,.5)])
+        self.frame([replace(self.person(1,.45),reliable=False)])
+        for lateral in (.4,.35,.3):
+            self.frame([replace(self.person(2,lateral),reliable=False)])
+        self.assertEqual(set(self.core.held),{1,2})
+        self.assertEqual(self.frame([self.person(2,.25)]).held_ids,(2,))
+        self.frame([self.person(2,-2.)])
+        for _ in range(19):self.assertEqual(self.frame([]).held_ids,(2,))
+        self.assertEqual(self.frame([]).held_ids,())
+
+    def test_logged_position_churn_continuation_with_velocity_uncertainty(self):
+        from dataclasses import replace
+        # Rounded sensor positions at s2fix ticks1271/1275 and11916/11919.
+        # This is a log-derived unit fixture, not raw ObjectArray replay.
+        for oldxy,newxy,oldv,newv,steps in (
+                ((34.422,55.969),(34.312,56.464),(1.,2.04),(-.72,4.04),4),
+                ((34.170,60.380),(34.135,60.493),(.5,4.06),(-.4,.78),3)):
+            self.setUp()
+            def observation(identity,xy,v):
+                return Pedestrian(identity,xy[0],62.-xy[1],v[0],-v[1],True,2.,0.)
+            self.frame([observation(1,oldxy,oldv)])
+            for _ in range(steps-1):self.frame([replace(observation(2,newxy,newv),reliable=False)])
+            self.assertEqual(self.frame([observation(2,newxy,newv)]).held_ids,(2,))
+
 
 class CaptureTests(unittest.TestCase):
     def test_single_buffer_path_covers_all_lower_limit_boundaries(self):
@@ -125,11 +151,13 @@ class CaptureTests(unittest.TestCase):
     def test_batch_crossing_override_preserves_originals(self):
         original=(ROOT/'scenarios/s2_parked_crossing.yaml').read_bytes()
         with tempfile.TemporaryDirectory() as folder:
-            result=prepare(Path(folder)/'batch','comparison',[1],1,cross_distance=10.)
+            result=prepare(Path(folder)/'batch','comparison',[1],1,cross_distance=10.,crossing_end_spacing=.75)
             self.assertEqual(len(result['entries']),48)
             import yaml
             scene=yaml.safe_load((Path(folder)/'batch/scenarios/s2_8_seed1.yaml').read_text())
             self.assertEqual(scene['pedestrian']['cross_distance'],10.)
+            consecutive=yaml.safe_load((Path(folder)/'batch/scenarios/s7_seed1.yaml').read_text())
+            self.assertEqual([p['cross_distance'] for p in consecutive['pedestrians']],[10.75,10.])
         self.assertEqual(original,(ROOT/'scenarios/s2_parked_crossing.yaml').read_bytes())
 
     def test_timing_opt_in_keeps_result_and_exception(self):

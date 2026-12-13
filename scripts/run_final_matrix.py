@@ -72,7 +72,7 @@ def scenes(suite):
     return grid
 
 
-def prepare(output,suite,seeds,repetitions,*,cross_distance=None):
+def prepare(output,suite,seeds,repetitions,*,cross_distance=None,crossing_end_spacing=0.):
     output=Path(output).resolve()
     if output.exists():raise ValueError('BATCH_OUTPUT_EXISTS')
     if not seeds or len(set(seeds))!=len(seeds) or any(type(seed) is not int or seed<0 for seed in seeds):
@@ -81,15 +81,18 @@ def prepare(output,suite,seeds,repetitions,*,cross_distance=None):
     if suite not in ('smoke','comparison','grid','creep'):raise ValueError('INVALID_SUITE')
     if cross_distance is not None and (not math.isfinite(cross_distance) or cross_distance <= 0):
         raise ValueError('INVALID_CROSS_DISTANCE')
+    if (not math.isfinite(crossing_end_spacing) or crossing_end_spacing<0
+            or crossing_end_spacing and cross_distance is None):
+        raise ValueError('INVALID_CROSSING_END_SPACING')
     entries=[];materialized={}
     for label,original in scenes(suite):
         for seed in seeds:
             scene=deepcopy(original);scene['seed']=seed
             if cross_distance is not None:
                 pedestrians = scene.get('pedestrians', [scene.get('pedestrian', {})])
-                for person in pedestrians:
+                for index,person in enumerate(pedestrians):
                     if 'cross_distance' in person:
-                        person['cross_distance'] = cross_distance
+                        person['cross_distance'] = cross_distance+crossing_end_spacing*(len(pedestrians)-1-index)
             scene.setdefault('max_ticks',1200)
             scene.setdefault('weather',dict(label='clear',preset='ClearNoon',sun_altitude_angle=45.,
                 cloudiness=20.,precipitation=0.,precipitation_deposits=0.,wetness=0.,fog_density=2.,
@@ -115,6 +118,7 @@ def prepare(output,suite,seeds,repetitions,*,cross_distance=None):
     for entry in entries:entry['scenario_sha256']=sha(output/entry['scenario'])
     result=dict(schema='troy.final.batch.v1',suite=suite,seeds=seeds,repetitions=repetitions,
         source_sha256=source_hashes(),entries=entries,cross_distance_override_m=cross_distance,
+        crossing_end_spacing_m=crossing_end_spacing,
         execution='prepared_only_no_CARLA',scenario_passed=None,decisions=DECISIONS,
         notes=['S6 inner lane defaults: left=0/right=1; R1/R2 width=4.0.',
                'Final S7 is explicitly final_restart_0p2; original 1m/s YAML remains a separate regression condition.',
@@ -223,6 +227,7 @@ def main():
     prep.add_argument('--suite',choices=['smoke','comparison','grid','creep'],default='smoke')
     prep.add_argument('--seeds',type=int,nargs='+',default=[1]);prep.add_argument('--repetitions',type=int,default=1)
     prep.add_argument('--cross-distance',type=float,help='Override crossing travel in batch copies only; measured road clearance still required')
+    prep.add_argument('--crossing-end-spacing',type=float,default=0.,help='Earlier walkers travel farther in batch copies to avoid blocking the same endpoint')
     run=sub.add_parser('run');run.add_argument('--batch',type=Path,required=True);run.add_argument('--carla-root',type=Path,required=True)
     run.add_argument('--resume',action='store_true');run.add_argument('--only');run.add_argument('--realtime-rate',type=float,default=.1)
     run.add_argument('--half',choices=['false','true'],default='false')
@@ -230,7 +235,7 @@ def main():
     a=p.parse_args()
     try:
         if a.action=='prepare':
-            r=prepare(a.output,a.suite,a.seeds,a.repetitions,cross_distance=a.cross_distance);print('BATCH_PREPARED',len(r['entries']))
+            r=prepare(a.output,a.suite,a.seeds,a.repetitions,cross_distance=a.cross_distance,crossing_end_spacing=a.crossing_end_spacing);print('BATCH_PREPARED',len(r['entries']))
         elif a.action=='run':execute(a.batch,a.carla_root,resume=a.resume,rate=a.realtime_rate,only=a.only,half=a.half)
         else:
             r=review_batch(a.batch,a.output);print('BATCH_REVIEW',r['complete_record_count'],r['expected_count'])
