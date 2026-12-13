@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'pp_integration'))
-from pp_integration.rule_stop_core import RuleStopCore, lane_change_start  # noqa: E402
+from pp_integration.rule_stop_core import RuleStopCore, SignLimit, lane_change_start  # noqa: E402
 
 DT = 0.05
 
@@ -90,6 +90,17 @@ def main():
     ok &= check('lane change: start s0 = 80-3-2.4-30 = 44.6', s0 is not None and abs(s0-44.6) < 1e-6 and oid == 3, f'{s0}')
     s0, oid = lane_change_start(45.0, occl)
     ok &= check('lane change: too close -> no shift (risk stops instead)', s0 is None and oid == 'BLOCKED_TOO_CLOSE')
+    # 3: sign seen at 13.89 m/s (50 km/h) -> cap ramps to 8.33 at 1.5 m/s^2, ends after the zone
+    sign = SignLimit()
+    ok &= check('sign: nothing before the sign', sign.update(0, 0, 13.89, False, False, False)[0] is None)
+    cap0 = sign.update(1.0, 10, 13.89, True, False, True)
+    cap2 = sign.update(3.0, 38, 11.0, False, False, True)
+    capz = sign.update(9.0, 80, 8.3, False, True, False)
+    ok &= check('sign: ramps down 1.5 m/s^2, map agrees', abs(cap0[0]-13.89) < 1e-6 and abs(cap2[0]-10.89) < 1e-6
+                and cap2[2] is True, f'{cap0[0]:.2f} -> {cap2[0]:.2f}')
+    ok &= check('sign: holds 30 km/h in the zone', abs(capz[0]-8.33) < 1e-6)
+    end = sign.update(15.0, 140, 8.3, False, False, False)
+    ok &= check('sign: released after leaving the zone', end[0] is None and end[1] == 'RULE_SIGN30_END')
     print('ALL PASS' if ok else 'SOME FAILED')
     return 0 if ok else 1
 

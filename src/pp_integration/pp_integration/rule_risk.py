@@ -28,7 +28,7 @@ import yaml
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 
-from .rule_stop_core import RuleStopCore, lane_change_start
+from .rule_stop_core import RuleStopCore, SignLimit, lane_change_start
 
 BASES = {
     'pp_planning.presentation_creep_risk': 'PresentationCreepRisk',
@@ -41,7 +41,8 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               bus_length=12.0, bus_max_gap=4.0, bus_dwell=3.0, bus_pass_speed=2.78,
               bus_class='bus', bus_min_score=0.5, bus_min_height_px=40.0, bus_frames=3,
               bus_window_frames=5, lane_change=True, lane_change_length=30.0,
-              lane_change_margin=3.0)
+              lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
+              sign_min_height_px=14.0, sign_frames=3, sign_limit=8.33)
 
 
 def make_class(base):
@@ -74,6 +75,11 @@ def make_class(base):
             self.bus_min_height = float(p('bus_min_height_px'))
             self.bus_frames, self.bus_window = int(p('bus_frames')), int(p('bus_window_frames'))
             self._bus_hits = []
+            # scenario 3: speed-limit-30 sign from the same camera rule detector (rule_v1 weights)
+            self.sign_class, self.sign_min_score = str(p('sign_class')), float(p('sign_min_score'))
+            self.sign_min_height, self.sign_frames = float(p('sign_min_height_px')), int(p('sign_frames'))
+            self._sign_hits = []
+            self.sign = SignLimit(limit=float(p('sign_limit')), decel=float(p('rule_decel')))
             # scenario 8: lane-change request to the bridge (acted on only with lane_change.enabled
             # in the scenario file and a same-direction lane on the left in the HD map)
             from std_msgs.msg import Float64
@@ -102,6 +108,9 @@ def make_class(base):
             hit = any(d.class_name == self.bus_class and d.score >= self.bus_min_score
                       and d.y_max-d.y_min >= self.bus_min_height for d in msg.detections)
             self._bus_hits = (self._bus_hits+[hit])[-self.bus_window:]
+            sign = any(d.class_name == self.sign_class and d.score >= self.sign_min_score
+                       and d.y_max-d.y_min >= self.sign_min_height for d in msg.detections)
+            self._sign_hits = (self._sign_hits+[sign])[-self.bus_window:]
 
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
@@ -139,6 +148,21 @@ def make_class(base):
                 if self.lane_change and not self.lc_sent:
                     self._lane_change(ego, zone)
             cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
+            sign_seen = sum(self._sign_hits) >= self.sign_frames
+            school = zone is not None and zone.zone_type == 1
+            next_school = zone is not None and zone.next_speed_limit <= self.sign.limit+0.01 \
+                and zone.next_speed_limit > 0 and zone.dist_to_next_zone < 60.0
+            first = self.sign.seen is None and sign_seen
+            sign_cap, sign_reason, agrees = self.sign.update(t, ego.route_s, ego.speed, sign_seen,
+                                                            school, next_school)
+            if first:
+                self.get_logger().info(f'speed limit 30 sign confirmed at ego s={ego.route_s:.1f} '
+                                       f'v={ego.speed:.2f}, map school zone '
+                                       f'{"here" if school else "ahead" if next_school else "not on the map"}')
+            if sign_reason == 'RULE_SIGN30_END':
+                self.get_logger().info(f'speed limit 30 cap released at ego s={ego.route_s:.1f}')
+            if sign_cap is not None and (cap is None or sign_cap < cap):
+                cap, reason = sign_cap, sign_reason
             applied = cap is not None and cap < msg.speed
             if applied:
                 msg.speed, msg.reason = float(cap), f'{reason}; {msg.reason}'
@@ -148,13 +172,14 @@ def make_class(base):
             for event in events:
                 self.get_logger().info(f'rule {event[0]} {event[1]}: {event[2]} -> {event[3]} '
                                        f'd={event[4]} t={event[5]}')
-            if cap is not None or events or added:
+            if cap is not None or events or added or first:
                 st = DiagnosticStatus(name='rule_stop', message=reason or '', values=[
                     KeyValue(key='tick', value=str(ego.tick)),
                     KeyValue(key='json', value=json.dumps(dict(
                         tick=ego.tick, route_s=round(ego.route_s, 2), speed=round(ego.speed, 3),
                         cap=None if cap is None else round(cap, 3), applied=applied,
                         bus_seen=self.bus_seen() if self.school_bus else None,
+                        sign_seen=sign_seen, sign_map_agrees=agrees,
                         events=[list(map(str, e)) for e in events],
                         stops=[(s.kind, round(s.stop_s, 1), s.state) for s in self.rule.stops])))])
                 out = DiagnosticArray(status=[st])

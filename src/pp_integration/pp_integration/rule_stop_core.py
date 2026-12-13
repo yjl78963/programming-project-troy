@@ -116,6 +116,37 @@ class RuleStopCore:
         return cap, reason, events
 
 
+class SignLimit:
+    """Scenario 3: a "speed limit 30" sign seen by the camera caps the speed to `limit`, ramping
+    down from the speed when it was seen at `decel` (no distance needed), and holds until the ego
+    leaves the map's school zone after having been in it, or `hold` m after the sign if the map
+    has no zone (sign only). Map and sign agreement is reported, not required (either one alone
+    already slows the car: the map through zone_manager, the sign through this cap)."""
+
+    def __init__(self, *, limit=8.33, decel=1.5, hold=200.0):
+        self.limit, self.decel, self.hold = limit, decel, hold
+        self.seen = None          # (t, s, v) when first confirmed
+        self.in_zone = False
+        self.done = False
+
+    def update(self, t, ego_s, speed, sign_seen, zone_is_school, map_next_school):
+        """-> (cap or None, reason or None, map_agrees or None)"""
+        if self.done:
+            return None, None, None
+        if self.seen is None:
+            if not sign_seen:
+                return None, None, None
+            self.seen = (t, ego_s, max(speed, self.limit))
+        t0, s0, v0 = self.seen
+        self.in_zone = self.in_zone or zone_is_school
+        if (self.in_zone and not zone_is_school) or (not self.in_zone and ego_s-s0 > self.hold):
+            self.done = True
+            return None, 'RULE_SIGN30_END', None
+        cap = max(self.limit, v0-self.decel*(t-t0))
+        agrees = bool(zone_is_school or map_next_school)
+        return cap, f'RULE_SIGN30 map={"agree" if agrees else "none"}', agrees
+
+
 def lane_change_start(ego_s, occlusions, *, length=30.0, margin=3.0, front=2.4, horizon=60.0):
     """Scenario 8: a stationary LiDAR candidate that overlaps the ego line (lateral_gap 0) blocks
     the lane. Returns (s0, obstacle_id) where the route shift to the left lane must start so it is
