@@ -31,7 +31,7 @@ class LidarZoneInfoManager(ZoneManager):
         super().__init__(**kwargs)
         defaults=dict(occluder_source='lidar',lane_width=3.5,left_lanes=1,right_lanes=0,
             ego_half_width=1.,occlusion_margin=0.,occlusion_rear_buffer=3.,
-            lidar_sparse_recovery=False,lidar_publish_budget_ms=25.,positive_clearance=False,ego_lateral_offset=0.,python_switch_interval_ms=1.)
+            lidar_sparse_recovery=False,lidar_adjacent_lane_band=True,lidar_publish_budget_ms=25.,positive_clearance=False,ego_lateral_offset=0.,python_switch_interval_ms=1.)
         for name,value in defaults.items():self.declare_parameter(name,value)
         p=lambda name:self.get_parameter(name).value
         if p('occluder_source')!='lidar' or p('occlusion_margin')!=0.:
@@ -44,7 +44,8 @@ class LidarZoneInfoManager(ZoneManager):
         if not math.isfinite(self.budget) or not 0<self.budget<=.05 or self.budget>=self.timeout:
             raise ValueError('LiDAR publish budget must be <=50ms and below reply timeout')
         self.geometry=dict(ego_lateral_offset=p('ego_lateral_offset'),lane_width=p('lane_width'),left_lanes=p('left_lanes'),right_lanes=p('right_lanes'),
-            ego_half_width=p('ego_half_width'),rear_buffer=p('occlusion_rear_buffer'),recovery=p('lidar_sparse_recovery'))
+            ego_half_width=p('ego_half_width'),rear_buffer=p('occlusion_rear_buffer'),recovery=p('lidar_sparse_recovery'),
+            adjacent_lane_band=p('lidar_adjacent_lane_band'))
         self.detector=LidarOccluders(**self.geometry)
         self.detector.clearance=RayClearance()
         self.positive_clearance=bool(p('positive_clearance'))
@@ -215,7 +216,7 @@ class LidarZoneInfoManager(ZoneManager):
             positive_clearance_enabled=self.positive_clearance,
             candidate_diagnostics=json.dumps({k:result.get(k) for k in
                 ('rejection_counts','rejection_examples','finite_points','height_points',
-                 'support_cells','lane_band_left_m','lane_band_right_m')}) if fresh else '{}',
+                 'support_cells','lane_band_left_m','lane_band_right_m','adjacent_right_band_center_m')}) if fresh else '{}',
             clearance_evidence=json.dumps(result.get('clearance_evidence',{})) if fresh else '{}',
             filtered_points=result['filtered_points'] if fresh else 0,roi_points=result['roi_points'] if fresh else 0,
             pending=result['pending_count'] if fresh else 0,sparse_recovery=self.detector.recovery,

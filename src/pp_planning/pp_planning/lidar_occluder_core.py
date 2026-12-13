@@ -105,16 +105,18 @@ def voxel_extrema(points, ground_z):
 
 
 class LidarOccluders:
-    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False,ego_lateral_offset=0.):
+    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False,ego_lateral_offset=0.,adjacent_lane_band=True):
         if (not 2 <= lane_width <= 5 or type(left_lanes) is not int or left_lanes < 0
                 or type(right_lanes) is not int or right_lanes < 0
                 or not math.isfinite(ego_half_width) or ego_half_width <= 0
-                or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool):
+                or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool
+                or type(adjacent_lane_band) is not bool):
             raise ValueError('INVALID_ROAD_GEOMETRY')
         if not math.isfinite(ego_lateral_offset) or abs(ego_lateral_offset)>lane_width/2-ego_half_width:raise ValueError('INVALID_EGO_LATERAL_OFFSET')
         self.ego_lateral_offset=ego_lateral_offset
         self.left = (left_lanes+.5)*lane_width
         self.right = (right_lanes+.5)*lane_width
+        self.adjacent_right = lane_width if recovery and right_lanes>0 and adjacent_lane_band else None
         self.half_width = ego_half_width
         self.rear_buffer = rear_buffer
         self.recovery = recovery
@@ -144,6 +146,11 @@ class LidarOccluders:
         s, lateral = project_points(route, points)
         band = (((lateral >= self.left-1.5) & (lateral <= self.left+.5)) |
                 ((lateral >= -self.right-.5) & (lateral <= -self.right+1.5)))
+        if self.adjacent_right is not None:
+            # A visible near/rear surface in the adjacent right driving lane
+            # must not be cropped to the outer curb's narrow corner. Preserve
+            # the original edge band; all shape/stationarity gates still apply.
+            band |= (lateral >= -self.adjacent_right-.5) & (lateral <= -self.adjacent_right+1.5)
         select = band & (s-ego_s >= 0) & (s-ego_s <= 60)
         p = np.column_stack((s[select], lateral[select], points[select, 2]))
         roi_points = len(p)
@@ -264,4 +271,5 @@ class LidarOccluders:
                     pending_count=pending,filtered_points=len(p),roi_points=roi_points,
                     rejection_counts=rejected, support_cells=len(support),
                     rejection_examples=rejected_examples,finite_points=finite_points,height_points=height_points,
+                    adjacent_right_band_center_m=self.adjacent_right,
                     lane_band_left_m=self.left,lane_band_right_m=self.right)
