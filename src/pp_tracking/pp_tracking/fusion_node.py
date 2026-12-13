@@ -1,6 +1,7 @@
 """ROS Fusion prototype. Operational ground/feet providers remain unimplemented."""
 
 from copy import deepcopy
+from .pipeline_timing import measure
 import math
 import time
 
@@ -70,6 +71,7 @@ class FusionTracker(Node):
             reason='Restart fusion_tracker to change configuration'))
         self.get_logger().info('waiting for ROS inputs; scope='+self.scope)
 
+    @measure('fusion.input')
     def store(self, name, msg):
         key = msg.tick if name == 'detections' else stamp_ns(msg)
         cache = self.caches[name]
@@ -77,6 +79,7 @@ class FusionTracker(Node):
         while len(cache) > 64:
             del cache[min(cache)]
 
+    @measure('fusion.ego_input')
     def on_ego(self, msg):
         key = (msg.tick, stamp_ns(msg))
         if key == self.last_key:
@@ -106,6 +109,7 @@ class FusionTracker(Node):
             self.pub.publish(output)
         self.status_pub.publish(DiagnosticArray(header=deepcopy(ego.header), status=[status]))
 
+    @measure('fusion.callback')
     def drain(self):
         if self.pending is None or self.done == self.last_key:
             return

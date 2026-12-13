@@ -197,6 +197,10 @@ def run(a):
         raise RuntimeError('CAPTURE_DOMAIN_BUSY:'+nodes.strip())
     out.mkdir(parents=True)
     run_id=uuid.uuid4().hex
+    timing_enabled = bool(env.get('TROY_PIPELINE_TIMING_DIR'))
+    if timing_enabled:
+        (out/'pipeline_timing').mkdir()
+        env['TROY_PIPELINE_TIMING_DIR'] = str(out/'pipeline_timing')
     env.update(TROY_EVALUATION_CAPTURE_DIR=str(out),TROY_EVALUATION_RUN_ID=run_id)
     (out/'scenario.yaml').write_bytes(scenario.read_bytes())
     manifest=dict(schema='troy.final.carla.v2',run_id=run_id,case=a.case,method=a.method,origin='carla',
@@ -206,6 +210,8 @@ def run(a):
         status_before=subprocess.check_output(['git','status','--porcelain=v1'],cwd=ROOT,text=True),
         model_sha256=model_hash,scenario_sha256=sha(scenario),launch_command=launch,record_command=record,
         parameters_verified=False,bag_sha256=None,bridge_receipt_sha256=None,
+        pipeline_timing=dict(enabled=timing_enabled,directory='pipeline_timing' if timing_enabled else None,
+            clock='monotonic_ns',scope='local-host spans; nested and parallel stages must not be summed'),
         capture_settings=dict(ego_lateral_offset=a.ego_lateral_offset,aeb_model=a.aeb_model,positive_clearance=a.positive_clearance=='true',profile='latest' if latest else 'baseline',half=a.half=='true',
             lane_width=a.lane_width,left_lanes=a.left_lanes,right_lanes=a.right_lanes,
             creep_speed=a.creep_speed,recovery_ticks=a.recovery_ticks,realtime_rate=a.realtime_rate,

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "cases": [
+    {
+      "name": "confirmed_snapshot_deadline_late_result_no_duplicates_and_rewind",
+      "status": "passed",
+      "observations": {
+        "late_ticks": [
+          6,
+          7
+        ],
+        "missing": 0,
+        "duplicates": 0,
+        "cleared": false,
+        "rewind_stop": true
+      }
+    },
+    {
+      "name": "no_confirmed_startup_is_known_stop_not_free_space",
+      "status": "passed",
+      "observations": {
+        "unknown_zone_limit": 0,
+        "original_tick_republished": false
+      }
+    },
+    {
+      "name": "sensor_arriving_after_publication_updates_next_snapshot_once",
+      "status": "passed",
+      "observations": {
+        "late_sensor_calculated": true,
+        "duplicate_publications": 0
+      }
+    },
+    {
+      "name": "missing_TF_cannot_invent_candidate",
+      "status": "passed",
+      "observations": {
+        "zone_count": 1,
+        "unknown_stop": true
+      }
+    },
+    {
+      "name": "missing_route_cannot_invent_candidate",
+      "status": "passed",
+      "observations": {
+        "zone_count": 1,
+        "unknown_stop": true
+      }
+    },
+    {
+      "name": "vectorized_XYZ_preserves_endian_FLOAT64_and_row_padding",
+      "status": "passed"
+    }
+  ],
+  "case_count": 6
+}

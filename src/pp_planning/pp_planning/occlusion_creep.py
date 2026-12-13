@@ -1,6 +1,7 @@
 """Opt-in side-occlusion creep; retain the original coordinator's input checks."""
 from dataclasses import dataclass, replace
 import math
+from pp_tracking.pipeline_timing import measure
 
 from .risk_core import evaluate_occlusion_risk
 from .risk_integration import RiskCoordinator
@@ -129,6 +130,7 @@ class CreepCoordinator(RiskCoordinator):
         self.last_occlusion = None
         self.last_occlusion_tick = None
 
+    @measure('risk.compute')
     def evaluate(self, tick, ego_s, ego_speed, zone, objects, rules, *, sensor=None):
         if type(tick) is int and self.last_tick is not None and tick == self.last_tick:
             return self.last_result

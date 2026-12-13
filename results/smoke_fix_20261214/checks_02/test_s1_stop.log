@@ -1,0 +1,13 @@
+test_blocked_candidate_is_not_proof_of_physical_obstacle (test_s1_stop.S1StopTests) ... ok
+test_capture_binding_rejects_mismatched_run_or_modified_csv (test_s1_stop.S1StopTests) ... ok
+test_compute_completion_does_not_replace_publication (test_s1_stop.S1StopTests) ... ok
+test_event_stamp_and_scenario_guards (test_s1_stop.S1StopTests) ... ok
+test_missing_or_duplicate_zone_requests_are_not_filled (test_s1_stop.S1StopTests) ... ok
+test_partial_school_coverage_is_unknown_and_overspeed_is_retained (test_s1_stop.S1StopTests) ... ok
+test_school_and_reacceleration_are_observed_separately (test_s1_stop.S1StopTests) ... ok
+test_sequence_and_nonfinite_guards (test_s1_stop.S1StopTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.032s
+
+OK

@@ -1,6 +1,7 @@
 """Risk ROS adapter. Missing verified context stays unknown; tests inject explicit providers."""
 
 from copy import deepcopy
+from pp_tracking.pipeline_timing import measure
 import time
 
 import rclpy
@@ -66,6 +67,7 @@ class RiskEvaluator(Node):
             reason='Restart risk_evaluator to change configuration'))
         self.get_logger().info('waiting for inputs; missing rule/profile providers remain UNKNOWN')
 
+    @measure('risk.input')
     def store(self, name, msg):
         cache = self.caches[name]
         if msg.tick not in cache:
@@ -80,6 +82,7 @@ class RiskEvaluator(Node):
             self.route = None
             self.warn(str(error))
 
+    @measure('risk.ego_input')
     def on_ego(self, msg):
         key = (msg.tick, stamp_ns(msg))
         if key == self.last_key:
@@ -101,6 +104,7 @@ class RiskEvaluator(Node):
         value = self.caches[name].get(tick)
         return value[0] if value is not None and time.monotonic()-value[1] < self.timeout else None
 
+    @measure('risk.callback')
     def drain(self):
         if self.pending is None or self.done == self.last_key:
             return

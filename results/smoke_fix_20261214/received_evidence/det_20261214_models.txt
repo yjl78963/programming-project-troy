@@ -1,0 +1,16 @@
+total 27444
+drwxrwxr-x  2 rvlab rvlab     4096 11월  6 15:44 .
+drwxr-x--- 45 rvlab rvlab     4096 12월 13 20:11 ..
+-rw-rw-r--  1 rvlab rvlab  5604883 11월  3 22:34 carla_c1_v1.pt
+-rw-rw-r--  1 rvlab rvlab 11245710 11월  6 15:33 carla_c3_v1.onnx
+-rw-rw-r--  1 rvlab rvlab  5605594 11월  6 12:34 carla_c3_v1.pt
+-rw-rw-r--  1 rvlab rvlab     7210 11월  3 22:34 sweep_c1_coco.csv
+-rw-rw-r--  1 rvlab rvlab     5081 11월  3 22:51 sweep_c1_zone.csv
+-rw-rw-r--  1 rvlab rvlab  5613764 11월  3 17:08 yolo11n.pt
+Results saved to [1m/home/rvlab/pp_models/carla_c3_v1.engine[0m
+Predict:         yolo predict task=detect model=/home/rvlab/pp_models/carla_c3_v1.engine imgsz=1280 quantize=16
+Validate:        yolo val task=detect model=/home/rvlab/pp_models/carla_c3_v1.engine imgsz=1280  quantize=16
+Visualize:       https://netron.app
+/home/rvlab/pp_models/carla_c3_v1.engine
+ENGINE=/home/rvlab/pp_models/carla_c3_v1.engine
+ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41  /home/rvlab/pp_models/carla_c3_v1.pt

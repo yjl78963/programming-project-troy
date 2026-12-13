@@ -1,3 +1,58 @@
+## 2026-12-14 GitHub 공유 요청 체크포인트
+
+**게시 확인 완료:** 일반 push로 작업 브랜치를 생성했고 [Draft PR #4](https://github.com/yjl78963/programming-project-troy/pull/4)를 새로 만들었다. Base는 feat/yongjae-final-validation-20261130/85cb880이며 PR3은 재사용하지 않았다. 첫 게시 SHA는 `458ff79f52a9047acd89f7a6aa49b3e88ee7717f`; 이 링크 기록을 포함한 최신 SHA는 `git rev-parse HEAD`와 PR head_sha로 확인한다. [GitHub 실행 안내](https://github.com/yjl78963/programming-project-troy/blob/feat/yongjae-lab-smoke-20261214/docs/lab_smoke_received_20261214.md)에 새 clone/checkout·C3·빌드·검사·수집 명령이 있다. Draft 유지, 병합·main 변경·force push 없음.
+
+사용자가 `/home/jaey/programming-project-troy-smoke-20261214`의 `feat/yongjae-lab-smoke-20261214` push와 Draft PR 생성을 명시적으로 요청했다. 기준 `0f09bfa4d096f66282de0c5b7608ad7a6823eb13` 이후 사용자 변경은 없었고 clean이었다. root/상위/저장소 AGENTS.md 없음, README 협업 규칙 확인. 원격은 yjl78963/programming-project-troy이며 base 후보 final-validation의 원격 HEAD와 merge-base가 모두 `85cb88022874638b4efa2b8b533a290da45738b3`다. 같은 head의 기존 PR 검색 결과 없음. PR3은 재사용하지 않는다. 새 팀 브랜치 feat/jaewon-final-scenarios는 변경하지 않는다.
+
+`docs/lab_smoke_received_20261214.md`에 GitHub 새 폴더 clone/checkout, 기존 C3 SHA256 확인, CUDA/검출기 import, 빌드/native_verified, 로컬 검사와 연구실 재수집/review 순서를 보완했다. 모델·bag·인증정보는 추가하지 않는다. 온라인 소스 변경 없이 기존 Python592·합성ROS36 검증의 파일별 소스 해시를 확인하고 재사용한다. 새 CARLA0회와 comparison48 prepared-only·현장 성공 판정 대기를 그대로 명시한다.
+
+이 단계의 허용 범위는 일반 push와 Draft PR 작성/갱신까지이며 병합·main 변경·force push는 하지 않는다. 중단 후에는 PR4의 head SHA와 로컬 HEAD를 대조하고, 이미 게시된 커밋을 다시 생성하거나 PR을 중복 생성하지 않는다.
+
+---
+
+## 2026-12-14 재인증 후 실제 자료 분석 완료 체크포인트
+
+`/home/jaey/programming-project-troy-smoke-20261214`, `feat/yongjae-lab-smoke-20261214`. 최신 지침은 `docs/lab_smoke_received_20261214.md`. 아래 이전 자료 미접근 기록은 역사 상태다. 원본은 pp_notes/lab_smoke_20261214에 보존했다.
+
+- 세 light archive·6capture 해시 검증, 원본 smoke exported records 재review16/16 recorded_requires_review. 시나리오 합격 아님.
+- raw S6 van/bus7.3GiB 확보, 전체 SHA256 capture manifest와 일치. 각240틱 센서/ego/route/TF 재생. van 기존 ROI가 후면 폭을 잘라 shape gate 탈락하는 원인 확인. 우측 인접 차로 띠만 추가, 나머지 gate 유지. van후보75000/cap감속75044/trigger75077, bus82184/82231/82272. 새 충돌0·정지여유2m는 CARLA 대기.
+- s2fix1272 held1,2→새ID해제뒤1고착을 확인. 미확정 새ID→확정 전환을 처리하도록 보완하고 최근 identity anchor를 positive release 관측과 분리했다. 모호하면 정지 유지. S7 둘째 종점 여유0.381m·첫 보행자와1mm 간격; 복사본만10.75/10m 이동으로 분리하는 옵션 추가. 원본 YAML 유지.
+- S1 원본 front 기준 초과4틱1651~1654 확인, buffer5m 한 경로 수정 유지. S3R1은실제3틱11883~11885 Risk STOPPING_ENVELOPE_EXCEEDED 요청이며 입력 누락 원인이 아님. 새 후보정체와 지속정지/완주 제약은 남음.
+- 요약6개800ms초과26틱 전부 WAIT_OBJECTS. node compute 병목으로 단정하지 않는다. half비교 두 쌍의 시나리오/소스/모델/나머지 설정 동일 확인. 1배속설정과 실제0.46~0.49배 구분.
+- received_final_checks: Python592건·합성ROS36사례PASS. 기존 검증 source hash는 변경 시점별로 보존. 새 CARLA0회, comparison48실행보류. `6dea5bd` 미확정ID·복사본간격, `84b9d38` G수정. 마지막 증거/준비 커밋은 git log로 확인한다.
+
+재개 첫 명령 `cd /home/jaey/programming-project-troy-smoke-20261214 && git status --short --branch`. 다음은 위 최신 문서의 연구실 s2_8→s7→s6_van/bus 명령이다. 중간 prepared-only batch는 보존하고 received_02만 사용한다. 로컬 커밋, push/병합/팀메시지 없음.
+
+준비 완료 기준 코드 `0831a11db02ea523c3e1e659ceb995de388b4d7d`, received_final_checks의 소스 해시와 일치. received_02에16/16/16/48개 batch 생성·S7 dry plan0(실행폴더 미생성), `batch_preparation_received.json`에 기록했다. 로컬 전달 bundle은 pp_notes/lab_smoke_20261214/troy-smoke-fix-20261214.bundle. 마지막 체크포인트 커밋은 문서/준비 영수증만 바꾸며 온라인 소스는 동일하다. 연구실 설치·수집 명령은 최신 문서 그대로 따른다.
+
+---
+
+## 2026-12-14 연구실 smoke 후속 체크포인트
+
+새 작업본 `/home/jaey/programming-project-troy-smoke-20261214`, 기준 `85cb88022874638b4efa2b8b533a290da45738b3`. 기존 final/closeout와 실험 원본은 보존했다. 상세 원인·한계·연구실 재수집/review/48회 명령은 `docs/lab_smoke_followup_20261214.md`에 있다.
+
+브랜치 `feat/yongjae-lab-smoke-20261214`. `5a05c98` 평가/S1, `13a0ba6` held ID수정. 노드 계측/후속 도구와 증거는 마지막 체크포인트 커밋에 포함한다. 계측 활성 ROS4사례 통과(risk/supervisor9종 stage 기록, detector/Fusion/실제 LiDAR worker 성능은 미측정). `/home/jaey/pp_notes/lab_smoke_20261214/`에 16/16/16/48개 prepared-only batch 생성, CARLA실행0회.
+
+- review 영면적 GT 호출 경로와 ID별 held 고착을 코드/합성 입력으로 확인·수정. visible_pixels 누락·역전 bbox는 계속 오류. 정지 후보 기준과 판단 안전 조건은 완화하지 않았다.
+- held ID 이전은 최근 관측·1m·속도/위치 연속·후보 유일성을 요구한다. 옛 held를 제거하고 새 실측에서 해제 1초를 다시 센다. ID 불변·다른 보행자·복수 후보·sensor latch 회귀 통과.
+- S1 설정 buffer_distance=5m 한 경로만 적용. 실제 front-face 경로 투영/실속도 평가 추가. 원본 시나리오 YAML은 유지하고 새 batch 복사본에만 --cross-distance10을 제공한다. 실제 도로 바깥0.5m 이동은 현장 형상 검증 대기다.
+- S6 후보 제외 진단, S3/입력 grace 전후 분석기, 선택적인 노드별 wall/thread CPU span과 통계·bridge 연결을 준비했다. S6 후보 확대, S3 안전장치 해제, 프레임 생략은 하지 않았다.
+- 8패키지 빌드 성공. `results/smoke_fix_20261214/checks_final/validation.json`: 필수 검사 전체 PASS, Python 검사587건·합성 ROS35사례. 새 ID변경 ROS 사례 포함. 최초 진단 JSON 직렬화 실패 로그 checks_01과 수정 후 checks_02도 보존했다.
+- smoke 원본과 12/13 light 묶음 3개 모두 접근하지 못했다. rclone invalid_grant, 연결 Drive 검색/하위 목록에서도 자료 미발견. 사용자 보고 수치는 직접 검증으로 바꾸지 않았다. CARLA 실행0회·원본 재review0건. s6_van 충돌·s3_r1 emergency/99.3m 정지·S1 212m 정지 원인·840ms 발생 단계는 미확정이며 comparison 실행을 막는 제약이다.
+
+재개 첫 명령:
+
+```bash
+cd /home/jaey/programming-project-troy-smoke-20261214
+git status --short --branch
+git log -4 --oneline
+cat docs/lab_smoke_followup_20261214.md
+```
+
+자료 접근 복구 → SHA256/안전한 tar 목록 확인 → 원본 밖 추출 → smoke16건 별도 review → s2fix/rt1/rt1half 타임라인 분석 → s6_van/bus 원본 후보·충돌 이동 관계 → s2_8/s7 새 batch 현장 회귀 → S1/S3 및 영향 조건 → 별도1배속/half 비교 → 선행 통과 뒤 comparison48회 순서다. 기존 검사 결과는 영향이 없으면 재사용한다. 원격 push·PR·팀 메시지 없음. 로컬 커밋 SHA는 `git log -1 --format=%H`로 확인한다.
+
+---
+
 ## 2026-12-09 사용자 요청에 따른 GitHub·Drive 게시
 
 사용자가 오늘 작업의 GitHub 커밋·push와 Drive 공유 폴더 업로드를 요청했다. 최종 검증 브랜치 feat/yongjae-final-validation-20261130에 구현·결과·문서를 커밋한다. 기존 PR3은 closed이며 그 브랜치를 덮어쓰지 않는다.

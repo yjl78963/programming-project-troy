@@ -26,6 +26,7 @@ class ReleaseStatus:
             item.values.extend([KeyValue(key='released_track_ids',value=','.join(map(str,getattr(state,'released_ids',())))),
                 KeyValue(key='held_track_ids',value=','.join(map(str,state.held))),
                 KeyValue(key='release_evidence',value=json.dumps(getattr(state,'release_evidence',{}),allow_nan=False,sort_keys=True)),
+                KeyValue(key='identity_evidence',value=json.dumps(getattr(state,'identity_evidence',[]),allow_nan=False,sort_keys=True)),
                 KeyValue(key='release_model',value='LAST_OBSERVATION_NO_PREDICTION_1S')])
         self.pub.publish(msg)
 
@@ -33,6 +34,11 @@ class ReleaseStatus:
 class PresentationRisk(RiskEvaluatorCtx, SpeedToleranceRisk):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.rebind_policy = {}
+        for name, value in dict(rebind_distance=1., rebind_gap_s=.5,
+                                rebind_residual=.35, rebind_velocity=1.).items():
+            self.declare_parameter(name, value)
+            self.rebind_policy[name] = self.get_parameter(name).value
         self.declare_parameter('ego_lateral_offset',0.)
         self.ego_lateral_offset=float(self.get_parameter('ego_lateral_offset').value)
         if not math.isfinite(self.ego_lateral_offset) or abs(self.ego_lateral_offset)>1.:raise ValueError('INVALID_EGO_LATERAL_OFFSET')
@@ -40,7 +46,7 @@ class PresentationRisk(RiskEvaluatorCtx, SpeedToleranceRisk):
 
     def ensure_trial(self):
         if not isinstance(self.core.pedestrians, TimedObservationYield):
-            self.core.pedestrians = TimedObservationYield(self.pedestrian)
+            self.core.pedestrians = TimedObservationYield(self.pedestrian, **self.rebind_policy)
 
     def on_ego(self, msg):
         super().on_ego(msg)

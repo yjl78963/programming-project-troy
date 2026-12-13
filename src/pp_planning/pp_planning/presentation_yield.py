@@ -6,8 +6,17 @@ from .pedestrian_core import PedestrianYield
 
 
 class TimedObservationYield(PedestrianYield):
-    def __init__(self, policy):
+    def __init__(self, policy, *, rebind_distance=1., rebind_gap_s=.5,
+                 rebind_residual=.35, rebind_velocity=1.):
         super().__init__(replace(policy, clear_frames=max(2, policy.clear_frames)))
+        self.rebind_limits = (rebind_distance, rebind_gap_s, rebind_residual, rebind_velocity)
+        if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0
+               for v in self.rebind_limits):
+            raise ValueError('INVALID_REBIND_POLICY')
+        self.observed_stamp = {}
+        self.identity_anchor = {}
+        self.first_seen = {}
+        self.identity_evidence = []
         self.stamp_ns = None
         self.previous_stamp = None
         self.last_observed, self.origin_side, self.clear_since = {}, {}, {}
@@ -15,15 +24,63 @@ class TimedObservationYield(PedestrianYield):
         self.release_evidence = {}
 
     def interrupt_clearance(self):
+        self.identity_evidence = []
         self.clear_since.clear()
         self.previous_stamp = None
         self.released_ids = ()
         self.release_evidence = {}
 
     def invalidate_context(self):
+        self.observed_stamp.clear()
+        self.identity_anchor.clear()
+        self.first_seen.clear()
         self.last_observed.clear()
         self.origin_side.clear()
         self.interrupt_clearance()
+
+    def rebind(self, people, stamp):
+        """Migrate only a unique, recent measured continuation; never infer clearance."""
+        self.identity_evidence = []
+        present = {p.track_id for p in people}
+        fresh = [p for p in people if p.reliable and p.track_id not in self.identity_anchor
+                 and 0 <= stamp-self.first_seen.get(p.track_id, stamp) <= self.rebind_limits[1]*1e9]
+        edges = {}
+        distance, gap, residual, velocity = self.rebind_limits
+        for old in sorted(self.held.keys() - present):
+            previous = self.identity_anchor.get(old)
+            elapsed = (stamp-self.observed_stamp.get(old, stamp))/1e9
+            matches = []
+            if previous is not None and 0 < elapsed <= gap:
+                for person in fresh:
+                    if (self.first_seen.get(person.track_id, stamp) >= self.observed_stamp.get(old, stamp)
+                            and math.hypot(person.s-previous.s, person.lateral-previous.lateral) <= distance
+                            and min(math.hypot(person.s-previous.s-previous.v_s*elapsed,
+                                               person.lateral-previous.lateral-previous.v_lateral*elapsed),
+                                    math.hypot(person.s-previous.s-person.v_s*elapsed,
+                                               person.lateral-previous.lateral-person.v_lateral*elapsed)) <= residual
+                            # Finite-difference velocities inherit both position errors.
+                            # Check displacement disagreement, with that uncertainty.
+                            and math.hypot(person.v_s-previous.v_s, person.v_lateral-previous.v_lateral)*elapsed
+                                <= velocity*elapsed+2*residual
+                            and person.v_s*previous.v_s+person.v_lateral*previous.v_lateral >= 0):
+                        matches.append(person.track_id)
+            edges[old] = matches
+        for old, matches in edges.items():
+            unique = (len(matches) == 1 and sum(matches[0] in v for v in edges.values()) == 1)
+            self.identity_evidence.append(dict(old_id=old, candidates=matches,
+                basis='UNIQUE_MEASURED_CONTINUATION' if unique else 'AMBIGUOUS_OR_NO_CONTINUATION'))
+            if not unique:
+                continue
+            new = matches[0]
+            point = self.held.pop(old)
+            self.held[new] = min(point, self.held.get(new, point))
+            if old in self.origin_side:
+                self.origin_side[new] = self.origin_side.pop(old)
+            for mapping in (self.last_observed, self.observed_stamp, self.identity_anchor,
+                            self.first_seen, self.clear_since, self.clear_counts):
+                mapping.pop(old, None)
+            # A new ID starts a new clearance interval, using its actual observation.
+            self.clear_since.pop(new, None)
 
     def evaluate(self, tick, ego_s, ego_speed, speed_limit, observations, *, sensor_degraded=False):
         if type(tick) is not int or not 0 <= tick < 2**64:
@@ -60,11 +117,19 @@ class TimedObservationYield(PedestrianYield):
             return result
         people = observations
         for person in people:
+            self.first_seen.setdefault(person.track_id, stamp)
+        if continuous:
+            self.rebind(people, stamp)
+        else:
+            self.identity_evidence = []
+        for person in people:
             if not person.reliable:
                 self.last_observed.pop(person.track_id, None)
                 self.clear_since.pop(person.track_id, None)
                 continue
             self.last_observed[person.track_id] = person
+            self.identity_anchor[person.track_id] = person
+            self.observed_stamp[person.track_id] = stamp
             if person.track_id not in self.origin_side:
                 side = person.lateral if abs(person.lateral) > .1 else -person.v_lateral
                 if side:
@@ -102,6 +167,15 @@ class TimedObservationYield(PedestrianYield):
         keep = set(self.held) | {p.track_id for p in people}
         self.last_observed = {k:v for k,v in self.last_observed.items() if k in keep}
         self.origin_side = {k:v for k,v in self.origin_side.items() if k in keep}
+        self.observed_stamp = {k:v for k,v in self.observed_stamp.items() if k in keep}
+        self.identity_anchor = {k:v for k,v in self.identity_anchor.items() if k in keep}
+        self.first_seen = {k:v for k,v in self.first_seen.items() if k in keep}
+        if any(e['basis'] == 'UNIQUE_MEASURED_CONTINUATION' for e in self.identity_evidence):
+            critical = min(self.held, key=lambda i:(self.held[i], i)) if self.held else None
+            result = replace(result, held_ids=tuple(sorted(self.held)), critical_track_id=critical,
+                             reason='PEDESTRIAN_YIELD' if not self.held.keys()-{p.track_id for p in people}
+                             else 'TRACK_NOT_REOBSERVED')
+            self.last_result = result
         if released:
             stopping = ego_speed*braking.reaction_time + ego_speed**2/(2*braking.a_brake)
             emergency = ego_speed > 0 and any(

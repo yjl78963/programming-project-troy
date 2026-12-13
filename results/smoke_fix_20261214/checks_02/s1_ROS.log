@@ -1,0 +1,4 @@
+[INFO] [1797192611.238739409] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797192611.655738463] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797192612.191811547] [zone_manager]: waiting for /map/zones and /ego/state
+S1_LIDAR_ROS 4 passed

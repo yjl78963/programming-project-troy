@@ -1,0 +1,10 @@
+[INFO] [1797193663.642514221] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1797193663.655304297] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1797193663.694925216] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1797193663.712370501] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1797193663.754803414] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1797193663.772114072] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1797193663.863937701] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1797193663.880512120] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1797193663.923248926] [zone_manager]: waiting for /map/zones and /ego/state
+FOLLOWUP_ROS 5 passed

@@ -1,6 +1,7 @@
 """ROS adapter for the agreed supervisor; use a single-threaded executor."""
 
 from collections import OrderedDict
+from pp_tracking.pipeline_timing import measure
 import time
 
 import rclpy
@@ -73,6 +74,7 @@ class Supervisor(Node):
         while len(cache) > 64:
             del cache[min(cache)]
 
+    @measure('supervisor.ego_input')
     def on_ego(self, msg):
         now = time.monotonic()
         key = (msg.tick, self.stamp_ns(msg))
@@ -93,6 +95,7 @@ class Supervisor(Node):
         else:
             self.drain()
 
+    @measure('supervisor.request_input')
     def on_request(self, msg):
         if msg.source not in ('zone', 'risk', 'aeb_baseline'):
             return
@@ -132,6 +135,7 @@ class Supervisor(Node):
     def normal_mode(self, ego):
         return 'SCHOOL_ZONE' if self.zones.get(ego.tick) == 1 else 'NORMAL'
 
+    @measure('supervisor.callback')
     def drain(self, forced=None):
         while self.pending:
             tick = next(iter(self.pending))

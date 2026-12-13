@@ -105,16 +105,18 @@ def voxel_extrema(points, ground_z):
 
 
 class LidarOccluders:
-    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False,ego_lateral_offset=0.):
+    def __init__(self, *, lane_width=3.5, left_lanes=1, right_lanes=0, ego_half_width=1., rear_buffer=3., recovery=False,ego_lateral_offset=0.,adjacent_lane_band=True):
         if (not 2 <= lane_width <= 5 or type(left_lanes) is not int or left_lanes < 0
                 or type(right_lanes) is not int or right_lanes < 0
                 or not math.isfinite(ego_half_width) or ego_half_width <= 0
-                or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool):
+                or not math.isfinite(rear_buffer) or rear_buffer < 0 or type(recovery) is not bool
+                or type(adjacent_lane_band) is not bool):
             raise ValueError('INVALID_ROAD_GEOMETRY')
         if not math.isfinite(ego_lateral_offset) or abs(ego_lateral_offset)>lane_width/2-ego_half_width:raise ValueError('INVALID_EGO_LATERAL_OFFSET')
         self.ego_lateral_offset=ego_lateral_offset
         self.left = (left_lanes+.5)*lane_width
         self.right = (right_lanes+.5)*lane_width
+        self.adjacent_right = lane_width if recovery and right_lanes>0 and adjacent_lane_band else None
         self.half_width = ego_half_width
         self.rear_buffer = rear_buffer
         self.recovery = recovery
@@ -136,12 +138,19 @@ class LidarOccluders:
                 or len(points)>100000 or (not len(points) and not filtered_empty)):
             raise ValueError('EMPTY_OR_OVERSIZED_LIDAR')
         points = points[np.isfinite(points).all(axis=1)]
+        finite_points = len(points)
         if not len(points) and not filtered_empty: raise ValueError('NO_FINITE_LIDAR_POINTS')
         height = points[:, 2] - ground_z
         points = points[(height >= .3) & (height <= 2.5)]
+        height_points = len(points)
         s, lateral = project_points(route, points)
         band = (((lateral >= self.left-1.5) & (lateral <= self.left+.5)) |
                 ((lateral >= -self.right-.5) & (lateral <= -self.right+1.5)))
+        if self.adjacent_right is not None:
+            # A visible near/rear surface in the adjacent right driving lane
+            # must not be cropped to the outer curb's narrow corner. Preserve
+            # the original edge band; all shape/stationarity gates still apply.
+            band |= (lateral >= -self.adjacent_right-.5) & (lateral <= -self.adjacent_right+1.5)
         select = band & (s-ego_s >= 0) & (s-ego_s <= 60)
         p = np.column_stack((s[select], lateral[select], points[select, 2]))
         roi_points = len(p)
@@ -156,6 +165,8 @@ class LidarOccluders:
                     for cell,indices in cells.items()} if self.recovery else cells)
         support = {cell:indices for cell,indices in support.items() if indices}
         clusters = []; remaining = set(support)
+        rejected = dict(shape=0, height=0, points=0)
+        rejected_examples = []
         while remaining:
             seed = min(remaining); remaining.remove(seed); stack = [seed]; indices = []; component=[]
             while stack:
@@ -190,6 +201,13 @@ class LidarOccluders:
                         indices.extend(i for i,ok in zip(batch,match) if ok)
             group = p[indices]; low = group.min(axis=0); high = group.max(axis=0)
             shape = high[0]-low[0] >= 2. or (self.recovery and high[1]-low[1] >= 1.)
+            rejected['shape'] += int(not shape)
+            rejected['height'] += int(high[2]-low[2] < 1.2)
+            rejected['points'] += int(len(group) < 6)
+            if (not shape or high[2]-low[2] < 1.2 or len(group) < 6) and len(rejected_examples)<8:
+                rejected_examples.append(dict(s_min=float(low[0]),s_max=float(high[0]),
+                    lateral_min=float(low[1]),lateral_max=float(high[1]),
+                    height=float(high[2]-low[2]),points=len(group)))
             if shape and high[2]-low[2] >= 1.2 and len(group) >= 6:
                 clusters.append(Cluster(float(low[0]), float(high[0]), float(low[1]), float(high[1]),
                                         float(high[2]-low[2]), len(group)))
@@ -250,4 +268,8 @@ class LidarOccluders:
         self.tracks = tracks; self.last = key; self.frames += 1
         return dict(ready=self.frames >= 5 and pending == 0, candidates=tuple(candidates),
                     provisional_candidates=tuple(provisional),cluster_count=len(clusters),
-                    pending_count=pending,filtered_points=len(p),roi_points=roi_points)
+                    pending_count=pending,filtered_points=len(p),roi_points=roi_points,
+                    rejection_counts=rejected, support_cells=len(support),
+                    rejection_examples=rejected_examples,finite_points=finite_points,height_points=height_points,
+                    adjacent_right_band_center_m=self.adjacent_right,
+                    lane_band_left_m=self.left,lane_band_right_m=self.right)

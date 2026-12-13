@@ -1,0 +1,42 @@
+[
+  {
+    "condition": "van",
+    "raw_sha256": "33b8fcce3040af58a31dc5a55931f8ea7d7fe368e41be249993dcccbcda3e354",
+    "matches_capture_manifest": true,
+    "frames": 240,
+    "trigger_tick": 75077,
+    "first_confirmed_tick": 75000,
+    "first_confirmed_before_trigger": true,
+    "first_risk": {
+      "valid": true,
+      "v_allowed": 8.33,
+      "stop_cap": 14.430980374702928,
+      "stoppable_now": true,
+      "pass_first_now": false,
+      "emergency": false,
+      "critical_obstacle_id": 11,
+      "reason": "OCCLUSION_STOP_BOUND"
+    },
+    "scope": "Fixed recorded ego trajectory sensor replay. No counterfactual collision or 2m stopping-margin claim."
+  },
+  {
+    "condition": "bus",
+    "raw_sha256": "8e7e9262de9ff976c6b90445002584ad9020d56e870e8073a621f63a1ce0cf2a",
+    "matches_capture_manifest": true,
+    "frames": 240,
+    "trigger_tick": 82272,
+    "first_confirmed_tick": 82184,
+    "first_confirmed_before_trigger": true,
+    "first_risk": {
+      "valid": true,
+      "v_allowed": 8.33,
+      "stop_cap": 14.403325067388428,
+      "stoppable_now": true,
+      "pass_first_now": false,
+      "emergency": false,
+      "critical_obstacle_id": 22,
+      "reason": "OCCLUSION_STOP_BOUND"
+    },
+    "scope": "Fixed recorded ego trajectory sensor replay. No counterfactual collision or 2m stopping-margin claim."
+  }
+]
