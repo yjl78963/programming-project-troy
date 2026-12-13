@@ -25,6 +25,8 @@ occluder keys:
   placement        shoulder (default): at the right edge of the ego lane, `lane_intrusion` m inside it
                    right_lane: centered in the lane to the right of the ego lane (stopped bus/truck,
                    S6), shifted by `lane_offset` m (+ = further right)
+                   ego_lane: centered in the ego lane, shifted by `lane_offset` m (+ = right):
+                   a broken-down vehicle that blocks the lane (S8, lane change)
   lane_intrusion   m of the occluder inside the ego lane (placement: shoulder)
   spawn_dz         m above the road when placed
   physics          true (default): settles with hand brake. false: fixed in place (kinematic),
@@ -89,8 +91,10 @@ class ParkedCrossing:
                 raise RuntimeError('occluder placement right_lane: no driving lane right of the route '
                                    '(use route.lane_shift: 1 to drive in the inner lane)')
             lateral = wp0.lane_width / 2.0 + rl.lane_width / 2.0 + oc.get('lane_offset', 0.0)
+        elif placement == 'ego_lane':
+            lateral = oc.get('lane_offset', 0.0)
         else:
-            raise RuntimeError(f'occluder.placement must be shoulder | right_lane, got "{placement}"')
+            raise RuntimeError(f'occluder.placement must be shoulder | right_lane | ego_lane, got "{placement}"')
         gap = lateral - width / 2.0 - wp0.lane_width / 2.0
         loc, wp = self.route.offset_location(center_s, lateral, dz=oc.get('spawn_dz', 0.3))
         # place the bounding-box center (not the actor origin) at the target; matters for long

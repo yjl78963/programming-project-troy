@@ -40,6 +40,47 @@ class Route:
             (x0, y0), (x1, y1) = self.xy[i - 1], self.xy[i]
             self.cum.append(self.cum[-1] + math.hypot(x1 - x0, y1 - y0))
         self._hint = 0
+        self.shift = None      # (s0, length, width): scenario 8 lane change to the left lane
+
+    def shift_at(self, s):
+        """Lateral shift (m, + = left) of the route at route distance s: 0 before s0, a half
+        cosine over `length` m, then the full lane width (lateral acceleration peak
+        pi^2/2 * width * v^2 / length^2: 3.5 m over 30 m at 8.33 m/s is 1.3 m/s^2)."""
+        if self.shift is None:
+            return 0.0
+        s0, length, width = self.shift
+        if s <= s0:
+            return 0.0
+        if s >= s0 + length:
+            return width
+        return width * (1.0 - math.cos(math.pi * (s - s0) / length)) / 2.0
+
+    def change_lane_left(self, s0, length):
+        """Shift the route into the left lane from s0 (scenario 8). Returns the lane width or
+        None if there is no same-direction driving lane on the left over the whole shift.
+        route.xy / cum (used by project() and /map/route) follow the shifted line; wps stay the
+        original lane centre (scenario placement)."""
+        width = None
+        for s in [s0 + k * 2.0 for k in range(int(length / 2.0) + 1)] + [s0 + length + 10.0]:
+            wp = self.waypoint_at(min(s, self.length))
+            nb = wp.get_left_lane()
+            if nb is None or nb.lane_type != self.carla.LaneType.Driving or \
+                    (nb.lane_id > 0) != (wp.lane_id > 0):
+                return None
+            width = width or wp.lane_width
+        self.shift = (float(s0), float(length), float(width))
+        base = [(w.transform.location.x, w.transform.location.y, w.transform.get_right_vector())
+                for w in self.wps]
+        xy = []
+        for (x, y, r), c in zip(base, self.cum):
+            d = self.shift_at(c)
+            xy.append((x - r.x * d, y - r.y * d))
+        self.xy = xy
+        cum = [0.0]
+        for i in range(1, len(xy)):
+            cum.append(cum[-1] + math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]))
+        self.cum = cum
+        return width
 
     @property
     def length(self):
@@ -78,10 +119,9 @@ class Route:
         if not offset_left:
             return list(self.xy)
         out = []
-        for w in self.wps:
-            tf = w.transform
-            r = tf.get_right_vector()
-            out.append((tf.location.x - r.x * offset_left, tf.location.y - r.y * offset_left))
+        for (x, y), w in zip(self.xy, self.wps):
+            r = w.transform.get_right_vector()
+            out.append((x - r.x * offset_left, y - r.y * offset_left))
         return out
 
     def project(self, x, y):

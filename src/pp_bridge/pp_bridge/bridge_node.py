@@ -139,6 +139,13 @@ class CarlaBridge(Node):
         self.create_subscription(TargetSpeed, '/control/target_speed', self._on_cmd, QOS_TICK)
         self.mode = None
         self.create_subscription(DrivingMode, '/system/mode', self._on_mode, QOS_TICK)
+        # scenario 8: lane-change request (route s where the shift starts) from the planner
+        # (pp_integration/rule_risk.py); acted on only if the scenario has lane_change.enabled
+        self.lane_change_req = None
+        self.lane_change_done = False
+        from std_msgs.msg import Float64
+        self.create_subscription(Float64, '/planning/lane_change',
+                                 lambda m: setattr(self, 'lane_change_req', float(m.data)), QOS_LATCH)
 
         # CARLA
         self.client = carla.Client(self.p('host'), self.p('port'))
@@ -352,16 +359,45 @@ class CarlaBridge(Node):
         else:
             self.get_logger().info(msg)
 
+    def _publish_route(self, stamp):
+        # route.xy is the lane centre, or the shifted line after a scenario-8 lane change
+        path = Path()
+        path.header.stamp = stamp
+        path.header.frame_id = 'map'
+        for (x, y), wp in zip(self.route.xy, self.route.wps):
+            ps = PoseStamped()
+            ps.header = path.header
+            tf = wp.transform
+            ps.pose = transform_to_pose(self.carla.Transform(
+                self.carla.Location(x=x, y=y, z=tf.location.z), tf.rotation))
+            path.poses.append(ps)
+        self.pub_route.publish(path)
+
+    def _maybe_lane_change(self, stamp, frame):
+        """Scenario 8: shift the route (controller path, route_s, /map/route) into the left lane
+        once the planner asks for it. The bridge only checks the HD map (a same-direction lane
+        exists on the left); the decision (lane blocked by a stationary vehicle) is the planner's."""
+        cfg = self.scn.get('lane_change') or {}
+        if self.lane_change_req is None or self.lane_change_done or not cfg.get('enabled'):
+            return
+        self.lane_change_done = True
+        s0, length = self.lane_change_req, float(cfg.get('length', 30.0))
+        width = self.route.change_lane_left(s0, length)
+        if width is None:
+            self.get_logger().warn(f'lane change at s={s0:.1f} refused: no same-direction lane on the left')
+            self._event(stamp, frame, 'lane_change_refused', 0, s0, 'no left lane')
+            return
+        if self.own is not None:
+            self.own.set_path(self.route.drive_xy(self.ego_offset))
+        self._publish_route(stamp)
+        self.get_logger().info(f'lane change: left {width:.2f} m from s={s0:.1f} over {length:.0f} m')
+        self._event(stamp, frame, 'lane_change', 0, s0, f'left {width:.2f} m over {length:.0f} m')
+
     def _publish_map(self, stamp):
         path = Path()
         path.header.stamp = stamp
         path.header.frame_id = 'map'
-        for wp in self.route.wps:
-            ps = PoseStamped()
-            ps.header = path.header
-            ps.pose = transform_to_pose(wp.transform)
-            path.poses.append(ps)
-        self.pub_route.publish(path)
+        self._publish_route(stamp)
 
         zm = ZoneMap()
         zm.header.stamp = stamp
@@ -659,6 +695,7 @@ class CarlaBridge(Node):
                 except queue.Empty:
                     misses += 1
                     self.get_logger().warn(f'tick {frame}: {name} sensor timeout')
+            self._maybe_lane_change(stamp, frame)
             tf = self.ego.get_transform()
             self.route_s = self.route.project(tf.location.x, tf.location.y)
             if sim_start is None:

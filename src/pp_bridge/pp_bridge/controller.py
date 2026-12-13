@@ -212,6 +212,17 @@ class OwnController:
         frac = min(1.0, (v_ref - g.cap_start_speed) / span)
         return max(0.0, g.cap_low_margin + (g.cap_margin - g.cap_low_margin) * frac)
 
+    def set_path(self, path_xy):
+        """Replace the path, same number of points (scenario 8 lane change). Speed profile,
+        PID and rate-limit states are kept, so the speed command does not jump."""
+        if len(path_xy) != len(self.xy):
+            raise ValueError('set_path: point count changed')
+        self.xy = list(path_xy)
+        self.cum = [0.0]
+        for i in range(1, len(self.xy)):
+            (x0, y0), (x1, y1) = self.xy[i - 1], self.xy[i]
+            self.cum.append(self.cum[-1] + math.hypot(x1 - x0, y1 - y0))
+
     def reset(self, v_meas):
         self.v_prof, self.a_prof = max(0.0, v_meas), 0.0
         self.i_err, self.prev_err = 0.0, 0.0

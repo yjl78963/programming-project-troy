@@ -28,7 +28,7 @@ import yaml
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 
-from .rule_stop_core import RuleStopCore
+from .rule_stop_core import RuleStopCore, lane_change_start
 
 BASES = {
     'pp_planning.presentation_creep_risk': 'PresentationCreepRisk',
@@ -40,7 +40,8 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               rule_front=2.4, rule_rear=2.4, crosswalk_dwell=2.0, school_bus=True,
               bus_length=12.0, bus_max_gap=4.0, bus_dwell=3.0, bus_pass_speed=2.78,
               bus_class='bus', bus_min_score=0.5, bus_min_height_px=40.0, bus_frames=3,
-              bus_window_frames=5)
+              bus_window_frames=5, lane_change=True, lane_change_length=30.0,
+              lane_change_margin=3.0)
 
 
 def make_class(base):
@@ -73,6 +74,16 @@ def make_class(base):
             self.bus_min_height = float(p('bus_min_height_px'))
             self.bus_frames, self.bus_window = int(p('bus_frames')), int(p('bus_window_frames'))
             self._bus_hits = []
+            # scenario 8: lane-change request to the bridge (acted on only with lane_change.enabled
+            # in the scenario file and a same-direction lane on the left in the HD map)
+            from std_msgs.msg import Float64
+            from rclpy.qos import DurabilityPolicy
+            self.lane_change = bool(p('lane_change'))
+            self.lc_length, self.lc_margin = float(p('lane_change_length')), float(p('lane_change_margin'))
+            self.lc_sent, self.lc_last_reason = False, None
+            self.lc_pub = self.create_publisher(Float64, '/planning/lane_change', QoSProfile(
+                depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+            self._Float64 = Float64
             from pp_msgs.msg import Detection2DArray
             self.create_subscription(Detection2DArray, '/perception/rule_detections', self._on_rule_det,
                                      QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE))
@@ -95,6 +106,20 @@ def make_class(base):
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
 
+        def _lane_change(self, ego, zone):
+            s0, why = lane_change_start(ego.route_s, [
+                (o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions],
+                length=self.lc_length, margin=self.lc_margin, front=self.rule.front)
+            if s0 is None:
+                if why != self.lc_last_reason and why != 'NO_BLOCKING_OBSTACLE':
+                    self.get_logger().info(f'lane change: {why} at ego s={ego.route_s:.1f}')
+                self.lc_last_reason = why
+                return
+            self.lc_sent = True
+            self.lc_pub.publish(self._Float64(data=float(s0)))
+            self.get_logger().info(f'lane change requested: obstacle {why} blocks the lane, shift '
+                                   f'from s={s0:.1f} over {self.lc_length:.0f} m (ego s={ego.route_s:.1f})')
+
         def on_ego(self, msg):
             self._rule_ego[msg.tick] = msg
             if len(self._rule_ego) > 50:
@@ -105,12 +130,14 @@ def make_class(base):
         def _apply_rule(self, msg, ego):
             t = ego.header.stamp.sec+ego.header.stamp.nanosec*1e-9
             added = []
-            if self.school_bus:
-                zone = self.message('zone', ego.tick)
-                if zone is not None:
+            zone = self.message('zone', ego.tick)
+            if zone is not None:
+                if self.school_bus:
                     added = self.rule.observe_occlusions(ego.route_s, [
                         (o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions],
                         self.bus_seen())
+                if self.lane_change and not self.lc_sent:
+                    self._lane_change(ego, zone)
             cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
             applied = cap is not None and cap < msg.speed
             if applied:

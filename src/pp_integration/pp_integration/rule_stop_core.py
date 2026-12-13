@@ -116,5 +116,23 @@ class RuleStopCore:
         return cap, reason, events
 
 
+def lane_change_start(ego_s, occlusions, *, length=30.0, margin=3.0, front=2.4, horizon=60.0):
+    """Scenario 8: a stationary LiDAR candidate that overlaps the ego line (lateral_gap 0) blocks
+    the lane. Returns (s0, obstacle_id) where the route shift to the left lane must start so it is
+    complete `margin` m before the obstacle rear reaches the front bumper, or (None, reason).
+    The bridge checks the HD map for a same-direction left lane and refuses otherwise."""
+    blocked = [(s_start, oid) for oid, s_start, s_end, gap in occlusions
+               if math.isfinite(s_start) and gap == 0 and s_start > ego_s+front]
+    if not blocked:
+        return None, 'NO_BLOCKING_OBSTACLE'
+    s_start, oid = min(blocked)
+    if s_start-(ego_s+front) > horizon:
+        return None, 'BLOCKED_TOO_FAR'
+    s0 = s_start-margin-front-length
+    if s0 < ego_s+1.0:
+        return None, 'BLOCKED_TOO_CLOSE'
+    return s0, oid
+
+
 def _lower(cap, reason, value, why):
     return (value, why) if cap is None or value < cap else (cap, reason)

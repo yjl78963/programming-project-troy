@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'pp_integration'))
-from pp_integration.rule_stop_core import RuleStopCore  # noqa: E402
+from pp_integration.rule_stop_core import RuleStopCore, lane_change_start  # noqa: E402
 
 DT = 0.05
 
@@ -82,6 +82,14 @@ def main():
     core.observe_occlusions(21.0, [(1, 70.0, 76.0, 2.8), (2, 60.0, 66.0, 2.8)], True)
     ok &= check('bus: nearest candidate only, one bus at a time',
                 [s.key for s in core.stops] == [('SCHOOL_BUS', 2)], str([s.key for s in core.stops]))
+    # 8: lane blocked at s=80 (gap 0); side vehicle (gap 0.5) ignored
+    occl = [(3, 80.0, 86.0, 0.0), (4, 60.0, 66.0, 0.5)]
+    s0, oid = lane_change_start(0.0, occl)
+    ok &= check('lane change: too far at 77.6 m -> wait', s0 is None and oid == 'BLOCKED_TOO_FAR')
+    s0, oid = lane_change_start(30.0, occl)
+    ok &= check('lane change: start s0 = 80-3-2.4-30 = 44.6', s0 is not None and abs(s0-44.6) < 1e-6 and oid == 3, f'{s0}')
+    s0, oid = lane_change_start(45.0, occl)
+    ok &= check('lane change: too close -> no shift (risk stops instead)', s0 is None and oid == 'BLOCKED_TOO_CLOSE')
     print('ALL PASS' if ok else 'SOME FAILED')
     return 0 if ok else 1
 
