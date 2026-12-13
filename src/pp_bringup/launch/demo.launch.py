@@ -10,6 +10,7 @@ speed request at crosswalk / school-bus stops. The hash-pinned files are not mod
     ... school_bus:=false     # crosswalk stops only
 """
 import importlib.util
+import os
 from pathlib import Path
 
 from launch import LaunchDescription
@@ -18,6 +19,7 @@ from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
+RULE_MODEL = '~/pp_models/rule_v1.pt'
 RISK_MODULES = ('pp_planning.presentation_creep_risk', 'pp_planning.presentation_risk',
                 'pp_integration.risk_ctx', 'pp_integration.risk_ctx_p0')
 
@@ -56,9 +58,12 @@ def generate_launch_description():
         DeclareLaunchArgument('school_bus', default_value='true'),
         DeclareLaunchArgument('rule_decel', default_value='1.5',
                               description='m/s^2, approach profile to the stop line'),
-        DeclareLaunchArgument('rule_model', default_value='~/pp_models/yolo11n.pt',
-                              description='camera rule detector weights (stock COCO: bus)'),
-        DeclareLaunchArgument('rule_classes', default_value="['bus']"),
+        # our CARLA-trained rule detector (scripts/collect_rule_dataset.py) once it exists,
+        # otherwise stock COCO weights (bus only, no speed-limit-30 sign)
+        DeclareLaunchArgument('rule_model', default_value=RULE_MODEL if os.path.isfile(
+            os.path.expanduser(RULE_MODEL)) else '~/pp_models/yolo11n.pt'),
+        DeclareLaunchArgument('rule_classes', default_value="['bus', 'speed_limit_30']" if os.path.isfile(
+            os.path.expanduser(RULE_MODEL)) else "['bus']"),
         _Switch(trial, rule_node),
         # camera rule detector: our yolo_detector a second time, separate weights and topic
         Node(package='pp_detection', executable='yolo_detector', name='rule_detector',
