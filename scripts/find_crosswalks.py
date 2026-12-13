@@ -94,7 +94,9 @@ def crossings(route, polys, stops, stop_gap=1.0, half_lane=1.75):
 
 
 def write_s5(path, town, length, spawn, r):
-    zone_start = max(5.0, r['stop_s']-45.0)
+    # zone from near the start: with a short zone the ego entered it from a 50 km/h road and the
+    # zone limit came in late (12/14 run: one tick at 30.2 km/h at the zone entry, s 62.4)
+    zone_start = min(10.0, max(5.0, r['stop_s']-45.0))
     zone_end = min(length-5.0, r['far']+30.0)
     text = f"""# S5: unsignalled crosswalk inside a school zone (Road Traffic Act art. 27 (7)): stop before the
 # stop line whether or not anyone is crossing, then go on. No pedestrian, no occluder.
