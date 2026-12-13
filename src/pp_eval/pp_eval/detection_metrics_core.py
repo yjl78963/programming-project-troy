@@ -91,6 +91,7 @@ def evaluate(frames, policy=Policy()):
     totals = dict(tp=0, fp=0, fn=0, ignored_predictions=0, eligible_gt=0)
     coverage = dict(input_frames=0, evaluated_frames=0, missing_gt_frames=0, missing_prediction_frames=0)
     previous = None
+    exclusions = []
     for frame in frames:
         if (type(frame.tick) is not int or frame.tick < 0 or type(frame.stamp_ns) is not int
                 or frame.stamp_ns <= 0 or (previous is not None
@@ -102,14 +103,32 @@ def evaluate(frames, policy=Policy()):
             if values is not None and (not isinstance(values, (tuple, list)) or len(values) > 256):
                 raise ValueError('INVALID_OR_TOO_MANY_OBJECTS')
         ids = set()
+        usable_gt = []
         for gt in frame.ground_truth or ():
             if (type(gt.object_id) is not int or gt.object_id < 0 or gt.object_id in ids
                     or not finite(gt.distance_m) or gt.distance_m < 0
                     or type(gt.visible_pixels) is not int or gt.visible_pixels < 0):
                 raise ValueError('INVALID_OR_DUPLICATE_GT')
             ids.add(gt.object_id)
-            if gt.visible_pixels > 0:
-                box(gt.bbox)
+            degenerate = False
+            if gt.bbox is not None or gt.visible_pixels > 0:
+                value = gt.bbox
+                if (not isinstance(value, (tuple, list)) or len(value) != 4
+                        or not all(finite(v) and v >= 0 for v in value)
+                        or value[0] > value[2] or value[1] > value[3]):
+                    raise ValueError('INVALID_BOX')
+                degenerate = value[0] == value[2] or value[1] == value[3]
+            reasons = []
+            if gt.visible_pixels < policy.min_visible_pixels:
+                reasons.append('BELOW_MIN_VISIBLE_PIXELS')
+            if degenerate:
+                reasons.append('ZERO_AREA_BOX')
+            if reasons:
+                exclusions.append(dict(tick=frame.tick, gt_id=gt.object_id, reasons=reasons))
+            # Nondegenerate, low-visibility GT still suppresses ignored predictions
+            # under the existing metric policy; zero-area GT never enters IoU.
+            if gt.visible_pixels > 0 and not degenerate:
+                usable_gt.append(gt)
         for pred in frame.predictions or ():
             box(pred.bbox)
             if not finite(pred.score) or not 0 <= pred.score <= 1 or not isinstance(pred.class_name, str):
@@ -121,9 +140,9 @@ def evaluate(frames, policy=Policy()):
             rows.append(dict(tick=frame.tick, stamp_ns=frame.stamp_ns, status='missing_message',
                              tp=None, fp=None, fn=None, ignored_predictions=None, eligible_gt=None, matches=[]))
             continue
-        people = [g for g in frame.ground_truth
+        people = [g for g in usable_gt
                   if g.visible_pixels >= policy.min_visible_pixels and g.distance_m <= policy.max_range_m]
-        ignored = [g for g in frame.ground_truth if g.visible_pixels > 0 and g not in people]
+        ignored = [g for g in usable_gt if g not in people]
         selected = [i for i, p in enumerate(frame.predictions)
                     if p.class_name == 'person' and p.score >= policy.confidence_threshold]
         predictions = [frame.predictions[i] for i in selected]
@@ -153,6 +172,7 @@ def evaluate(frames, policy=Policy()):
                    recall=tp/(tp+fn) if tp+fn else None,
                    f1=2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else None) if complete else None
     return dict(status='complete' if complete else 'incomplete', policy=dict(vars(policy)), coverage=coverage,
+        gt_exclusions=exclusions, gt_excluded_count=len(exclusions),
         counts_on_complete_frames=totals, metrics=metrics,
         per_object=[dict(gt_id=k, first_eligible_tick=v[0], first_detection=first_detection.get(k))
                     for k, v in sorted(first_eligible.items())] if complete else None, frames=rows)

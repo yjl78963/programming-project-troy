@@ -22,7 +22,7 @@ def samples(raw):
     rows=[]
     for item in raw:
         row=dict(item,tick=int(item['tick']),stamp_ns=int(item['stamp_ns']))
-        for key in ('route_s','speed','accel','target_speed','brake','throttle','zone_target_speed'):
+        for key in ('route_s','ego_front_route_s','speed','accel','target_speed','brake','throttle','zone_target_speed'):
             row[key]=optional_number(item.get(key))
         if row['speed'] is None or row['route_s'] is None or row['stamp_ns']<=0:
             raise ValueError('INVALID_REVIEW_EGO')
@@ -103,6 +103,7 @@ def detection_metrics(rows):
     if not visibility:result.update(status='incomplete',metrics=None,per_object=None)
     return dict(status=result['status'],policy=result['policy'],coverage=result['coverage'],
         counts=result['counts_on_complete_frames'],metrics=result['metrics'],
+        gt_exclusions=result['gt_exclusions'],gt_excluded_count=result['gt_excluded_count'],
         visibility_receipts_complete=visibility,scope='Maximum-cardinality IoU>=0.5 person matches, confidence>=0.7, visible_pixels>=40, range<=30m. Missing GT/detections/visibility receipts withhold aggregate metrics.')
 
 
@@ -137,6 +138,14 @@ def review(rows,events,faults,scenario,summary):
         # Use both samples bracketing entry; never claim an exact measured boundary speed.
         bracket=[r for r in rows if enter and r['tick'] in (enter['before_tick'],enter['after_tick'])]
         schools.append(dict(start_m=z['s_start'],end_m=z['s_end'],limit_mps=z['speed_limit'],
+            front_geometry_complete=all(r['ego_front_route_s'] is not None for r in rows),
+            front_inside_over_30_ticks=[r['tick'] for r in rows if r['ego_front_route_s'] is not None
+                and z['s_start']<=r['ego_front_route_s']<z['s_end'] and abs(r['speed'])*3.6>30.],
+            front_speed_criterion_passed=(all(abs(r['speed'])*3.6<=30. for r in rows
+                if z['s_start']<=r['ego_front_route_s']<z['s_end'])
+                if all(r['ego_front_route_s'] is not None for r in rows)
+                and any(r['ego_front_route_s']<z['s_start'] for r in rows)
+                and any(r['ego_front_route_s']>=z['s_end'] for r in rows) else None),
             coverage=complete,interpolated_duration_s=(leave['time_ns']-enter['time_ns'])/1e9 if complete else None,
             sampled_over_30_ticks=[r['tick'] for r in selected if abs(r['speed'])*3.6>30.+1e-6],
             entry_bracketing_max_speed_mps=max((abs(r['speed']) for r in bracket),default=None),
