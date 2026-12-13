@@ -2,6 +2,59 @@
 
 작업본 `/home/jaey/programming-project-troy-smoke-20261214`, 브랜치 `feat/yongjae-lab-smoke-20261214`. 기존 final/closeout와 원본 로그·bag을 보존했다. 이 문서가 `lab_smoke_followup_20261214.md`의 자료 미접근 상태를 갱신한다. 실제 새 CARLA 실행은 **0회**다.
 
+## 김재원: GitHub에서 새 폴더에 설치
+
+이 절부터 실행한다. 기준 checkpoint는 `0f09bfa`이고, 게시용 후속 커밋은 설치 안내·진행 기록만 갱신한다. PR base는 `feat/yongjae-final-validation-20261130`(`85cb880`)이며 기존 PR #3과 별개다. 아래 clone은 기존 연구실 작업본에 적용하는 overlay가 아니다. 지정 폴더가 이미 있으면 새 이름을 사용한다.
+
+```bash
+git clone --single-branch --branch feat/yongjae-lab-smoke-20261214 \
+  https://github.com/yjl78963/programming-project-troy.git \
+  "$HOME/troy-smoke-github-20261214"
+cd "$HOME/troy-smoke-github-20261214"
+git checkout feat/yongjae-lab-smoke-20261214
+git status --short --branch
+git rev-parse HEAD
+```
+
+이후 모든 명령은 이 새 폴더에서 실행한다. 저장소에 필요한 통합 provider가 이미 포함돼 있으므로 과거 patch/overlay나 `materialize_replay_context.py`를 추가 적용하지 않는다. GitHub ZIP을 쓰면 수집기의 Git HEAD 기록이 불가능하므로 위 Git clone을 사용한다. 기록된 검사 파일은 이전 실행의 증거이며, 새 설치의 검사는 아래 새 출력으로 실행한다.
+
+연구실의 기존 Ubuntu 22.04/ROS2 Humble/CARLA0.9.15·Python3.10 환경을 사용한다. `/usr/bin/python3`에서 기존 torch CUDA·ultralytics·numpy·PyYAML·ROS 메시지와 rosbag2 MCAP plugin을 사용할 수 있어야 한다. `colcon`, C 컴파일러, `python3-dev`는 네이티브 투영 빌드에 필요하다. 새 모델이나 TensorRT engine으로 바꾸지 않는다.
+
+모델은 저장소에 포함하지 않는다. 연구실에서 사용한 기존 `$HOME/pp_models/carla_c3_v1.pt`를 재사용한다. 없으면 검증된 C3 원본을 이 경로에 별도로 복사하고 다음 검사를 통과시킨다. 첫 실행 시 임의의 stock YOLO 모델을 내려받아 대체하지 않는다. 실제 launch와 capture 모두 이 C3 경로를 사용하며 수집기도 같은 SHA256을 확인한다.
+
+```bash
+source /opt/ros/humble/setup.bash
+export PYTHONDONTWRITEBYTECODE=1
+/usr/bin/python3 -B - <<'PY'
+import hashlib, json
+from pathlib import Path
+import torch
+from ultralytics import YOLO
+runtime = json.loads(Path('src/pp_bringup/config/final_validation_runtime.json').read_text())
+model = Path.home() / 'pp_models' / runtime['model_name']
+if not model.is_file():
+    raise SystemExit('검증된 C3 모델을 먼저 준비: ' + str(model))
+actual = hashlib.sha256(model.read_bytes()).hexdigest()
+if actual != runtime['model_sha256']:
+    raise SystemExit('C3 MODEL SHA256 MISMATCH: ' + actual)
+if not torch.cuda.is_available():
+    raise SystemExit('CUDA 사용 불가: 기존 연구실 Python/torch 환경 확인 필요')
+print('MODEL_SHA256_OK', actual)
+print('torch', torch.__version__, 'CUDA', torch.version.cuda)
+PY
+colcon build --symlink-install --base-paths src --event-handlers console_cohesion+
+source install/setup.bash
+/usr/bin/python3 -B - <<'PY'
+from pp_planning.lidar_occluder_core import PROJECTION_BACKEND
+print('PROJECTION_BACKEND', PROJECTION_BACKEND)
+assert PROJECTION_BACKEND == 'native_verified', '이 폴더에서 네이티브 투영 빌드를 확인할 것'
+PY
+/usr/bin/python3 -B scripts/run_final_local_checks.py \
+  --output "$HOME/pp_runs/integ/local_smoke_github_20261214_01"
+```
+
+로컬 검사는 CARLA 서버 없이 실행 가능하다. 이 브랜치의 기존 검증은 Python592건·합성 ROS36사례 PASS이며, 새 설치에서 출력한 `validation.json`의 status와 로그를 별도로 확인한다. 출력 폴더가 이미 있으면 suffix를 바꾼다. 빌드·검사 이후 아래 **연구실 재수집·review·comparison** 절을 따른다. 맵별 CARLA 재시작과 잔여 actor 정리, Epic 옵션은 기존 연구실 절차를 사용하며 수집 명령을 실행했다고 서버가 자동 준비되는 것은 아니다.
+
 ## 자료·버전
 
 같은 `/home/jaey/.config/rclone/pp-drive.conf`, remote `gdrive:`, `--drive-shared-with-me`로 다운로드했다. 12/13 요약 세 개는 `/home/jaey/pp_notes/lab_smoke_20261214/archives`, 안전한 추출본은 `extracted`에 보존했다. 6개 capture 모두 시나리오·CSV·이벤트·bridge receipt 해시 검사를 통과했다. raw bag이 없는 요약이며 raw ObjectArray 재생으로 부르지 않는다.
@@ -54,22 +107,14 @@ comparison은 확정 문서의16조건×3방식×seed1×반복1=48회다. 현재
 
 수정 소스를 연구실의 별도 작업폴더에 적용·빌드한다. C3 모델 hash/native_verified, Epic 서버, 해당 domain의 단독 사용, 맵별 재시작/잔여 actor 정리는 기존 절차를 유지한다. 아래 출력 경로가 이미 있으면 삭제하지 말고 새 suffix로 준비한다.
 
-로컬 전달본은 `/home/jaey/pp_notes/lab_smoke_20261214/troy-smoke-fix-20261214.bundle`이다. 모델·bag·인증정보·빌드 출력은 포함하지 않는다. 파일을 연구실로 전달한 뒤 기존 작업본을 덮어쓰지 않고 다음처럼 설치한다.
-
-```bash
-git clone -b feat/yongjae-lab-smoke-20261214 /전달한/경로/troy-smoke-fix-20261214.bundle "$HOME/troy-smoke-fix-20261214"
-cd "$HOME/troy-smoke-fix-20261214"
-source /opt/ros/humble/setup.bash
-colcon build --symlink-install --base-paths src --event-handlers console_cohesion+
-source install/setup.bash
-/usr/bin/python3 -B scripts/run_final_local_checks.py --output results/lab_install_checks_01
-```
+위 GitHub 설치·모델·빌드·로컬 검사가 선행이다. 과거 로컬 bundle은 `0f09bfa` 시점의 보존용이며 현재 GitHub 안내를 대신하지 않는다. raw bag·모델·인증정보·빌드 출력은 새 게시 변경에 추가하지 않는다.
 
 ```bash
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export PYTHONDONTWRITEBYTECODE=1 ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1
 export CARLA_ROOT=/home/rvlab/carla TROY_PIPELINE_TIMING_DIR=enabled
+# 같은 서버에 다른 실험이 실행 중이지 않은 상태에서 시작한다.
 export BATCH="$HOME/pp_runs/integ/smoke_received_fix_20261214_02"
 /usr/bin/python3 -B scripts/run_final_matrix.py prepare --suite smoke --seeds 1 \
   --cross-distance 10 --crossing-end-spacing .75 --output "$BATCH"
@@ -121,7 +166,7 @@ cat docs/lab_smoke_received_20261214.md
   --output /home/jaey/pp_notes/lab_smoke_20261214/smoke_rereview_02
 ```
 
-다음 우선 작업은 연구실에서 새 s2_8→s7→s6_van/bus의 실제 궤적 검증이다. raw S2fix ObjectArray는 요약에 없어서 ID 보정의 현장 성공 판정은 아직 불가하다. 장시간 실행은 --resume으로 성공 capture의 해시를 확인해 건너뛰며, 불완전 capture는 보존하고 새 batch를 쓴다. 로컬 커밋만 완료했으며 push/main 병합/팀 메시지 발송은 하지 않았다.
+다음 우선 작업은 연구실에서 새 s2_8→s7→s6_van/bus의 실제 궤적 검증이다. raw S2fix ObjectArray는 요약에 없어서 ID 보정의 현장 성공 판정은 아직 불가하다. 장시간 실행은 --resume으로 성공 capture의 해시를 확인해 건너뛰며, 불완전 capture는 보존하고 새 batch를 쓴다. 사용자 요청에 따라 이 브랜치를 GitHub에 push하고 final-validation 브랜치 대상 Draft PR로 공유한다. PR 병합·main 변경·별도 팀 메시지 발송은 하지 않는다.
 
 원본 센서 재생을 다시 할 때는 ROS와 install을 source한 뒤 아래처럼 전용 reader 환경을 쓴다. 분석 출력은 새 파일명이며 full bag SHA를 위 manifest 값과 대조한다.
 
