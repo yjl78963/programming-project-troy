@@ -4,6 +4,8 @@
 
 ## 김재원: GitHub에서 새 폴더에 설치
 
+검토·다운로드용 [Draft PR #4](https://github.com/yjl78963/programming-project-troy/pull/4). 수정 후 CARLA 재실험과 아래 현장 기준 확인 전까지 Draft를 유지한다.
+
 이 절부터 실행한다. 기준 checkpoint는 `0f09bfa`이고, 게시용 후속 커밋은 설치 안내·진행 기록만 갱신한다. PR base는 `feat/yongjae-final-validation-20261130`(`85cb880`)이며 기존 PR #3과 별개다. 아래 clone은 기존 연구실 작업본에 적용하는 overlay가 아니다. 지정 폴더가 이미 있으면 새 이름을 사용한다.
 
 ```bash

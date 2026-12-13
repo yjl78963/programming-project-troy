@@ -1,10 +1,12 @@
 ## 2026-12-14 GitHub 공유 요청 체크포인트
 
+**게시 확인 완료:** 일반 push로 작업 브랜치를 생성했고 [Draft PR #4](https://github.com/yjl78963/programming-project-troy/pull/4)를 새로 만들었다. Base는 feat/yongjae-final-validation-20261130/85cb880이며 PR3은 재사용하지 않았다. 첫 게시 SHA는 `458ff79f52a9047acd89f7a6aa49b3e88ee7717f`; 이 링크 기록을 포함한 최신 SHA는 `git rev-parse HEAD`와 PR head_sha로 확인한다. [GitHub 실행 안내](https://github.com/yjl78963/programming-project-troy/blob/feat/yongjae-lab-smoke-20261214/docs/lab_smoke_received_20261214.md)에 새 clone/checkout·C3·빌드·검사·수집 명령이 있다. Draft 유지, 병합·main 변경·force push 없음.
+
 사용자가 `/home/jaey/programming-project-troy-smoke-20261214`의 `feat/yongjae-lab-smoke-20261214` push와 Draft PR 생성을 명시적으로 요청했다. 기준 `0f09bfa4d096f66282de0c5b7608ad7a6823eb13` 이후 사용자 변경은 없었고 clean이었다. root/상위/저장소 AGENTS.md 없음, README 협업 규칙 확인. 원격은 yjl78963/programming-project-troy이며 base 후보 final-validation의 원격 HEAD와 merge-base가 모두 `85cb88022874638b4efa2b8b533a290da45738b3`다. 같은 head의 기존 PR 검색 결과 없음. PR3은 재사용하지 않는다. 새 팀 브랜치 feat/jaewon-final-scenarios는 변경하지 않는다.
 
 `docs/lab_smoke_received_20261214.md`에 GitHub 새 폴더 clone/checkout, 기존 C3 SHA256 확인, CUDA/검출기 import, 빌드/native_verified, 로컬 검사와 연구실 재수집/review 순서를 보완했다. 모델·bag·인증정보는 추가하지 않는다. 온라인 소스 변경 없이 기존 Python592·합성ROS36 검증의 파일별 소스 해시를 확인하고 재사용한다. 새 CARLA0회와 comparison48 prepared-only·현장 성공 판정 대기를 그대로 명시한다.
 
-이 단계의 허용 범위는 일반 push와 Draft PR 작성/갱신까지이며 병합·main 변경·force push는 하지 않는다. 최종 push SHA·Draft PR 링크는 게시 확인 후 이 기록에 남긴다. 중단 시 같은 head의 PR을 다시 조회해 중복 생성하지 않는다.
+이 단계의 허용 범위는 일반 push와 Draft PR 작성/갱신까지이며 병합·main 변경·force push는 하지 않는다. 중단 후에는 PR4의 head SHA와 로컬 HEAD를 대조하고, 이미 게시된 커밋을 다시 생성하거나 PR을 중복 생성하지 않는다.
 
 ---
 
