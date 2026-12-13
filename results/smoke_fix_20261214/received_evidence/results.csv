@@ -1,0 +1,17 @@
+name,status,route_finished,collision_observed,minimum_stop_front_clearance_m,bridge_cycle_p95_ms
+s1_seed1_rep1_proposed,recorded_requires_review,False,False,,111.384357
+s2_45_seed1_rep1_proposed,recorded_requires_review,False,False,2.5349435598936596,135.594857
+s2_8_seed1_rep1_proposed,recorded_requires_review,False,False,3.398779497061225,137.266018
+s2_14_seed1_rep1_proposed,recorded_requires_review,False,False,3.1133834294703107,138.988911
+s3_latest_seed1_rep1_proposed,recorded_requires_review,True,False,,110.265687
+s7_seed1_rep1_proposed,recorded_requires_review,False,False,3.398779497061225,137.1389
+f1_seed1_rep1_proposed,recorded_requires_review,False,False,11.34757881245912,110.962677
+s5_night_seed1_rep1_proposed,recorded_requires_review,False,False,3.6579911528203186,151.14691
+s5_rain_seed1_rep1_proposed,recorded_requires_review,False,False,3.398779497061225,139.737819
+s5_night_rain_seed1_rep1_proposed,recorded_requires_review,False,False,3.4853685667815646,143.312553
+s6_van_seed1_rep1_proposed,recorded_requires_review,False,True,,104.023175
+s6_bus_seed1_rep1_proposed,recorded_requires_review,False,False,6.046797391732743,143.514366
+s2_r1_seed1_rep1_proposed,recorded_requires_review,False,False,4.125549581296962,143.04404
+s3_r1_seed1_rep1_proposed,recorded_requires_review,False,False,,108.721645
+s2_r2_seed1_rep1_proposed,recorded_requires_review,False,False,3.76467312521453,149.54198
+s3_r2_seed1_rep1_proposed,recorded_requires_review,True,False,,110.745127

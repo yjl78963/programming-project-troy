@@ -1,0 +1,40 @@
+test_bad_position_rejected (__main__.AdapterTests) ... ok
+test_bag_roundtrip (__main__.AdapterTests) ... [INFO] [1797193646.031748375] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/positive/positive_0.db3' for READ_WRITE.
+[INFO] [1797193646.078477157] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/positive/positive_0.db3' for READ_ONLY.
+ok
+test_duplicate_rejected (__main__.AdapterTests) ... [INFO] [1797193646.084193583] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/duplicate/duplicate_0.db3' for READ_WRITE.
+[INFO] [1797193646.101557735] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/duplicate/duplicate_0.db3' for READ_ONLY.
+ok
+test_frame_names_rejected (__main__.AdapterTests) ... ok
+test_missing_detection_incomplete (__main__.AdapterTests) ... [INFO] [1797193646.105269667] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/missing_detection/missing_detection_0.db3' for READ_WRITE.
+[INFO] [1797193646.118869273] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/missing_detection/missing_detection_0.db3' for READ_ONLY.
+ok
+test_missing_is_none (__main__.AdapterTests) ... ok
+test_no_gt_topic_incomplete (__main__.AdapterTests) ... [INFO] [1797193646.123496114] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/no_gt/no_gt_0.db3' for READ_WRITE.
+[INFO] [1797193646.136701053] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/no_gt/no_gt_0.db3' for READ_ONLY.
+ok
+test_non_walker_not_person_gt (__main__.AdapterTests) ... ok
+test_orphan_rejected (__main__.AdapterTests) ... [INFO] [1797193646.140529393] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/orphan/orphan_0.db3' for READ_WRITE.
+[INFO] [1797193646.154853592] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/orphan/orphan_0.db3' for READ_ONLY.
+ok
+test_planar_map_distance (__main__.AdapterTests) ... ok
+test_received_empty_truth_counts_fp (__main__.AdapterTests) ... ok
+test_ros_messages_match_hand_counts (__main__.AdapterTests) ... ok
+test_scan_limit_not_complete (__main__.AdapterTests) ... [INFO] [1797193646.161102902] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/limit/limit_0.db3' for READ_WRITE.
+[INFO] [1797193646.175199906] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/limit/limit_0.db3' for READ_ONLY.
+[INFO] [1797193646.181439930] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/limit/limit_0.db3' for READ_ONLY.
+[INFO] [1797193646.188774147] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/limit/limit_0.db3' for READ_ONLY.
+ok
+test_tick_and_stamp_rejected (__main__.AdapterTests) ... ok
+test_visibility_unknown_blocks_metrics (__main__.AdapterTests) ... [INFO] [1797193646.193038918] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/unknown_visibility/unknown_visibility_0.db3' for READ_WRITE.
+[INFO] [1797193646.212314683] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/unknown_visibility/unknown_visibility_0.db3' for READ_ONLY.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.246s
+
+OK
+[INFO] [1797193646.224013591] [rosbag2_storage]: Opened database '/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu/test_bags/positive/positive_0.db3' for READ_ONLY.
+SYNTHETIC_BAG_EXAMPLE: TP=3 FP=3 FN=2; recall=0.600
+RESULT_DIR=/home/jaey/programming-project-troy-smoke-20261214/results/smoke_fix_20261214/received_checks_01/evaluation_checks/detection_bag_mudy58wu
+DETECTION_BAG_CHECK_PASS

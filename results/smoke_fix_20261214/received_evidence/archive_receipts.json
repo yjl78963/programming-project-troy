@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/home/jaey/pp_notes/lab_smoke_20261214/archives/det_20261214.tar.gz",
+    "size": 1399,
+    "sha256": "80d74098b30de4e81dc2e25ed38a9f27f2957d185b53e16832e17f9dba1b8fc2"
+  },
+  {
+    "path": "/home/jaey/pp_notes/lab_smoke_20261214/archives/lat_20261213_light.tar.gz",
+    "size": 416783,
+    "sha256": "9c340cb66a10a874e4fcb33c728407c95a199e47c6c9ad73980e1435ca22c74f"
+  },
+  {
+    "path": "/home/jaey/pp_notes/lab_smoke_20261214/archives/rt1_20261213_light.tar.gz",
+    "size": 689715,
+    "sha256": "c2b1d5b2d6274d7fa4ede41883f22936819c36cb07151d29085efb15c4eaa966"
+  },
+  {
+    "path": "/home/jaey/pp_notes/lab_smoke_20261214/archives/rt1half_20261213_light.tar.gz",
+    "size": 687351,
+    "sha256": "b5062b78d529cd3e640646c8cc88721e80ea4b8958a872d3efc1a2fceec74d59"
+  },
+  {
+    "path": "/home/jaey/pp_notes/lab_smoke_20261214/archives/s2fix_20261213_light.tar.gz",
+    "size": 1101763,
+    "sha256": "2dd5a933f39f1fe527bd11592011592bd4f20c4a4a8023d963ca8a83ccf4005a"
+  }
+]

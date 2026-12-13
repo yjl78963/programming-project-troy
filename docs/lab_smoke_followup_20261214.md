@@ -1,5 +1,7 @@
 # 연구실 smoke 후속 — 2026-12-14
 
+**아래 자료 미접근 상태는 과거 체크포인트다. 재인증 후 실제 요약·원본을 분석한 최신 결과와 실행 명령은 [lab_smoke_received_20261214.md](lab_smoke_received_20261214.md)를 따른다. 중간 prepared-only batch는 새 소스와 맞지 않으므로 실행하지 않는다.**
+
 기준 코드 `85cb88022874638b4efa2b8b533a290da45738b3`. 작업본 `/home/jaey/programming-project-troy-smoke-20261214`. 기존 final/closeout 작업본과 원본 실험을 수정하지 않았다. 루트·상위·저장소에서 AGENTS.md는 발견되지 않았다. README 11절과 interface_agreement 6절의 기능 브랜치·파라미터 YAML·상대 리뷰 규칙을 적용한다. main 병합·팀 메시지 발송 없음.
 
 작업 브랜치 `feat/yongjae-lab-smoke-20261214`. 로컬 커밋 `5a05c98`(review·S1 실제 앞범퍼 평가/5m 설정), `13a0ba6`(held ID 이전). 후속 계측·준비·검증 기록 커밋은 `git log`로 확인한다. 마지막 커밋 뒤 소스 변경이 없으면 checks_final의 파일별 해시가 그 코드의 검증 근거다.

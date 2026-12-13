@@ -1,0 +1,36 @@
+[INFO] [1797193652.951916176] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1797193652.958297418] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797193652.967949383] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797193652.971277963] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1797193653.068162722] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1797193653.072899264] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS two_children_stop_release_restart_restop passed
+[INFO] [1797193656.017198305] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1797193656.021386182] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797193656.031833165] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797193656.033796965] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1797193656.138759999] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1797193656.142593747] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS first_release_same_tick_second_child_still_yields passed
+[INFO] [1797193657.466024841] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1797193657.470668896] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797193657.480058160] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797193657.481666537] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1797193657.515708247] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1797193657.518938662] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+[WARN] [1797193658.446944457] [health_monitor]: tick=12; ego=OK; camera_front:MISSING_TICKS, lidar_top:OK
+S2_S7_ROS sensor_latch_survives_positive_pedestrian_release passed
+[INFO] [1797193659.680279985] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1797193659.685141259] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797193659.694684777] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797193659.696648482] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1797193659.797513093] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1797193659.801209500] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS held_id_change_migrates_then_releases passed
+[INFO] [1797193661.231722498] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1797193661.236570225] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1797193661.248311805] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1797193661.250868377] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1797193661.349740772] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1797193661.353166161] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+S2_S7_ROS held_id_change_after_immature_frames passed

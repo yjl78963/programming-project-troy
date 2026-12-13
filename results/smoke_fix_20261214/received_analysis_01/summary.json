@@ -1,0 +1,180 @@
+{
+  "captures": 6,
+  "scope": "Hash-checked light CSV/events/bridge receipts, not raw sensors or new CARLA runs",
+  "cases": [
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/rt1_20261213/s2_8_cross10_rt1",
+      "run_id": "d3a0dca1b4224d60aed5db9e7463f659",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": false,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 1.0,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": true,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": 3.398779497061225,
+        "bridge_cycle_mean_ms": 105.03510137746474,
+        "bridge_cycle_p95_ms": 126.890576,
+        "perception_judgment_p95_ms": 89.098645,
+        "perception_judgment_max_ms": 837.845428
+      }
+    },
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/rt1_20261213/s3_latest_rt1",
+      "run_id": "76d96acf1d414c0685cd3ec41bb9b777",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": false,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 1.0,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": true,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": null,
+        "bridge_cycle_mean_ms": 106.7965939842519,
+        "bridge_cycle_p95_ms": 120.264157,
+        "perception_judgment_p95_ms": 80.944032,
+        "perception_judgment_max_ms": 841.706988
+      }
+    },
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/rt1half_20261213/s2_8_cross10_rt1",
+      "run_id": "d4e0782a9ecf4920bbb611685665aafb",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": true,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 1.0,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": true,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": 3.398779497061225,
+        "bridge_cycle_mean_ms": 100.40432270845065,
+        "bridge_cycle_p95_ms": 128.027278,
+        "perception_judgment_p95_ms": 91.777103,
+        "perception_judgment_max_ms": 839.62658
+      }
+    },
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/rt1half_20261213/s3_latest_rt1",
+      "run_id": "df0ace20299d4fefa5cd106a3ffd9e36",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": true,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 1.0,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": true,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": null,
+        "bridge_cycle_mean_ms": 101.24093964937093,
+        "bridge_cycle_p95_ms": 108.838962,
+        "perception_judgment_p95_ms": 73.924832,
+        "perception_judgment_max_ms": 837.052964
+      }
+    },
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/s2fix_20261213/s2_8_cross10",
+      "run_id": "b95831a8c06247f6863ae6587410e02e",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": false,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 0.1,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": false,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": 3.398779497061225,
+        "bridge_cycle_mean_ms": 109.31628826444447,
+        "bridge_cycle_p95_ms": 117.842181,
+        "perception_judgment_p95_ms": 78.88869,
+        "perception_judgment_max_ms": 834.596133
+      }
+    },
+    {
+      "capture": "/home/jaey/pp_notes/lab_smoke_20261214/extracted/s2fix_20261213/s7_cross10",
+      "run_id": "1f5eeb8e00af4e3bb5efc7505da55143",
+      "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+      "capture_settings": {
+        "ego_lateral_offset": 0.0,
+        "aeb_model": "swept",
+        "positive_clearance": true,
+        "profile": "latest",
+        "half": false,
+        "lane_width": 3.5,
+        "left_lanes": 1,
+        "right_lanes": 0,
+        "creep_speed": 1.0,
+        "recovery_ticks": 5,
+        "realtime_rate": 0.1,
+        "render_quality_declared": "unknown",
+        "render_quality_RPC_verified": null
+      },
+      "summary": {
+        "route_finished": false,
+        "collision_observed": false,
+        "minimum_stop_front_clearance_m": 2.173223478046729,
+        "bridge_cycle_mean_ms": 105.98806705555566,
+        "bridge_cycle_p95_ms": 123.268352,
+        "perception_judgment_p95_ms": 83.72269,
+        "perception_judgment_max_ms": 842.362727
+      }
+    }
+  ]
+}

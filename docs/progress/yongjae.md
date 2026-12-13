@@ -1,3 +1,18 @@
+## 2026-12-14 재인증 후 실제 자료 분석 완료 체크포인트
+
+`/home/jaey/programming-project-troy-smoke-20261214`, `feat/yongjae-lab-smoke-20261214`. 최신 지침은 `docs/lab_smoke_received_20261214.md`. 아래 이전 자료 미접근 기록은 역사 상태다. 원본은 pp_notes/lab_smoke_20261214에 보존했다.
+
+- 세 light archive·6capture 해시 검증, 원본 smoke exported records 재review16/16 recorded_requires_review. 시나리오 합격 아님.
+- raw S6 van/bus7.3GiB 확보, 전체 SHA256 capture manifest와 일치. 각240틱 센서/ego/route/TF 재생. van 기존 ROI가 후면 폭을 잘라 shape gate 탈락하는 원인 확인. 우측 인접 차로 띠만 추가, 나머지 gate 유지. van후보75000/cap감속75044/trigger75077, bus82184/82231/82272. 새 충돌0·정지여유2m는 CARLA 대기.
+- s2fix1272 held1,2→새ID해제뒤1고착을 확인. 미확정 새ID→확정 전환을 처리하도록 보완하고 최근 identity anchor를 positive release 관측과 분리했다. 모호하면 정지 유지. S7 둘째 종점 여유0.381m·첫 보행자와1mm 간격; 복사본만10.75/10m 이동으로 분리하는 옵션 추가. 원본 YAML 유지.
+- S1 원본 front 기준 초과4틱1651~1654 확인, buffer5m 한 경로 수정 유지. S3R1은실제3틱11883~11885 Risk STOPPING_ENVELOPE_EXCEEDED 요청이며 입력 누락 원인이 아님. 새 후보정체와 지속정지/완주 제약은 남음.
+- 요약6개800ms초과26틱 전부 WAIT_OBJECTS. node compute 병목으로 단정하지 않는다. half비교 두 쌍의 시나리오/소스/모델/나머지 설정 동일 확인. 1배속설정과 실제0.46~0.49배 구분.
+- received_final_checks: Python592건·합성ROS36사례PASS. 기존 검증 source hash는 변경 시점별로 보존. 새 CARLA0회, comparison48실행보류. `6dea5bd` 미확정ID·복사본간격, `84b9d38` G수정. 마지막 증거/준비 커밋은 git log로 확인한다.
+
+재개 첫 명령 `cd /home/jaey/programming-project-troy-smoke-20261214 && git status --short --branch`. 다음은 위 최신 문서의 연구실 s2_8→s7→s6_van/bus 명령이다. 중간 prepared-only batch는 보존하고 received_02만 사용한다. 로컬 커밋, push/병합/팀메시지 없음.
+
+---
+
 ## 2026-12-14 연구실 smoke 후속 체크포인트
 
 새 작업본 `/home/jaey/programming-project-troy-smoke-20261214`, 기준 `85cb88022874638b4efa2b8b533a290da45738b3`. 기존 final/closeout와 실험 원본은 보존했다. 상세 원인·한계·연구실 재수집/review/48회 명령은 `docs/lab_smoke_followup_20261214.md`에 있다.

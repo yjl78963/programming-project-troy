@@ -1,0 +1,53 @@
+[
+  {
+    "capture": "s2_8_cross10",
+    "actor_id": 26,
+    "trigger_tick": 1241,
+    "evidence": [
+      {
+        "boundary": 5.25,
+        "exit_tick": 1340,
+        "restart_tick": null,
+        "delay_s": null
+      },
+      {
+        "boundary": 5.75,
+        "exit_tick": 1345,
+        "restart_tick": null,
+        "delay_s": null
+      }
+    ]
+  },
+  {
+    "capture": "s7_cross10",
+    "actor_id": 33,
+    "trigger_tick": 11733,
+    "evidence": [
+      {
+        "boundary": 5.25,
+        "exit_tick": 11832,
+        "restart_tick": 11842,
+        "delay_s": 0.500000008
+      },
+      {
+        "boundary": 5.75,
+        "exit_tick": 11837,
+        "restart_tick": 11842,
+        "delay_s": 0.250000004
+      }
+    ]
+  },
+  {
+    "capture": "s7_cross10",
+    "actor_id": 34,
+    "trigger_tick": 11843,
+    "evidence": [
+      {
+        "boundary": 5.25,
+        "exit_tick": 11942,
+        "restart_tick": null,
+        "delay_s": null
+      }
+    ]
+  }
+]
