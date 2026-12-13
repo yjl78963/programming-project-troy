@@ -20,7 +20,8 @@ def run():
     P.R.RiskEvaluator=create
     for name in ('two_children_stop_release_restart_restop',
                  'first_release_same_tick_second_child_still_yields',
-                 'sensor_latch_survives_positive_pedestrian_release'):
+                 'sensor_latch_survives_positive_pedestrian_release',
+                 'held_id_change_migrates_then_releases'):
         h=P.RiskHarness();tick=0
         def step(people=(),speed=0.,camera=True):
             nonlocal tick
@@ -40,6 +41,17 @@ def run():
             for _ in range(3):step()
             assert step().speed==1.
             assert step([child()]).speed==0.
+            if name=='held_id_change_migrates_then_releases':
+                assert step([child(8,y=.95)]).speed==0.
+                assert set(h.risk.core.pedestrians.held)=={8}
+                step([child(8,y=-2.)])
+                for _ in range(19):assert step().speed==0.
+                assert step().speed==1.
+                assert released(8,tick) and not h.supervisor.state.latched
+                cases.append(dict(name=name,status='passed',old_id=7,new_id=8,
+                    source='synthetic_ROS',observations=h.result()))
+                print('S2_S7_ROS',name,'passed',flush=True)
+                continue
             step([child(y=-2.)])
             if name=='sensor_latch_survives_positive_pedestrian_release':
                 for _ in range(7):step(camera=False)
