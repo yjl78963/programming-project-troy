@@ -20,14 +20,16 @@ Status (one JSON per tick with a cap or a transition): /planning/rule_status.
 """
 import importlib
 import json
+import math
 import os
 import sys
 
 import rclpy
 import yaml
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
-from rclpy.qos import QoSProfile, ReliabilityPolicy
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 
+from .lane_obstacle_core import LaneObstacle
 from .rule_stop_core import RuleStopCore, SignLimit, lane_change_start
 
 BASES = {
@@ -42,7 +44,9 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               bus_class='bus', bus_min_score=0.5, bus_min_height_px=40.0, bus_frames=3,
               bus_window_frames=5, lane_change=True, lane_change_length=30.0,
               lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
-              sign_min_height_px=14.0, sign_frames=3, sign_limit=8.33)
+              sign_min_height_px=14.0, sign_frames=3, sign_limit=8.33,
+              lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
+              lane_obstacle_min_length=20.0, lidar_z=2.0)
 
 
 def make_class(base):
@@ -83,13 +87,30 @@ def make_class(base):
             # scenario 8: lane-change request to the bridge (acted on only with lane_change.enabled
             # in the scenario file and a same-direction lane on the left in the HD map)
             from std_msgs.msg import Float64
-            from rclpy.qos import DurabilityPolicy
             self.lane_change = bool(p('lane_change'))
             self.lc_length, self.lc_margin = float(p('lane_change_length')), float(p('lane_change_margin'))
             self.lc_sent, self.lc_last_reason = False, None
             self.lc_pub = self.create_publisher(Float64, '/planning/lane_change', QoSProfile(
                 depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
             self._Float64 = Float64
+            # in-lane stationary obstacle from the LiDAR (lane_obstacle_core.py): lane change or stop
+            self.lane_obstacle = bool(p('lane_obstacle'))
+            self.lo_gap = float(p('lane_obstacle_gap'))
+            self.lc_min_length = float(p('lane_obstacle_min_length'))
+            self.lo = LaneObstacle(front=float(p('rule_front')), horizon=float(p('lane_obstacle_horizon')),
+                                   lidar_z=float(p('lidar_z')))
+            self.lo_clouds, self.lo_route, self.lo_last = {}, None, None
+            if self.lane_obstacle:
+                from nav_msgs.msg import Path
+                from sensor_msgs.msg import PointCloud2
+                from pp_planning.lidar_occluder_core import project_points
+                from pp_planning.zone_info_node import route_points
+                from pp_tracking.fusion_ros_adapter import xyz_array
+                self._project, self._route_points, self._xyz = project_points, route_points, xyz_array
+                self.create_subscription(Path, '/map/route', self._on_lo_route, QoSProfile(
+                    depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+                self.create_subscription(PointCloud2, '/ego/lidar/points', self._on_lo_points,
+                                         QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT))
             from pp_msgs.msg import Detection2DArray
             self.create_subscription(Detection2DArray, '/perception/rule_detections', self._on_rule_det,
                                      QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE))
@@ -111,6 +132,35 @@ def make_class(base):
             sign = any(d.class_name == self.sign_class and d.score >= self.sign_min_score
                        and d.y_max-d.y_min >= self.sign_min_height for d in msg.detections)
             self._sign_hits = (self._sign_hits+[sign])[-self.bus_window:]
+
+        def _on_lo_route(self, msg):
+            try:
+                self.lo_route = self._route_points(msg)
+            except ValueError:
+                self.lo_route = None
+            self.lo.reset()
+
+        def _on_lo_points(self, msg):
+            key = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
+            self.lo_clouds[key] = msg
+            while len(self.lo_clouds) > 8:
+                del self.lo_clouds[min(self.lo_clouds)]
+
+        def _lane_obstacle(self, ego):
+            """(s_near, stationary, points) of the nearest obstacle in the ego corridor, or None."""
+            key = ego.header.stamp.sec*1_000_000_000+ego.header.stamp.nanosec
+            cloud = self.lo_clouds.pop(key, None)
+            if cloud is None or self.lo_route is None or len(self.lo_route) < 2:
+                return self.lo_last          # no new frame for this tick: keep the last result
+            q, o = ego.pose.orientation, ego.pose.position
+            try:
+                self.lo_last = self.lo.update(self._xyz(cloud, 200000), (o.x, o.y, o.z),
+                                              (q.x, q.y, q.z, q.w), ego.route_s, self.lo_route,
+                                              self._project)
+            except ValueError as error:
+                self.get_logger().warn(f'lane obstacle: {error}', throttle_duration_sec=5.0)
+                self.lo_last = None
+            return self.lo_last
 
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
@@ -148,6 +198,32 @@ def make_class(base):
                 if self.lane_change and not self.lc_sent:
                     self._lane_change(ego, zone)
             cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
+            obstacle = self._lane_obstacle(ego) if self.lane_obstacle else None
+            if obstacle is not None:
+                s_near, still, n = obstacle
+                if still and self.lane_change and not self.lc_sent:
+                    occl = [('LIDAR_LANE', s_near, s_near+6.0, 0.0)]
+                    for length in (self.lc_length, 0.5*(self.lc_length+self.lc_min_length), self.lc_min_length):
+                        s0, why = lane_change_start(ego.route_s, occl, length=length,
+                                                    margin=self.lc_margin, front=self.rule.front)
+                        if s0 is not None:
+                            self.lc_sent = True
+                            self.lc_pub.publish(self._Float64(data=float(s0)))
+                            self.get_logger().info(
+                                f'lane change requested: stationary obstacle in the lane at s={s_near:.1f} '
+                                f'({n} LiDAR points), shift from s={s0:.1f} over {length:.0f} m '
+                                f'(ego s={ego.route_s:.1f} v={ego.speed:.2f})')
+                            break
+                    else:
+                        if why != self.lc_last_reason:
+                            self.get_logger().info(f'lane change: {why} (obstacle s={s_near:.1f}, ego s={ego.route_s:.1f})')
+                        self.lc_last_reason = why
+                # stop behind it unless the lane is changed (then it leaves the corridor)
+                d = s_near-self.lo_gap-(ego.route_s+self.rule.front)
+                ocap = math.sqrt(2.0*self.rule.decel*max(0.0, d-self.rule.stop_margin))
+                ocap = 0.0 if ocap < 0.3 else ocap
+                if cap is None or ocap < cap:
+                    cap, reason = ocap, f'RULE_LANE_OBSTACLE d={d:.1f}{" still" if still else ""}'
             sign_seen = sum(self._sign_hits) >= self.sign_frames
             school = zone is not None and zone.zone_type == 1
             next_school = zone is not None and zone.next_speed_limit <= self.sign.limit+0.01 \

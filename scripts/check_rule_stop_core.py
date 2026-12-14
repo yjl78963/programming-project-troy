@@ -101,6 +101,30 @@ def main():
     ok &= check('sign: holds 30 km/h in the zone', abs(capz[0]-8.33) < 1e-6)
     end = sign.update(15.0, 140, 8.3, False, False, False)
     ok &= check('sign: released after leaving the zone', end[0] is None and end[1] == 'RULE_SIGN30_END')
+    # 8: in-lane obstacle from LiDAR points (van rear face at s=68 in the ego lane, ground points)
+    try:
+        import numpy as np
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'pp_planning'))
+        from pp_planning.lidar_occluder_core import project_points
+        from pp_integration.lane_obstacle_core import LaneObstacle
+        route = [(2.0*i, 0.0) for i in range(60)]
+
+        def cloud(ego_x, lat):
+            face = [(x, y, z) for x in (68.0, 68.2, 68.4) for y in np.arange(lat-1, lat+1, 0.2)
+                    for z in np.arange(0.1, 2.5, 0.3)]
+            ground = [(x, y, 0.0) for x in range(5, 50) for y in (-1, 0, 1)]
+            return np.array(face+ground)-np.array((ego_x, 0.0, 2.0))
+        lo = LaneObstacle()
+        res = [lo.update(cloud(25+0.4*k, 0.0), (25+0.4*k, 0, 0), (0, 0, 0, 1), 25+0.4*k, route, project_points)
+               for k in range(4)]
+        ok &= check('lane obstacle: van in the lane at s 68, stationary after 4 frames',
+                    res[0] is not None and not res[0][1] and res[-1][1] and abs(res[-1][0]-68.0) < 0.01, str(res[-1]))
+        lo.reset()
+        side = [lo.update(cloud(25, 2.3), (25, 0, 0), (0, 0, 0, 1), 25, route, project_points) for _ in range(4)]
+        ok &= check('lane obstacle: vehicle beside the lane (inner edge 1.3 m) ignored, ground ignored',
+                    side[-1] is None, str(side[-1]))
+    except ImportError as error:
+        print(f'SKIP lane obstacle ({error})')
     print('ALL PASS' if ok else 'SOME FAILED')
     return 0 if ok else 1
 

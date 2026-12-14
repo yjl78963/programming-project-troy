@@ -702,6 +702,10 @@ class CarlaBridge(Node):
             self._maybe_lane_change(stamp, frame)
             tf = self.ego.get_transform()
             self.route_s = self.route.project(tf.location.x, tf.location.y)
+            if -0.05 < self.route_s < 0.0:
+                # standing on the first route point: float noise gave s = -1.5e-5 (12/14 Town01
+                # spawn 234) and zone/occlusion/risk reject s < 0 (INVALID_POSITION: no start)
+                self.route_s = 0.0
             if sim_start is None:
                 sim_start = sim_t
             self._update_faults(stamp, frame, sim_t - sim_start)

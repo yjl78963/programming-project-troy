@@ -54,6 +54,10 @@ seed: 1
 settle_ticks: 20
 max_ticks: 2400
 
+weather:                  # Town01 default is rain 40 / wetness 80: read the sign in clear daylight
+  label: clear
+  preset: ClearNoon
+
 route:
   start_spawn_index: {spawn}
   length: {length:.1f}
