@@ -46,7 +46,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
               sign_min_height_px=14.0, sign_frames=3, sign_limit=8.33,
               lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
-              lane_obstacle_min_length=20.0, lidar_z=2.0)
+              lane_obstacle_min_length=25.0, lidar_z=2.0)
 
 
 def make_class(base):
@@ -86,13 +86,13 @@ def make_class(base):
             self.sign = SignLimit(limit=float(p('sign_limit')), decel=float(p('rule_decel')))
             # scenario 8: lane-change request to the bridge (acted on only with lane_change.enabled
             # in the scenario file and a same-direction lane on the left in the HD map)
-            from std_msgs.msg import Float64
+            from std_msgs.msg import Float64MultiArray
             self.lane_change = bool(p('lane_change'))
             self.lc_length, self.lc_margin = float(p('lane_change_length')), float(p('lane_change_margin'))
             self.lc_sent, self.lc_last_reason = False, None
-            self.lc_pub = self.create_publisher(Float64, '/planning/lane_change', QoSProfile(
+            self.lc_pub = self.create_publisher(Float64MultiArray, '/planning/lane_change', QoSProfile(
                 depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
-            self._Float64 = Float64
+            self._Float64 = Float64MultiArray
             # in-lane stationary obstacle from the LiDAR (lane_obstacle_core.py): lane change or stop
             self.lane_obstacle = bool(p('lane_obstacle'))
             self.lo_gap = float(p('lane_obstacle_gap'))
@@ -175,7 +175,7 @@ def make_class(base):
                 self.lc_last_reason = why
                 return
             self.lc_sent = True
-            self.lc_pub.publish(self._Float64(data=float(s0)))
+            self.lc_pub.publish(self._Float64(data=[float(s0), float(self.lc_length)]))
             self.get_logger().info(f'lane change requested: obstacle {why} blocks the lane, shift '
                                    f'from s={s0:.1f} over {self.lc_length:.0f} m (ego s={ego.route_s:.1f})')
 
@@ -208,7 +208,7 @@ def make_class(base):
                                                     margin=self.lc_margin, front=self.rule.front)
                         if s0 is not None:
                             self.lc_sent = True
-                            self.lc_pub.publish(self._Float64(data=float(s0)))
+                            self.lc_pub.publish(self._Float64(data=[float(s0), float(length)]))
                             self.get_logger().info(
                                 f'lane change requested: stationary obstacle in the lane at s={s_near:.1f} '
                                 f'({n} LiDAR points), shift from s={s0:.1f} over {length:.0f} m '

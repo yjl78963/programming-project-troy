@@ -10,6 +10,7 @@ rule: restart CARLA on a map change) if --carla-root is given.
     python3 scripts/demo.py 6                 # stopped school bus
     python3 scripts/demo.py all               # 1..8 one after another on Town10 (3 last: Town01)
     python3 scripts/demo.py 2 --method aeb    # baseline comparison
+    python3 scripts/demo.py lap               # one continuous lap of Town10 (all events in a row)
     python3 scripts/demo.py list
 
 Numbers follow the scenario table of the final presentation (11/16 plan, section 2).
@@ -36,6 +37,8 @@ SCENARIOS = {
     '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus.yaml'),
     '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_final_restart.yaml'),
     '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked.yaml'),
+    'lap': ('one lap of Town10: lane change, 2 crosswalks, child behind a van, school bus',
+            'lap_town10.yaml'),
 }
 ORDER = ['1', '2', '4', '5', '6', '7', '8', '3']   # Town10 first, the Town01 sign scenario last
 
@@ -124,7 +127,7 @@ def run_one(collector, number, a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('which', help='1..8, all, or list')
+    p.add_argument('which', help='1..8, lap, all, or list')
     p.add_argument('--method', choices=['proposed', 'aeb', 'fixed_slow'], default='proposed')
     p.add_argument('--rate', type=float, default=1.0, help='real-time rate (1.0 = real time)')
     p.add_argument('--half', choices=['true', 'false'], default='false')
@@ -141,7 +144,7 @@ def main():
     collector = load_collector()
     todo = ORDER if a.which == 'all' else [a.which]
     if any(k not in SCENARIOS for k in todo):
-        raise SystemExit(f'unknown scenario {a.which}; use 1..8, all or list')
+        raise SystemExit(f'unknown scenario {a.which}; use 1..8, lap, all or list')
     codes = {}
     for k in todo:
         codes[k] = run_one(collector, k, a)

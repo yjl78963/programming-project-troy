@@ -70,30 +70,40 @@ class Route:
     def shift_at(self, s):
         """Lateral shift (m, + = left) of the route at route distance s: 0 before s0, a half
         cosine over `length` m, then the full lane width (lateral acceleration peak
-        pi^2/2 * width * v^2 / length^2: 3.5 m over 30 m at 8.33 m/s is 1.3 m/s^2)."""
+        pi^2/2 * width * v^2 / length^2: 3.5 m over 30 m at 8.33 m/s is 1.3 m/s^2). With a hold
+        distance the route comes back to the original lane after it (overtaking: out, past the
+        obstacle, back in) over the same length."""
         if self.shift is None:
             return 0.0
-        s0, length, width = self.shift
+        s0, length, width = self.shift[:3]
+        hold = self.shift[3] if len(self.shift) > 3 else None
         if s <= s0:
             return 0.0
-        if s >= s0 + length:
+        if s < s0 + length:
+            return width * (1.0 - math.cos(math.pi * (s - s0) / length)) / 2.0
+        if hold is None or s <= s0 + length + hold:
             return width
-        return width * (1.0 - math.cos(math.pi * (s - s0) / length)) / 2.0
+        s1 = s0 + length + hold
+        if s >= s1 + length:
+            return 0.0
+        return width * (1.0 + math.cos(math.pi * (s - s1) / length)) / 2.0
 
-    def change_lane_left(self, s0, length):
-        """Shift the route into the left lane from s0 (scenario 8). Returns the lane width or
-        None if there is no same-direction driving lane on the left over the whole shift.
-        route.xy / cum (used by project() and /map/route) follow the shifted line; wps stay the
-        original lane centre (scenario placement)."""
+    def change_lane_left(self, s0, length, hold=None):
+        """Shift the route into the left lane from s0 (scenario 8); with `hold` (m) come back
+        after it. Returns the lane width or None if there is no same-direction driving lane on
+        the left over the whole manoeuvre. route.xy / cum (used by project() and /map/route)
+        follow the shifted line; wps stay the original lane centre (scenario placement)."""
         width = None
-        for s in [s0 + k * 2.0 for k in range(int(length / 2.0) + 1)] + [s0 + length + 10.0]:
+        end = s0 + 2.0 * length + hold if hold is not None else s0 + length + 10.0
+        for s in [s0 + k * 2.0 for k in range(int((end - s0) / 2.0) + 1)]:
             wp = self.waypoint_at(min(s, self.length))
             nb = wp.get_left_lane()
             if nb is None or nb.lane_type != self.carla.LaneType.Driving or \
                     (nb.lane_id > 0) != (wp.lane_id > 0):
                 return None
             width = width or wp.lane_width
-        self.shift = (float(s0), float(length), float(width))
+        self.shift = (float(s0), float(length), float(width)) + \
+            ((float(hold),) if hold is not None else ())
         base = [(w.transform.location.x, w.transform.location.y, w.transform.get_right_vector())
                 for w in self.wps]
         xy = []

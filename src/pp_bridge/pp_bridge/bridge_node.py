@@ -143,9 +143,11 @@ class CarlaBridge(Node):
         # (pp_integration/rule_risk.py); acted on only if the scenario has lane_change.enabled
         self.lane_change_req = None
         self.lane_change_done = False
-        from std_msgs.msg import Float64
-        self.create_subscription(Float64, '/planning/lane_change',
-                                 lambda m: setattr(self, 'lane_change_req', float(m.data)), QOS_LATCH)
+        from std_msgs.msg import Float64MultiArray
+        # [s0, length]: the planner picks the shift length it planned with (30 m, shorter if late)
+        self.create_subscription(Float64MultiArray, '/planning/lane_change',
+                                 lambda m: setattr(self, 'lane_change_req', tuple(float(v) for v in m.data)),
+                                 QOS_LATCH)
 
         # CARLA
         self.client = carla.Client(self.p('host'), self.p('port'))
@@ -190,6 +192,17 @@ class CarlaBridge(Node):
         # weather (S5) before anything is spawned; restored in cleanup()
         self.weather = SceneWeather(carla, self.world, self.scn.get('weather'), self.get_logger())
         self.weather.apply()
+        # traffic lights: the stack does not read signals (out of scope). The one-lap route passes
+        # signalled junctions, so the scenario can hold every light green ("traffic_lights: green")
+        # instead of letting the car run a red light. Restored (unfrozen) in cleanup().
+        self.lights_frozen = False
+        if str(self.scn.get('traffic_lights', '')).lower() == 'green':
+            for tl in self.world.get_actors().filter('traffic.traffic_light'):
+                tl.set_state(carla.TrafficLightState.Green)
+                tl.set_green_time(10000.0)
+            self.world.freeze_all_traffic_lights(True)
+            self.lights_frozen = True
+            self.get_logger().info('traffic lights: all green and frozen for this scenario')
         self.world.tick()
 
         # route + ego
@@ -385,8 +398,12 @@ class CarlaBridge(Node):
         if self.lane_change_req is None or self.lane_change_done or not cfg.get('enabled'):
             return
         self.lane_change_done = True
-        s0, length = self.lane_change_req, float(cfg.get('length', 30.0))
-        width = self.route.change_lane_left(s0, length)
+        req = self.lane_change_req
+        s0 = req[0]
+        length = req[1] if len(req) > 1 else float(cfg.get('length', 30.0))
+        hold = cfg.get('return_after')       # m in the left lane before coming back (None: stay)
+        hold = None if hold is None else float(hold)
+        width = self.route.change_lane_left(s0, length, hold)
         if width is None:
             self.get_logger().warn(f'lane change at s={s0:.1f} refused: no same-direction lane on the left')
             self._event(stamp, frame, 'lane_change_refused', 0, s0, 'no left lane')
@@ -394,8 +411,9 @@ class CarlaBridge(Node):
         if self.own is not None:
             self.own.set_path(self.route.drive_xy(self.ego_offset))
         self._publish_route(stamp)
-        self.get_logger().info(f'lane change: left {width:.2f} m from s={s0:.1f} over {length:.0f} m')
-        self._event(stamp, frame, 'lane_change', 0, s0, f'left {width:.2f} m over {length:.0f} m')
+        back = '' if hold is None else f', back from s={s0 + length + hold:.1f}'
+        self.get_logger().info(f'lane change: left {width:.2f} m from s={s0:.1f} over {length:.0f} m{back}')
+        self._event(stamp, frame, 'lane_change', 0, s0, f'left {width:.2f} m over {length:.0f} m{back}')
 
     def _publish_map(self, stamp):
         path = Path()
@@ -812,6 +830,12 @@ class CarlaBridge(Node):
                 self.ego.destroy()
             self.world.tick()
         finally:
+            if getattr(self, 'lights_frozen', False):
+                try:
+                    self.world.freeze_all_traffic_lights(False)
+                    self.world.reset_all_traffic_lights()
+                except RuntimeError as e:
+                    self.get_logger().error(f'traffic light restore failed: {e}')
             if self.weather is not None:
                 try:
                     self.weather.restore()

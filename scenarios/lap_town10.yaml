@@ -1,0 +1,69 @@
+# One lap of Town10 through a school area (Kim Jaewon 12/14): the scenario events on one
+# continuous route, driven by the same stack (pp_bringup demo.launch.py, rule_stops:=true).
+# Route from scripts/find_lap.py (12/14 lab run): spawn 10, four right turns (branch points at
+# s 161.8 / 301.0 / 366.2 / 553.2), two-lane straights 0-97, 249-303, 326-368, 389-488, 640-696.
+#
+#   s   50   S8  van stopped in the ego lane -> LiDAR in-lane obstacle -> left lane, back after it
+#   s  167   S5  unsignalled crosswalk (after the first right turn): stop, 2 s, go
+#   s  189   S5  unsignalled crosswalk: stop, 2 s, go
+#   s  280   S2  van parked at the kerb, a child steps out from behind it
+#   s  440   S6  school bus stopped at the kerb: stop behind it 3 s, pass at <= 10 km/h
+#
+# The whole lap is a school zone (30 km/h). The stack does not read traffic signals (out of
+# scope), so the signalled junctions (crosswalks at s 316 / 368 / 383) are held green.
+# Speed-limit-30 signs do not exist in Town10: scenario 3 (sign) runs on Town01 (find_signs.py).
+id: LAP
+variant: town10_lap
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 4000
+
+traffic_lights: green
+
+route:
+  start_spawn_index: 10
+  turns: [right, right, right, right]
+  length: 690.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 680.0, speed_limit: 8.33}
+
+rule_stops:
+  - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
+  - {kind: CROSSWALK, s: 188.0, dwell: 2.0}
+
+lane_change:
+  enabled: true
+  length: 30.0
+  return_after: 18.0        # m in the left lane after the shift, then back over the same length
+
+events:
+  - name: S8_van_in_lane
+    occluder:
+      blueprint: vehicle.mercedes.sprinter
+      s: 50.0
+      placement: ego_lane
+      spawn_dz: 0.3
+  - name: S2_parked_crossing
+    occluder:
+      blueprint: vehicle.mercedes.sprinter
+      s: 280.0
+      lane_intrusion: 0.3
+      spawn_dz: 0.3
+    pedestrian:
+      enabled: true
+      blueprint: child
+      ahead_of_occluder: 0.6
+      side_gap: 0.3
+      trigger_distance: 8.0
+      speed: 2.0
+      cross_distance: 7.0
+  - name: S6_school_bus
+    occluder:
+      blueprint: vehicle.mitsubishi.fusorosa
+      front_s: 440.0
+      lane_intrusion: 0.0
+      spawn_dz: 0.3
