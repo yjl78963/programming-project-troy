@@ -118,11 +118,27 @@ def main():
         res = [lo.update(cloud(25+0.4*k, 0.0), (25+0.4*k, 0, 0), (0, 0, 0, 1), 25+0.4*k, route, project_points)
                for k in range(4)]
         ok &= check('lane obstacle: van in the lane at s 68, stationary after 4 frames',
-                    res[0] is not None and not res[0][1] and res[-1][1] and abs(res[-1][0]-68.0) < 0.01, str(res[-1]))
+                    res[0] is not None and not res[0][1] and res[-1][1] and res[-1][3] and abs(res[-1][0]-68.0) < 0.01, str(res[-1]))
         lo.reset()
         side = [lo.update(cloud(25, 2.3), (25, 0, 0), (0, 0, 0, 1), 25, route, project_points) for _ in range(4)]
         ok &= check('lane obstacle: vehicle beside the lane (inner edge 1.3 m) ignored, ground ignored',
                     side[-1] is None, str(side[-1]))
+        # person (0.4 m wide) in the lane: stop cap only, not a vehicle -> no lane change
+        lo.reset()
+        person = lambda ex: np.array([(60.0, y, z) for y in (-0.2, 0.0, 0.2) for z in np.arange(0.1, 1.3, 0.2)]) \
+            - np.array((ex, 0.0, 2.0))
+        r = [lo.update(person(30), (30, 0, 0), (0, 0, 0, 1), 30, route, project_points) for _ in range(4)]
+        ok &= check('lane obstacle: child in the lane -> obstacle, not a vehicle', r[-1] is not None and not r[-1][3], str(r[-1]))
+        # bus vs van height: side face of a 3.3 m bus / 2.56 m van at lateral 2.0..2.5, s 60..72
+        def side(top):
+            return np.array([(x, 2.2, z) for x in np.arange(60, 72, 0.3) for z in np.arange(0.3, top, 0.25)]) \
+                - np.array((30.0, 0.0, 2.0))
+        lo.reset(); lo.update(side(3.3), (30, 0, 0), (0, 0, 0, 1), 30, route, project_points)
+        nb = lo.tall_in(60, 72, 1.8, 3.0)
+        lo.reset(); lo.update(side(2.56), (30, 0, 0), (0, 0, 0, 1), 30, route, project_points)
+        nv = lo.tall_in(60, 72, 1.8, 3.0)
+        ok &= check('bus check: 3.3 m side has long tall edge, 2.56 m van none', nb[0] >= 5 and nb[1] >= 1.5 and nv[0] == 0,
+                    f'bus {nb}, van {nv}')
     except ImportError as error:
         print(f'SKIP lane obstacle ({error})')
     print('ALL PASS' if ok else 'SOME FAILED')

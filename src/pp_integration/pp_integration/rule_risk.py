@@ -44,9 +44,9 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               bus_class='bus', bus_min_score=0.5, bus_min_height_px=40.0, bus_frames=3,
               bus_window_frames=5, lane_change=True, lane_change_length=30.0,
               lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
-              sign_min_height_px=14.0, sign_frames=3, sign_limit=8.33,
+              sign_min_height_px=10.0, sign_frames=3, sign_limit=8.33,
               lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
-              lane_obstacle_min_length=25.0, lidar_z=2.0)
+              lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9)
 
 
 def make_class(base):
@@ -62,6 +62,10 @@ def make_class(base):
                                      bus_max_gap=float(p('bus_max_gap')), bus_dwell=float(p('bus_dwell')),
                                      bus_pass_speed=float(p('bus_pass_speed')))
             self.school_bus = bool(p('school_bus'))
+            # a school bus is taller than a van: LiDAR roof height of the candidate (12/14 S2 run:
+            # rule_v1 called the 2.56 m sprinter a bus and the car stopped for a bus that was not there)
+            self.bus_min_top = float(p('bus_min_top_m'))
+            self._bus_heights = {}
             path = os.path.expanduser(str(p('rule_scenario')))
             stops = []
             if path:
@@ -190,18 +194,38 @@ def make_class(base):
             t = ego.header.stamp.sec+ego.header.stamp.nanosec*1e-9
             added = []
             zone = self.message('zone', ego.tick)
+            obstacle = self._lane_obstacle(ego) if self.lane_obstacle else None
             if zone is not None:
                 if self.school_bus:
-                    added = self.rule.observe_occlusions(ego.route_s, [
-                        (o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions],
-                        self.bus_seen())
+                    occl = [(o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions]
+                    seen = self.bus_seen()
+                    if seen and self.lane_obstacle:
+                        tall = []
+                        for o in occl:
+                            # the near side face of the candidate: |lateral| 1.0+gap-0.2 .. +1.0
+                            n, spread = self.lo.tall_in(o[1], o[1]+12.0, max(0.0, 0.8+o[3]), 2.0+o[3],
+                                                        self.bus_min_top, 3.8)
+                            best = self._bus_heights.get(o[0], (0, 0.0))
+                            self._bus_heights[o[0]] = (max(best[0], n), max(best[1], spread))
+                            n, spread = self._bus_heights[o[0]]
+                            ok = n >= 5 and spread >= 1.5
+                            if ok:
+                                tall.append(o)
+                            key = ('logged', o[0])
+                            if key not in self._bus_heights and (ok or o[1]-(ego.route_s+self.rule.front) < 15.0):
+                                self._bus_heights[key] = True
+                                self.get_logger().info(
+                                    f'bus check: camera bus, LiDAR candidate {o[0]} at s={o[1]:.1f}: {n} returns '
+                                    f'{self.bus_min_top:.1f}-3.8 m high over {spread:.1f} m -> '
+                                    f'{"school bus" if ok else "too low for a bus (van?)"}')
+                        occl = tall
+                    added = self.rule.observe_occlusions(ego.route_s, occl, seen)
                 if self.lane_change and not self.lc_sent:
                     self._lane_change(ego, zone)
             cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
-            obstacle = self._lane_obstacle(ego) if self.lane_obstacle else None
             if obstacle is not None:
-                s_near, still, n = obstacle
-                if still and self.lane_change and not self.lc_sent:
+                s_near, still, n, vehicle = obstacle
+                if still and vehicle and self.lane_change and not self.lc_sent:
                     occl = [('LIDAR_LANE', s_near, s_near+6.0, 0.0)]
                     for length in (self.lc_length, 0.5*(self.lc_length+self.lc_min_length), self.lc_min_length):
                         s0, why = lane_change_start(ego.route_s, occl, length=length,

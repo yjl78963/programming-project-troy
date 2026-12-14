@@ -10,6 +10,7 @@ speed request at crosswalk / school-bus stops. The hash-pinned files are not mod
     ... school_bus:=false     # crosswalk stops only
 """
 import importlib.util
+import sys
 import os
 from pathlib import Path
 
@@ -66,11 +67,15 @@ def generate_launch_description():
             os.path.expanduser(RULE_MODEL)) else "['bus']"),
         _Switch(trial, rule_node),
         # camera rule detector: our yolo_detector a second time, separate weights and topic
-        Node(package='pp_detection', executable='yolo_detector', name='rule_detector',
+        # pp_integration.rule_detector: runs after fusion has finished the tick (not at the same
+        # time as the C3 person detector, which kept the perception->judgment p95 over 50 ms);
+        # full 1280 width and 10 px boxes so a 30 km/h sign is read ~30 m ahead, not ~11 m
+        Node(executable=sys.executable, arguments=['-m', 'pp_integration.rule_detector'],
+             name='rule_detector',
              output='screen', condition=IfCondition(LaunchConfiguration('rule_stops')),
              parameters=[{'use_sim_time': True, 'model': LaunchConfiguration('rule_model'),
                           'classes': LaunchConfiguration('rule_classes'),
-                          'imgsz': 640, 'conf': 0.4, 'half': True, 'min_box_height': 20.0,
+                          'imgsz': 1280, 'conf': 0.4, 'half': True, 'min_box_height': 10.0,
                           'publish_debug_image': False, 'log_every': 200}],
              remappings=[('/perception/detections', '/perception/rule_detections'),
                          ('/perception/debug_image', '/perception/rule_debug_image')]),

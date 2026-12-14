@@ -12,7 +12,11 @@ at least `min_height`) is the obstacle's near face. It counts as stationary when
 within `still_tol` m over `frames` consecutive LiDAR frames (route s is a map coordinate, so a
 parked object keeps its s while the ego moves).
 
-Output per frame: (s_near, stationary, points) or None. rule_risk.py uses it to request the lane
+Output per frame: (s_near, stationary, points, vehicle) or None; vehicle = the near face is at
+least `vehicle_width` m wide across the lane (a car or van; a pedestrian is not: no lane change
+for a person, only the stop cap). Points past the route end are ignored. The last frame's points
+(route s, lateral, height above the ego ground, up to 5 m) are kept for tall_in(): the school
+bus check (rule_risk.py) asks whether a roadside LiDAR candidate is taller than a van. rule_risk.py uses it to request the lane
 change (lane_change_start) and, until the lane is free, caps the speed so the car stops
 `stop_gap` m behind it.
 """
@@ -33,12 +37,26 @@ def quat_to_rot(x, y, z, w):
 
 class LaneObstacle:
     def __init__(self, *, half_width=1.0, margin=0.2, offset=0.0, front=2.4, horizon=50.0,
-                 min_points=6, min_height=0.6, frames=4, still_tol=0.6, lidar_z=2.0):
+                 min_points=6, min_height=0.6, frames=4, still_tol=0.6, lidar_z=2.0,
+                 vehicle_width=1.2):
         self.half, self.margin, self.offset = half_width, margin, offset
         self.front, self.horizon = front, horizon
         self.min_points, self.min_height = min_points, min_height
         self.frames, self.still_tol, self.lidar_z = frames, still_tol, lidar_z
+        self.vehicle_width = vehicle_width
         self.history = []
+        self.last = None             # (s, lateral, height) of the last frame, 0.3..5 m high
+
+    def tall_in(self, s0, s1, lat_min, lat_max, h_min=2.9, h_max=3.8):
+        """LiDAR returns in the last frame with route s in [s0, s1], |lateral| in
+        [lat_min, lat_max] and height h_min..h_max m above the ego ground: (count, s spread).
+        The upper edge of a bus side (3.3 m) is long; a pole is thin; a van (2.6 m) has none."""
+        if self.last is None:
+            return 0, 0.0
+        s, lat, h = self.last
+        m = ((s >= s0) & (s <= s1) & (np.abs(lat) >= lat_min) & (np.abs(lat) <= lat_max)
+             & (h >= h_min) & (h <= h_max))
+        return int(m.sum()), float(np.ptp(s[m])) if m.any() else 0.0
 
     def reset(self):
         self.history = []
@@ -55,26 +73,31 @@ class LaneObstacle:
         keep = ~body & (p[:, 0] > 0.0) & (p[:, 0] <= self.horizon+self.front) & (np.abs(p[:, 1]) <= 6.0)
         p = p[keep]
         found = None
+        self.last = None
         if len(p):
             world = p @ quat_to_rot(*ego_quat).T + np.asarray(ego_xyz, dtype=float)
             h = world[:, 2]-ego_xyz[2]
-            world = world[(h >= 0.3) & (h <= 2.5)]
+            keep = (h >= 0.3) & (h <= 5.0)
+            world, h = world[keep], h[keep]
             if len(world):
                 s, lat = project(route, world)
+                self.last = (s, lat, h)
+                route_len = float(np.linalg.norm(np.diff(np.asarray(route, dtype=float), axis=0), axis=1).sum())
                 ahead = s-(ego_s+self.front)
-                sel = (np.abs(lat-self.offset) <= self.half+self.margin) & (ahead > 0.0) & (ahead <= self.horizon)
-                s, z = s[sel], world[sel, 2]
+                sel = ((np.abs(lat-self.offset) <= self.half+self.margin) & (ahead > 0.0)
+                       & (ahead <= self.horizon) & (s <= route_len) & (h <= 2.5))
+                s, z, lat = s[sel], world[sel, 2], lat[sel]
                 if len(s):
                     cells = np.floor(s/0.5).astype(int)
                     for c in np.unique(cells):          # sorted: nearest first
                         # a cell and its neighbour (1 m) so a face split over two bins still counts
                         m = (cells >= c) & (cells <= c+1)
                         if m.sum() >= self.min_points and np.ptp(z[m]) >= self.min_height:
-                            found = (float(s[m].min()), int(m.sum()))
+                            found = (float(s[m].min()), int(m.sum()), bool(np.ptp(lat[m]) >= self.vehicle_width))
                             break
         if found is None:
             self.history = []
             return None
         self.history = (self.history+[found[0]])[-self.frames:]
         still = len(self.history) == self.frames and max(self.history)-min(self.history) <= self.still_tol
-        return found[0], still, found[1]
+        return found[0], still, found[1], found[2]
