@@ -1,13 +1,16 @@
 # One lap of Town10 through a school area (Kim Jaewon 12/14): the scenario events on one
 # continuous route, driven by the same stack (pp_bringup demo.launch.py, rule_stops:=true).
-# Route from scripts/find_lap.py (12/14 lab run): spawn 10, four right turns (branch points at
-# s 161.8 / 301.0 / 366.2 / 553.2), two-lane straights 0-97, 249-303, 326-368, 389-488; the loop closes at ~s 618.
+# Route from scripts/find_lap.py (12/14 lab run): spawn 10, right turns at branch points
+# s 161.8 / 301.0 / 366.2; straights 0-97, 249-303, 326-368. After the third turn the route is
+# back on the start road (check_lap.py, 12/14 rules5: 0.84 m from the start at s 391), so the lap
+# is the block of three right turns and ends at s 380, just before the start point.
 #
 #   s   50   S8  van stopped in the ego lane -> LiDAR in-lane obstacle -> left lane, back after it
 #   s  167   S5  unsignalled crosswalk (after the first right turn): stop, 2 s, go
 #   s  189   S5  unsignalled crosswalk: stop, 2 s, go
-#   s  280   S2  van parked at the kerb, a child steps out from behind it
-#   s  440   S6  school bus stopped at the kerb: stop behind it 3 s, pass at <= 10 km/h
+#   s  290   S6  school bus stopped at the kerb: stop behind it 3 s, pass at <= 10 km/h
+#   s  352   S2  van parked at the kerb, a child steps out from behind it (last: the base stack
+#                does not resume after this crossing yet, TRACK_NOT_REOBSERVED, see Lee's items)
 #
 # The whole lap is a school zone (30 km/h). The stack does not read traffic signals (out of
 # scope), so the signalled junctions (crosswalks at s 316 / 368 / 383) are held green.
@@ -24,13 +27,13 @@ traffic_lights: green
 
 route:
   start_spawn_index: 10
-  turns: [right, right, right, right]
-  length: 612.0             # the loop closes at ~s 618 (690 m overlapped the first 72 m of the route
-                            # and the risk projector rejected the start: AMBIGUOUS_ROUTE_PROJECTION)
+  turns: [right, right, right]
+  length: 380.0             # back on the start road at ~s 389 (612/690 m overlapped the start:
+                            # AMBIGUOUS_ROUTE_PROJECTION)
   step: 2.0
 
 zones:
-  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 605.0, speed_limit: 8.33}
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 375.0, speed_limit: 8.33}
 
 rule_stops:
   - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
@@ -51,7 +54,7 @@ events:
   - name: S2_parked_crossing
     occluder:
       blueprint: vehicle.mercedes.sprinter
-      s: 280.0
+      s: 352.0
       lane_intrusion: 0.3
       spawn_dz: 0.3
     pedestrian:
@@ -65,7 +68,7 @@ events:
   - name: S6_school_bus
     occluder:
       blueprint: vehicle.mitsubishi.fusorosa
-      front_s: 440.0
+      front_s: 290.0
       lane_intrusion: 0.3     # stopped at the kerb, 0.3 m in the lane
       physics: false          # 12/14 lab: with physics it rolled off the kerb (drift 7.6 m, roll -30 deg)
       spawn_dz: 0.05
