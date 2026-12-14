@@ -139,6 +139,12 @@ def main():
         nv = lo.tall_in(60, 72, 1.8, 3.0)
         ok &= check('bus check: 3.3 m side has long tall edge, 2.56 m van none', nb[0] >= 5 and nb[1] >= 1.5 and nv[0] == 0,
                     f'bus {nb}, van {nv}')
+        # rear face only (ego straight behind, 12/14 S6 run): wide above 2.9 m
+        rear = np.array([(60.0, y, z) for y in np.arange(2.2, 4.6, 0.2) for z in np.arange(0.3, 3.3, 0.25)]) \
+            - np.array((30.0, 0.0, 2.0))
+        lo.reset(); lo.update(rear, (30, 0, 0), (0, 0, 0, 1), 30, route, project_points)
+        nr = lo.tall_in(60, 72, 2.0, 5.2)
+        ok &= check('bus check: rear face of a bus is wide above 2.9 m', nr[0] >= 5 and nr[2] >= 1.0, str(nr))
     except ImportError as error:
         print(f'SKIP lane obstacle ({error})')
     print('ALL PASS' if ok else 'SOME FAILED')

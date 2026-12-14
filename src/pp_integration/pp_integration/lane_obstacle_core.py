@@ -47,16 +47,19 @@ class LaneObstacle:
         self.history = []
         self.last = None             # (s, lateral, height) of the last frame, 0.3..5 m high
 
-    def tall_in(self, s0, s1, lat_min, lat_max, h_min=2.9, h_max=3.8):
+    def tall_in(self, s0, s1, lat_min, lat_max, h_min=2.9, h_max=4.5):
         """LiDAR returns in the last frame with route s in [s0, s1], |lateral| in
-        [lat_min, lat_max] and height h_min..h_max m above the ego ground: (count, s spread).
-        The upper edge of a bus side (3.3 m) is long; a pole is thin; a van (2.6 m) has none."""
+        [lat_min, lat_max] and height h_min..h_max m above the ego ground:
+        (count, s spread, lateral spread). A bus (3.3-4.3 m) shows a wide rear face or a long side
+        above 2.9 m; a van (2.56 m) shows none; a pole is thin in both directions."""
         if self.last is None:
-            return 0, 0.0
+            return 0, 0.0, 0.0
         s, lat, h = self.last
         m = ((s >= s0) & (s <= s1) & (np.abs(lat) >= lat_min) & (np.abs(lat) <= lat_max)
              & (h >= h_min) & (h <= h_max))
-        return int(m.sum()), float(np.ptp(s[m])) if m.any() else 0.0
+        if not m.any():
+            return 0, 0.0, 0.0
+        return int(m.sum()), float(np.ptp(s[m])), float(np.ptp(lat[m]))
 
     def reset(self):
         self.history = []

@@ -1,7 +1,7 @@
 # One lap of Town10 through a school area (Kim Jaewon 12/14): the scenario events on one
 # continuous route, driven by the same stack (pp_bringup demo.launch.py, rule_stops:=true).
 # Route from scripts/find_lap.py (12/14 lab run): spawn 10, four right turns (branch points at
-# s 161.8 / 301.0 / 366.2 / 553.2), two-lane straights 0-97, 249-303, 326-368, 389-488, 640-696.
+# s 161.8 / 301.0 / 366.2 / 553.2), two-lane straights 0-97, 249-303, 326-368, 389-488; the loop closes at ~s 618.
 #
 #   s   50   S8  van stopped in the ego lane -> LiDAR in-lane obstacle -> left lane, back after it
 #   s  167   S5  unsignalled crosswalk (after the first right turn): stop, 2 s, go
@@ -25,11 +25,12 @@ traffic_lights: green
 route:
   start_spawn_index: 10
   turns: [right, right, right, right]
-  length: 690.0
+  length: 612.0             # the loop closes at ~s 618 (690 m overlapped the first 72 m of the route
+                            # and the risk projector rejected the start: AMBIGUOUS_ROUTE_PROJECTION)
   step: 2.0
 
 zones:
-  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 680.0, speed_limit: 8.33}
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 605.0, speed_limit: 8.33}
 
 rule_stops:
   - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
@@ -65,5 +66,6 @@ events:
     occluder:
       blueprint: vehicle.mitsubishi.fusorosa
       front_s: 440.0
-      lane_intrusion: 0.0
-      spawn_dz: 0.3
+      lane_intrusion: 0.3     # stopped at the kerb, 0.3 m in the lane
+      physics: false          # 12/14 lab: with physics it rolled off the kerb (drift 7.6 m, roll -30 deg)
+      spawn_dz: 0.05

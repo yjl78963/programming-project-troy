@@ -202,13 +202,13 @@ def make_class(base):
                     if seen and self.lane_obstacle:
                         tall = []
                         for o in occl:
-                            # the near side face of the candidate: |lateral| 1.0+gap-0.2 .. +1.0
-                            n, spread = self.lo.tall_in(o[1], o[1]+12.0, max(0.0, 0.8+o[3]), 2.0+o[3],
-                                                        self.bus_min_top, 3.8)
-                            best = self._bus_heights.get(o[0], (0, 0.0))
-                            self._bus_heights[o[0]] = (max(best[0], n), max(best[1], spread))
-                            n, spread = self._bus_heights[o[0]]
-                            ok = n >= 5 and spread >= 1.5
+                            # the candidate body: |lateral| from its near edge (1.0+gap) 2 m outward (bus 2.5 m wide)
+                            n, ds, dl = self.lo.tall_in(o[1], o[1]+12.0, max(0.0, 0.8+o[3]), 3.0+o[3],
+                                                        self.bus_min_top, 4.5)
+                            best = self._bus_heights.get(o[0], (0, 0.0, 0.0))
+                            self._bus_heights[o[0]] = (max(best[0], n), max(best[1], ds), max(best[2], dl))
+                            n, ds, dl = self._bus_heights[o[0]]
+                            ok = n >= 5 and (ds >= 1.5 or dl >= 1.0)
                             if ok:
                                 tall.append(o)
                             key = ('logged', o[0])
@@ -216,7 +216,7 @@ def make_class(base):
                                 self._bus_heights[key] = True
                                 self.get_logger().info(
                                     f'bus check: camera bus, LiDAR candidate {o[0]} at s={o[1]:.1f}: {n} returns '
-                                    f'{self.bus_min_top:.1f}-3.8 m high over {spread:.1f} m -> '
+                                    f'{self.bus_min_top:.1f}-4.5 m high, {ds:.1f} m long x {dl:.1f} m wide -> '
                                     f'{"school bus" if ok else "too low for a bus (van?)"}')
                         occl = tall
                     added = self.rule.observe_occlusions(ego.route_s, occl, seen)
