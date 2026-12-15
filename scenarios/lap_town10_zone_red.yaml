@@ -90,8 +90,9 @@ school_dressing:
     - {blueprint: static.prop.schoolzoneboard, s: 300.0, side: right, at: kerb, yaw: 180, ground: true}
     - {blueprint: static.prop.schoolzonefence, s: 20.0, until_s: 90.0, every: 2.0, side: right, at: kerb, ground: true}
     - {blueprint: static.prop.schoolzonefence, s: 197.0, until_s: 243.0, every: 2.0, side: right, at: kerb, ground: true}
-    # red pavement on the ego lane at the zone entrances (8 m x 3.5 m x 8 mm, "어린이" nearest at yaw 0)
-    - {blueprint: static.prop.schoolzoneredpatch, s: 12.0, place: road}
-    - {blueprint: static.prop.schoolzoneredpatch, s: 152.0, place: road}
-    - {blueprint: static.prop.schoolzoneredpatch, s: 302.0, place: road}
+    # red pavement on the ego lane at the zone entrances (8 m x 3.5 m x 8 mm). yaw 180: with yaw 0 the
+    # text read upside down from the ego (rules12 preview)
+    - {blueprint: static.prop.schoolzoneredpatch, s: 12.0, place: road, yaw: 180}
+    - {blueprint: static.prop.schoolzoneredpatch, s: 152.0, place: road, yaw: 180}
+    - {blueprint: static.prop.schoolzoneredpatch, s: 302.0, place: road, yaw: 180}
   children: []
