@@ -143,7 +143,11 @@ class TimedObservationYield(PedestrianYield):
             origin = self.origin_side.get(identifier)
             opposite = (person is not None and origin is not None
                         and person.lateral*origin < -band
-                        and person.lateral*person.v_lateral >= 0)
+                        and (person.lateral*person.v_lateral >= 0
+                             or (abs(person.v_lateral) <= policy.clear_speed
+                                 and max(person.lateral*origin,
+                                         (person.lateral+person.v_lateral*policy.prediction_horizon)*origin)
+                                     < -band-policy.release_margin)))
             behind = (person is not None
                       and person.s+policy.pedestrian_radius < ego_s-braking.rear_offset-braking.pass_margin
                       and person.v_s <= ego_speed)

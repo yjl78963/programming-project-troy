@@ -90,6 +90,18 @@ class RestartBoundaryTests(unittest.TestCase):
             self.core.evaluate(self.tick,54.,0.,8.,())
             self.assertEqual(self.frame().held_ids,(1,))
 
+    def test_crossed_stationary_person_with_inward_velocity_noise_releases(self):
+        self.frame([person()])
+        for index in range(21):
+            result=self.frame([person(lateral=-3.3,vl=.02 if index%2 else -.02)])
+        self.assertFalse(result.held_ids)
+
+    def test_near_edge_or_actual_return_does_not_release(self):
+        for lateral,velocity in ((-1.6,.02),(-3.3,.7)):
+            self.setUp();self.frame([person()])
+            for _ in range(30):result=self.frame([person(lateral=lateral,vl=velocity)])
+            self.assertEqual(result.held_ids,(1,))
+
     def test_no_last_positive_position_never_releases_on_timeout(self):
         self.frame([person()])
         for _ in range(100):

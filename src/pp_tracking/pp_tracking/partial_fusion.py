@@ -31,12 +31,12 @@ class PartialObservationFusion(PresentationFusion):
         self.core=PartialPositionFusion(original.distance_policy,original.position_policy,original.tracker.policy)
         self.status_pub=PartialStatus(self.status_pub,self)
 
-    def finish(self,ego,reason,output=None,*,preserve=False):
+    def finish(self,ego,reason,output=None,*,preserve=False,observation_hold=False):
         core=self.core
         if reason.startswith(('UNLOCALIZED_DETECTIONS_WITHHELD','UNLOCALIZED_DETECTION_GAP_WITHHELD')):
             # Keep valid measurements used to update the tracker; don't poison it with
             # a second, conflicting update(None) for this same frame.
-            return super().finish(ego,reason,None,preserve=True)
+            return super().finish(ego,reason,None,preserve=True,observation_hold=True)
         if (core.output_ready and core.partial_key==(ego.tick,stamp_ns(ego))
                 and reason in ('PUBLISHED','EMPTY_DETECTIONS','VELOCITY_UNCONFIRMED')):
             output=ObjectArray(header=deepcopy(ego.header),tick=ego.tick)
@@ -61,7 +61,7 @@ class PartialObservationFusion(PresentationFusion):
             if info['partial_issues'] or unknown:reason='PUBLISHED_PARTIAL_OBJECTS'
             elif not core.output_tracks:reason='EMPTY_DETECTIONS' if info['empty_detection_frame'] else 'UNLOCALIZED_BOXES_EXCLUDED'
             else:reason='PUBLISHED'
-        return super().finish(ego,reason,output,preserve=preserve)
+        return super().finish(ego,reason,output,preserve=preserve,observation_hold=observation_hold)
 
 
 def main(args=None):

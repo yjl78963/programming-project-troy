@@ -1,3 +1,34 @@
+## 2026-12-16 PR5 rules10/11 후속 수정·재검토 완료 (로컬)
+
+작업본 `/home/jaey/programming-project-troy-fix-20261215`, `feat/yongjae-response-yield-20261215`, 기준e8fdcbd. 7실행소형원본과GitHub PR4/5·팀원최신ce168e4확인. Gmail해당기간알림없음. 기존dirty결합본보존, 새결합검증본 `/home/jaey/programming-project-troy-pr5-review-20261216`.
+
+- 연속25정상틱→50틱창/정상40틱/끝3정상틱/정지0.1m/s이하/최소2.45초. 보류는창을전부지우지않되현재요청은0속도. 실제손실·Health·estop·충돌·held ID보호유지. rules10저장입력gate재계산은양lap최초정지보류후2.75초에해제가능, 실제재주행성공아님.
+- 위치미확정·잘린박스/방위만으로보도보행자제외는근거부족으로채택하지않음. 요청의한계문서화선택. S2·rules9/11일반스쿨존지원완료아님. 지속보류는정지유지하며문제해결로보고하지않음.
+- rules10 node span비활성확인. PJp95 lap84.485/86.983ms; 발행구간31.684/33.235, 발행뒤명령56.348/57.533. p95합산금지. rules11아이Risk응답있는행p95=60.001,없는행830.177ms로응답대기경로확인. 개별노드증가원인미계측. Fusion/Risk입력도착즉시drain, 유휴span미기록, tick/stamp분석연결수정. 새50ms달성미검증.
+- 빌드기본8/결합8패키지PASS, 최종19검사Python609·기존합성ROS36PASS. 보류ROS기본18/규칙18PASS. 타이머없는기본센서pipeline16틱/실제부분Fusion+rule16틱PASS. 팀원규칙코어PASS. 두번째리뷰후계측시작점검증보완, 최종소스해시/결합수정11파일일치.
+- main통합보류. 미래순서선행85cb880→PR4→수정PR5→팀원ce168e4. main은아직선행구현미포함, PR3닫힘/미병합. 상대리뷰·원래bus290 lap2회·S2규칙끔/켬·S6·보도아이/출발점아이·지연재측정gate필요. 새CARLA0회/센서bag재융합0회.
+
+상세 [후속 수정/판정](../pr5_revision_20261216.md), `results/pr5_revision_20261216/verification.json`. 원본/초기검사는 `/home/jaey/pp_notes/pr5_revision_20261215`. 이번변경은로컬커밋, push/PR게시/병합없음. 최종커밋은 `git log -1 --oneline`으로확인한다. 재개첫명령 `git status --short --branch` 후위문서의최종결합·연구실gate를진행한다.
+
+---
+
+## 2026-12-15 팀원 요청 구현·검증·작업브랜치 게시 완료
+
+작업본 `/home/jaey/programming-project-troy-fix-20261215`, 브랜치 `feat/yongjae-response-yield-20261215`. PR4 기준c06f752·팀원 최신26364db 확인. AGENTS.md는 없으며 사용자가 직접 준12/14 협업 지침을 적용했다. 기존 smoke 작업본clean 보존, main/팀원브랜치 변경 없음.
+
+1. 완료: 공유 rules6/7/8의6실행 소형 원본 CSV·이벤트·bridge 해시 확인, same tick/stamp2291→2303 래치와lap_b 반복12틱 보류 추적. Fusion 명시적 보류→Risk 속도0 요청, 정지 후25정상틱 복귀 구현. 실제 손실/Health/estop/충돌/MRM latch 유지. 다음은 연구실 raw2289~2303 재생. 원본 `/pp_archive/2026-12_bags/rules7_20261215/lap_rule/bag`은 이 호스트에 없고 새 센서 재생0회.
+2. 완료(로컬): rules7 S2는ID1 유지·해제 근거 반복 초기화로, 과거ID1+2고착과 다름을 확인. 도로 밖 추가여유·작은속도잡음·기존horizon 조건만 보완. ID이전·다중보행자·고장 latch 회귀 유지. 실제0.1/1배속 S2/S7 재출발은 미검증.
+3. 완료(분석/구성): 기본가장자리LiDAR+person C3는 중앙차량 미지원, 최종결합 rule_risk/LaneObstacle 책임과rule_stops=true/lane_obstacle=true 필수 명시. 팀원 차로변경 중복구현 없음.
+4. 완료(도구): bridge 센서대기/발행/명령/제어 구간과 단계별>50ms율 추가. callback에서terminal Fusion 도착시drain 호출. detector병목 가정 없음. 실제50ms 달성·개선량 미측정.
+5. 검증: 8패키지 빌드, Python595/기존합성ROS36 PASS. 최종19검사release_checks source hash 일치. 새보류ROS 기본/규칙각14 PASS, 실제Fusion→Risk→Supervisor 합성센서16틱 PASS. 별도결합폴더에서PR4+팀원 최신+이번수정 빌드/규칙코어PASS. 계측삽입 위치1곳은기존차로변경 호출과 모두 보존해해결했다. 초기사전검사/시험설정실패는pp_notes/team_20261215/earlier_checks와원본로그에 보존.
+6. 시험행렬: smoke16/비교48 새경로prepared-only. comparison48의시나리오SHA가received_02와48/48동일. 핵심회귀→S1buffer5/S7→전체비교gate, 원래조건변경없음. 최신Git한바퀴는버스362이므로원래290은rules7 저장scenario 바이트그대로재시험해야한다.
+
+상세 근거 `docs/team_response_yield_20261215.md`, 설치/재시험 `docs/lab_team_fix_20261215.md`, 소형결과 `results/team_fix_20261215/summary.json`. 큰자료는 `/home/jaey/pp_notes/team_20261215`, 공유원본 `pp_share/pp_runs/integ/rules{6,7,8}_...`. 새자료 공유목적지는pp_share/pp_runs/integ/teamfix_20261215/<새batch>. 연구실수집 김재원·분석 이용재,12/16통합전우선시험시각은협의필요. 수집exit0/review완료는시나리오합격아님.
+
+게시 완료: 구현·검증 커밋 `edf32ae1a1168cfe7b6da46d154775c6c85e7d1d`를 작업브랜치에 일반push하고 원격SHA 일치 확인. [후속 Draft PR #5](https://github.com/yjl78963/programming-project-troy/pull/5) 생성, base는 PR4 head. 이 게시영수증만 더한 최종 HEAD는 `git rev-parse HEAD`와 원격으로 확인한다. 자동병합/force/main push 없음. 다음첫명령 `git status --short --branch`와`git rev-parse HEAD`; 게시완료뒤다음은연구실안내의새clone/결합/원본재생이다. 기존실행/유효검증은재사용한다.
+
+---
+
 ## 2026-12-14 GitHub 공유 요청 체크포인트
 
 **게시 확인 완료:** 일반 push로 작업 브랜치를 생성했고 [Draft PR #4](https://github.com/yjl78963/programming-project-troy/pull/4)를 새로 만들었다. Base는 feat/yongjae-final-validation-20261130/85cb880이며 PR3은 재사용하지 않았다. 첫 게시 SHA는 `458ff79f52a9047acd89f7a6aa49b3e88ee7717f`; 이 링크 기록을 포함한 최신 SHA는 `git rev-parse HEAD`와 PR head_sha로 확인한다. [GitHub 실행 안내](https://github.com/yjl78963/programming-project-troy/blob/feat/yongjae-lab-smoke-20261214/docs/lab_smoke_received_20261214.md)에 새 clone/checkout·C3·빌드·검사·수집 명령이 있다. Draft 유지, 병합·main 변경·force push 없음.
@@ -277,3 +308,5 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 ```
 
 순서는 S3 baseline/latest(같은 C3/conf0.7/half=false/seed1/realtime0.1/1m/s, A+B+taper만 비교 선택) → 실패 분석·영향 시험 재실행 → S2 4.5/8/14m → 선행 통과 뒤 양보·재관측 정책과 S7이다. GT는 평가 전용으로만 쓴다. MRM/MRC는 일반 양보 정지와 구분하고 운영자 리셋 없이 자동 해제하지 않는다. 최종 커밋·push·PR 정책은 **로컬 커밋만**이다.
+
+최종 검사 원본 전체는 `/home/jaey/pp_notes/team_20261215/release_checks_full`에 보존했다. Git에는 원래 validation/source hashes·작은 로그·관측 배열을 제외한 ROS 요약과 원본SHA만 넣었다.

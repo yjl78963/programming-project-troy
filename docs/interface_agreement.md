@@ -510,3 +510,26 @@ B예요. 위치·속도는 따로 적지 않으면 `map` 프레임 기준이에�
 
 - [ ] **첫 통합 날짜:** 스텁을 섞어서라도 브리지 → 인지 → 판단 → 제어가
   한 바퀴 도는 날 → 가안: 11/11(수)
+
+
+## 2026-12-15 Fusion observation hold contract (additive, no pp_msgs change)
+
+/perception/fusion_status is also a Risk input. Exactly one fusion_tracker status with
+map header, the same ego tick/stamp, WARN level and observation_state=WITHHELD means
+all sensor messages, headers, transforms and core input validation completed within
+the Fusion deadline, but position/velocity could not be confirmed. It is not an empty
+ObjectArray and not sensor health evidence. Other errors and missing status remain
+missing/invalid input; human-readable message alone never authorizes this path.
+Risk emits a current zero-speed request with FUSION_OBSERVATION_HOLD and the original
+reason. Pedestrian memory and collision emergency remain active. Recovery requires
+a window of 50 current consecutive ticks while stopped (<=0.1m/s), at least 40 complete
+non-emergency frames (80%), the last 3 frames complete, and a >=2.45s simulation-time span.
+An explicit hold stays zero speed and counts as a bad sample without clearing the window.
+Movement, missing ticks or >250ms stamp gaps clear the window; duplicates do not advance it.
+A new hold after release rearms the gate. Persistent unknown boxes never authorize motion.
+The 80% threshold is an experimental liveness setting, not a probabilistic safety claim.
+Unlocalized/truncated sidewalk detections have no validated off-path certificate and remain
+holds; this is an explicit unsupported case, documented in docs/pr5_revision_20261216.md.
+Health, estop and MRM/MRC/operator-reset protections remain in
+Supervisor. Long explicit holds stay stopped; true loss still uses existing grace/latch.
+Duplicate conflicting status/header, past ticks and mismatched stamps cannot recover.

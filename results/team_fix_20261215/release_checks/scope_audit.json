@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "checks": {
+    "S7_active_restart_definition": true,
+    "legacy_S7_unchanged": true,
+    "native_source_frozen": true,
+    "decisions_frozen": true,
+    "entry_band_fixed": true,
+    "no_posthoc_unavoidable_exclusions": true,
+    "stopping_infeasibility_not_collision_claim": true,
+    "creep_requested_grid_complete": true,
+    "all_selected_followups_in_launch": true,
+    "legacy_wire_kept": true,
+    "all_required_modules_exist": true
+  },
+  "local_implementation_registry": {
+    "D_recovery5": "src/pp_planning/pp_planning/response_grace.py",
+    "E2_positive_visibility": "src/pp_planning/pp_planning/lidar_visibility.py",
+    "B_positive_pedestrian_release": "src/pp_planning/pp_planning/presentation_yield.py",
+    "C_bounded_curve_attitude": "src/pp_safety/pp_safety/swept_aeb_trial.py",
+    "G_sensor_candidate_and_offset": "src/pp_planning/pp_planning/lidar_occluder_core.py",
+    "F_preview_tolerance": "src/pp_planning/pp_planning/occlusion_creep.py",
+    "quality_legacy_contract": "src/pp_tracking/pp_tracking/partial_fusion.py",
+    "perception_judgment_clock": "src/pp_bridge/pp_bridge/evaluation_capture.py"
+  },
+  "decisions": {
+    "schema": "troy.final.decisions.v2",
+    "s7": {
+      "active": "s7_consecutive_final_restart.yaml",
+      "restart_threshold_mps": 0.2,
+      "legacy": "s7_consecutive.yaml",
+      "legacy_threshold_mps": 1.0,
+      "reason": "Demonstrate actual restart before second child; retain completed first crossing, positive front gap, hidden entry and settle ticks."
+    },
+    "entry_speed": {
+      "definition": "first recorded ego speed at scenario_start, after explicit initial velocity setup",
+      "absolute_tolerance_mps": 0.15,
+      "relative_tolerance": 0.05
+    },
+    "feasibility": {
+      "reaction_time_s": 1.0,
+      "a_brake_mps2": 4.0,
+      "stop_margin_m": 2.0,
+      "definition": "Declared stopping-model screen at pedestrian trigger. Not a claim that collision is unavoidable; passing-before-crossing and actual braking physics remain separate.",
+      "physical_calibration_verified": false,
+      "unavoidable_exclusions": []
+    },
+    "response_recovery_ticks": 5,
+    "clearance": {
+      "enabled": true,
+      "positive_frames": 5,
+      "window": "behind candidate far edge",
+      "empty_or_missing_is_not_clear": true
+    },
+    "aeb_path_model": "bounded_swept",
+    "wire": {
+      "schema_change": false,
+      "uncertain_object": "confidence=0 and num_points=0; coordinates retained, velocity invalid",
+      "consumer_action": "AEB known stop; Risk invalid-input stop through Supervisor. Encoded zero velocity is never reliable stationary motion",
+      "control_qos": "reliable/keep_last5",
+      "sensor_qos": "best_effort; same-host SHM",
+      "reset": "manual supervisor reset only; no expiry-only pedestrian release"
+    }
+  },
+  "unresolved_local_decisions": [],
+  "requires_CARLA_evidence": [
+    "Actual scenario motion/collision/clearance and whole-pipeline timing",
+    "Sensor positive-ray coverage on lab scenes and model assumption validation",
+    "Observed entry bands and measured stopping/creep speed outcomes"
+  ],
+  "scope": "Required final scenarios and original D/E/G/B/C followups. S4/S8-S13/F2-F5 remain explicitly optional in the original README.",
+  "team_agreement_claimed": false,
+  "CARLA_started": false
+}
