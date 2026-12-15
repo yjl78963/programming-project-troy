@@ -1,0 +1,13 @@
+{
+  "code_commit": "edf32ae1a1168cfe7b6da46d154775c6c85e7d1d",
+  "code_remote_sha_verified": true,
+  "branch": "feat/yongjae-response-yield-20261215",
+  "pr": "https://github.com/yjl78963/programming-project-troy/pull/5",
+  "base": "feat/yongjae-lab-smoke-20261214",
+  "draft": true,
+  "merged": false,
+  "review_pending": true,
+  "final_head": "Resolve git rev-parse HEAD after the documentation-only receipt commit; verify matching remote with git ls-remote.",
+  "lab_guide": "docs/lab_team_fix_20261215.md",
+  "remaining_owner": "김재원 수집 / 이용재 분석, 재시험 시각 협의 필요"
+}

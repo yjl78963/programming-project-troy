@@ -4,10 +4,13 @@ zone_manager:
     # Development values; vehicle braking capability is not yet measured.
     default_limit: 12.0
     decel: 2.0
-    buffer_distance: 2.0
+    # Center-based advance for front bumper (~2.4m) and speed tracking lag.
+    # Shared by all lower-limit transitions; do not add another s_start offset.
+    buffer_distance: 5.0
     # Keep at or below the Supervisor response budget, currently 0.8 s.
     reply_timeout: 0.8
     occluder_source: map
+    lidar_adjacent_lane_band: true
     # Geometry test values; replace with measured vehicle width before integration.
     ego_half_width: 1.0
     occlusion_margin: 0.0

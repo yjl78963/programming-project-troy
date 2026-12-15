@@ -1,0 +1,32 @@
+{
+  "path": "/home/jaey/pp_notes/team_20261215/release_checks_full",
+  "sha256": {
+    "check_detection_bag.log": "afa15d565906664cf4b139facdcb0b28a8ad6cbd132f144243cf5456ca84c3dc",
+    "check_detection_metrics.log": "b755bbd94a57ab13602fd25fcfd44ab1e81adea00e7517b9acb974e0d0634ced",
+    "check_driving_metrics.log": "caf6afae38a2380f2e9611e2bb115a9ced8c3d219dbabcd013709fa44e73719a",
+    "diff_whitespace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "followup_ROS.json": "fdde43e7745a9ad988623e06b0a21a09c9537ed0ce18d0fac5799ed5b696e42a",
+    "followup_ROS.log": "071ed45981e254c9bd1d240064fc0ad425d381501e332216de06018a4b46e386",
+    "native_projection.log": "9988498cfb1d562d6f19a13e81fc150cd4ddbdf734ce2d01638db4cf8485db14",
+    "pp_planning_unit.log": "59fe69b16c386fc59af4990a4c13c632286abe0063224e3451ff42ef2999fcc4",
+    "pp_safety_unit.log": "3bf1097b30abab058ed86b170c53005fbe58073c0905902acb68344d31b81b37",
+    "pp_tracking_unit.log": "e26dce2f56a32661c685bf9a74f8ed056de1aca4eb861624a18e40725427caba",
+    "recovery5_ROS.json": "a50474b07e42d874004e5f81331447340fae44a1d44156ff2d924cebd14428a5",
+    "recovery5_ROS.log": "ecefcc54d98a705ee7a1bf4641b3be893964e785d0f159628393a5999df8afff",
+    "s1_ROS.json": "ef6510a53f37ec982b56189de1056aedc44f269e0152c1ecd935b749d1f1ee55",
+    "s1_ROS.log": "c751f6f49a7def81435e40d8b2f670ab7e201d244c557bbb02d4028cf0e1d47b",
+    "scope_audit.json": "7df8c7d55a716c2b5bec35c9d9f3a216454ef7dbbc2877aea1453c0867456f64",
+    "scope_audit.log": "5bc9d4b814bb0f3e82c1bb382605a5e0beeb5d1e03c6ae5c20ff6915bbf38125",
+    "sensor_criteria.log": "bbb7fe8be1c784773d280e500d53ce2c24e9725d5695b8a189a87dcd1d4c0908",
+    "test_finalall.log": "40852336fc20c802e29641b3b681085edbbe4b5b8d3a6306657d9bd3f139acfc",
+    "test_s1_stop.log": "c8cd0219d4cb8a5c301b46e68c914fb4dee5e7c4629b38b9e07b9fb758b40a51",
+    "test_s3_motion.log": "140d34a8ec08e98bf05458dd5611170e9b3c66bdcf4d8920a132395d3bde022c",
+    "test_yield_sequence.log": "c17c5aa1ca6fe06c584c8f2c7ec3f72bb400e0a75cafcfe44d7edc6a924aa443",
+    "validation.json": "dd4e00dd351874c5c648bb708ea1f859919a87ec2f53e19f3ee621e4f0da613b",
+    "yield_restart_ROS.json": "3333b7c82faaf3393ca0e3afa659d43344fc47a5d531fad55f7f7955fa14b6ba",
+    "yield_restart_ROS.log": "ff487931ce1f95f061e6c9d4393a43fa5faa68513ac09e84594f4bf6ac0cd12e",
+    "zone_deadline_ROS.json": "188f22c06c69942c69e5382c4609a49bb50ca7aec1f886a18553a50430b87d4b",
+    "zone_deadline_ROS.log": "ad9faf6c484aff25e24941cd42ccc7a40181363eb271a0704d2d6f08e4a2ecda"
+  },
+  "qualification": "Only compact synthetic ROS summaries and top-level logs are in Git; generated test bags/CSV and full ROS observations are preserved outside Git."
+}

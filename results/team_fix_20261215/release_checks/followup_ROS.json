@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "actual_ROS_nodes": true,
+  "synthetic_inputs": true,
+  "cases": [
+    {
+      "name": "curve",
+      "status": "passed"
+    },
+    {
+      "name": "pitch",
+      "status": "passed"
+    },
+    {
+      "name": "bound",
+      "status": "passed"
+    },
+    {
+      "name": "uncertain",
+      "status": "passed"
+    },
+    {
+      "name": "fresh_clearance_never_reused_on_missing_cloud",
+      "status": "passed"
+    }
+  ],
+  "CARLA_started": false,
+  "full_result_path": "/home/jaey/pp_notes/team_20261215/release_checks_full/followup_ROS.json",
+  "full_result_sha256": "fdde43e7745a9ad988623e06b0a21a09c9537ed0ce18d0fac5799ed5b696e42a"
+}

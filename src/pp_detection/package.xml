@@ -11,6 +11,7 @@
   <depend>pp_msgs</depend>
   <depend>sensor_msgs</depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>pp_tracking</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>

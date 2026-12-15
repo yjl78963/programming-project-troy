@@ -1,0 +1,40 @@
+[
+  {
+    "capture": "s2_8_cross10",
+    "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+    "scenario_sha256": "9c8a0c949cb37c86025d32d861e11727815355b2b5fbda79f8fd37df10482470",
+    "geometry_source": "Actual light bridge corners + raw route from original S2 with same route configuration; not new CARLA execution",
+    "route_prefix_sha256": "1abfbb8e669e15b241b917c11f69ff35725dcc16e9e5d36138d96a5063378efe",
+    "last_pedestrians": [
+      {
+        "actor_id": 26,
+        "min_lateral": 6.132119823286216,
+        "max_lateral": 6.632121773064436,
+        "outside_5p25_plus_0p5": true
+      }
+    ],
+    "pedestrian_body_separation_m": null
+  },
+  {
+    "capture": "s7_cross10",
+    "source_head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+    "scenario_sha256": "60a742f60c90d956a9b633f0dda92b89a38f95ca4cbce821df622feb9ca32478",
+    "geometry_source": "Actual light bridge corners + raw route from original S2 with same route configuration; not new CARLA execution",
+    "route_prefix_sha256": "1abfbb8e669e15b241b917c11f69ff35725dcc16e9e5d36138d96a5063378efe",
+    "last_pedestrians": [
+      {
+        "actor_id": 34,
+        "min_lateral": 5.631112700862238,
+        "max_lateral": 6.131114650640458,
+        "outside_5p25_plus_0p5": false
+      },
+      {
+        "actor_id": 33,
+        "min_lateral": 6.132119823286216,
+        "max_lateral": 6.632121773064436,
+        "outside_5p25_plus_0p5": true
+      }
+    ],
+    "pedestrian_body_separation_m": 0.0010070799926573779
+  }
+]

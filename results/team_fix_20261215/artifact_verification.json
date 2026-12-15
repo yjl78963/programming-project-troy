@@ -1,0 +1,61 @@
+{
+  "shared_exports": [
+    {
+      "path": "rules6_20261214/lap_rule/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "2503c9124e132a63ac867ee9372b98758fad6a06a5d3e3e9483032af5750120e",
+        "events.json": "0e3cb036e8045cd8bb986619b486c26d9978deedfc8d6ae04c9c36ce4618ed5f"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    },
+    {
+      "path": "rules7_20261215/lap_rule/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "57d16f6781b4624419c5266b98f2741b4ba3b41780ebc630e2098da533da2c9f",
+        "events.json": "141fd83a6a2982158b0d08ae7d6c3826f9c066a1de6ee01f498484cb0daf59f1"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    },
+    {
+      "path": "rules7_20261215/s2_norule_pr4/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "5bb42e7f7ffc2e5c62033c898994967fa801b5bd45b44a8528ce587fe806fb33",
+        "events.json": "9133cf4b34f36d97ac75ec6f7514e244637a839f6880f787e89d4be29f448b0e"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    },
+    {
+      "path": "rules7_20261215/s6_rule_pr4/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "0e91b3a3bbe83a8b48d897bd60e412b926128ae5ef58cddf73cc0ce340228b3a",
+        "events.json": "3221bae573668085c3bb5b93f7142dbf4ff53a957735f410938c9e2e9b7a5d6b"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    },
+    {
+      "path": "rules8_20261215/lap_a/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "34d31023d2cb2ffca97b4d0421f316c5e67cdbcb5183605226c43785f99faa77",
+        "events.json": "88bcba5ae5c4a2fda38f7266242571293b6abbae90f9fcfbf98b0cdc9766dfda"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    },
+    {
+      "path": "rules8_20261215/lap_b/evaluation/summary.json",
+      "outputs_sha256": {
+        "ticks.csv": "9afee44c6954b9a73a9607570dffd5a86aaac1d1220d3860e804a0736d7297ed",
+        "events.json": "c968acd2adba1f83ef1f7df3180b6be1cc99a59ddb54ab37c8085833fa8b28d7"
+      },
+      "bridge_receipt_verified": true,
+      "bag_verified": false
+    }
+  ],
+  "synthetic_stage_receipt_test": "passed",
+  "raw_bags_available": false,
+  "new_CARLA_runs": 0
+}

@@ -5,6 +5,7 @@ import math
 
 from .fusion_distance_core import finite, fuse, validate_transform
 from .tracking_core import Observation, Tracker
+from .pipeline_timing import measure
 
 
 @dataclass(frozen=True)
@@ -84,6 +85,7 @@ class FusionTracking:
             raise ValueError('INVALID_MAP_POSITION')
         return Observation(box.class_name, position, box.score, estimate.num_points)
 
+    @measure('fusion.compute')
     def update(self, ego, detections, points, ground, feet, *, camera, lidar_to_base, base_to_optical):
         def reject(reason, observations=(), issues=()):
             tick, stamp = (ego.tick, ego.stamp_ns) if isinstance(ego, Frame) else (-1, 0)

@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "two_children_stop_release_restart_restop",
+      "status": "passed",
+      "first_release_tick": 26,
+      "second_stop_tick": 28,
+      "second_release_tick": 49,
+      "source": "synthetic_ROS"
+    },
+    {
+      "name": "first_release_same_tick_second_child_still_yields",
+      "status": "passed",
+      "remaining_id": 8,
+      "source": "synthetic_ROS"
+    },
+    {
+      "name": "sensor_latch_survives_positive_pedestrian_release",
+      "status": "passed",
+      "latched": true,
+      "source": "synthetic_ROS"
+    },
+    {
+      "name": "held_id_change_migrates_then_releases",
+      "status": "passed",
+      "old_id": 7,
+      "new_id": 8,
+      "source": "synthetic_ROS"
+    },
+    {
+      "name": "held_id_change_after_immature_frames",
+      "status": "passed",
+      "old_id": 7,
+      "new_id": 8,
+      "source": "synthetic_ROS"
+    }
+  ],
+  "actual_ROS_nodes": true,
+  "synthetic_inputs": true,
+  "CARLA_closed_loop_run": false,
+  "GT_used_for_planning": false,
+  "full_result_path": "/home/jaey/pp_notes/team_20261215/release_checks_full/yield_restart_ROS.json",
+  "full_result_sha256": "3333b7c82faaf3393ca0e3afa659d43344fc47a5d531fad55f7f7955fa14b6ba"
+}

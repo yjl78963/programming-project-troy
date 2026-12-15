@@ -25,3 +25,11 @@ risk_evaluator:
     min_track_age: 2
     route_s_tolerance: 0.5
     ttc_unknown: 1000000.0
+    # Held-ID migration: recent, unique measured continuation only.
+    rebind_distance: 1.0
+    rebind_gap_s: 0.5
+    rebind_residual: 0.35
+    rebind_velocity: 1.0
+    # Explicit Fusion hold recovery; sensor failure grace/latch is independent.
+    observation_recovery_ticks: 25
+    observation_stopped_speed: 0.1

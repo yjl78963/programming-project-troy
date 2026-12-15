@@ -101,9 +101,26 @@ def load_receipts(path, run_id, scenario_sha256):
     return meta,frames
 
 
+def project_route_s(point, route):
+    best, along, offset = math.inf, None, 0.
+    for a, b in zip(route, route[1:]):
+        dx, dy = b[0]-a[0], b[1]-a[1]
+        length = math.hypot(dx, dy)
+        if length <= 1e-6:
+            raise ValueError('INVALID_EVALUATION_ROUTE')
+        raw = ((point[0]-a[0])*dx+(point[1]-a[1])*dy)/length
+        local = max(0., min(length, raw))
+        distance = (point[0]-a[0]-local*dx/length)**2+(point[1]-a[1]-local*dy/length)**2
+        if distance < best:
+            best, along = distance, offset+local
+        offset += length
+    return along
+
+
 def frame_metrics(row, receipt):
     result=dict(front_clearance_m=None, processing_ns=None, geometry_covered=False,
-                command_received=None,gt_visibility_frame_available=None,perception_judgment_ns=None,perception_inputs_current=None)
+                command_received=None,gt_visibility_frame_available=None,perception_judgment_ns=None,perception_inputs_current=None,
+                ego_front_route_s=None)
     if receipt is None:
         return result
     if row['stamp_ns']!=receipt['stamp_ns'] or row['tick']!=receipt['tick']:
@@ -116,6 +133,10 @@ def frame_metrics(row, receipt):
             result['perception_judgment_ns']=end-begin
     result['perception_inputs_current']=receipt.get('perception_inputs_current')
     people=receipt['pedestrians']
+    if row.get('_route_xy'):
+        # Evaluation only: actual CARLA body vertices, converted to ROS map axes.
+        result['ego_front_route_s'] = max(project_route_s((p[0],-p[1]),row['_route_xy'])
+                                         for p in receipt['ego']['front_face'])
     if len({p['actor_id'] for p in people})!=len(people):
         raise ValueError('DUPLICATE_PEDESTRIAN_GEOMETRY')
     if people:

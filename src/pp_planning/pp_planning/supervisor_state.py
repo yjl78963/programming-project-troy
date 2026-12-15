@@ -7,6 +7,7 @@ reset is a one-update event. No ROS messages or timers are created here.
 from dataclasses import dataclass
 import math
 from typing import Optional
+from pp_tracking.pipeline_timing import measure
 
 from .supervisor_core import Decision
 
@@ -52,6 +53,7 @@ class SupervisorState:
                           self.cause_kind or 'reset_hold', reason)
         return StateOutput(self.mode, target, reason, accepted)
 
+    @measure('supervisor.state_compute')
     def update(self, decision, *, speed, sim_time, estop=False,
                reset=False, normal_mode='NORMAL'):
         if normal_mode not in ('NORMAL', 'SCHOOL_ZONE'):

@@ -1,0 +1,12 @@
+== /home/rvlab/pp_final_runs/lat_20261213/s3_latest_rt1_low camera 1280x720 bgr8 2.8MB | lidar 29889 pts 0.48MB
+  /ego/lidar/points                n=1200 med=    1.9 p95=    4.8 ms (camera recv -> this recv)
+  /perception/detections           n=1200 med=   20.8 p95=   24.9 ms (camera recv -> this recv)
+  /perception/objects              n= 276 med=   34.6 p95=   44.6 ms (camera recv -> this recv)
+  /planning/zone_info              n=1200 med=   27.5 p95=   32.3 ms (camera recv -> this recv)
+  /planning/occluder_status        n=1200 med=   27.6 p95=   32.5 ms (camera recv -> this recv)
+  /planning/risk                   n= 276 med=   44.9 p95=   55.8 ms (camera recv -> this recv)
+  /planning/risk_status            n=1200 med=  613.3 p95=  620.1 ms (camera recv -> this recv)
+  /planning/speed_requests         n=1200 med=   27.5 p95=   32.2 ms (camera recv -> this recv)
+  /control/target_speed            n=1200 med=  814.0 p95=  819.4 ms (camera recv -> this recv)
+  /control/cmd                     n=1200 med=  814.4 p95=  819.7 ms (camera recv -> this recv)
+LOW summary {'route_finished': False, 'collision_observed': False, 'perception_judgment_p95_ms': 829.461015, 'bridge_cycle_mean_ms': 681.643997396666, 'bridge_cycle_p95_ms': 868.434357, 'traversal_time_s': None}

@@ -15,7 +15,7 @@ TOPICS={'/map/route','/map/static_obstacles','/ego/state','/clock','/control/tar
         '/system/health','/sim/events','/sim/fault','/planning/risk_status',
         '/perception/detections','/sim/gt/actors','/planning/aeb_status','/perception/fusion_status','/planning/occluder_status',
         '/system/supervisor_response_grace','/planning/zone_info','/planning/speed_requests','/planning/risk'}
-FIELDS=['tick','stamp_ns','route_s','speed','accel','target_count','target_speed',
+FIELDS=['tick','stamp_ns','route_s','ego_front_route_s','speed','accel','target_count','target_speed',
         'emergency','source','mode','mode_reason','risk_status','aeb_status','fusion_status',
         'occluder_status','objects_count','front_clearance_m','processing_ns',
         'geometry_covered','command_received','response_grace','diagnostic_values_json',
@@ -78,6 +78,7 @@ def read_bag(bag,ego_lateral_offset=0.):
         key=(row['tick'],row['stamp_ns'])
         row.update(map_candidate_reference_json=None,map_reference_status='MISSING_REFERENCE')
         route=next((m for t,m in reversed(contexts['/map/route']) if t<=row['stamp_ns']),None)
+        row['_route_xy'] = [(p.pose.position.x,p.pose.position.y) for p in route.poses] if route else None
         obstacles=next((m for t,m in reversed(contexts['/map/static_obstacles']) if t<=row['stamp_ns']),None)
         if route is not None and obstacles is not None:
             from pp_planning.zone_info_node import route_points,obstacle_boxes

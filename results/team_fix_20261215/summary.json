@@ -1,0 +1,43 @@
+{
+  "status": "passed_local_scope",
+  "base_pr4_head": "c06f752dfd6f908f057914642dacab7e69a60a26",
+  "team_head": "26364db4aae83c1b961079517124103fc44d01be",
+  "build_packages": 8,
+  "build_seconds": 34.9,
+  "combined_build_packages": 8,
+  "combined_build_seconds": 36.9,
+  "python_tests": 595,
+  "existing_synthetic_ROS_cases": 36,
+  "new_hold_ROS_cases_per_path": 14,
+  "actual_Fusion_to_Risk_to_Supervisor_synthetic_ticks": 16,
+  "new_CARLA_runs": 0,
+  "raw_sensor_replays_this_session": 0,
+  "shared_export_runs": 6,
+  "comparison_entries": 48,
+  "comparison_scenario_hashes_identical_to_received_02": true,
+  "source_sha256": {
+    "src/pp_planning/pp_planning/risk_node.py": "c5b9f9b2ddd8b22e8f2c1ea23f4e942bdf7d4b2b08d6e7b452d93852e4b41a11",
+    "src/pp_planning/pp_planning/risk_integration.py": "9b66a3bf9fbc7d4c2be0864c43b327c1191cb6cafa68be63926065953aa973cf",
+    "src/pp_planning/pp_planning/presentation_yield.py": "eb177a74c6f452d6ad9139cdf5d708c0d86960f1962d01c52947cd8f56eda050",
+    "src/pp_planning/pp_planning/presentation_risk.py": "e68b4fdbbd77a34c42dca418a8260731fe6d23fd9433fd83fcb1989d961c7a30",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "1d310858b91851b8d69c58e1539ee9d1262b60b7bb122bc41545406efbcad509",
+    "src/pp_tracking/pp_tracking/partial_fusion.py": "e9a000b3f3b4c54d924aa87a8a223c1a9b3375bc5e40fd1e46dd18efbb645672",
+    "src/pp_bridge/pp_bridge/bridge_node.py": "963128b933ae60c36712290087ea5297f420f29a514f155d017e79cde88989fd",
+    "src/pp_bridge/pp_bridge/evaluation_capture.py": "2837a25b9e21aa524495a18cd4b2b0e32bf14fa92346121b6726e4cab2b525b9",
+    "scripts/analyze_pipeline_timing.py": "c9c3c148a47a2ce7daf93428d8cb2ab710f45d6665547bf76c0644a476fca2ee",
+    "scripts/check_observation_hold_ros.py": "8382bfa19cc4e51506024e2620d7b581e1c6a86e2303f712804ce122b0034123",
+    "scripts/check_hold_pipeline_ros.py": "b48d5835a9ded6c18cd8485b72189a6aa9e4e3eca8853edc8579060be4e8ec76",
+    "scripts/analyze_team_20261215.py": "5170c091ce2f8c52bbe0fba85e0af827acebf4098a44671567341a9413f3251e",
+    "src/pp_bringup/config/risk_evaluator.yaml": "3a765a21bd970a619a5639e2f0ce23613d247ed207661235371be4070c539c2e"
+  },
+  "combined_folder": "/home/jaey/programming-project-troy-combined-20261215",
+  "combined_resolution": "Kept sensor_wait_end_ns immediately before existing _maybe_lane_change(stamp, frame); no team lane-change code removed.",
+  "previous_attempts": "checks_01/checks_final detected source edits during checks. checks_frozen passed an earlier recovery setting. release_checks is final source; failed harness setup iterations are preserved in pp_notes/team_20261215, not scenario failures.",
+  "remaining": [
+    "raw rules7 ticks2289..2303",
+    "S2 1x/0.1x and S7 restarts",
+    "S6 and original bus290 lap",
+    "S1 buffer5 and comparison48",
+    "full pipeline performance after fix"
+  ]
+}

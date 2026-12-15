@@ -1,0 +1,30 @@
+[
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/smoke_0p1",
+    "entries": 16,
+    "suite": "smoke",
+    "execution": "prepared_only",
+    "CARLA_runs": 0
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/rt1_half_false",
+    "entries": 16,
+    "suite": "smoke",
+    "execution": "prepared_only",
+    "CARLA_runs": 0
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/rt1_half_true",
+    "entries": 16,
+    "suite": "smoke",
+    "execution": "prepared_only",
+    "CARLA_runs": 0
+  },
+  {
+    "batch": "/home/jaey/pp_notes/lab_smoke_20261214/comparison48",
+    "entries": 48,
+    "suite": "comparison",
+    "execution": "prepared_only",
+    "CARLA_runs": 0
+  }
+]

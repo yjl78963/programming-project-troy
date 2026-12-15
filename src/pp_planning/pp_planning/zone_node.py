@@ -1,6 +1,7 @@
 """Speed-request part of ZoneManager. ZoneInfo/occlusions are a later step."""
 
 import math
+from pp_tracking.pipeline_timing import measure
 import time
 
 import rclpy
@@ -66,6 +67,7 @@ class ZoneManager(Node):
         self.sent = None
         self.emit()
 
+    @measure('zone.callback')
     def emit(self):
         if self.ego is None or self.sent == self.key:
             return

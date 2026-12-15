@@ -1,0 +1,24 @@
+== /home/rvlab/pp_final_runs/rt1_20261213/s3_latest_rt1 camera 1280x720 bgr8 2.8MB | lidar 29889 pts 0.48MB
+  /ego/lidar/points                n= 635 med=    3.0 p95=    7.2 ms (camera recv -> this recv)
+  /perception/detections           n= 635 med=   23.9 p95=   37.9 ms (camera recv -> this recv)
+  /perception/objects              n= 632 med=   42.5 p95=   57.9 ms (camera recv -> this recv)
+  /planning/zone_info              n= 635 med=   23.8 p95=   45.6 ms (camera recv -> this recv)
+  /planning/occluder_status        n= 635 med=   24.0 p95=   45.9 ms (camera recv -> this recv)
+  /planning/risk                   n= 631 med=   49.1 p95=   66.1 ms (camera recv -> this recv)
+  /planning/risk_status            n= 635 med=   49.3 p95=   67.1 ms (camera recv -> this recv)
+  /planning/speed_requests         n= 635 med=   23.9 p95=   45.3 ms (camera recv -> this recv)
+  /control/target_speed            n= 635 med=   49.6 p95=   67.1 ms (camera recv -> this recv)
+  /control/cmd                     n= 635 med=   50.0 p95=   67.8 ms (camera recv -> this recv)
+== /home/rvlab/pp_final_runs/rt1_20261213/s2_8_cross10_rt1 camera 1280x720 bgr8 2.8MB | lidar 29889 pts 0.48MB
+  /ego/lidar/points                n= 710 med=    2.3 p95=    6.2 ms (camera recv -> this recv)
+  /perception/detections           n= 710 med=   22.6 p95=   33.4 ms (camera recv -> this recv)
+  /perception/objects              n= 707 med=   40.2 p95=   64.5 ms (camera recv -> this recv)
+  /planning/zone_info              n= 710 med=   22.2 p95=   41.9 ms (camera recv -> this recv)
+  /planning/occluder_status        n= 710 med=   22.5 p95=   42.2 ms (camera recv -> this recv)
+  /planning/risk                   n= 706 med=   49.2 p95=   72.2 ms (camera recv -> this recv)
+  /planning/risk_status            n= 710 med=   49.4 p95=   73.3 ms (camera recv -> this recv)
+  /planning/speed_requests         n= 710 med=   22.2 p95=   41.9 ms (camera recv -> this recv)
+  /control/target_speed            n= 710 med=   49.5 p95=   73.2 ms (camera recv -> this recv)
+  /control/cmd                     n= 710 med=   50.2 p95=   73.7 ms (camera recv -> this recv)
+utilization.gpu [%], memory.used [MiB]
+3 %, 869 MiB

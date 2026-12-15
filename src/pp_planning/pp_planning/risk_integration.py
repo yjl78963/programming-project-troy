@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, replace
 from typing import Optional
+from pp_tracking.pipeline_timing import measure
 
 from .pedestrian_core import PedestrianYield
 from .risk_core import evaluate_occlusion_risk
@@ -13,6 +14,11 @@ class Frame:
     tick: int
     data: object
     fresh: bool
+
+
+@dataclass(frozen=True)
+class ObservationHold:
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -51,6 +57,7 @@ class RiskCoordinator:
         return (isinstance(frame, Frame) and type(frame.tick) is int
                 and frame.tick == tick and frame.fresh is True)
 
+    @measure('risk.base_compute')
     def evaluate(self, tick, ego_s, ego_speed, zone, objects, rules, *, sensor=None):
         def finish(value):
             self.last_tick, self.last_result = tick, value
@@ -105,13 +112,19 @@ class RiskCoordinator:
                                             tuple(draft.values()), policy=self.policy)
         if not occlusion.valid:
             return unknown(occlusion.reason)
-        people = None if degraded else objects.data
+        withheld = not degraded and isinstance(objects.data, ObservationHold)
+        people = None if degraded or withheld else objects.data
         pedestrian = self.pedestrians.evaluate(tick, ego_s, ego_speed, data.speed_limit,
-                                               people, sensor_degraded=degraded)
-        if not pedestrian.valid and not degraded:
+                                               people, sensor_degraded=degraded or withheld)
+        if not pedestrian.valid and not (degraded or withheld):
             return unknown(pedestrian.reason)
         self.candidates = draft
         emergency = occlusion.emergency or pedestrian.emergency
+        if withheld:
+            return finish(RiskDecision(False, True, 0.0, emergency,
+                'PEDESTRIAN_YIELD' if pedestrian.held_ids else None,
+                pedestrian.critical_track_id, occlusion.critical_obstacle_id,
+                'FUSION_OBSERVATION_HOLD:'+objects.data.reason))
         if degraded:
             return finish(RiskDecision(False, True, 0.0, emergency, None,
                 pedestrian.critical_track_id, occlusion.critical_obstacle_id, 'SENSOR_DEGRADED'))

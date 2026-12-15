@@ -712,6 +712,7 @@ class CarlaBridge(Node):
             stamp = to_time_msg(sim_t)
             self.pub_clock.publish(Clock(clock=stamp))
 
+            sensor_wait_start_ns = time.monotonic_ns() if self.evaluation_capture else None
             got = {}
             for name, q in self.queues.items():
                 try:
@@ -723,6 +724,7 @@ class CarlaBridge(Node):
                 except queue.Empty:
                     misses += 1
                     self.get_logger().warn(f'tick {frame}: {name} sensor timeout')
+            sensor_wait_end_ns = time.monotonic_ns() if self.evaluation_capture else None
             self._maybe_lane_change(stamp, frame)
             tf = self.ego.get_transform()
             self.route_s = self.route.project(tf.location.x, tf.location.y)
@@ -750,6 +752,7 @@ class CarlaBridge(Node):
             if segs is not None:
                 self.pub_seg.publish(self._segments_msg(stamp, frame, segs))
 
+            publish_end_ns = time.monotonic_ns() if self.evaluation_capture else None
             if not started:
                 started = True
                 variant = self.scn.get('variant')
@@ -781,6 +784,8 @@ class CarlaBridge(Node):
                     evaluation_start_ns, evaluation_end_ns,
                     command is not None and int(command.tick) == int(frame),
                     visibility_available='inst' in got,decision_start_ns=decision_start_ns,decision_end_ns=decision_end_ns,
+                    stage_times=dict(sensor_wait_start_ns=sensor_wait_start_ns,sensor_wait_end_ns=sensor_wait_end_ns,
+                        publish_start_ns=decision_start_ns,publish_end_ns=publish_end_ns),
                     perception_inputs_current=('camera' in got and 'lidar' in got and not self._dropped('camera_front') and not self._dropped('lidar_top')))
 
             if p('follow_spectator'):
