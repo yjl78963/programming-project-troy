@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "long_hold_recovery",
+      "status": "passed",
+      "requests": 46,
+      "latched": false
+    },
+    {
+      "name": "repeated_short_hold",
+      "status": "passed",
+      "requests": 46,
+      "latched": false
+    },
+    {
+      "name": "pedestrian_overlap",
+      "status": "passed",
+      "requests": 23,
+      "latched": false
+    },
+    {
+      "name": "bad_header",
+      "status": "passed",
+      "requests": 4,
+      "latched": false
+    },
+    {
+      "name": "past_duplicate",
+      "status": "passed",
+      "requests": 9,
+      "latched": false
+    },
+    {
+      "name": "health",
+      "status": "passed",
+      "requests": 15,
+      "latched": true
+    },
+    {
+      "name": "estop",
+      "status": "passed",
+      "requests": 5,
+      "latched": true
+    },
+    {
+      "name": "base_risk",
+      "status": "passed",
+      "requests": 46,
+      "latched": false
+    },
+    {
+      "name": "collision_priority",
+      "status": "passed",
+      "requests": 6,
+      "latched": false
+    },
+    {
+      "name": "moving_recovery",
+      "status": "passed",
+      "requests": 34,
+      "latched": false
+    },
+    {
+      "name": "actual_loss",
+      "status": "passed",
+      "requests": 5,
+      "latched": true
+    },
+    {
+      "name": "conflict",
+      "status": "passed",
+      "requests": 4,
+      "latched": false
+    },
+    {
+      "name": "lap_b_spacing",
+      "status": "passed",
+      "requests": 95,
+      "latched": false
+    },
+    {
+      "name": "actual_Fusion_withheld_not_empty",
+      "status": "passed"
+    }
+  ],
+  "rule_wrapper": true,
+  "synthetic_inputs": true,
+  "raw_sensor_replay": false,
+  "CARLA_run": false
+}

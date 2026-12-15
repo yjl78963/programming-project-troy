@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "method": "proposed",
+      "case": "five",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "repeated",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "duplicate",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "long_burst",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "gap",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "fault",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "reset",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "case": "frozen",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "five",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "repeated",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "duplicate",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "long_burst",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "gap",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "fault",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "reset",
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "case": "frozen",
+      "status": "passed"
+    }
+  ],
+  "synthetic_inputs": true,
+  "actual_ROS_nodes": true,
+  "recovery_ticks": 5,
+  "missing_tick_limit": 10,
+  "burst_seconds": 0.5,
+  "CARLA_closed_loop_run": false,
+  "full_result_path": "/home/jaey/pp_notes/team_20261215/release_checks_full/recovery5_ROS.json",
+  "full_result_sha256": "a50474b07e42d874004e5f81331447340fae44a1d44156ff2d924cebd14428a5"
+}

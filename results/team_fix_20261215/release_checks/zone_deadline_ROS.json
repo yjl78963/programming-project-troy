@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "synthetic_inputs": true,
+  "CARLA_started": false,
+  "cases": [
+    {
+      "name": "confirmed_snapshot_deadline_late_result_no_duplicates_and_rewind",
+      "status": "passed"
+    },
+    {
+      "name": "no_confirmed_startup_is_known_stop_not_free_space",
+      "status": "passed"
+    },
+    {
+      "name": "sensor_arriving_after_publication_updates_next_snapshot_once",
+      "status": "passed"
+    },
+    {
+      "name": "missing_TF_cannot_invent_candidate",
+      "status": "passed"
+    },
+    {
+      "name": "missing_route_cannot_invent_candidate",
+      "status": "passed"
+    },
+    {
+      "name": "vectorized_XYZ_preserves_endian_FLOAT64_and_row_padding",
+      "status": "passed"
+    }
+  ],
+  "case_count": 6,
+  "full_result_path": "/home/jaey/pp_notes/team_20261215/release_checks_full/zone_deadline_ROS.json",
+  "full_result_sha256": "188f22c06c69942c69e5382c4609a49bb50ca7aec1f886a18553a50430b87d4b"
+}

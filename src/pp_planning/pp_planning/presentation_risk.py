@@ -51,7 +51,8 @@ class PresentationRisk(RiskEvaluatorCtx, SpeedToleranceRisk):
     def on_ego(self, msg):
         super().on_ego(msg)
         self.ensure_trial()
-        self.core.pedestrians.stamp_ns = stamp_ns(msg)
+        if self.last_key == (msg.tick, stamp_ns(msg)):
+            self.core.pedestrians.stamp_ns = stamp_ns(msg)
 
     def on_route(self, msg):
         digest = hashlib.sha256(serialize_message(msg)).hexdigest()

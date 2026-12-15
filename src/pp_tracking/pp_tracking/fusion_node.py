@@ -96,7 +96,7 @@ class FusionTracker(Node):
         if frozen:
             self.finish(msg, 'EGO_CLOCK_NOT_ADVANCED')
 
-    def finish(self, ego, reason, output=None, *, preserve=False):
+    def finish(self, ego, reason, output=None, *, preserve=False, observation_hold=False):
         if output is None and not preserve:
             self.core.tracker.update(ego.tick, stamp_ns(ego), None,
                 frame_id='map', position_reference='bottom_center')
@@ -104,7 +104,8 @@ class FusionTracker(Node):
         status = DiagnosticStatus(name='fusion_tracker', hardware_id=self.scope,
             level=DiagnosticStatus.OK if output is not None else DiagnosticStatus.WARN,
             message=reason, values=[KeyValue(key='tick', value=str(ego.tick)),
-                KeyValue(key='session', value=str(self.session)), KeyValue(key='scope', value=self.scope)])
+                KeyValue(key='session', value=str(self.session)), KeyValue(key='scope', value=self.scope),
+                KeyValue(key='observation_state', value='WITHHELD' if observation_hold and output is None else 'OTHER')])
         if output is not None:
             self.pub.publish(output)
         self.status_pub.publish(DiagnosticArray(header=deepcopy(ego.header), status=[status]))
@@ -169,12 +170,13 @@ class FusionTracker(Node):
             return
         self.core = draft
         if not result.valid:
-            self.finish(ego, result.reason+':'+str(result.issues))
+            self.finish(ego, result.reason+':'+str(result.issues),
+                observation_hold=result.reason == 'POSITION_UNCONFIRMED' and bool(result.issues))
             return
         fresh = [t for t in result.tracking.tracks if t.observed]
         if any(not t.reliable or t.velocity is None for t in fresh):
             # Keep real position observations for the next velocity estimate.
-            self.finish(ego, 'VELOCITY_UNCONFIRMED', preserve=True)
+            self.finish(ego, 'VELOCITY_UNCONFIRMED', preserve=True, observation_hold=True)
             return
         output = ObjectArray(header=deepcopy(ego.header), tick=ego.tick)
         for track in fresh:

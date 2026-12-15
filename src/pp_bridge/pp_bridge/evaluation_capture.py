@@ -55,7 +55,7 @@ class EvaluationCapture:
                                      allow_nan=False, separators=(',', ':'))+'\n')
         self.stream.flush()
 
-    def record(self, bridge, snapshot, stamp, actors, start_ns, end_ns, command_ok, visibility_available=False,decision_start_ns=None,decision_end_ns=None,perception_inputs_current=None):
+    def record(self, bridge, snapshot, stamp, actors, start_ns, end_ns, command_ok, visibility_available=False,decision_start_ns=None,decision_end_ns=None,perception_inputs_current=None,stage_times=None):
         if snapshot.frame != bridge.world.get_snapshot().frame:
             raise RuntimeError('EVALUATION_WORLD_ADVANCED')
         if not self.count:
@@ -90,7 +90,7 @@ class EvaluationCapture:
             start_ns=start_ns, end_ns=end_ns, pid=self.pid, span=SPAN,
             command_received=command_ok,gt_visibility_frame_available=bool(visibility_available),
             perception_judgment_start_ns=decision_start_ns,perception_judgment_end_ns=decision_end_ns,
-            perception_inputs_current=perception_inputs_current,
+            perception_inputs_current=perception_inputs_current,stage_times=stage_times,
             ego=actor_box(bridge.ego, snapshot, bridge.carla, front=True),
             pedestrians=[actor_box(a, snapshot, bridge.carla) for a, kind in actors if kind=='walker']))
         self.count += 1
