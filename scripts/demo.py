@@ -39,6 +39,8 @@ SCENARIOS = {
     '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked.yaml'),
     'lap': ('one lap of Town10: lane change, 2 crosswalks, school bus',
             'lap_town10.yaml'),
+    'lap_school': ('the same lap dressed as a school street (props, children on the sidewalk)',
+                   'lap_town10_school.yaml'),
 }
 ORDER = ['1', '2', '4', '5', '6', '7', '8', '3']   # Town10 first, the Town01 sign scenario last
 

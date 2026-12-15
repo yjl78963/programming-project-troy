@@ -39,6 +39,7 @@ from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
 from .scenario import MultiScene, ParkedCrossing, initialize_scenario_velocity
+from .dressing import SchoolDressing
 from .traffic import Traffic
 from .weather import SceneWeather
 
@@ -167,6 +168,7 @@ class CarlaBridge(Node):
         self.weather = None
         self.base_lights = 0
         self.traffic = None
+        self.dressing = None
         self.evaluation_capture = None
 
     # ── callbacks ─────────────────────────────────────────
@@ -242,6 +244,10 @@ class CarlaBridge(Node):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
             self._log_clearance('as placed', self.scenario.occluder_lateral)
+        if self.scn.get('school_dressing'):  # props + children on the sidewalk (12/15)
+            self.dressing = SchoolDressing(carla, self.world, self.route, self.scn['school_dressing'],
+                                           self.get_logger())
+            self.dressing.spawn()
         if self.scn.get('traffic'):  # data-collection scenes: background vehicles + walkers
             self.traffic = Traffic(carla, self.client, self.world, self.scn['traffic'],
                                    seed, self.get_logger())
@@ -756,6 +762,8 @@ class CarlaBridge(Node):
                             f'wetness {w.wetness:.0f}, fog {w.fog_density:.0f}, '
                             f'headlights {"on" if self.base_lights else "off"}')
             self._drain_collisions(stamp, frame)
+            if self.dressing is not None:
+                self.dressing.update(frame, DT)
             if self.scenario:
                 v_ego = self.ego.get_velocity()
                 fwd = tf.get_forward_vector()
@@ -824,6 +832,8 @@ class CarlaBridge(Node):
             for s in self.sensors:
                 s.stop()
                 s.destroy()
+            if self.dressing is not None:
+                self.dressing.destroy()
             if self.scenario:
                 self.scenario.destroy()
             if self.ego is not None:
