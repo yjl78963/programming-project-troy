@@ -41,6 +41,12 @@ SCENARIOS = {
             'lap_town10.yaml'),
     'lap_school': ('the same lap dressed as a school street (props, children on the sidewalk)',
                    'lap_town10_school.yaml'),
+    'lap_school_props': ('the dressed lap without children (props only)',
+                         'lap_town10_school_props.yaml'),
+    'lap_zone': ('the dressed lap with the school-zone package (boards, yellow fence)',
+                 'lap_town10_zone.yaml'),
+    'lap_zone_red': ('lap_zone plus red pavement at the zone entrances',
+                     'lap_town10_zone_red.yaml'),
 }
 ORDER = ['1', '2', '4', '5', '6', '7', '8', '3']   # Town10 first, the Town01 sign scenario last
 

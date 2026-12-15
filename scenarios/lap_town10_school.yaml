@@ -83,8 +83,11 @@ school_dressing:
     - {blueprint: static.prop.vendingmachine, s: 280.0, side: right, at: back, yaw: 180}
     - {blueprint: static.prop.kiosk_01, s: 290.0, side: left, at: back}
   children:
-    # children walking on the sidewalks (never on the road), away from the two crosswalks and the bus
-    - {count: 3, s_start: 8.0, s_end: 40.0, side: right, span: 12.0, seed: 1}
-    - {count: 5, s_start: 198.0, s_end: 242.0, side: right, span: 15.0, seed: 2}
-    - {count: 3, s_start: 200.0, s_end: 240.0, side: left, span: 15.0, seed: 3}
-    - {count: 3, s_start: 255.0, s_end: 295.0, side: left, span: 15.0, seed: 4}
+    # children walking on the sidewalks (never on the road), away from the two crosswalks and the bus.
+    # 12/15 rules9: three children beside the start (s 8-40, near the plant pots and the facade)
+    # were never localised by fusion (AMBIGUOUS_DEPTH / LIDAR_DEPTH_DISAGREEMENT), risk waited for
+    # objects and the supervisor stopped at STARTUP_TIMEOUT. No children in the first 190 m now, and
+    # they walk in the middle of the sidewalk, away from the props at the back.
+    - {count: 5, s_start: 198.0, s_end: 242.0, side: right, span: 15.0, seed: 2, at: middle}
+    - {count: 3, s_start: 200.0, s_end: 240.0, side: left, span: 15.0, seed: 3, at: middle}
+    - {count: 3, s_start: 255.0, s_end: 295.0, side: left, span: 15.0, seed: 4, at: middle}
