@@ -10,7 +10,8 @@ Scenario key `school_dressing` (optional):
              one prop at route distance s, or one every `every` m from s to until_s.
              at: kerb = 0.4 m inside the sidewalk from the road, middle = sidewalk centre,
              back = 0.4 m from the far edge of the sidewalk. yaw: degrees added to the road heading.
-  children:  list of {count, s_start, s_end, side: right|left, speed: [min, max], span: m, seed}
+  children:  list of {count, s_start, s_end, side: right|left, speed: [min, max], span: m, seed,
+             at: kerb|middle|back (default: middle or back at random)}
              children (walker blueprints with age=child) on the sidewalk, each walking back and
              forth over `span` m along the sidewalk. They never step off the sidewalk.
 A spot where a prop or child cannot be placed (pole, tree, building) is skipped and logged.
@@ -103,7 +104,9 @@ class SchoolDressing:
                     bp.set_attribute('is_invincible', 'false')
                 if bp.has_attribute('role_name'):
                     bp.set_attribute('role_name', 'dressing_child')
-                loc = self._sidewalk_location(sw, s, rng.choice(['middle', 'back']), dz=1.0)
+                at = rng.choice(['middle', 'back'])
+                at = kc.get('at', at)
+                loc = self._sidewalk_location(sw, s, at, dz=1.0)
                 w = self.world.try_spawn_actor(bp, self.carla.Transform(loc, sw.transform.rotation))
                 if w is None:
                     skipped += 1
