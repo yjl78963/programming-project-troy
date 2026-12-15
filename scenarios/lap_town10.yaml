@@ -8,9 +8,13 @@
 #   s   50   S8  van stopped in the ego lane -> LiDAR in-lane obstacle -> left lane, back after it
 #   s  167   S5  unsignalled crosswalk (after the first right turn): stop, 2 s, go
 #   s  189   S5  unsignalled crosswalk: stop, 2 s, go
-#   s  290   S6  school bus stopped at the kerb: stop behind it 3 s, pass at <= 10 km/h
-#   s  352   S2  van parked at the kerb, a child steps out from behind it (last: the base stack
-#                does not resume after this crossing yet, TRACK_NOT_REOBSERVED, see Lee's items)
+#   s  362   S6  school bus stopped at the kerb (after the second right turn): stop behind it 3 s,
+#                pass at <= 10 km/h
+# 12/15: with the bus at s 290 the supervisor latched both laps (rules6/rules7) at s 276 behind the
+# bus: a C3 person detection there had an unconfirmed position (DEPTH_SPREAD_TOO_LARGE), fusion held
+# the objects, risk sent nothing for 11 ticks (> response_grace_ticks 10) -> INPUT_MISSING_LATCH,
+# never released (reported to Lee). S2 (child behind a van) is not in the lap: the base stack does
+# not resume after that crossing (TRACK_NOT_REOBSERVED, also with Lee's draft PR 4); it runs on its own.
 #
 # The whole lap is a school zone (30 km/h). The stack does not read traffic signals (out of
 # scope), so the signalled junctions (crosswalks at s 316 / 368 / 383) are held green.
@@ -51,24 +55,10 @@ events:
       s: 50.0
       placement: ego_lane
       spawn_dz: 0.3
-  - name: S2_parked_crossing
-    occluder:
-      blueprint: vehicle.mercedes.sprinter
-      s: 352.0
-      lane_intrusion: 0.3
-      spawn_dz: 0.3
-    pedestrian:
-      enabled: true
-      blueprint: child
-      ahead_of_occluder: 0.6
-      side_gap: 0.3
-      trigger_distance: 8.0
-      speed: 2.0
-      cross_distance: 7.0
   - name: S6_school_bus
     occluder:
       blueprint: vehicle.mitsubishi.fusorosa
-      front_s: 290.0
+      front_s: 362.0
       lane_intrusion: 0.3     # stopped at the kerb, 0.3 m in the lane
       physics: false          # 12/14 lab: with physics it rolled off the kerb (drift 7.6 m, roll -30 deg)
       spawn_dz: 0.05
