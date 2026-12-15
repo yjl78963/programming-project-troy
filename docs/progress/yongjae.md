@@ -1,4 +1,4 @@
-## 2026-12-15 팀원 요청 구현·검증 완료, 게시 준비
+## 2026-12-15 팀원 요청 구현·검증·작업브랜치 게시 완료
 
 작업본 `/home/jaey/programming-project-troy-fix-20261215`, 브랜치 `feat/yongjae-response-yield-20261215`. PR4 기준c06f752·팀원 최신26364db 확인. AGENTS.md는 없으며 사용자가 직접 준12/14 협업 지침을 적용했다. 기존 smoke 작업본clean 보존, main/팀원브랜치 변경 없음.
 
@@ -11,7 +11,7 @@
 
 상세 근거 `docs/team_response_yield_20261215.md`, 설치/재시험 `docs/lab_team_fix_20261215.md`, 소형결과 `results/team_fix_20261215/summary.json`. 큰자료는 `/home/jaey/pp_notes/team_20261215`, 공유원본 `pp_share/pp_runs/integ/rules{6,7,8}_...`. 새자료 공유목적지는pp_share/pp_runs/integ/teamfix_20261215/<새batch>. 연구실수집 김재원·분석 이용재,12/16통합전우선시험시각은협의필요. 수집exit0/review완료는시나리오합격아님.
 
-게시 상태: 이번 작업만커밋→작업브랜치일반push→PR4위에후속Draft PR 생성 예정. 자동병합/force/main push 없음. 다음첫명령 `git status --short --branch`와`git rev-parse HEAD`; 게시완료뒤다음은연구실안내의새clone/결합/원본재생이다. 기존실행/유효검증은재사용한다.
+게시 완료: 구현·검증 커밋 `edf32ae1a1168cfe7b6da46d154775c6c85e7d1d`를 작업브랜치에 일반push하고 원격SHA 일치 확인. [후속 Draft PR #5](https://github.com/yjl78963/programming-project-troy/pull/5) 생성, base는 PR4 head. 이 게시영수증만 더한 최종 HEAD는 `git rev-parse HEAD`와 원격으로 확인한다. 자동병합/force/main push 없음. 다음첫명령 `git status --short --branch`와`git rev-parse HEAD`; 게시완료뒤다음은연구실안내의새clone/결합/원본재생이다. 기존실행/유효검증은재사용한다.
 
 ---
 
