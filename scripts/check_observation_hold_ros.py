@@ -21,7 +21,7 @@ def run(rule=False):
         P.R.RiskEvaluator=factory
     P.Health.Supervisor=ResponseGraceSupervisor
     cases=[]
-    for case in ('long_hold_recovery','repeated_short_hold','pedestrian_overlap','bad_header','past_duplicate','health','estop','base_risk','collision_priority','moving_recovery','actual_loss','conflict','lap_b_spacing'):
+    for case in ('long_hold_recovery','repeated_short_hold','pedestrian_overlap','bad_header','past_duplicate','health','estop','base_risk','collision_priority','moving_recovery','actual_loss','conflict','lap_b_spacing','window_periodic','persistent_truncated','persistent_sidewalk','event_driven'):
         original=P.R.RiskEvaluator
         if case=='base_risk':P.R.RiskEvaluator=RiskEvaluator
         h=P.RiskHarness();P.R.RiskEvaluator=original
@@ -31,7 +31,9 @@ def run(rule=False):
             ego=h.send(tick,people=None if hold else people,camera=camera,speed=speed)
             if hold:
                 msg=DiagnosticArray(header=deepcopy(ego.header),status=[DiagnosticStatus(name='fusion_tracker',level=DiagnosticStatus.WARN,
-                    message="POSITION_UNCONFIRMED:DEPTH_SPREAD_TOO_LARGE",values=[
+                    message=("POSITION_UNCONFIRMED:TRUNCATED_BOX" if case=='persistent_truncated' else
+                             "UNLOCALIZED_DETECTIONS_WITHHELD:LIDAR_DEPTH_DISAGREEMENT" if case=='persistent_sidewalk' else
+                             "POSITION_UNCONFIRMED:DEPTH_SPREAD_TOO_LARGE"),values=[
                     KeyValue(key='tick',value=str(tick)),KeyValue(key='observation_state',value='WITHHELD')])])
                 if corrupt:msg.header.stamp.nanosec+=1
                 pub.publish(msg)
@@ -50,8 +52,14 @@ def run(rule=False):
                     assert not h.supervisor.state.latched
                     assert any(r.tick==tick for r in h.requests)
                 assert step(21,hold=True).speed==0.
-                for tick in range(22,21+h.risk.recovery_ticks):assert step(tick).speed==0.
-                assert step(21+h.risk.recovery_ticks).speed>0.
+                recovered = [step(tick).speed for tick in range(22,22+h.risk.recovery_ticks)]
+                assert any(v > 0. for v in recovered)
+                assert not h.risk.recovery.active
+            elif case=='event_driven':
+                h.risk.timer.cancel()
+                assert step(5).speed>0.
+                assert step(6,hold=True).speed==0.
+                assert any(r.tick==6 for r in h.requests)
             elif case=='pedestrian_overlap':
                 step(5,people=[P.R.person()])
                 for tick in range(6,20):assert step(tick,hold=True).speed==0.
@@ -60,18 +68,37 @@ def run(rule=False):
             elif case=='lap_b_spacing':
                 # Exact relative spacing of rules8 lap_b 19042..19107 holds.
                 holds={5,6,7,29,30,31,49,50,51,68,69,70}
-                for tick in range(5,70+h.risk.recovery_ticks):
-                    assert step(tick,hold=tick in holds).speed==0.
+                speeds=[]
+                for tick in range(5,71+h.risk.recovery_ticks):
+                    value=step(tick,hold=tick in holds).speed
+                    if tick in holds:assert value==0.
+                    speeds.append(value)
                     assert not h.supervisor.state.latched
-                assert step(70+h.risk.recovery_ticks).speed>0.
+                assert any(v>0. for v in speeds)
+            elif case=='window_periodic':
+                # Maximum clear run is four; 25 consecutive clear frames are impossible.
+                speeds=[]
+                for tick in range(5,56):
+                    hold=(tick-5)%5==0
+                    value=step(tick,hold=hold).speed
+                    if hold:assert value==0.
+                    speeds.append(value)
+                    assert not h.supervisor.state.latched
+                assert any(v>0. for v in speeds)
+            elif case in ('persistent_truncated','persistent_sidewalk'):
+                for tick in range(5,86):
+                    assert step(tick,hold=True).speed==0.
+                    assert not h.supervisor.state.latched
+                assert h.risk.recovery.active
             elif case=='collision_priority':
                 step(5,people=[P.R.person(x=34.)])
                 assert step(6,hold=True,speed=4.).emergency
             elif case=='moving_recovery':
                 step(5,hold=True)
                 for tick in range(6,10):assert step(tick,speed=.2).speed==0.
-                for tick in range(10,9+h.risk.recovery_ticks):assert step(tick).speed==0.
-                assert step(9+h.risk.recovery_ticks).speed>0.
+                recovered=[step(tick).speed for tick in range(10,10+h.risk.recovery_ticks)]
+                assert all(v==0. for v in recovered[:-1])
+                assert recovered[-1]>0.
             elif case=='actual_loss':
                 for tick in range(5,16):
                     h.send(tick,people=None);h.target(tick);h.flush(.02)

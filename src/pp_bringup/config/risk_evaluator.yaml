@@ -31,5 +31,8 @@ risk_evaluator:
     rebind_residual: 0.35
     rebind_velocity: 1.0
     # Explicit Fusion hold recovery; sensor failure grace/latch is independent.
-    observation_recovery_ticks: 25
+    observation_recovery_ticks: 50
+    observation_recovery_ratio: 0.8
+    observation_recovery_tail: 3
+    observation_recovery_seconds: 2.45
     observation_stopped_speed: 0.1
