@@ -6,7 +6,9 @@ placed on the sidewalk beside the route and children walking along the sidewalk.
 on the road: the stack must see a realistic school street, not new obstacles.
 
 Scenario key `school_dressing` (optional):
-  props:     list of {blueprint, s, [until_s, every], side: right|left, at: kerb|middle|back, yaw}
+  props:     list of {blueprint, s, [until_s, every], side: right|left, at: kerb|middle|back, yaw,
+             place: sidewalk|road, ground: bool, dz}  place road = on the ego lane centre;
+             ground = spawn dz above world.ground_projection (needed for imported props)
              one prop at route distance s, or one every `every` m from s to until_s.
              at: kerb = 0.4 m inside the sidewalk from the road, middle = sidewalk centre,
              back = 0.4 m from the far edge of the sidewalk. yaw: degrees added to the road heading.
@@ -62,18 +64,38 @@ class SchoolDressing:
         lib = self.world.get_blueprint_library()
         skipped = 0
         for item in self.cfg.get('props', []):
-            bp = lib.find(item['blueprint'])
+            try:
+                bp = lib.find(item['blueprint'])
+            except (IndexError, RuntimeError):
+                # imported school-zone props exist only after the package is installed in ~/carla
+                self.log.warn(f"school dressing: no blueprint {item['blueprint']} (package not installed?)")
+                continue
             side = item.get('side', 'right')
             s0 = float(item['s'])
             s1 = float(item.get('until_s', s0))
             every = float(item.get('every', 1e9))
             s = s0
+            road = item.get('place') == 'road'
+            ground = road or bool(item.get('ground', False))
+            dz = float(item.get('dz', 0.01 if road else (0.03 if ground else 0.05)))
             while s <= s1 + 1e-6:
-                sw = self._sidewalk(s, side)
-                if sw is None:
+                sw = None if road else self._sidewalk(s, side)
+                if sw is None and not road:
                     skipped += 1
                 else:
-                    loc = self._sidewalk_location(sw, s, item.get('at', 'middle'), dz=0.05)
+                    if road:
+                        # on the ego lane at route distance s (flat patches such as red pavement)
+                        loc = self.route.waypoint_at(s).transform.location
+                        loc = self.carla.Location(x=loc.x, y=loc.y, z=loc.z + dz)
+                    else:
+                        loc = self._sidewalk_location(sw, s, item.get('at', 'middle'), dz=dz)
+                    if ground:
+                        # imported props collide with the ground when spawned at its height:
+                        # put the origin dz above the projected ground
+                        gp = self.world.ground_projection(
+                            self.carla.Location(x=loc.x, y=loc.y, z=loc.z + 2.0), 5.0)
+                        if gp is not None:
+                            loc = self.carla.Location(x=loc.x, y=loc.y, z=gp.location.z + dz)
                     yaw = self.route.waypoint_at(s).transform.rotation.yaw + float(item.get('yaw', 0.0))
                     a = self.world.try_spawn_actor(bp, self.carla.Transform(loc, self.carla.Rotation(yaw=yaw)))
                     if a is None:
