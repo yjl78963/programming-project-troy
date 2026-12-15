@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "base_head": "e8fdcbdc53e0c9d938d06a138912cf3a78fea555",
+  "combined_base_head": "3c9a0ed951d927f574cb9299578a68d9f07b72c7",
+  "team_head": "ce168e47e39f6cda2b83aacce0448f5a92b56323",
+  "build": {
+    "primary_packages": 8,
+    "primary_seconds": 6.23,
+    "combined_packages": 8,
+    "combined_seconds": 37.8
+  },
+  "python_tests": 609,
+  "required_checks": 19,
+  "existing_synthetic_ROS_cases": 36,
+  "observation_hold_ROS_cases": 18,
+  "combined_rule_ROS_cases": 18,
+  "direct_sensor_pipeline_ticks": 16,
+  "combined_partial_rule_pipeline_ticks": 16,
+  "combined_rule_core": "all passed",
+  "source_matches_final_validation": true,
+  "modified_sources_match_combined": true,
+  "modified_source_sha256": {
+    "scripts/analyze_pipeline_timing.py": "43f8d08d6f018645ffc73a5d50c13f9b3df8e8265b4b6c3816a760f895f24c2e",
+    "scripts/analyze_pr5_lab_revision.py": "578aa1412f158a57a96e3efd3256ac788839e2be07d955551eaa42423d0fa86b",
+    "scripts/check_hold_pipeline_ros.py": "5c1e44a8f52d15354d31be8087d9a99c098f36f557743f73b0278ec9af23831c",
+    "scripts/check_observation_hold_ros.py": "7d739b4b38b4372e3d5a0f4c7612ca0dab9203d31c8ab79f25e56ea56e935de4",
+    "scripts/test_final_pr5_timing.py": "bf996398ce1e622e3d95e775b6802d7d0cb9f532b1e0b9f0e05d7a68fda8dc26",
+    "src/pp_bringup/config/risk_evaluator.yaml": "6f644ae5eee2dc5176c3fe6add5d240d38712ef6aa2fc147e563bae841e445be",
+    "src/pp_planning/pp_planning/observation_recovery.py": "c4d80f71f7518fa62dded291b2223e123c33af9fac6dda0c02c857992b30e085",
+    "src/pp_planning/pp_planning/risk_node.py": "c8246a4ff1861a6a8af13806abe2560e641daa260cef194bfd7084b49f5572c2",
+    "src/pp_planning/test/test_observation_recovery.py": "70b7528444ec2069a1f30a2df7e1c1b0f2523d1d9346cecfbbc712667f010e9c",
+    "src/pp_tracking/pp_tracking/fusion_node.py": "a042b5b90c1daaa4336de6a82d51821e69a3668a6ff11a0d1c15912d1eb3cccc",
+    "src/pp_tracking/pp_tracking/pipeline_timing.py": "6d00062e874271c1bde4694685feb4069341fe9e7e6ebdcf48e1f53ac51fb120"
+  },
+  "CARLA_runs": 0,
+  "raw_sensor_replays": 0,
+  "main_changed": false,
+  "main_integration": "withheld",
+  "published": false,
+  "initial_validation_archive": "/home/jaey/pp_notes/pr5_revision_20261215/local_verification",
+  "second_review": {
+    "status": "completed",
+    "fixed": [
+      "Reject changed PJ start marker in stage analysis",
+      "Match spans on tick and stamp",
+      "Exercise actual partial Fusion and rule_risk pipeline"
+    ],
+    "inspected": [
+      "No timeout/unknown-box deletion authorizes motion",
+      "No held-ID/fault latch reset",
+      "Window config and additive interface contract agree",
+      "Original dirty combined worktree preserved",
+      "Existing merged bridge lane-change and timing lines both present"
+    ],
+    "remaining_limits": [
+      "Persistent truncated/unlocalized sidewalk boxes remain stopped",
+      "No new CARLA restart/collision/50ms evidence",
+      "Node-level cause of rules10 p95 growth is unmeasured"
+    ]
+  },
+  "results": [
+    "checks_final/validation.json",
+    "hold_ros_01.json",
+    "rule_ros_01.json",
+    "pipeline_ros_01.json",
+    "partial_rule_pipeline_01.json",
+    "lab_analysis.json"
+  ],
+  "final_validation_archive": "/home/jaey/pp_notes/pr5_revision_20261215/local_verification/final_checks"
+}

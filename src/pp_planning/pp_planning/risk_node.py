@@ -20,6 +20,7 @@ from .risk_core import RiskPolicy
 from .risk_integration import RiskCoordinator, Frame, ObservationHold
 from .risk_ros_adapter import RouteProjector, header, stamp_ns, zone_frame, sensor_frame, object_frame
 from .zone_core import finite
+from .observation_recovery import ObservationRecovery
 
 
 class RiskEvaluator(Node):
@@ -31,7 +32,8 @@ class RiskEvaluator(Node):
             release_margin=0.5, clear_speed=0.1, clear_frames=2, intent_distance=1.5, intent_speed=0.3,
             reply_timeout=0.6, min_confidence=0.5, min_points=3, min_track_age=2,
             route_s_tolerance=0.5, ttc_unknown=1000000.0,
-            observation_recovery_ticks=25, observation_stopped_speed=0.1)
+            observation_recovery_ticks=50, observation_stopped_speed=0.1,
+            observation_recovery_ratio=0.8, observation_recovery_tail=3, observation_recovery_seconds=2.45)
         for name, value in defaults.items():
             self.declare_parameter(name, value)
         p = lambda n: self.get_parameter(n).value
@@ -53,14 +55,10 @@ class RiskEvaluator(Node):
         self.caches = {n: {} for n in ('zone', 'objects', 'health')}
         self.route = self.pending = self.last_key = self.done = self.last_error = None
         self.wait_reason = None
-        self.observation_recovering = False
-        self.observation_healthy = 0
-        self.observation_key = None
         self.fusion_statuses = {}
         self.recovery_ticks = p('observation_recovery_ticks')
-        self.stopped_speed = p('observation_stopped_speed')
-        if type(self.recovery_ticks) is not int or self.recovery_ticks < 2 or not finite(self.stopped_speed) or not 0 <= self.stopped_speed <= .1:
-            raise ValueError('INVALID_OBSERVATION_RECOVERY')
+        self.recovery = ObservationRecovery(self.recovery_ticks, p('observation_recovery_ratio'),
+            p('observation_recovery_tail'), p('observation_recovery_seconds'), p('observation_stopped_speed'))
         qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -86,6 +84,7 @@ class RiskEvaluator(Node):
             cache[msg.tick] = (msg, time.monotonic())
         while len(cache) > 64:
             del cache[min(cache)]
+        self.drain()
 
     def on_fusion_status(self, msg):
         statuses = [s for s in msg.status if s.name == 'fusion_tracker']
@@ -139,6 +138,7 @@ class RiskEvaluator(Node):
             return
         self.last_key, self.pending, self.done = key, (msg, time.monotonic()), None
         self.wait_reason = None
+        self.drain()
 
     def warn(self, reason):
         if self.last_error != reason:
@@ -201,20 +201,11 @@ class RiskEvaluator(Node):
             self.done = self.last_key
             return
         is_hold = people is not None and isinstance(people.data, ObservationHold)
-        if is_hold:
-            self.observation_recovering, self.observation_healthy = True, 0
-        elif self.observation_recovering:
-            continuous = (self.observation_key is not None
-                and ego.tick == self.observation_key[0]+1
-                and 0 < stamp_ns(ego)-self.observation_key[1] <= 250_000_000)
-            self.observation_healthy = (self.observation_healthy+1 if continuous else 1) if (
-                result.inputs_complete and 0 <= ego.speed <= self.stopped_speed) else 0
-            if self.observation_healthy >= self.recovery_ticks:
-                self.observation_recovering = False
-            elif result.request_ready:
-                result = replace(result, v_allowed=0.,
-                    reason='FUSION_OBSERVATION_RECOVERING:'+result.reason)
-        self.observation_key = (ego.tick, stamp_ns(ego))
+        recovering = self.recovery.update(ego.tick, stamp_ns(ego), ego.speed, hold=is_hold,
+            complete=result.inputs_complete, emergency=result.emergency)
+        if recovering and not is_hold and result.request_ready:
+            result = replace(result, v_allowed=0.,
+                reason='FUSION_OBSERVATION_RECOVERING:'+result.reason+';'+self.recovery.evidence())
         self.core, self.done = draft, self.last_key
         if not result.request_ready:
             self.warn(result.reason)

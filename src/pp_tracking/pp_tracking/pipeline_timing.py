@@ -18,7 +18,10 @@ def measure(stage):
         @functools.wraps(function)
         def measured(*args, **kwargs):
             directory = os.environ.get('TROY_PIPELINE_TIMING_DIR')
-            if not directory:
+            idle_poll = (stage.endswith('.callback') and args and
+                hasattr(args[0], 'last_key') and hasattr(args[0], 'done') and
+                (getattr(args[0], 'pending', None) is None or args[0].done == args[0].last_key))
+            if not directory or idle_poll:
                 return function(*args, **kwargs)
             # Extract only correlation metadata, never retain clouds/images.
             tick = stamp = None
@@ -75,7 +78,6 @@ def measure(stage):
                     with _lock:
                         key = (directory, os.getpid())
                         if key not in _streams:
-                            # Caller creates an isolated output directory before launch.
                             _streams[key] = (Path(directory)/f'spans-{os.getpid()}.jsonl').open('x', buffering=1)
                         _streams[key].write(json.dumps(record, allow_nan=False)+'\n')
                 except (OSError, ValueError):

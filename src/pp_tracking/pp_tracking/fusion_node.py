@@ -78,6 +78,7 @@ class FusionTracker(Node):
         cache.setdefault(key, (msg, time.monotonic()))
         while len(cache) > 64:
             del cache[min(cache)]
+        self.drain()
 
     @measure('fusion.ego_input')
     def on_ego(self, msg):

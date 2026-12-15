@@ -1,0 +1,1454 @@
+{
+  "cases": {
+    "rules10/lap290_a": {
+      "source_sha256": {
+        "capture.json": "315d00581d01d5796da5d6b0c8f4f5dbe095bd96f038af0e125feda571d44e87",
+        "bridge_evaluation.jsonl": "3bc548d1ddbf142483de85de930de3abb2bbe19a3db81f4cc01a26f2f7b9977b",
+        "evaluation/ticks.csv": "53104e5c2648ad6560559d3efa47efae1cc36e9d26ee8acacb9d5dbeb354d99b"
+      },
+      "ticks": 4000,
+      "timing": {
+        "run_id": "5444d97270ab490884df84a11140616a",
+        "source_head": "d16e6cb49ccb2d6013f5e44328e0caa39e649908",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {
+          "sensor_wait": {
+            "n": 4000,
+            "mean": 36.7928997155,
+            "p50": 36.6861515,
+            "p95": 42.72810014999999,
+            "p99": 44.58392636,
+            "maximum": 87.322749,
+            "over50_fraction": 0.001
+          },
+          "publish_conversion_visibility": {
+            "n": 4000,
+            "mean": 25.552902643,
+            "p50": 26.9821345,
+            "p95": 31.684144449999998,
+            "p99": 33.41898231999999,
+            "maximum": 48.161903,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 4000,
+            "mean": 43.30203203875,
+            "p50": 44.021438,
+            "p95": 56.34818964999997,
+            "p99": 61.23840041,
+            "maximum": 75.289812,
+            "over50_fraction": 0.13575
+          },
+          "control_apply": {
+            "n": 4000,
+            "mean": 0.27254479475,
+            "p50": 0.259115,
+            "p95": 0.31468355,
+            "p99": 0.3762250999999996,
+            "maximum": 0.961841,
+            "over50_fraction": 0.0
+          }
+        },
+        "perception_judgment_ms": {
+          "n": 4000,
+          "mean": 68.85493468175,
+          "p50": 71.8376655,
+          "p95": 84.48524249999998,
+          "p99": 90.22842219999997,
+          "maximum": 119.739083,
+          "over50_fraction": 0.899
+        },
+        "node_span_instrumentation": {
+          "enabled": false,
+          "directory": null,
+          "clock": "monotonic_ns",
+          "scope": "local-host spans; nested and parallel stages must not be summed"
+        },
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {
+          "publish_conversion_visibility": {
+            "n": 3596,
+            "mean": 26.44495494160178,
+            "p50": 27.1919375,
+            "p95": 31.801821,
+            "p99": 33.628978000000004,
+            "maximum": 48.161903,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 3596,
+            "mean": 44.79521259621802,
+            "p50": 44.762705,
+            "p95": 56.82720125,
+            "p99": 61.32921290000001,
+            "maximum": 75.289812,
+            "over50_fraction": 0.15100111234705227
+          }
+        },
+        "bridge_cycle_ms": {
+          "n": 4000,
+          "mean": 106.1885724415,
+          "p50": 108.5731155,
+          "p95": 122.24989839999999,
+          "p99": 129.11688511999998,
+          "maximum": 205.475675,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 3150,
+            "elapsed_ms": 205.475675,
+            "stage_spans": []
+          },
+          {
+            "tick": 2061,
+            "elapsed_ms": 167.326567,
+            "stage_spans": []
+          },
+          {
+            "tick": 2518,
+            "elapsed_ms": 142.452269,
+            "stage_spans": []
+          },
+          {
+            "tick": 3646,
+            "elapsed_ms": 139.122855,
+            "stage_spans": []
+          },
+          {
+            "tick": 4879,
+            "elapsed_ms": 137.262706,
+            "stage_spans": []
+          },
+          {
+            "tick": 3332,
+            "elapsed_ms": 135.516939,
+            "stage_spans": []
+          },
+          {
+            "tick": 2531,
+            "elapsed_ms": 135.429401,
+            "stage_spans": []
+          },
+          {
+            "tick": 5384,
+            "elapsed_ms": 134.808443,
+            "stage_spans": []
+          },
+          {
+            "tick": 3052,
+            "elapsed_ms": 134.371521,
+            "stage_spans": []
+          },
+          {
+            "tick": 3067,
+            "elapsed_ms": 134.256331,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 3999,
+          "mean": 68.86561206001501,
+          "p50": 71.840313,
+          "p95": 84.486441,
+          "p99": 90.2295434,
+          "maximum": 119.739083,
+          "over50_fraction": 0.8992248062015504
+        },
+        "risk_response_absent": {
+          "n": 1,
+          "mean": 26.156099,
+          "p50": 26.156099,
+          "p95": 26.156099,
+          "p99": 26.156099,
+          "maximum": 26.156099,
+          "over50_fraction": 0.0
+        }
+      },
+      "fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 3417,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 579,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 1,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 2
+      },
+      "stopped_fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 2451,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 578,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 1,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 2
+      },
+      "controller_only_replay": {
+        "first_hold_tick": 2518,
+        "first_stopped_hold_tick": 2519,
+        "release_ticks": [
+          2574,
+          2635,
+          2691,
+          2759,
+          2814,
+          2881,
+          2934,
+          2999,
+          3055,
+          3112,
+          3214,
+          3273,
+          3328,
+          3385,
+          3439,
+          3495,
+          3553,
+          3608,
+          3665,
+          3727,
+          3784,
+          3839,
+          3895,
+          3952,
+          4007,
+          4064,
+          4119,
+          4175,
+          4244,
+          4302,
+          4353,
+          4427,
+          4483,
+          4539,
+          4651,
+          4719,
+          4774,
+          4895,
+          5015,
+          5072,
+          5163,
+          5280,
+          5334
+        ],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 3996
+        },
+        "first_release_delay_s": 2.75,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules10/lap290_b": {
+      "source_sha256": {
+        "capture.json": "47e6f6f3e87ab97954824141f851cb7e3d998ac823c55a7c8c6b7dbed596f112",
+        "bridge_evaluation.jsonl": "af08693fa41037ecbb9dd06332ff696e8d41046242d5447b0c53b9aefa80d4ec",
+        "evaluation/ticks.csv": "039db4b58920477eedeb0d13c49d04d95e6c373c61d74182bf58a773bd0c62c0"
+      },
+      "ticks": 4000,
+      "timing": {
+        "run_id": "1aa9077bdcd54fd2b5c069062ba4e6b6",
+        "source_head": "d16e6cb49ccb2d6013f5e44328e0caa39e649908",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {
+          "sensor_wait": {
+            "n": 4000,
+            "mean": 37.00523022925,
+            "p50": 36.853742499999996,
+            "p95": 42.923784399999995,
+            "p99": 44.75869682,
+            "maximum": 90.089056,
+            "over50_fraction": 0.00125
+          },
+          "publish_conversion_visibility": {
+            "n": 4000,
+            "mean": 26.442778173,
+            "p50": 28.603272,
+            "p95": 33.23484955,
+            "p99": 35.218085759999994,
+            "maximum": 44.218734,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 4000,
+            "mean": 43.89260723175,
+            "p50": 44.804955,
+            "p95": 57.533176949999984,
+            "p99": 62.00306028999999,
+            "maximum": 69.366724,
+            "over50_fraction": 0.16825
+          },
+          "control_apply": {
+            "n": 4000,
+            "mean": 0.27445770975,
+            "p50": 0.261251,
+            "p95": 0.3145809,
+            "p99": 0.35202167999999995,
+            "maximum": 2.411069,
+            "over50_fraction": 0.0
+          }
+        },
+        "perception_judgment_ms": {
+          "n": 4000,
+          "mean": 70.33538540475,
+          "p50": 74.18837149999999,
+          "p95": 86.98293929999998,
+          "p99": 91.93391593999996,
+          "maximum": 99.431847,
+          "over50_fraction": 0.88525
+        },
+        "node_span_instrumentation": {
+          "enabled": false,
+          "directory": null,
+          "clock": "monotonic_ns",
+          "scope": "local-host spans; nested and parallel stages must not be summed"
+        },
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {
+          "publish_conversion_visibility": {
+            "n": 3541,
+            "mean": 27.666743833945212,
+            "p50": 28.866384,
+            "p95": 33.483383,
+            "p99": 35.344443999999996,
+            "maximum": 44.218734,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 3541,
+            "mean": 45.68674163513132,
+            "p50": 45.620252,
+            "p95": 57.989407,
+            "p99": 62.4875816,
+            "maximum": 69.366724,
+            "over50_fraction": 0.19005930528099407
+          }
+        },
+        "bridge_cycle_ms": {
+          "n": 4000,
+          "mean": 107.888552894,
+          "p50": 111.685074,
+          "p95": 125.5033364,
+          "p99": 131.57922399999995,
+          "maximum": 139.609874,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 45377,
+            "elapsed_ms": 139.609874,
+            "stage_spans": []
+          },
+          {
+            "tick": 45975,
+            "elapsed_ms": 138.416408,
+            "stage_spans": []
+          },
+          {
+            "tick": 45538,
+            "elapsed_ms": 138.293971,
+            "stage_spans": []
+          },
+          {
+            "tick": 46055,
+            "elapsed_ms": 137.593361,
+            "stage_spans": []
+          },
+          {
+            "tick": 45644,
+            "elapsed_ms": 137.466815,
+            "stage_spans": []
+          },
+          {
+            "tick": 44562,
+            "elapsed_ms": 137.336216,
+            "stage_spans": []
+          },
+          {
+            "tick": 44465,
+            "elapsed_ms": 137.212533,
+            "stage_spans": []
+          },
+          {
+            "tick": 45527,
+            "elapsed_ms": 136.710914,
+            "stage_spans": []
+          },
+          {
+            "tick": 44446,
+            "elapsed_ms": 136.672105,
+            "stage_spans": []
+          },
+          {
+            "tick": 45440,
+            "elapsed_ms": 136.492462,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 3999,
+          "mean": 70.3474935823956,
+          "p50": 74.189157,
+          "p95": 86.98372459999999,
+          "p99": 91.93592388,
+          "maximum": 99.431847,
+          "over50_fraction": 0.8854713678419605
+        },
+        "risk_response_absent": {
+          "n": 1,
+          "mean": 21.914783,
+          "p50": 21.914783,
+          "p95": 21.914783,
+          "p99": 21.914783,
+          "maximum": 21.914783,
+          "over50_fraction": 0.0
+        }
+      },
+      "fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 3321,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 675,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 1,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 2
+      },
+      "stopped_fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 2355,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 674,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 1,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 2
+      },
+      "controller_only_replay": {
+        "first_hold_tick": 43729,
+        "first_stopped_hold_tick": 43730,
+        "release_ticks": [
+          43785,
+          43846,
+          43945,
+          44027,
+          44145,
+          44221,
+          44306,
+          44386,
+          44445,
+          44498,
+          44587,
+          44645,
+          44701,
+          44778,
+          44867,
+          45124,
+          45265,
+          45321,
+          45546,
+          45709,
+          45826,
+          45901,
+          45989,
+          46106,
+          46227,
+          46282,
+          46549
+        ],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 3996
+        },
+        "first_release_delay_s": 2.75,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules10/s2_norule": {
+      "source_sha256": {
+        "capture.json": "4f92076ed9ba21067c34db4a3bd023d1c5019b357e69e74891794971aab417c2",
+        "bridge_evaluation.jsonl": "9872e9de0a41fdfda904905bd3e6f9b2651664fa504621daab552958dd752276",
+        "evaluation/ticks.csv": "506e83de26f4da0793ce192d7fd18554a78c669551fc5d687cb814961930fe8f"
+      },
+      "ticks": 1200,
+      "timing": {
+        "run_id": "e2292194a1814f74a7d641d65150cccf",
+        "source_head": "d16e6cb49ccb2d6013f5e44328e0caa39e649908",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {
+          "sensor_wait": {
+            "n": 1200,
+            "mean": 33.75965781916667,
+            "p50": 33.7829045,
+            "p95": 39.300223349999996,
+            "p99": 41.441898849999994,
+            "maximum": 85.726978,
+            "over50_fraction": 0.0008333333333333334
+          },
+          "publish_conversion_visibility": {
+            "n": 1200,
+            "mean": 19.73845065,
+            "p50": 19.271048999999998,
+            "p95": 24.3775342,
+            "p99": 27.57861667,
+            "maximum": 32.972742,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 1200,
+            "mean": 44.975864835833335,
+            "p50": 45.891509,
+            "p95": 56.2499642,
+            "p99": 58.24941921,
+            "maximum": 71.77133,
+            "over50_fraction": 0.2841666666666667
+          },
+          "control_apply": {
+            "n": 1200,
+            "mean": 0.23099137666666666,
+            "p50": 0.220173,
+            "p95": 0.2773483,
+            "p99": 0.30951324999999996,
+            "maximum": 0.847376,
+            "over50_fraction": 0.0
+          }
+        },
+        "perception_judgment_ms": {
+          "n": 1200,
+          "mean": 64.71431548583334,
+          "p50": 65.6918745,
+          "p95": 77.1099065,
+          "p99": 81.37507286,
+          "maximum": 90.873443,
+          "over50_fraction": 0.9041666666666667
+        },
+        "node_span_instrumentation": {
+          "enabled": false,
+          "directory": null,
+          "clock": "monotonic_ns",
+          "scope": "local-host spans; nested and parallel stages must not be summed"
+        },
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {
+          "publish_conversion_visibility": {
+            "n": 1085,
+            "mean": 20.08507886359447,
+            "p50": 19.417134,
+            "p95": 24.530996399999996,
+            "p99": 27.636775040000003,
+            "maximum": 32.972742,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 1085,
+            "mean": 46.721166485714285,
+            "p50": 46.781306,
+            "p95": 56.3379934,
+            "p99": 58.27497972000001,
+            "maximum": 71.77133,
+            "over50_fraction": 0.3142857142857143
+          }
+        },
+        "bridge_cycle_ms": {
+          "n": 1200,
+          "mean": 98.94931875166667,
+          "p50": 99.18512799999999,
+          "p95": 113.358667,
+          "p99": 117.07377069,
+          "maximum": 125.417988,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 85898,
+            "elapsed_ms": 125.417988,
+            "stage_spans": []
+          },
+          {
+            "tick": 85134,
+            "elapsed_ms": 123.959084,
+            "stage_spans": []
+          },
+          {
+            "tick": 85078,
+            "elapsed_ms": 123.719242,
+            "stage_spans": []
+          },
+          {
+            "tick": 85090,
+            "elapsed_ms": 122.975594,
+            "stage_spans": []
+          },
+          {
+            "tick": 85102,
+            "elapsed_ms": 122.700983,
+            "stage_spans": []
+          },
+          {
+            "tick": 85083,
+            "elapsed_ms": 122.084633,
+            "stage_spans": []
+          },
+          {
+            "tick": 85637,
+            "elapsed_ms": 118.463041,
+            "stage_spans": []
+          },
+          {
+            "tick": 85757,
+            "elapsed_ms": 118.454914,
+            "stage_spans": []
+          },
+          {
+            "tick": 85240,
+            "elapsed_ms": 117.791892,
+            "stage_spans": []
+          },
+          {
+            "tick": 85686,
+            "elapsed_ms": 117.689544,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 1199,
+          "mean": 64.74587607089241,
+          "p50": 65.692128,
+          "p95": 77.112763,
+          "p99": 81.37697072,
+          "maximum": 90.873443,
+          "over50_fraction": 0.9049207673060884
+        },
+        "risk_response_absent": {
+          "n": 1,
+          "mean": 26.873174,
+          "p50": 26.873174,
+          "p95": 26.873174,
+          "p99": 26.873174,
+          "maximum": 26.873174,
+          "over50_fraction": 0.0
+        }
+      },
+      "fusion_reasons": {
+        "EMPTY_DETECTIONS": 222,
+        "PUBLISHED_PARTIAL_OBJECTS": 3,
+        "PUBLISHED": 176,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'INSUFFICIENT_POINTS'),)": 1,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 798
+      },
+      "stopped_fusion_reasons": {
+        "EMPTY_DETECTIONS": 24,
+        "PUBLISHED": 128,
+        "PUBLISHED_PARTIAL_OBJECTS": 2,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'INSUFFICIENT_POINTS'),)": 1,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 786
+      },
+      "controller_only_replay": {
+        "first_hold_tick": 85210,
+        "first_stopped_hold_tick": 85210,
+        "release_ticks": [],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 1196
+        },
+        "first_release_delay_s": null,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules10/s2_rule": {
+      "source_sha256": {
+        "capture.json": "0097a74c57b52175574793d793db3676f95327b54e13e59f9cb0678770a83085",
+        "bridge_evaluation.jsonl": "a8f7890638affad9dcc884af28041e3b1c9af0aacf994540dbe39d72eb455c24",
+        "evaluation/ticks.csv": "e55baeaa1d63a5f44111cbd81ad04aa65a4ff3b7153e6613dedd111d92b22945"
+      },
+      "ticks": 1200,
+      "timing": {
+        "run_id": "8acd7ded7a684b899d26a3704356bf41",
+        "source_head": "d16e6cb49ccb2d6013f5e44328e0caa39e649908",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {
+          "sensor_wait": {
+            "n": 1200,
+            "mean": 33.87553814,
+            "p50": 33.9077235,
+            "p95": 39.38777915,
+            "p99": 41.292563169999994,
+            "maximum": 84.592275,
+            "over50_fraction": 0.0025
+          },
+          "publish_conversion_visibility": {
+            "n": 1200,
+            "mean": 21.4722925325,
+            "p50": 20.829690999999997,
+            "p95": 26.760828749999998,
+            "p99": 29.5610496,
+            "maximum": 42.744669,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 1200,
+            "mean": 51.0081616175,
+            "p50": 52.444711999999996,
+            "p95": 63.39951879999999,
+            "p99": 68.31403372999999,
+            "maximum": 112.539278,
+            "over50_fraction": 0.6158333333333333
+          },
+          "control_apply": {
+            "n": 1200,
+            "mean": 0.23773208916666666,
+            "p50": 0.229217,
+            "p95": 0.28430304999999995,
+            "p99": 0.32673786,
+            "maximum": 0.978477,
+            "over50_fraction": 0.0
+          }
+        },
+        "perception_judgment_ms": {
+          "n": 1200,
+          "mean": 72.48045415,
+          "p50": 74.43017900000001,
+          "p95": 88.20621874999999,
+          "p99": 93.1971981,
+          "maximum": 155.283947,
+          "over50_fraction": 0.9591666666666666
+        },
+        "node_span_instrumentation": {
+          "enabled": false,
+          "directory": null,
+          "clock": "monotonic_ns",
+          "scope": "local-host spans; nested and parallel stages must not be summed"
+        },
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {
+          "publish_conversion_visibility": {
+            "n": 1151,
+            "mean": 21.658703980017375,
+            "p50": 20.985068,
+            "p95": 26.793597,
+            "p99": 29.620711999999997,
+            "maximum": 42.744669,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 1151,
+            "mean": 51.97695922067767,
+            "p50": 52.758919,
+            "p95": 63.605588999999995,
+            "p99": 68.4820905,
+            "maximum": 112.539278,
+            "over50_fraction": 0.6420503909643788
+          }
+        },
+        "bridge_cycle_ms": {
+          "n": 1200,
+          "mean": 106.83331721083333,
+          "p50": 108.3863815,
+          "p95": 122.583301,
+          "p99": 128.69411501,
+          "maximum": 199.077862,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 94780,
+            "elapsed_ms": 199.077862,
+            "stage_spans": []
+          },
+          {
+            "tick": 94694,
+            "elapsed_ms": 182.171398,
+            "stage_spans": []
+          },
+          {
+            "tick": 95227,
+            "elapsed_ms": 134.624561,
+            "stage_spans": []
+          },
+          {
+            "tick": 95295,
+            "elapsed_ms": 132.693281,
+            "stage_spans": []
+          },
+          {
+            "tick": 94800,
+            "elapsed_ms": 131.654456,
+            "stage_spans": []
+          },
+          {
+            "tick": 95075,
+            "elapsed_ms": 131.306263,
+            "stage_spans": []
+          },
+          {
+            "tick": 95152,
+            "elapsed_ms": 130.783975,
+            "stage_spans": []
+          },
+          {
+            "tick": 94972,
+            "elapsed_ms": 130.159488,
+            "stage_spans": []
+          },
+          {
+            "tick": 94871,
+            "elapsed_ms": 129.942434,
+            "stage_spans": []
+          },
+          {
+            "tick": 94940,
+            "elapsed_ms": 129.388258,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 1199,
+          "mean": 72.51959596830692,
+          "p50": 74.447079,
+          "p95": 88.2065695,
+          "p99": 93.20269019999999,
+          "maximum": 155.283947,
+          "over50_fraction": 0.9599666388657214
+        },
+        "risk_response_absent": {
+          "n": 1,
+          "mean": 25.549414,
+          "p50": 25.549414,
+          "p95": 25.549414,
+          "p99": 25.549414,
+          "maximum": 25.549414,
+          "over50_fraction": 0.0
+        }
+      },
+      "fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 221,
+        "PUBLISHED_PARTIAL_OBJECTS": 3,
+        "PUBLISHED": 335,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 640
+      },
+      "stopped_fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 23,
+        "PUBLISHED": 292,
+        "PUBLISHED_PARTIAL_OBJECTS": 2,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 628
+      },
+      "controller_only_replay": {
+        "first_hold_tick": 95082,
+        "first_stopped_hold_tick": 95083,
+        "release_ticks": [],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 1196
+        },
+        "first_release_delay_s": null,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules10/s6_rule": {
+      "source_sha256": {
+        "capture.json": "c2d4f0b568cb46aa70818b693200db113f28125eaed7be1ef4f8f0cf6a89abb5",
+        "bridge_evaluation.jsonl": "a1d592ef59c47aa715945a7413c53b619680b8edf5fcdf26eeb6a7a194a64c90",
+        "evaluation/ticks.csv": "9f7ca8903cdcf6bb78e9f6da2466a01064a450cf6923c9299199307993ed1eb3"
+      },
+      "ticks": 932,
+      "timing": {
+        "run_id": "4e2de852890b41f28a43589cc87925ca",
+        "source_head": "d16e6cb49ccb2d6013f5e44328e0caa39e649908",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 0,
+          "right_lanes": 1,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {
+          "sensor_wait": {
+            "n": 932,
+            "mean": 33.00311774248927,
+            "p50": 33.0379065,
+            "p95": 38.547793049999996,
+            "p99": 40.2230389,
+            "maximum": 83.098832,
+            "over50_fraction": 0.001072961373390558
+          },
+          "publish_conversion_visibility": {
+            "n": 932,
+            "mean": 19.796187957081546,
+            "p50": 17.3972765,
+            "p95": 29.910415549999993,
+            "p99": 33.12102811999999,
+            "maximum": 35.958052,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 932,
+            "mean": 43.699317541845495,
+            "p50": 44.3811285,
+            "p95": 58.31977945,
+            "p99": 67.11600467999995,
+            "maximum": 76.981031,
+            "over50_fraction": 0.2821888412017167
+          },
+          "control_apply": {
+            "n": 932,
+            "mean": 0.25079297424892705,
+            "p50": 0.248367,
+            "p95": 0.2800645,
+            "p99": 0.33580530999999986,
+            "maximum": 0.466201,
+            "over50_fraction": 0.0
+          }
+        },
+        "perception_judgment_ms": {
+          "n": 932,
+          "mean": 63.49550549892704,
+          "p50": 64.095788,
+          "p95": 83.45128314999998,
+          "p99": 88.89472647999999,
+          "maximum": 96.633771,
+          "over50_fraction": 0.7982832618025751
+        },
+        "node_span_instrumentation": {
+          "enabled": false,
+          "directory": null,
+          "clock": "monotonic_ns",
+          "scope": "local-host spans; nested and parallel stages must not be summed"
+        },
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {
+          "publish_conversion_visibility": {
+            "n": 744,
+            "mean": 21.008583732526883,
+            "p50": 19.0857785,
+            "p95": 30.352504200000002,
+            "p99": 33.39868035,
+            "maximum": 35.958052,
+            "over50_fraction": 0.0
+          },
+          "after_publish_to_command": {
+            "n": 744,
+            "mean": 46.89379145833333,
+            "p50": 46.9964475,
+            "p95": 59.2667319,
+            "p99": 68.33749891000004,
+            "maximum": 76.981031,
+            "over50_fraction": 0.353494623655914
+          }
+        },
+        "bridge_cycle_ms": {
+          "n": 932,
+          "mean": 97.00114843776824,
+          "p50": 98.09953999999999,
+          "p95": 117.62970505,
+          "p99": 124.50104633999999,
+          "maximum": 129.02564,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 104702,
+            "elapsed_ms": 129.02564,
+            "stage_spans": []
+          },
+          {
+            "tick": 104719,
+            "elapsed_ms": 127.765453,
+            "stage_spans": []
+          },
+          {
+            "tick": 104720,
+            "elapsed_ms": 127.590676,
+            "stage_spans": []
+          },
+          {
+            "tick": 104749,
+            "elapsed_ms": 127.35233,
+            "stage_spans": []
+          },
+          {
+            "tick": 104691,
+            "elapsed_ms": 127.257112,
+            "stage_spans": []
+          },
+          {
+            "tick": 104762,
+            "elapsed_ms": 126.953033,
+            "stage_spans": []
+          },
+          {
+            "tick": 104919,
+            "elapsed_ms": 126.212152,
+            "stage_spans": []
+          },
+          {
+            "tick": 104763,
+            "elapsed_ms": 125.474558,
+            "stage_spans": []
+          },
+          {
+            "tick": 104845,
+            "elapsed_ms": 125.176035,
+            "stage_spans": []
+          },
+          {
+            "tick": 104998,
+            "elapsed_ms": 124.514496,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 931,
+          "mean": 63.52667398281418,
+          "p50": 64.111528,
+          "p95": 83.4655985,
+          "p99": 88.89768440000002,
+          "maximum": 96.633771,
+          "over50_fraction": 0.799140708915145
+        },
+        "risk_response_absent": {
+          "n": 1,
+          "mean": 34.477647,
+          "p50": 34.477647,
+          "p95": 34.477647,
+          "p99": 34.477647,
+          "maximum": 34.477647,
+          "over50_fraction": 0.0
+        }
+      },
+      "fusion_reasons": {
+        "EMPTY_DETECTIONS": 932
+      },
+      "stopped_fusion_reasons": {
+        "EMPTY_DETECTIONS": 101
+      },
+      "controller_only_replay": {
+        "first_hold_tick": null,
+        "first_stopped_hold_tick": null,
+        "release_ticks": [],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 928
+        },
+        "first_release_delay_s": null,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules11/lap_kids": {
+      "source_sha256": {
+        "capture.json": "9aedf123e01b08507ba9e03c9dfc12656110874411a9146ee27f4543a4e9b50a",
+        "bridge_evaluation.jsonl": "b7d169d4f50b84aadc148c4462dffe466f377d9c1ebc52b67953163e22c31a0a",
+        "evaluation/ticks.csv": "eb0c3bc1d9adea88ad646fc2f36b51c3fac4761c752f01ee058003e1585020c1"
+      },
+      "ticks": 4000,
+      "timing": {
+        "run_id": "97c6f49450844e47938937e3f379839a",
+        "source_head": "ce168e47e39f6cda2b83aacce0448f5a92b56323",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {},
+        "perception_judgment_ms": {
+          "n": 4000,
+          "mean": 595.53216071225,
+          "p50": 824.301688,
+          "p95": 829.5914372,
+          "p99": 832.2756685,
+          "maximum": 837.892794,
+          "over50_fraction": 0.931
+        },
+        "node_span_instrumentation": null,
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {},
+        "bridge_cycle_ms": {
+          "n": 4000,
+          "mean": 635.40025597575,
+          "p50": 867.2038405000001,
+          "p95": 867.8985865,
+          "p99": 877.49818192,
+          "maximum": 887.471423,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 20595,
+            "elapsed_ms": 887.471423,
+            "stage_spans": []
+          },
+          {
+            "tick": 21142,
+            "elapsed_ms": 877.95807,
+            "stage_spans": []
+          },
+          {
+            "tick": 21747,
+            "elapsed_ms": 877.914685,
+            "stage_spans": []
+          },
+          {
+            "tick": 21720,
+            "elapsed_ms": 877.859908,
+            "stage_spans": []
+          },
+          {
+            "tick": 20723,
+            "elapsed_ms": 877.846718,
+            "stage_spans": []
+          },
+          {
+            "tick": 21088,
+            "elapsed_ms": 877.820279,
+            "stage_spans": []
+          },
+          {
+            "tick": 21125,
+            "elapsed_ms": 877.813165,
+            "stage_spans": []
+          },
+          {
+            "tick": 21499,
+            "elapsed_ms": 877.812448,
+            "stage_spans": []
+          },
+          {
+            "tick": 19732,
+            "elapsed_ms": 877.809779,
+            "stage_spans": []
+          },
+          {
+            "tick": 20725,
+            "elapsed_ms": 877.780734,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 1191,
+          "mean": 53.712245823677584,
+          "p50": 54.175747,
+          "p95": 60.0009315,
+          "p99": 66.0032922,
+          "maximum": 69.496868,
+          "over50_fraction": 0.7691015952980689
+        },
+        "risk_response_absent": {
+          "n": 2809,
+          "mean": 825.2607184311142,
+          "p50": 826.266506,
+          "p95": 830.1774694,
+          "p99": 833.13212468,
+          "maximum": 837.892794,
+          "over50_fraction": 0.9996440014239943
+        }
+      },
+      "fusion_reasons": {
+        "EMPTY_DETECTIONS": 1192,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'),)": 704,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 104,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'INSUFFICIENT_POINTS'))": 269,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 903,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 24,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)": 179,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 10,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 120,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 191,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'AMBIGUOUS_DEPTH'))": 14,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'INSUFFICIENT_POINTS'))": 65,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'INSUFFICIENT_POINTS'))": 140,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'AMBIGUOUS_DEPTH'))": 10,
+        "POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'OVERLAPPING_BOXES'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 12,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 35,
+        "POSITION_UNCONFIRMED:((0, 'AMBIGUOUS_DEPTH'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 2,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))": 2,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'INSUFFICIENT_POINTS'), (2, 'INSUFFICIENT_POINTS'))": 1,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'), (1, 'INSUFFICIENT_POINTS'))": 2,
+        "POSITION_UNCONFIRMED:((0, 'INSUFFICIENT_POINTS'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 5,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'TRUNCATED_BOX'))": 1,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'), (1, 'INSUFFICIENT_POINTS'))": 1,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'AMBIGUOUS_DEPTH'))": 2
+      },
+      "stopped_fusion_reasons": {
+        "EMPTY_DETECTIONS": 586,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'),)": 702,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'),)": 24,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'),)": 902,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 103,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'),)": 179,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'),)": 10,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'INSUFFICIENT_POINTS'))": 267,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 120,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 191,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'AMBIGUOUS_DEPTH'))": 14,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'INSUFFICIENT_POINTS'))": 65,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'INSUFFICIENT_POINTS'))": 140,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'), (1, 'AMBIGUOUS_DEPTH'))": 10,
+        "POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'OVERLAPPING_BOXES'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 12,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 35,
+        "POSITION_UNCONFIRMED:((0, 'AMBIGUOUS_DEPTH'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 4,
+        "POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))": 2,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))": 2,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'INSUFFICIENT_POINTS'), (2, 'INSUFFICIENT_POINTS'))": 1,
+        "POSITION_UNCONFIRMED:((0, 'DEPTH_SPREAD_TOO_LARGE'), (1, 'INSUFFICIENT_POINTS'))": 2,
+        "POSITION_UNCONFIRMED:((0, 'INSUFFICIENT_POINTS'), (1, 'DEPTH_SPREAD_TOO_LARGE'))": 5,
+        "POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'TRUNCATED_BOX'))": 1,
+        "POSITION_UNCONFIRMED:((0, 'TRUNCATED_BOX'), (1, 'INSUFFICIENT_POINTS'))": 1,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'AMBIGUOUS_DEPTH'), (1, 'AMBIGUOUS_DEPTH'))": 2
+      },
+      "controller_only_replay": {
+        "first_hold_tick": null,
+        "first_stopped_hold_tick": null,
+        "release_ticks": [],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 3996
+        },
+        "first_release_delay_s": null,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    },
+    "rules11/lap_props": {
+      "source_sha256": {
+        "capture.json": "a28c580572d831538c67a5beb4cee161eb0db211145863f11bd710b5c867b346",
+        "bridge_evaluation.jsonl": "2155d4c1b8fedc2eecc2f06a303d8c6969a55d02f4bb79d9f48406d1f17d7f0b",
+        "evaluation/ticks.csv": "9bc3b8e6b1b6859514452740aba0d34c811f383d61466c3d70bb5442eb41c197"
+      },
+      "ticks": 1952,
+      "timing": {
+        "run_id": "591907b5f4734ec9abf25573c925f614",
+        "source_head": "ce168e47e39f6cda2b83aacce0448f5a92b56323",
+        "capture_settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "stages": {},
+        "bridge_stages_ms": {},
+        "perception_judgment_ms": {
+          "n": 1952,
+          "mean": 67.84663605584016,
+          "p50": 61.944518,
+          "p95": 80.28933059999999,
+          "p99": 85.21264362,
+          "maximum": 841.482776,
+          "over50_fraction": 0.9979508196721312
+        },
+        "node_span_instrumentation": null,
+        "node_span_count": 0,
+        "slow_perception_judgment_serial_parts_ms": {},
+        "bridge_cycle_ms": {
+          "n": 1952,
+          "mean": 102.9978805005123,
+          "p50": 98.3143445,
+          "p95": 111.06997794999998,
+          "p99": 118.48896036000001,
+          "maximum": 875.452234,
+          "over50_fraction": 1.0
+        },
+        "longest_bridge_samples": [
+          {
+            "tick": 2640,
+            "elapsed_ms": 875.452234,
+            "stage_spans": []
+          },
+          {
+            "tick": 2714,
+            "elapsed_ms": 868.327466,
+            "stage_spans": []
+          },
+          {
+            "tick": 2642,
+            "elapsed_ms": 858.732514,
+            "stage_spans": []
+          },
+          {
+            "tick": 2709,
+            "elapsed_ms": 858.662903,
+            "stage_spans": []
+          },
+          {
+            "tick": 2641,
+            "elapsed_ms": 858.625593,
+            "stage_spans": []
+          },
+          {
+            "tick": 2707,
+            "elapsed_ms": 858.371023,
+            "stage_spans": []
+          },
+          {
+            "tick": 2713,
+            "elapsed_ms": 858.353555,
+            "stage_spans": []
+          },
+          {
+            "tick": 2708,
+            "elapsed_ms": 858.272695,
+            "stage_spans": []
+          },
+          {
+            "tick": 2712,
+            "elapsed_ms": 858.168331,
+            "stage_spans": []
+          },
+          {
+            "tick": 1986,
+            "elapsed_ms": 128.670313,
+            "stage_spans": []
+          }
+        ],
+        "qualification": "Elapsed callback/worker/core spans and thread CPU are separate. Ego receipt to callback end includes local waiting, preparation and execution; it is not transport-only latency. ROS bag receive timestamps do not prove DDS one-way latency. Nested/parallel spans are not additive. Missing stages remain unmeasured."
+      },
+      "perception_judgment_by_risk_response_ms": {
+        "risk_response_present": {
+          "n": 1942,
+          "mean": 64.33402234243049,
+          "p50": 61.927554,
+          "p95": 79.98013,
+          "p99": 84.14864798999999,
+          "maximum": 99.171694,
+          "over50_fraction": 0.9984552008238929
+        },
+        "risk_response_absent": {
+          "n": 10,
+          "mean": 749.9962192,
+          "p50": 829.2864575,
+          "p95": 838.89809525,
+          "p99": 840.96583985,
+          "maximum": 841.482776,
+          "over50_fraction": 0.9
+        }
+      },
+      "fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 1942,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'),)": 3,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 6
+      },
+      "stopped_fusion_reasons": {
+        "SUPERSEDED:WAIT_DETECTIONS": 1,
+        "EMPTY_DETECTIONS": 246,
+        "UNLOCALIZED_DETECTION_GAP_WITHHELD:()": 5,
+        "UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'INSUFFICIENT_POINTS'),)": 1
+      },
+      "controller_only_replay": {
+        "first_hold_tick": null,
+        "first_stopped_hold_tick": null,
+        "release_ticks": [],
+        "speed_evidence": {
+          "unavailable_raw_used": 4,
+          "recorded": 1948
+        },
+        "first_release_delay_s": null,
+        "interpretation": "Recorded old inputs, existing speed normalization, gate only. Does not recompute sensors/Risk or simulate new vehicle motion. No driving success claim."
+      }
+    }
+  },
+  "CARLA_runs": 0,
+  "raw_sensor_replays": 0,
+  "qualification": "Existing lab receipts only. Serial bridge publish/after-publish intervals are observed; node attribution requires enabled spans. Percentiles must not be added."
+}

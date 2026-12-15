@@ -1,3 +1,17 @@
+## 2026-12-16 PR5 rules10/11 후속 수정·재검토 완료 (로컬)
+
+작업본 `/home/jaey/programming-project-troy-fix-20261215`, `feat/yongjae-response-yield-20261215`, 기준e8fdcbd. 7실행소형원본과GitHub PR4/5·팀원최신ce168e4확인. Gmail해당기간알림없음. 기존dirty결합본보존, 새결합검증본 `/home/jaey/programming-project-troy-pr5-review-20261216`.
+
+- 연속25정상틱→50틱창/정상40틱/끝3정상틱/정지0.1m/s이하/최소2.45초. 보류는창을전부지우지않되현재요청은0속도. 실제손실·Health·estop·충돌·held ID보호유지. rules10저장입력gate재계산은양lap최초정지보류후2.75초에해제가능, 실제재주행성공아님.
+- 위치미확정·잘린박스/방위만으로보도보행자제외는근거부족으로채택하지않음. 요청의한계문서화선택. S2·rules9/11일반스쿨존지원완료아님. 지속보류는정지유지하며문제해결로보고하지않음.
+- rules10 node span비활성확인. PJp95 lap84.485/86.983ms; 발행구간31.684/33.235, 발행뒤명령56.348/57.533. p95합산금지. rules11아이Risk응답있는행p95=60.001,없는행830.177ms로응답대기경로확인. 개별노드증가원인미계측. Fusion/Risk입력도착즉시drain, 유휴span미기록, tick/stamp분석연결수정. 새50ms달성미검증.
+- 빌드기본8/결합8패키지PASS, 최종19검사Python609·기존합성ROS36PASS. 보류ROS기본18/규칙18PASS. 타이머없는기본센서pipeline16틱/실제부분Fusion+rule16틱PASS. 팀원규칙코어PASS. 두번째리뷰후계측시작점검증보완, 최종소스해시/결합수정11파일일치.
+- main통합보류. 미래순서선행85cb880→PR4→수정PR5→팀원ce168e4. main은아직선행구현미포함, PR3닫힘/미병합. 상대리뷰·원래bus290 lap2회·S2규칙끔/켬·S6·보도아이/출발점아이·지연재측정gate필요. 새CARLA0회/센서bag재융합0회.
+
+상세 [후속 수정/판정](../pr5_revision_20261216.md), `results/pr5_revision_20261216/verification.json`. 원본/초기검사는 `/home/jaey/pp_notes/pr5_revision_20261215`. 이번변경은로컬커밋, push/PR게시/병합없음. 최종커밋은 `git log -1 --oneline`으로확인한다. 재개첫명령 `git status --short --branch` 후위문서의최종결합·연구실gate를진행한다.
+
+---
+
 ## 2026-12-15 팀원 요청 구현·검증·작업브랜치 게시 완료
 
 작업본 `/home/jaey/programming-project-troy-fix-20261215`, 브랜치 `feat/yongjae-response-yield-20261215`. PR4 기준c06f752·팀원 최신26364db 확인. AGENTS.md는 없으며 사용자가 직접 준12/14 협업 지침을 적용했다. 기존 smoke 작업본clean 보존, main/팀원브랜치 변경 없음.

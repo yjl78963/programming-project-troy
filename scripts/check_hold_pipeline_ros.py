@@ -11,12 +11,25 @@ from pp_planning.supervisor_response_grace import ResponseGraceSupervisor
 import check_presentation_ros as P
 
 
-def run():
+def run(partial=False, rule=False):
     P.Health.Supervisor=ResponseGraceSupervisor
+    if rule:
+        from pp_integration.rule_risk import make_class
+        from rclpy.parameter import Parameter
+        base=make_class(P.PresentationRisk)
+        def factory(**kwargs):
+            return base(parameter_overrides=[Parameter('zone_config',value=str(P.ROOT/'src/pp_bringup/config/zone_manager.yaml')),
+                Parameter('right_lanes',value=1),Parameter('left_lanes',value=0)],**kwargs)
+        P.R.RiskEvaluator=factory
+    if partial:
+        from pp_tracking.partial_fusion import PartialObservationFusion
+        fusion_class=PartialObservationFusion
+    else:
+        fusion_class=P.PresentationFusion
     h=P.RiskHarness();fusion=None
     try:
         h.ready()
-        fusion=P.PresentationFusion(cli_args=['--ros-args','--params-file',str(P.ROOT/'src/pp_bringup/config/fusion_tracker.yaml')],ground_provider=lambda ego:P.F.Plane((0.,0.,1.),0.),feet_provider=lambda e,d:None,scope='synthetic_pipeline')
+        fusion=fusion_class(cli_args=['--ros-args','--params-file',str(P.ROOT/'src/pp_bringup/config/fusion_tracker.yaml')],ground_provider=lambda ego:P.F.Plane((0.,0.,1.),0.),feet_provider=lambda e,d:None,scope='synthetic_pipeline')
         h.executor.add_node(fusion)
         f=P.FusionHarness.__new__(P.FusionHarness)
         f.node,f.probe,f.executor=fusion,h.probe,h.executor
@@ -33,6 +46,9 @@ def run():
             for name,pub in pubs.items():
                 packet[name].header.stamp=deepcopy(ego.header.stamp);pub.publish(packet[name])
         h.sensors=sensors
+        # Verify input callbacks can finish complete frames without a timer poll.
+        h.risk.timer.cancel()
+        for timer in fusion.timers:timer.cancel()
         rows=[]
         for tick in range(5,21):
             ego=h.send(tick,people=None)
@@ -41,11 +57,12 @@ def run():
             assert req.header==ego.header and req.reason.startswith('FUSION_OBSERVATION_HOLD:')
             assert target.speed==0. and not h.supervisor.state.latched
             rows.append(dict(tick=tick,stamp_ns=ego.header.stamp.sec*10**9+ego.header.stamp.nanosec,reason=req.reason))
-        return dict(status='passed',same_tick_pipeline=rows,synthetic_sensors=True,raw_replay=False,CARLA_run=False)
+        return dict(status='passed',same_tick_pipeline=rows,partial_fusion=partial,rule_wrapper=rule,
+            timers_disabled=True,synthetic_sensors=True,raw_replay=False,CARLA_run=False)
     finally:
         if fusion is not None:h.executor.remove_node(fusion);fusion.destroy_node()
         h.close()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    r=run();a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');a=p.parse_args()
+    r=run(a.partial,a.rule);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
