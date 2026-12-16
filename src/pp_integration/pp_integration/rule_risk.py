@@ -52,9 +52,13 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
               no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
-# forever: no positive clearance). A visible person (PEDESTRIAN_YIELD, INTENT_UNKNOWN) is not here.
+# forever: no positive clearance), and for a visible person the base holds until it walks away
+# (PEDESTRIAN_YIELD, INTENT_UNKNOWN): a child that crossed and then stood still in the next lane
+# kept the car stopped for good (S2, dorm 12/16 23:20). All of them only restart on an empty
+# LiDAR corridor, so a person in the path still stops the car.
 STALE = ('TRACK_NOT_REOBSERVED', 'OBSERVATION_UNCERTAIN', 'UNLOCALIZED', 'WITHHELD',
-         'POSITION_UNCONFIRMED', 'FUSION_OBSERVATION_HOLD', 'WAIT_OBJECTS')
+         'POSITION_UNCONFIRMED', 'FUSION_OBSERVATION_HOLD', 'WAIT_OBJECTS',
+         'PEDESTRIAN_YIELD', 'INTENT_UNKNOWN')
 
 
 def make_class(base):
@@ -90,6 +94,7 @@ def make_class(base):
             self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
             self.st_half = float(p('stale_half'))
             self._st_since, self._st_state = None, None
+            self._st_gates = set()   # stationary vehicles whose front the creep has looked past
             # no request from the base for no_result_ticks ticks in a row (fusion withheld every
             # object, deadline): publish a stop request ourselves before the supervisor's response
             # grace (10 ticks) runs out and latches INPUT_MISSING_LATCH for good (s6_van, lap_kids 12/16)
@@ -307,10 +312,34 @@ def make_class(base):
                 if t-self._st_since < self.st_wait:
                     return
                 self._st_state = ego.route_s
+                started = True
                 self.get_logger().info(f'stale restart: stopped {t-self._st_since:.1f} s on '
                                        f'"{msg.reason[:80]}", LiDAR corridor clear {self.st_clear:.0f} m '
                                        f'-> creep {self.st_creep:.2f} m/s (ego s={ego.route_s:.1f})')
+            else:
+                started = False
             v = self.st_creep if ego.route_s-self._st_state < self.st_creep_m else self.st_speed
+            # A child hidden by a stationary vehicle beside the lane steps out at its front end
+            # (s6_van 12/16: the creep crossed that line before the child came out and stood in its
+            # way). Stop just before the vehicle's front, look past it (stale_wait s of clear
+            # corridor and front strip while standing there), then go on.
+            front = ego.route_s+self.rule.front
+            for a0, a1, side in self._sp_all:
+                key = (round(a0), side)
+                if key in self._st_gates or front > a1+0.3 or a0 > front+self.st_clear:
+                    continue
+                d = a1-0.3-front
+                if d <= 0.5 and started and ego.speed < 0.1:
+                    self._st_gates.add(key)
+                    self.get_logger().info(f'stale restart: looked past the stationary vehicle front '
+                                           f's={a1:.1f} for {self.st_wait:.1f} s, go on (ego s={ego.route_s:.1f})')
+                    continue
+                if d <= 0.5:
+                    self.get_logger().info(f'stale restart: at the stationary vehicle front s={a1:.1f}, '
+                                           f'stop and look (ego s={ego.route_s:.1f})')
+                    self._st_state, self._st_since = None, None
+                    return
+                v = min(v, max(0.4, math.sqrt(2.0*self.rule.decel*(d-0.5))))
             msg.speed, msg.emergency = float(v), False
             msg.reason = f'RULE_STALE_HOLD_CREEP; {msg.reason}'
 
