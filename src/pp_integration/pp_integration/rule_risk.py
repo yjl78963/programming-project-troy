@@ -77,6 +77,7 @@ def make_class(base):
             self.sp_speed, self.sp_top = float(p('school_pass_speed')), float(p('school_pass_min_top_m'))
             self.sp_after = float(p('school_pass_after'))
             self._veh_heights, self._sp_logged = {}, set()
+            self._sp_pending, self._sp_confirmed = [], []   # direct LiDAR side vehicles
             path = os.path.expanduser(str(p('rule_scenario')))
             stops = []
             if path:
@@ -181,6 +182,38 @@ def make_class(base):
             """Speed cap for passing stationary vehicles beside the lane in a school zone."""
             front = ego.route_s+self.rule.front
             best, why = None, None
+            # 1) direct LiDAR check: zone.occlusions only covers the lane-edge strips, and a van
+            #    stopped in the middle of the next lane (s6_van, 12/16) was never in it.
+            found = self.lo.side_vehicles(front-4.0, front+45.0)
+            pend = []
+            for a0, a1, side, nt in found:
+                if any(c[0]-1.5 <= a0 <= c[1]+1.5 and side == c[2] for c in self._sp_confirmed):
+                    continue
+                hit = [p for p in self._sp_pending if abs(p[0]-a0) < 1.0 and p[2] == side]
+                k = (hit[0][3] if hit else 0)+1
+                if k >= 3:                        # same rear face (map s) in 3 frames: stationary
+                    self._sp_confirmed.append((a0, a1, side))
+                    self.get_logger().info(
+                        f'school pass: stationary vehicle beside the lane (LiDAR, side {side:+.0f}) at '
+                        f's={a0:.1f}-{a1:.1f} ({nt} roof returns) -> pass at {self.sp_speed:.2f} m/s '
+                        f'(ego s={ego.route_s:.1f} v={ego.speed:.2f})')
+                else:
+                    pend.append((a0, a1, side, k))
+            self._sp_pending = pend
+            keep = []
+            for i, (a0, a1, side) in enumerate(self._sp_confirmed):
+                for b0, b1, bside, _ in found:         # the far end grows as more of it is seen
+                    if bside == side and a0-1.5 <= b0 <= a1+1.5:
+                        a1 = max(a1, b1)
+                if front > a1+self.sp_after:
+                    continue
+                keep.append((a0, a1, side))
+                d = a0-front-self.rule.stop_margin
+                c = self.sp_speed if d <= 0 else math.sqrt(self.sp_speed**2+2.0*self.rule.decel*d)
+                if best is None or c < best:
+                    best, why = c, f'RULE_SCHOOL_PASS_VEHICLE d={a0-front:.1f}'
+            self._sp_confirmed = keep
+            # 2) LiDAR occluder candidates from the zone (lane-edge strips)
             for o in zone.occlusions:
                 s0, s1, gap = o.s_start, o.s_end, o.lateral_gap
                 if front > s1+self.sp_after or s0-front > 60.0:
