@@ -546,6 +546,16 @@ ObjectArray. `withheld_only_box_indices` lists their original detection indices.
 not certified safe or off-path. Empty detection gaps do not certify free space.
 No pp_msgs field or online GT input is added. See docs/rules13_followup_20261216.md.
 
+### 2026-12-16 original replay capture provenance
+
+Future captures also retain parameter dumps for fusion_tracker and health_monitor,
+and rule_detector when rule_stops is enabled. Each dump is hash-bound in capture.json;
+the rule model file hash is recorded separately from the C3 model hash. Missing
+required dumps prevent capture verification. Existing /system/estop and /system/reset
+inputs are recorded as causal events. No topic or pp_msgs schema changes are made.
+These records do not certify ground geometry or turn a completed capture into a
+scenario pass. Missing data in old bags is not filled from these future captures.
+
 ### 2026-12-16 rules15 per-object evidence proposal (Draft)
 
 The existing `ObjectArray` publication gate remains in force. A WITHHELD status may

@@ -1,0 +1,33 @@
+{
+  "ROS_nodes_ran": true,
+  "raw_sensor_replay_runs": 1,
+  "CARLA_closed_loop_runs": 0,
+  "offline_delivery_gate": false,
+  "scenario_passed": null,
+  "status": "offline_gate_not_met",
+  "ticks": 1200,
+  "evaluation_ticks": 767,
+  "missing_or_duplicate_response_ticks": 0,
+  "missing_rate": 0.0,
+  "safe_move_request_ticks": [],
+  "first_safe_move_request": null,
+  "first_move_request_delay_after_evaluation_boundary_s": null,
+  "final_1s_all_move_requests_safe": false,
+  "longest_continuous_zero_risk_request_s": 38.30000057,
+  "hold_reasons": {
+    "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((0, 'TRUNCATED_BOX'),)": 767
+  },
+  "latency_ms": {
+    "count": 767,
+    "mean": 58.005078173358584,
+    "p50": 55.96162199799437,
+    "p95": 79.03218859937624,
+    "maximum": 122.26041900066775
+  },
+  "p95_under_50ms": false,
+  "original_inputs_unchanged": true,
+  "elapsed_wall_s": 107.00182410600246,
+  "actual_restart_within_5s": null,
+  "collision_pass": null,
+  "completion_pass": null
+}

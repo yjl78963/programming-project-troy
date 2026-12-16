@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import time
@@ -40,6 +41,54 @@ def stats(values):
         return values[i]*(j-x)+values[j]*(x-i)
     return dict(count=len(values),mean=sum(values)/len(values),p50=percentile(.5),
                 p95=percentile(.95),maximum=values[-1])
+
+
+def stable_move_tail(rows, allowed, duration_ns=1_000_000_000):
+    """Include the sample bracketing one second, including ROS stamp rounding.
+
+    Selecting stamp >= end-1s loses the boundary sample when 50ms simulator
+    increments round upwards by 1ns. Continuity and every request still matter.
+    """
+    if not rows:return False
+    end=rows[-1]['stamp_ns'];previous=None
+    for row in reversed(rows):
+        if row['tick'] not in allowed:return False
+        if previous is not None and (previous['tick']!=row['tick']+1
+                or not 0<previous['stamp_ns']-row['stamp_ns']<=250_000_000):return False
+        if end-row['stamp_ns']>=duration_ns:return True
+        previous=row
+    return False
+
+
+def input_index(args,out,plan):
+    """Reuse only an immutable hash-bound whitelist index, never old decisions."""
+    cached=getattr(args,'input_index',None)
+    if cached is None:
+        path=out/'input_index.sqlite'
+        db,counts,types=index_recording([Path(p) for p in plan['files']],INPUTS,path)
+        manifest=dict(schema='troy.policy-input-index.v1',bag_sha256=plan['bag_sha256'],
+            index_sha256=digest(path),counts=counts,types=types,inputs=sorted(INPUTS))
+        write(path.with_suffix('.manifest.json'),manifest)
+        return db,counts,types
+    cached=cached.resolve()
+    manifest=json.loads(cached.with_suffix('.manifest.json').read_text())
+    if (manifest.get('schema')!='troy.policy-input-index.v1'
+            or manifest.get('bag_sha256')!=plan['bag_sha256']
+            or manifest.get('inputs')!=sorted(INPUTS)
+            or manifest.get('index_sha256')!=digest(cached)):
+        raise ValueError('INPUT_INDEX_PROVENANCE_MISMATCH')
+    db=sqlite3.connect(cached.as_uri()+'?mode=ro',uri=True)
+    counts={};types={}
+    try:
+        for topic,kind,count in db.execute('select topic,kind,count(*) from inputs group by topic,kind'):
+            if topic not in INPUTS or topic in types:raise ValueError('INPUT_INDEX_TOPIC_REJECTED')
+            counts[topic]=count;types[topic]=kind
+        if counts!=manifest['counts'] or types!=manifest['types']:
+            raise ValueError('INPUT_INDEX_CONTENT_MISMATCH')
+    except Exception:
+        db.close();raise
+    write(out/'reused_input_index.json',dict(path=str(cached),manifest=manifest))
+    return db,counts,types
 
 
 def preflight(args):
@@ -82,6 +131,7 @@ def preflight(args):
         raise ValueError('ORIGINAL_RUNTIME_UNVERIFIED: use separate declared-profile output explicitly')
     source=args.source_root.resolve()
     version=subprocess.check_output(['git','rev-parse','HEAD'],cwd=source,text=True).strip()
+    dirty=subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=source,text=True).splitlines()
     code={str(p.relative_to(source)):digest(p) for folder in ('pp_tracking','pp_planning','pp_safety','pp_integration')
           for p in (source/'src'/folder/folder).glob('*.py')}
     return dict(files=[str(p) for p in files],bag_sha256=hashes,metadata_sha256=digest(metadata),
@@ -89,7 +139,9 @@ def preflight(args):
         model_sha256=capture.get('model_sha256',capture.get('detector_model_sha256')),
         runtime_profile_sha256=digest(args.runtime),original_runtime_verified=verified,
         original_rules_enabled=original_rules,rules_recomputed=args.rules,base_risk_only=base_only,
-        source_root=str(source),source_head=version,source_sha256=code,
+        source_root=str(source),source_head=version,source_tracked_changes=dirty,source_sha256=code,
+        replay_driver_sha256=digest(Path(__file__)),
+        runtime_profile=profile,
         inputs=sorted(INPUTS),required_topics=sorted(REQUIRED),metadata_topic_counts=counts,
         reused_recorded_detections=True,C3_inference_recomputed=False,
         recomputed=['Fusion','LiDAR Zone','HealthMonitor','Risk/rule_risk' if args.rules else 'Risk','Supervisor'],
@@ -181,8 +233,7 @@ class PolicyReplay:
 def execute(args,out,plan):
     from rclpy.serialization import deserialize_message
     from pp_msgs.msg import EgoState
-    files=[Path(p) for p in plan['files']]
-    db,counts,types=index_recording(files,INPUTS,out/'input_index.sqlite')
+    db,counts,types=input_index(args,out,plan)
     missing=sorted(t for t in plan['required_topics'] if not counts.get(t))
     if missing:
         db.close();raise ValueError('ACTUAL_CDR_INPUTS_MISSING:'+','.join(missing))
@@ -203,6 +254,8 @@ def execute(args,out,plan):
             if len(clocks)!=1:raise ValueError('CLOCK_NOT_UNIQUE_AT_STAMP:'+str(stamp))
             replay.send('/clock',clocks[0][0]);replay.flush(.005)
             for topic in sorted(CONSTANT|{'/tf'}):
+                # Preserve each recorded static/route update causally. Old route
+                # messages must not be replayed again on every tick.
                 for identity,cdr in db.execute('select id,data from inputs where topic=? and stamp_ns<=? order by stamp_ns,id',(topic,stamp)):
                     if identity not in published:replay.send(topic,cdr);published.add(identity)
             for topic in sorted(EVENTS):
@@ -240,6 +293,16 @@ def execute(args,out,plan):
                 mode=[dict(mode=m.mode,reason=m.reason) for m in mode],
                 fusion=diagnostics('/perception/fusion_status'),uncertainty=diagnostics('/planning/uncertainty_status'),
                 rule=diagnostics('/planning/rule_status'),policy_latency_ms=latency)
+            state=replay.nodes[2].core.pedestrians
+            row['pedestrian_memory']=dict(held_ids=sorted(state.held),
+                held_stop_points=dict(state.held),
+                released_ids=list(getattr(state,'released_ids',())),
+                release_evidence=getattr(state,'release_evidence',{}),
+                identity_evidence=getattr(state,'identity_evidence',[]))
+            row['objects']=[dict(track_id=o.track_id,confidence=o.confidence,num_points=o.num_points,
+                age=o.age,position=[o.position.x,o.position.y,o.position.z],
+                velocity=[o.velocity.x,o.velocity.y,o.velocity.z])
+                for array in current('/perception/objects') for o in array.objects]
             rows.append(row)
             with (out/'ticks.jsonl').open('a') as f:f.write(json.dumps(row,allow_nan=False)+'\n')
             for store in (replay.outputs,replay.statuses):
@@ -266,9 +329,7 @@ def execute(args,out,plan):
         writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
     timing=stats([r['policy_latency_ms'] for r in selected])
     allowed={r['tick'] for r in permitted}
-    tail=[r for r in selected if r['stamp_ns']>=selected[-1]['stamp_ns']-1_000_000_000] if selected else []
-    stable_tail=bool(tail and tail[-1]['stamp_ns']-tail[0]['stamp_ns']>=1_000_000_000
-                     and all(r['tick'] in allowed for r in tail))
+    stable_tail=stable_move_tail(selected,allowed)
     delay=(permitted[0]['stamp_ns']-selected[0]['stamp_ns'])/1e9 if permitted and selected else None
     # Evaluation gate only; these numbers never affect an online object policy.
     gate=bool(selected and permitted and stable_tail and delay<=5. and not missing and plan['original_runtime_verified'])
@@ -279,6 +340,8 @@ def execute(args,out,plan):
         first_move_request_delay_after_evaluation_boundary_s=delay,final_1s_all_move_requests_safe=stable_tail,
         longest_continuous_zero_risk_request_s=longest,
         hold_reasons=dict(Counter(r['risk_reason'] for r in selected if r['risk_speed']==0)),
+        fusion_reasons=dict(Counter(r['fusion'].get('reason','MISSING') for r in selected)),
+        supervisor_modes=dict(Counter(m['reason'] for r in selected for m in r['mode'])),
         latency_ms=timing,p95_under_50ms=timing['p95']<50 if timing['p95'] is not None else None,
         original_inputs_unchanged=True,elapsed_wall_s=time.monotonic()-started,offline_delivery_gate=gate,
         CARLA_closed_loop_runs=0,actual_restart_within_5s=None,collision_pass=None,completion_pass=None)
@@ -293,6 +356,7 @@ def main():
     p.add_argument('--allow-declared-profile',action='store_true')
     p.add_argument('--preflight-only',action='store_true')
     p.add_argument('--keep-index',action='store_true',help='Keep large derived CDR index; never upload it to Git')
+    p.add_argument('--input-index',type=Path,help='Read-only hash-bound index from a prior replay of this exact bag')
     p.add_argument('--evaluation-start-tick',type=int);p.add_argument('--through-tick',type=int)
     a=p.parse_args();a.source_root=a.source_root.resolve()
     if a.output.exists():raise ValueError('OUTPUT_EXISTS')

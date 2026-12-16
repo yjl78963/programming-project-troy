@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sqlite3
+import importlib.util
+from unittest.mock import patch
 
 import yaml
 import replay_uncertain_policy as replay
@@ -59,6 +62,64 @@ class PreflightTest(unittest.TestCase):
     def test_mean_percentiles_max_and_empty_are_explicit(self):
         self.assertEqual(replay.stats([1.,2.,3.]),dict(count=3,mean=2.,p50=2.,p95=2.9,maximum=3.))
         self.assertIsNone(replay.stats([])['p95'])
+
+
+class ReplayEvidenceTest(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('rclpy'),'ROS CDR runtime required')
+    def test_estop_and_reset_cdr_are_preserved_in_causal_log_order(self):
+        from rclpy.serialization import serialize_message,deserialize_message
+        from std_msgs.msg import Bool
+        import replay_recorded_recovery as source
+        with tempfile.TemporaryDirectory() as tmp:
+            messages=[('/system/estop','std_msgs/msg/Bool',serialize_message(Bool(data=True)),123),
+                      ('/system/reset','std_msgs/msg/Bool',serialize_message(Bool(data=False)),124)]
+            with patch.object(source,'records',return_value=iter(messages)):
+                db,counts,types=source.index_recording([],replay.INPUTS,Path(tmp)/'index.sqlite')
+            try:
+                rows=list(db.execute('select topic,stamp_ns,log_ns,data from inputs order by log_ns,id'))
+                self.assertEqual([(r[0],r[1],r[2]) for r in rows],
+                                 [('/system/estop',0,123),('/system/reset',0,124)])
+                self.assertTrue(deserialize_message(rows[0][3],Bool).data)
+                self.assertFalse(deserialize_message(rows[1][3],Bool).data)
+            finally:db.close()
+    def rows(self,step=50_000_001):
+        return [dict(tick=i,stamp_ns=10**12+i*step) for i in range(30)]
+    def test_real_simulator_rounding_does_not_make_a_safe_tail_impossible(self):
+        rows=self.rows()
+        self.assertTrue(replay.stable_move_tail(rows,{r['tick'] for r in rows}))
+    def test_tail_needs_a_full_second_of_continuous_allowed_requests(self):
+        rows=self.rows()
+        allowed={r['tick'] for r in rows}
+        self.assertFalse(replay.stable_move_tail(rows[-20:],allowed))
+        self.assertFalse(replay.stable_move_tail(rows,allowed-{rows[-5]['tick']}))
+        self.assertFalse(replay.stable_move_tail(rows[:23]+rows[24:],allowed))
+        self.assertFalse(replay.stable_move_tail([],set()))
+    def test_tail_cannot_cross_a_clock_discontinuity(self):
+        rows=self.rows();rows[-5]['stamp_ns']-=1_000_000_000
+        self.assertFalse(replay.stable_move_tail(rows,{r['tick'] for r in rows}))
+    def test_cached_input_is_read_only_and_bound_to_the_same_original(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/'input.sqlite';out=root/'out';out.mkdir()
+            db=sqlite3.connect(path)
+            db.execute('create table inputs(topic text,kind text)')
+            db.execute('insert into inputs values(?,?)',('/ego/state','pp_msgs/msg/EgoState'))
+            db.commit();db.close()
+            plan=dict(bag_sha256={'original.mcap':'a'*64})
+            manifest=dict(schema='troy.policy-input-index.v1',bag_sha256=plan['bag_sha256'],
+                index_sha256=replay.digest(path),counts={'/ego/state':1},
+                types={'/ego/state':'pp_msgs/msg/EgoState'},inputs=sorted(replay.INPUTS))
+            replay.write(path.with_suffix('.manifest.json'),manifest)
+            db,counts,types=replay.input_index(argparse.Namespace(input_index=path),out,plan)
+            try:
+                with self.assertRaises(sqlite3.OperationalError):db.execute('delete from inputs')
+            finally:db.close()
+            with self.assertRaisesRegex(ValueError,'PROVENANCE_MISMATCH'):
+                replay.input_index(argparse.Namespace(input_index=path),out,dict(bag_sha256={'other.mcap':'b'*64}))
+            db=sqlite3.connect(path);db.execute('insert into inputs values(?,?)',('/planning/risk','pp_msgs/msg/RiskState'))
+            db.commit();db.close()
+            manifest['index_sha256']=replay.digest(path);replay.write(path.with_suffix('.manifest.json'),manifest)
+            with self.assertRaisesRegex(ValueError,'TOPIC_REJECTED'):
+                replay.input_index(argparse.Namespace(input_index=path),out,plan)
 
 
 if __name__=='__main__':unittest.main()

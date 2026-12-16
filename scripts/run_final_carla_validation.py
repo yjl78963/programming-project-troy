@@ -28,6 +28,7 @@ TOPICS=['/clock','/tf','/tf_static','/ego/state','/ego/camera/front/image_raw',
  '/planning/risk_status','/planning/uncertainty_status','/planning/aeb_status','/planning/aeb_ego_speed_normalization',
  '/planning/occluder_status','/planning/speed_requests','/control/target_speed','/control/cmd',
  '/control/metrics','/system/health','/system/mode','/system/supervisor_response_grace',
+ '/system/estop','/system/reset',
  '/map/route','/map/zones','/map/static_obstacles','/sim/events','/sim/fault','/sim/gt/actors']
 ROS2=[sys.executable,'-c','from ros2cli.cli import main; raise SystemExit(main())']
 
@@ -128,13 +129,22 @@ def flatten_parameters(values, prefix=''):
     return result
 
 
-def verify_parameters(dumped,a,latest):
-    required={'carla_bridge','yolo_detector','zone_manager','supervisor'}
+def required_parameter_nodes(a,launch=None):
+    required={'carla_bridge','yolo_detector','zone_manager','supervisor','fusion_tracker','health_monitor'}
     if a.method=='proposed':
         required.add('risk_evaluator')
     if a.method=='aeb':required.add('aeb_baseline')
+    if 'rule_stops:=true' in (launch if launch is not None else commands(a)[2]):
+        required.add('rule_detector')
+    return required
+
+
+def verify_parameters(dumped,a,latest):
+    required=required_parameter_nodes(a)
     if not required<=dumped.keys():
         return False
+    if any(dumped[n].get('use_sim_time') is not True for n in ('fusion_tracker','health_monitor')):
+        raise RuntimeError('LIVE_FUSION_HEALTH_CLOCK_DIFFERS')
     b,d,z,s=(dumped[n] for n in ('carla_bridge','yolo_detector','zone_manager','supervisor'))
     if (b.get('own.cap_guard_taper')!=(1. if latest else 0.)
         or b.get('scenario_file')!=str(commands(a)[0]) or b.get('controller')!='own'
@@ -209,7 +219,8 @@ def run(a):
         head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         status_before=subprocess.check_output(['git','status','--porcelain=v1'],cwd=ROOT,text=True),
         model_sha256=model_hash,scenario_sha256=sha(scenario),launch_command=launch,record_command=record,
-        parameters_verified=False,bag_sha256=None,bridge_receipt_sha256=None,
+        parameters_verified=False,parameter_dumps_sha256={},rule_model_sha256=None,
+        bag_sha256=None,bridge_receipt_sha256=None,
         pipeline_timing=dict(enabled=timing_enabled,directory='pipeline_timing' if timing_enabled else None,
             clock='monotonic_ns',scope='local-host spans; nested and parallel stages must not be summed'),
         capture_settings=dict(ego_lateral_offset=a.ego_lateral_offset,aeb_model=a.aeb_model,positive_clearance=a.positive_clearance=='true',profile='latest' if latest else 'baseline',half=a.half=='true',
@@ -233,10 +244,7 @@ def run(a):
             manifest['status']='running';save()
             deadline=time.monotonic()+a.max_wall_seconds
             dumped={}
-            required=['carla_bridge','yolo_detector','zone_manager','supervisor']
-            if a.method=='proposed':
-                required.append('risk_evaluator')
-            if a.method=='aeb':required.append('aeb_baseline')
+            required=sorted(required_parameter_nodes(a,launch))
             while stack.poll() is None and time.monotonic()<deadline:
                 for node in required:
                     if node in dumped:
@@ -246,7 +254,13 @@ def run(a):
                         values=yaml.safe_load(r.stdout)
                         dumped[node]=flatten_parameters(next(iter(values.values()))['ros__parameters'])
                         (out/(node+'.yaml')).write_text(r.stdout)
+                        manifest['parameter_dumps_sha256'][node+'.yaml']=sha(out/(node+'.yaml'))
                 if not manifest['parameters_verified'] and verify_parameters(dumped,a,latest):
+                    if 'rule_detector' in dumped:
+                        rule_model=Path(dumped['rule_detector']['model']).expanduser()
+                        if not rule_model.is_file():raise RuntimeError('LIVE_RULE_MODEL_UNAVAILABLE')
+                        manifest['rule_model_sha256']=sha(rule_model)
+                        manifest['live_rule_detector_parameters']=dumped['rule_detector']
                     manifest['parameters_verified']=True
                     manifest['live_condition_parameters']={
                         'detector':{k:dumped['yolo_detector'].get(k) for k in ('conf','half')},
