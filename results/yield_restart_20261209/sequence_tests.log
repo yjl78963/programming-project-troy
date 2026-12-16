@@ -1,0 +1,13 @@
+test_event_stamp_mismatch_and_duplicate_ticks_rejected (__main__.SequenceTests) ... ok
+test_missing_mode_and_collision_not_hidden (__main__.SequenceTests) ... ok
+test_missing_risk_decision_cannot_turn_zero_speed_into_yield (__main__.SequenceTests) ... ok
+test_mrm_stop_does_not_count_as_normal_pedestrian_completion (__main__.SequenceTests) ... ok
+test_no_release_evidence_is_unknown (__main__.SequenceTests) ... ok
+test_no_second_trigger_is_not_a_two_child_success (__main__.SequenceTests) ... ok
+test_official_one_mps_restart_not_satisfied_by_point_three (__main__.SequenceTests) ... ok
+test_two_distinct_children_all_phases_observed (__main__.SequenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK

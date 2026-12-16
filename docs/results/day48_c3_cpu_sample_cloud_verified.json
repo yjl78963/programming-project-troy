@@ -1,0 +1,87 @@
+{
+  "status": "cloud_verified_user_model_file_needed",
+  "date_kst": "2026-11-08",
+  "reviewed_model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+  "runtime_versions": {
+    "ultralytics": "8.3.228",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4"
+  },
+  "trial_settings": {
+    "device": "cpu",
+    "half": false,
+    "conf": 0.6,
+    "imgsz": 1280
+  },
+  "actual_C3_model_loaded": true,
+  "actual_C3_inference_run": true,
+  "synthetic_MCAP_input": true,
+  "source_fixture_images": 7,
+  "sampled_images": 3,
+  "sample_indices": [
+    0,
+    3,
+    6
+  ],
+  "helper_guard_validation": {
+    "status": "passed",
+    "case_count": 10,
+    "cases": [
+      {
+        "name": "reviewed_zip_found_and_only_model_bytes_copied",
+        "status": "passed"
+      },
+      {
+        "name": "existing_matching_model_reused",
+        "status": "passed"
+      },
+      {
+        "name": "existing_other_model_not_overwritten",
+        "status": "passed"
+      },
+      {
+        "name": "unknown_SHA_rejected_before_model_import",
+        "status": "passed"
+      },
+      {
+        "name": "missing_source_has_specific_status",
+        "status": "passed"
+      },
+      {
+        "name": "RGB_BGR_and_row_padding_decoded",
+        "status": "passed"
+      },
+      {
+        "name": "unsupported_encoding_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "truncated_image_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "invalid_sampling_rejected_before_file_placement",
+        "status": "passed"
+      },
+      {
+        "name": "guard_checks_do_not_import_model_runtime",
+        "status": "passed"
+      }
+    ]
+  },
+  "source_sha256": {
+    "scripts/check_c3_cpu_sample.py": "36ede667091fb8b3a1a136a02f34276b80990da0ded90df562b309fa41ef8285",
+    "scripts/run_c3_cpu_sample.sh": "863971e3cb97ea06cb56e4e8f422e5d8046392d5d2ee42c333af78a0096b3810"
+  },
+  "artifact_dir": "/workspace/artifacts/day48_cloud_checks",
+  "user_laptop_D48_completed": false,
+  "user_MCAP_inference_run": false,
+  "accuracy_evaluated": false,
+  "whole_pipeline_20hz_validated": false,
+  "original_detector_config_changed": false,
+  "package_upgrades_performed": false,
+  "pp_integration_installed": false,
+  "final_sample_artifact_dir": "/workspace/artifacts/day48_cloud_checks/d48_cloud_final/c3_cpu_sample_0sh_8gb_",
+  "library_settings_in_trial_folder": true,
+  "library_sync_disabled": true
+}

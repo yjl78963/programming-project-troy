@@ -1,0 +1,65 @@
+{
+  "status": "checkpoint",
+  "incomplete": true,
+  "stop_requested": true,
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "base_commit": "d3037b5121fcc2ad847603a21c8b3d414bd20d95",
+  "checks": {
+    "python_json_parse": {
+      "status": "passed",
+      "files": [
+        "scripts/collect_aeb_runtime_context.py",
+        "scripts/integration_p0_baseline.json",
+        "scripts/materialize_replay_context.py",
+        "scripts/prepare_aeb14_workspace.py",
+        "scripts/prepare_aeb_gpu_environment.py",
+        "scripts/prepare_carla_server.py",
+        "scripts/replay_full_sensor_bag.py",
+        "scripts/replay_recorded_recovery.py",
+        "scripts/check_native_replay_reader.py"
+      ]
+    },
+    "native_mcap_fixture": {
+      "status": "passed",
+      "cases": 1,
+      "command": "source /opt/ros/humble/setup.bash; PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 scripts/check_native_replay_reader.py"
+    },
+    "build": {
+      "status": "passed",
+      "packages": 7,
+      "command": "source /opt/ros/humble/setup.bash; colcon build --event-handlers console_cohesion+",
+      "initial_attempt": "Selected-package build failed because pp_bridge/pp_detection dependencies were not built; full build subsequently passed."
+    },
+    "original_s3_lidar_replay": {
+      "status": "passed",
+      "ticks": 830,
+      "summary": "s3_lidar_replay_summary.json",
+      "ticks_file": "s3_lidar_replay_ticks.csv",
+      "command": [
+        "scripts/replay_full_sensor_bag.py",
+        "--bag",
+        "/tmp/troy-s3-inputs/extracted/closed_s3_prop_replay_det",
+        "--mode",
+        "lidar",
+        "--working-tree",
+        "--zone-deadline",
+        "--output-root",
+        "/tmp/troy-closeout-lidar-replay"
+      ]
+    }
+  },
+  "preserved": {
+    "original_new_clone_worktree": true,
+    "original_new_clone_index": true,
+    "original_new_clone_head": true,
+    "original_new_clone_branch": true
+  },
+  "not_run": [
+    "AEB original sensor replay",
+    "Preparation tools end-to-end smoke checks",
+    "P02-P13 implementation or additional validation",
+    "CARLA closed-loop tests"
+  ],
+  "next_action": "Review P01 mapped-pin/native-reader diff, run AEB original sensor replay and preparation-tool smoke checks, then finish P01 before P02.",
+  "published": false
+}

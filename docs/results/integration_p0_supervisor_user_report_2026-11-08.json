@@ -1,0 +1,116 @@
+{
+  "status": "user_report_verified",
+  "date_kst": "2026-11-08",
+  "part": "supervisor",
+  "case_count": 19,
+  "cases": [
+    {
+      "name": "startup_three_ticks_and_release_proposed",
+      "status": "passed"
+    },
+    {
+      "name": "startup_three_ticks_and_release_aeb",
+      "status": "passed"
+    },
+    {
+      "name": "startup_three_ticks_and_release_fixed_slow",
+      "status": "passed"
+    },
+    {
+      "name": "late_inputs_and_duplicate_tick_do_not_stall_or_double_count",
+      "status": "passed"
+    },
+    {
+      "name": "missing_intervening_tick_breaks_streak",
+      "status": "passed"
+    },
+    {
+      "name": "stale_receipts_do_not_count_as_ready",
+      "status": "passed"
+    },
+    {
+      "name": "steady_5s_timeout_with_frozen_sim_clock_and_no_auto_release",
+      "status": "passed"
+    },
+    {
+      "name": "startup_sensor_fault_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "startup_invalid_health_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "startup_emergency_request_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "startup_wrong_stamp_not_masked",
+      "status": "passed"
+    },
+    {
+      "name": "estop_before_first_ego_remains_latched",
+      "status": "passed"
+    },
+    {
+      "name": "startup_reset_rejected_without_accidental_latch",
+      "status": "passed"
+    },
+    {
+      "name": "real_fault_reset_requires_stop_and_fresh_inputs",
+      "status": "passed"
+    },
+    {
+      "name": "runtime_missing_risk_keeps_legacy_deadline_and_latch",
+      "status": "passed"
+    },
+    {
+      "name": "startup_policy_not_mutable_while_running",
+      "status": "passed"
+    },
+    {
+      "name": "moving_initial_ego_cannot_use_grace",
+      "status": "passed"
+    },
+    {
+      "name": "nonadvancing_stamp_cannot_enter_ready",
+      "status": "passed"
+    },
+    {
+      "name": "emergency_request_not_masked_by_other_missing_input",
+      "status": "passed"
+    }
+  ],
+  "completion_marker": "INTEGRATION_P0_ROS_CHECK_PASS",
+  "reported_result_dir": "/home/jaey/pp_notes/integration_p0/integration_p0_u02stye1",
+  "uploaded_summary_sha256": "ef417c58af67fc635d46820a000154dba133a9ea43caa9b8b31e112c672ab2fb",
+  "preserved_summary": "/workspace/artifacts/integration_p0_supervisor_user_20261108/summary.json",
+  "verification": {
+    "expected_case_set_matches": true,
+    "all_19_cases_passed": true,
+    "three_method_hold_and_next_tick_release_checked": true,
+    "recorded_source_hashes_verified": 6,
+    "reviewed_comment_only_sources": [
+      "src/pp_planning/pp_planning/supervisor_node.py"
+    ]
+  },
+  "recorded_source_sha256": {
+    "scripts/check_integration_p0_ros.py": "50e67ef5ad70d4eeab2b2d1214d90bac4503a445f2137b8069b937dafa1e664b",
+    "src/pp_planning/pp_planning/supervisor_node.py": "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "367380c3e91ee709780299c1b1ad50030572cfb1074310669ad008e5a49df2be",
+    "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc"
+  },
+  "real_ROS_nodes_exercised": true,
+  "synthetic_inputs": true,
+  "actual_CARLA_run": false,
+  "legacy_default_nodes_changed": false,
+  "user_laptop_Risk_part_completed": false,
+  "user_laptop_D45_completed": false,
+  "next_step": {
+    "part": "risk",
+    "expected_case_count": 6,
+    "command": "bash scripts/run_integration_p0_trial.sh risk"
+  }
+}

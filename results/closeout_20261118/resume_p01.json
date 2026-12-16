@@ -1,0 +1,11 @@
+{
+  "checkpoint": "63db15074090155ffc270d5b7d016b6b02de1aa0",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "build_packages_passed": 7,
+  "preparation_cases_passed": 4,
+  "native_reader_cases_passed": 1,
+  "sensor_input_cases_passed": 16,
+  "s3_replay": "reused checkpoint result: 830 ticks",
+  "aeb_original_replay": "not run: temporary source lost; rclone invalid_grant; connected Drive search returned no archive",
+  "published": false
+}

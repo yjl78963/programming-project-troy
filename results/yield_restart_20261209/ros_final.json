@@ -1,0 +1,7057 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "two_children_stop_release_restart_restop",
+      "status": "passed",
+      "first_release_tick": 26,
+      "second_stop_tick": 28,
+      "second_release_tick": 49,
+      "source": "synthetic_ROS",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 27,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 28,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 29,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 30,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 31,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 32,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 33,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 34,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 35,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 36,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 37,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 38,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 39,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 41,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 42,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 43,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 44,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 45,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 46,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 47,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 48,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 49,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 26,
+            "speed": 1.0,
+            "emergency": false
+          },
+          {
+            "tick": 27,
+            "speed": 1.0,
+            "emergency": false
+          },
+          {
+            "tick": 28,
+            "speed": 0.0,
+            "emergency": true
+          },
+          {
+            "tick": 29,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 30,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 31,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 32,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 33,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 34,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 35,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 36,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 37,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 38,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 39,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 40,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 41,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 42,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 43,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 44,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 45,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 46,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 47,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 48,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 49,
+            "speed": 1.0,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 1,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 6,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 7,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 8,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 9,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 10,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 11,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 12,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 13,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 14,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 15,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 16,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 17,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 18,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 19,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 20,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 21,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 22,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 23,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 24,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 25,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 26,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 27,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 28,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 29,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 30,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 31,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 32,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 33,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 34,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 35,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 36,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 37,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 38,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 39,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 40,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 41,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 42,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 43,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 44,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 45,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 46,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 47,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 48,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 49,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 6,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 7,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 8,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 9,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 10,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 11,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 12,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 13,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 14,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 15,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 16,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 17,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 18,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 19,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 20,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 21,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 22,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 23,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 24,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 25,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 26,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 27,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 28,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 29,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 30,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 31,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 32,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 33,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 34,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 35,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 36,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 37,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 38,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 39,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 40,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 41,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 42,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 43,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 44,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 45,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 46,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 47,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 48,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 49,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 27,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 28,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 29,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 30,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 31,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 32,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 33,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 34,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 35,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 36,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 37,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 38,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 39,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 40,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 41,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 42,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 43,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 44,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 45,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 46,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 47,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 48,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 49,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 26,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 27,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 28,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 29,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 30,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 31,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 32,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 33,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 34,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 35,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 36,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 37,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 38,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 39,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 40,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 41,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 42,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 43,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 44,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 45,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 46,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 47,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 48,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 49,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 5,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 6,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 7,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 8,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 9,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 10,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 11,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 12,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 13,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 14,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 15,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 16,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 17,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 18,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 19,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 20,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 21,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 22,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 23,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 24,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 25,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 26,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 27,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 28,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 29,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 30,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 31,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 32,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 33,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 34,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 35,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 36,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 37,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 38,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 39,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 40,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 41,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 42,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 43,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 44,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 45,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 46,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 47,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 48,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 49,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "first_release_same_tick_second_child_still_yields",
+      "status": "passed",
+      "remaining_id": 8,
+      "source": "synthetic_ROS",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 1,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 6,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 7,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 8,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 9,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 10,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 11,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 12,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 13,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 14,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 15,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 16,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 17,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 18,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 19,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 20,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 21,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 22,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 23,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 24,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 25,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 26,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 6,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 7,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 8,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 9,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 10,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 11,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 12,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 13,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 14,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 15,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 16,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 17,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 18,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 19,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 20,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 21,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 22,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 23,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 24,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 25,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 26,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 5,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 6,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 7,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 8,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 9,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 10,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 11,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 12,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 13,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 14,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 15,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 16,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 17,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 18,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 19,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 20,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 21,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 22,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 23,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 24,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 25,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 26,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 8,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sensor_latch_survives_positive_pedestrian_release",
+      "status": "passed",
+      "latched": true,
+      "source": "synthetic_ROS",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 1,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 2,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 3,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 4,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 5,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": false,
+                "missing": 6,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": false,
+                "missing": 7,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 27,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 28,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 29,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 30,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 31,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 32,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 33,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 34,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 27,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 28,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 29,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 30,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 31,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 32,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 33,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 34,
+            "speed": 0.0,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 1,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "ZONE_INFO_UPDATED"
+          },
+          {
+            "tick": 3,
+            "mode": 1,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 6,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 7,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 8,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 9,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 10,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 11,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 12,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 13,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 14,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 15,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 16,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 17,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 18,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 19,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 20,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 21,
+            "mode": 2,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 22,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 23,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 24,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 25,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 26,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 27,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 28,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 29,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 30,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 31,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 32,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 33,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          },
+          {
+            "tick": 34,
+            "mode": 3,
+            "reason": "SENSOR_FAULT"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 6,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 7,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 8,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 9,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 10,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 11,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 12,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 13,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 14,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 15,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 16,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 17,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 18,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 19,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 20,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 21,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 22,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 23,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 24,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 25,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 26,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 27,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 28,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 29,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 30,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 31,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 32,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 33,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 34,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 8,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 9,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 13,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 14,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 15,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 19,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 20,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 21,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 22,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 23,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 24,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 25,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 26,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 27,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 28,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 29,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 30,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 31,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 32,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 33,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 34,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 6,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 7,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 8,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 9,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 10,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 11,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 12,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 13,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "SENSOR_DEGRADED"
+          },
+          {
+            "tick": 14,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "PEDESTRIAN_YIELD"
+          },
+          {
+            "tick": 15,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 16,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 17,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 18,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 19,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 20,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 21,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 22,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 23,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 24,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 25,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 26,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 27,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 28,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 29,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 30,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 31,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 32,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 33,
+            "speed": 0.0,
+            "emergency": false,
+            "reason": "TRACK_NOT_REOBSERVED"
+          },
+          {
+            "tick": 34,
+            "speed": 1.0,
+            "emergency": false,
+            "reason": "OCCLUSION_CREEP_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 5,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 6,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 14,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          },
+          {
+            "tick": 15,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 16,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 17,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 18,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 19,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 20,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 21,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 22,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 23,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 24,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 25,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 26,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 27,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 28,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 29,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 30,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 31,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 32,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 33,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "TRACK_NOT_REOBSERVED; obstacle_id=1"
+          },
+          {
+            "tick": 34,
+            "decision": 1,
+            "v_allowed": 1.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_CREEP_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    }
+  ],
+  "actual_ROS_nodes": true,
+  "synthetic_inputs": true,
+  "CARLA_closed_loop_run": false,
+  "GT_used_for_planning": false
+}

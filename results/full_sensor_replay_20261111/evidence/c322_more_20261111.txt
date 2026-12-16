@@ -1,0 +1,392 @@
+===== closed_s2_d45_aeb_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+10155 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+10159 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+10160 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+10243 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+10255 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+10355 | 53.83 | 8.012 | 5.96 |  | 8.33 | aeb_baseline | READY
+10434 | 85.47 | 7.682 | 27.13 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10435 | 85.85 | 7.562 | 27.5 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+10436 | 86.22 | 7.424 | 27.88 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10437 | 86.59 | 7.214 | 28.24 |  | 8.33 | aeb_baseline | READY
+10439 | 87.29 | 6.91 | 28.94 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10440 | 87.63 | 6.774 | 29.28 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+10441 | 87.97 | 6.613 | 29.61 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10442 | 88.29 | 6.528 | 29.94 |  | 8.33 | aeb_baseline | READY
+10444 | 88.9 | 5.774 | 30.55 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10445 | 89.18 | 5.446 | 30.83 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+10446 | 89.41 | 4.102 | 31.06 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10447 | 89.57 | 2.771 | 31.22 |  | 8.33 | aeb_baseline | READY
+10448 | 89.7 | 2.515 | 31.34 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10449 | 89.82 | 2.497 | 31.46 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10450 | 89.95 | 2.454 | 31.59 |  | 8.33 | aeb_baseline | READY
+10455 | 90.52 | 2.091 | 32.16 |  | 12.0 | aeb_baseline | READY
+10471 | 92.25 | 2.77 | 33.87 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10472 | 92.39 | 2.862 | 34.01 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+10473 | 92.53 | 2.824 | 34.16 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+10474 | 92.67 | 2.697 | 34.29 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+10475 | 92.8 | 2.499 | 34.42 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+10476 | 92.92 | 2.301 | 34.54 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10477 | 93.03 | 2.1 | 34.65 |  | 12.0 | aeb_baseline | READY
+10496 | 94.62 | 2.01 | 36.23 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10497 | 94.72 | 2.069 | 36.33 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+10498 | 94.82 | 2.035 | 36.43 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+10499 | 94.92 | 1.723 | 36.53 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+10500 | 94.96 | 0.419 | 36.57 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10501 | 94.96 | 0.011 | 36.57 |  | 12.0 | aeb_baseline | READY
+10524 | 95.66 | 1.486 | 37.26 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10525 | 95.73 | 1.497 | 37.33 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10526 | 95.81 | 1.49 | 37.41 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+10527 | 95.87 | 0.705 | 37.46 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+10528 | 95.87 | 0.169 | 37.47 |  | 12.0 | aeb_baseline | READY
+10555 | 96.96 | 1.314 | 38.54 |  | 12.0 | aeb_baseline | READY
+10587 | 98.48 | 0.005 | 40.06 |  | 12.0 | aeb_baseline | READY
+min gt_child_dist = 2.61
+Duration:          231.045110505s
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 433 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 433 | Serialization Format: cdr
+===== closed_s2_d8_aeb_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+14511 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+14515 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+14516 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+14599 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+14611 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+14711 | 53.83 | 8.012 | 5.58 |  | 8.33 | aeb_baseline | READY
+14790 | 85.47 | 7.682 | 27.13 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14791 | 85.85 | 7.562 | 27.5 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+14792 | 86.22 | 7.424 | 27.88 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14793 | 86.59 | 7.214 | 28.24 |  | 8.33 | aeb_baseline | READY
+14795 | 87.29 | 6.91 | 28.94 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14796 | 87.63 | 6.774 | 29.28 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+14797 | 87.97 | 6.613 | 29.61 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14798 | 88.29 | 6.528 | 29.94 |  | 8.33 | aeb_baseline | READY
+14800 | 88.9 | 5.774 | 30.55 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14801 | 89.18 | 5.446 | 30.83 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+14802 | 89.41 | 4.102 | 31.06 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14803 | 89.57 | 2.771 | 31.22 |  | 8.33 | aeb_baseline | READY
+14804 | 89.7 | 2.515 | 31.34 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14805 | 89.82 | 2.497 | 31.46 |  | 8.33 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14806 | 89.95 | 2.454 | 31.59 |  | 8.33 | aeb_baseline | READY
+14811 | 90.52 | 2.091 | 32.16 |  | 12.0 | aeb_baseline | READY
+14827 | 92.25 | 2.77 | 33.87 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14828 | 92.39 | 2.862 | 34.01 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+14829 | 92.53 | 2.824 | 34.16 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+14830 | 92.67 | 2.697 | 34.29 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+14831 | 92.8 | 2.499 | 34.42 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+14832 | 92.92 | 2.301 | 34.54 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14833 | 93.03 | 2.1 | 34.65 |  | 12.0 | aeb_baseline | READY
+14852 | 94.62 | 2.01 | 36.23 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14853 | 94.72 | 2.069 | 36.33 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+14854 | 94.82 | 2.035 | 36.43 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+14855 | 94.92 | 1.723 | 36.53 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+14856 | 94.96 | 0.419 | 36.57 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14857 | 94.96 | 0.011 | 36.57 |  | 12.0 | aeb_baseline | READY
+14880 | 95.66 | 1.486 | 37.26 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14881 | 95.73 | 1.497 | 37.33 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14882 | 95.81 | 1.49 | 37.41 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14883 | 95.87 | 0.705 | 37.46 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14884 | 95.87 | 0.169 | 37.47 |  | 12.0 | aeb_baseline | READY
+14900 | 96.31 | 0.892 | 37.91 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+14901 | 96.33 | 0.012 | 37.93 |  | 12.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+14902 | 96.33 | 0.128 | 37.93 |  | 12.0 | aeb_baseline | READY
+14911 | 96.46 | 0.393 | 38.06 |  | 12.0 | aeb_baseline | READY
+14953 | 98.16 | 0.005 | 39.74 |  | 12.0 | aeb_baseline | READY
+min gt_child_dist = 1.74
+Duration:          237.667332070s
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 443 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 443 | Serialization Format: cdr
+===== video_s2_d45_prop_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+18719 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+18721 | 0.0 | 0.0 | 58.7 | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+18723 | 0.0 | -0.0 | 58.7 | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+18724 | 0.0 | -0.0 | 58.7 | OCCLUSION_STOP_BOUND | 10.069 | zone | READY
+18807 | 10.19 | 5.205 | 48.53 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+18819 | 13.86 | 7.03 | 44.87 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+18880 | 38.2 | 8.027 | 20.7 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+18885 | 40.12 | 7.134 | 18.81 | OCCLUSION_STOP_BOUND | 7.257 | risk | READY
+18907 | 45.91 | 4.995 | 13.19 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+18910 | 46.63 | 4.536 | 12.5 | OCCLUSION_STOP_BOUND | 4.637 | risk | READY
+18919 | 48.35 | 3.421 | 10.87 | OCCLUSION_STOP_BOUND | 3.802 | risk | READY
+18925 | 49.35 | 3.3 | 9.93 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+18928 | 49.83 | 2.9 | 9.5 | OCCLUSION_STOP_BOUND | 3.004 | risk | READY
+18944 | 51.57 | 1.947 | 7.93 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+18946 | 51.76 | 1.725 | 7.76 | OCCLUSION_STOP_BOUND | 1.797 | risk | READY
+18969 | 52.71 | 1.147 | 6.17 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+18970 | 52.74 | 0.192 | 6.11 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=2
+18971 | 52.74 | 0.007 | 6.08 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+18972 | 52.74 | 0.001 | 6.05 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19019 | 52.84 | -0.0 | 6.47 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19024 | 52.84 | -0.0 | 6.65 | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+19025 | 52.84 | 0.029 | 6.65 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19119 | 52.84 | -0.0 | 6.65 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19219 | 52.84 | 0.0 | 6.65 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19319 | 52.84 | 0.0 | 6.65 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+19405 | 52.84 | -0.0 | 6.65 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+min gt_child_dist = 5.72
+Duration:          353.875800104s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 687 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 687 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 687 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== video_s2_d45_slow_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+22860 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+22862 | 0.0 | 0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+22863 | 0.0 | 0.0 | 58.7 |  | 2.0 | fixed_slow | READY
+22960 | 6.93 | 1.982 | 51.79 |  | 2.0 | fixed_slow | READY
+23006 | 11.43 | 1.962 | 47.3 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23007 | 11.52 | 1.932 | 47.2 |  | 2.0 | fixed_slow | READY
+23010 | 11.81 | 1.961 | 46.91 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23011 | 11.91 | 1.93 | 46.81 |  | 2.0 | fixed_slow | READY
+23013 | 12.11 | 1.93 | 46.62 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23014 | 12.2 | 1.96 | 46.52 |  | 2.0 | fixed_slow | READY
+23025 | 13.27 | 1.926 | 45.46 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23027 | 13.47 | 1.925 | 45.26 |  | 2.0 | fixed_slow | READY
+23028 | 13.56 | 1.955 | 45.17 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23029 | 13.66 | 1.924 | 45.07 |  | 2.0 | fixed_slow | READY
+23060 | 16.66 | 1.946 | 42.08 |  | 2.0 | fixed_slow | READY
+23067 | 17.34 | 1.914 | 41.41 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23068 | 17.43 | 1.944 | 41.31 |  | 2.0 | fixed_slow | READY
+23109 | 21.38 | 1.906 | 37.38 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23110 | 21.47 | 1.936 | 37.28 |  | 2.0 | fixed_slow | READY
+23113 | 21.76 | 1.905 | 37.0 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23114 | 21.86 | 1.936 | 36.9 |  | 2.0 | fixed_slow | READY
+23122 | 22.63 | 1.935 | 36.14 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23124 | 22.82 | 1.934 | 35.94 |  | 2.0 | fixed_slow | READY
+23160 | 26.27 | 1.93 | 32.51 |  | 2.0 | fixed_slow | READY
+23162 | 26.46 | 1.929 | 32.32 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23163 | 26.55 | 1.898 | 32.23 |  | 2.0 | fixed_slow | READY
+23189 | 29.04 | 1.895 | 29.76 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23190 | 29.14 | 1.926 | 29.66 |  | 2.0 | fixed_slow | READY
+23204 | 30.47 | 1.925 | 28.33 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23205 | 30.57 | 1.894 | 28.24 |  | 2.0 | fixed_slow | READY
+23212 | 31.24 | 1.924 | 27.58 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23213 | 31.33 | 1.893 | 27.48 |  | 2.0 | fixed_slow | READY
+23222 | 32.19 | 1.924 | 26.63 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23223 | 32.29 | 1.893 | 26.54 |  | 2.0 | fixed_slow | READY
+23260 | 35.82 | 1.922 | 23.05 |  | 2.0 | fixed_slow | READY
+23261 | 35.91 | 1.891 | 22.95 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23262 | 36.01 | 1.922 | 22.86 |  | 2.0 | fixed_slow | READY
+23266 | 36.39 | 1.922 | 22.48 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23267 | 36.48 | 1.891 | 22.39 |  | 2.0 | fixed_slow | READY
+23271 | 36.86 | 1.89 | 22.01 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23272 | 36.96 | 1.921 | 21.92 |  | 2.0 | fixed_slow | READY
+23273 | 37.05 | 1.89 | 21.83 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23274 | 37.15 | 1.921 | 21.73 |  | 2.0 | fixed_slow | READY
+23278 | 37.53 | 1.921 | 21.36 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23279 | 37.63 | 1.89 | 21.26 |  | 2.0 | fixed_slow | READY
+23281 | 37.82 | 1.89 | 21.07 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23282 | 37.91 | 1.921 | 20.98 |  | 2.0 | fixed_slow | READY
+23284 | 38.1 | 1.921 | 20.79 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23285 | 38.2 | 1.89 | 20.7 |  | 2.0 | fixed_slow | READY
+23293 | 38.96 | 1.89 | 19.95 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23294 | 39.06 | 1.921 | 19.86 |  | 2.0 | fixed_slow | READY
+23323 | 41.82 | 1.889 | 17.15 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23324 | 41.91 | 1.92 | 17.06 |  | 2.0 | fixed_slow | READY
+23348 | 44.2 | 1.919 | 14.84 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23349 | 44.29 | 1.888 | 14.75 |  | 2.0 | fixed_slow | READY
+23360 | 45.34 | 1.919 | 13.74 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23361 | 45.43 | 1.888 | 13.65 |  | 2.0 | fixed_slow | READY
+23368 | 46.1 | 1.918 | 13.01 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23369 | 46.2 | 1.887 | 12.91 |  | 2.0 | fixed_slow | READY
+23376 | 46.86 | 1.918 | 12.28 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23377 | 46.96 | 1.887 | 12.19 |  | 2.0 | fixed_slow | READY
+23412 | 50.29 | 1.918 | 9.08 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23413 | 50.38 | 1.887 | 8.99 |  | 2.0 | fixed_slow | READY
+23425 | 51.52 | 1.886 | 7.97 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23427 | 51.71 | 1.886 | 7.8 |  | 2.0 | fixed_slow | READY
+23436 | 52.57 | 1.917 | 6.85 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23437 | 52.66 | 1.886 | 6.73 |  | 2.0 | fixed_slow | READY
+23439 | 52.85 | 1.886 | 6.48 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23440 | 52.95 | 1.917 | 6.34 |  | 2.0 | fixed_slow | READY
+23441 | 53.04 | 1.886 | 6.21 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23442 | 53.14 | 1.917 | 6.08 |  | 2.0 | fixed_slow | READY
+23445 | 53.42 | 1.886 | 5.69 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23446 | 53.52 | 1.917 | 5.57 |  | 2.0 | fixed_slow | READY
+23460 | 54.85 | 1.917 | 3.83 |  | 2.0 | fixed_slow | READY
+23493 | 57.87 | 1.812 | 2.54 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23494 | 57.96 | 1.849 | 2.52 |  | 2.0 | fixed_slow | READY
+23546 | 62.9 | 1.935 | 2.15 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23547 | 63.0 | 1.904 | 2.21 |  | 2.0 | fixed_slow | READY
+23560 | 64.24 | 1.933 | 3.06 |  | 2.0 | fixed_slow | READY
+23630 | 70.94 | 1.926 | 9.01 |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23631 | 71.04 | 1.895 | 9.1 |  | 2.0 | fixed_slow | READY
+23660 | 73.81 | 1.924 | 11.7 |  | 2.0 | fixed_slow | READY
+23682 | 75.91 | 1.922 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23683 | 76.0 | 1.891 |  |  | 2.0 | fixed_slow | READY
+23698 | 77.43 | 1.922 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23699 | 77.53 | 1.891 |  |  | 2.0 | fixed_slow | READY
+23723 | 79.81 | 1.89 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23724 | 79.91 | 1.921 |  |  | 2.0 | fixed_slow | READY
+23734 | 80.86 | 1.92 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23735 | 80.96 | 1.889 |  |  | 2.0 | fixed_slow | READY
+23756 | 82.95 | 1.92 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23757 | 83.05 | 1.889 |  |  | 2.0 | fixed_slow | READY
+23760 | 83.34 | 1.92 |  |  | 2.0 | fixed_slow | READY
+23762 | 83.53 | 1.92 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23763 | 83.62 | 1.889 |  |  | 2.0 | fixed_slow | READY
+23768 | 84.1 | 1.92 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23769 | 84.19 | 1.889 |  |  | 2.0 | fixed_slow | READY
+23814 | 88.48 | 1.918 |  |  | 2.0 | fixed_slow | ZONE_INFO_UPDATED
+23815 | 88.57 | 1.887 |  |  | 2.0 | fixed_slow | READY
+23860 | 92.87 | 1.922 |  |  | 2.0 | fixed_slow | READY
+23933 | 98.44 | 0.005 |  |  | 2.0 | fixed_slow | READY
+min gt_child_dist = 1.67
+[carla_bridge-1] [INFO] [1794376725.362735983] [carla_bridge]: [event] tick 23472 collision ego hit walker.pedestrian.0009
+Duration:          546.132473410s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 1074 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 1074 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 1074 | Serialization Format: cdr
+===== video_s2_d14_prop_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+28113 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+28115 | 0.0 | 0.0 | 58.7 | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+28117 | 0.0 | -0.0 | 58.7 | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+28118 | 0.0 | -0.0 | 58.7 | OCCLUSION_STOP_BOUND | 10.069 | zone | READY
+28201 | 10.19 | 5.205 | 48.53 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+28213 | 13.86 | 7.03 | 44.87 | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+28274 | 38.2 | 8.027 | 20.7 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+28279 | 40.12 | 7.134 | 18.81 | OCCLUSION_STOP_BOUND | 7.257 | risk | READY
+28301 | 45.91 | 4.995 | 12.97 | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+28304 | 46.63 | 4.536 | 12.2 | OCCLUSION_STOP_BOUND | 4.637 | risk | READY
+28313 | 48.35 | 3.421 | 10.34 | OCCLUSION_STOP_BOUND | 3.802 | risk | READY
+28316 | 48.86 | 3.348 | 9.8 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:risk;count=1
+28317 | 49.02 | 3.287 | 9.62 | PEDESTRIAN_YIELD | 0.0 | risk | RESPONSE_RECOVERED:risk
+28318 | 49.18 | 3.204 | 9.45 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28365 | 52.61 | -0.001 | 6.84 | OCCLUSION_STOP_BOUND | 1.176 | risk | READY
+28368 | 52.61 | 0.069 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28413 | 52.62 | -0.0 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28513 | 52.62 | -0.0 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28613 | 52.62 | 0.0 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28713 | 52.62 | 0.0 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+28801 | 52.62 | -0.0 | 6.84 | PEDESTRIAN_YIELD | 0.0 | risk | READY
+min gt_child_dist = 6.47
+Duration:          354.338700114s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 689 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 689 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 689 | Serialization Format: cdr
+===== video_s2_d14_aeb_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+32408 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+32412 | 0.0 | -0.0 | 58.7 |  | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+32413 | 0.0 | -0.0 | 58.7 |  | 10.069 | zone | READY
+32496 | 10.19 | 5.205 | 48.53 |  | 8.33 | aeb_baseline | READY
+32508 | 13.86 | 7.03 | 44.87 |  | 8.33 | aeb_baseline | READY
+32604 | 52.23 | 8.012 | 6.6 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+32605 | 52.63 | 7.999 | 6.18 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+32606 | 53.03 | 7.865 | 5.78 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+32607 | 53.42 | 7.704 | 5.38 |  | 0.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+32608 | 53.79 | 7.434 | 4.99 |  | 0.0 | aeb_baseline | READY
+32610 | 54.51 | 6.904 | 4.24 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+32611 | 54.84 | 6.688 | 3.89 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+32612 | 55.16 | 5.952 | 3.57 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+32613 | 55.44 | 5.408 | 3.27 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+32614 | 55.66 | 4.072 | 3.02 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+32615 | 55.82 | 2.745 | 2.84 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=6
+32616 | 55.92 | 1.436 | 2.72 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=7
+32617 | 55.95 | 0.245 | 2.67 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=8
+32618 | 55.95 | -0.002 | 2.65 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=9
+32619 | 55.95 | -0.01 | 2.64 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=10
+32620 | 55.95 | -0.013 | 2.63 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+32708 | 55.96 | -0.0 | 3.59 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+32808 | 55.96 | -0.0 | 4.05 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+32908 | 55.96 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+33008 | 55.96 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+33037 | 55.96 | -0.0 |  |  |  |  | 
+min gt_child_dist = 2.62
+[carla_bridge-1] [INFO] [1794377465.736928883] [carla_bridge]: [event] tick 32621 collision ego hit walker.pedestrian.0009
+Duration:          353.813597367s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 630 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 630 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 630 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== video_s3_creep_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+36463 | 0.0 | -0.0 |  |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+36465 | 0.0 | 0.0 |  | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+36467 | 0.0 | -0.0 |  | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+36468 | 0.0 | -0.0 |  | OCCLUSION_STOP_BOUND | 10.069 | zone | READY
+36551 | 10.19 | 5.205 |  | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+36563 | 13.86 | 7.03 |  | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+36624 | 38.2 | 8.027 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+36629 | 40.12 | 7.134 |  | OCCLUSION_STOP_BOUND | 7.257 | risk | READY
+36651 | 45.91 | 4.995 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+36654 | 46.63 | 4.536 |  | OCCLUSION_STOP_BOUND | 4.637 | risk | READY
+36663 | 48.35 | 3.421 |  | OCCLUSION_STOP_BOUND | 3.802 | risk | READY
+36669 | 49.35 | 3.3 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+36672 | 49.83 | 2.9 |  | OCCLUSION_STOP_BOUND | 3.004 | risk | READY
+36688 | 51.57 | 1.947 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+36690 | 51.76 | 1.725 |  | OCCLUSION_STOP_BOUND | 1.797 | risk | READY
+36713 | 52.71 | 1.147 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+36714 | 52.74 | 0.192 |  | OCCLUSION_STOP_BOUND | 1.07 | risk | READY
+36721 | 52.85 | 0.407 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+36763 | 53.76 | 0.191 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+36863 | 55.76 | 0.439 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+36963 | 57.87 | 0.919 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+37063 | 59.92 | 0.257 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+37118 | 60.97 | 0.579 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+37163 | 65.84 | 4.066 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+37263 | 96.24 | 2.754 |  | NO_KNOWN_RESTRICTION | 12.0 | risk | READY
+37292 | 98.44 | 0.008 |  | NO_KNOWN_RESTRICTION | 12.0 | risk | READY
+Duration:          424.478959681s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 830 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== video_s3_nocreep_c322
+tick | route_s | ego_speed | gt_child_dist | risk_reason | target_v | target_src | mode_reason
+40912 | 0.0 | -0.0 |  |  | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+40914 | 0.0 | 0.0 |  | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_WAIT_INPUTS
+40916 | 0.0 | -0.0 |  | OCCLUSION_STOP_BOUND | 0.0 | supervisor | STARTUP_READY_WAIT_NEXT_TICK
+40917 | 0.0 | -0.0 |  | OCCLUSION_STOP_BOUND | 10.069 | zone | READY
+41000 | 10.19 | 5.205 |  | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+41012 | 13.86 | 7.03 |  | OCCLUSION_STOP_BOUND | 8.33 | risk | READY
+41073 | 38.2 | 8.027 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41078 | 40.12 | 7.134 |  | OCCLUSION_STOP_BOUND | 7.257 | risk | READY
+41100 | 45.91 | 4.995 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41103 | 46.63 | 4.536 |  | OCCLUSION_STOP_BOUND | 4.637 | risk | READY
+41112 | 48.35 | 3.421 |  | OCCLUSION_STOP_BOUND | 3.802 | risk | READY
+41118 | 49.35 | 3.3 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41121 | 49.83 | 2.9 |  | OCCLUSION_STOP_BOUND | 3.004 | risk | READY
+41137 | 51.57 | 1.947 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41139 | 51.76 | 1.725 |  | OCCLUSION_STOP_BOUND | 1.797 | risk | READY
+41162 | 52.71 | 1.147 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41163 | 52.74 | 0.192 |  | OCCLUSION_STOP_BOUND | 1.07 | risk | READY
+41179 | 53.09 | 0.822 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41180 | 53.1 | 0.01 |  | OCCLUSION_STOP_BOUND | 0.783 | risk | READY
+41212 | 53.39 | 0.005 |  | OCCLUSION_STOP_BOUND | 0.534 | risk | READY
+41256 | 53.59 | 0.37 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+41257 | 53.6 | 0.003 |  | OCCLUSION_STOP_BOUND | 0.347 | risk | READY
+41312 | 53.72 | 0.02 |  | OCCLUSION_STOP_BOUND | 0.228 | risk | READY
+41412 | 53.74 | 0.004 |  | OCCLUSION_STOP_BOUND | 0.208 | risk | READY
+41512 | 53.75 | 0.004 |  | OCCLUSION_STOP_BOUND | 0.199 | risk | READY
+41601 | 53.76 | -0.001 |  |  |  |  | 
+Duration:          354.168045901s
+Topic information: Topic: /perception/debug_image | Type: sensor_msgs/msg/Image | Count: 690 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 690 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 690 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+===== zonecheck
+closed_s2_d45_aeb_c322.csv: zone_type 값 {'0': 225, '1': 208}
+  스쿨존 208틱 (시작 s 10.19), 최고 29.61 km/h (tick 10286, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d8_aeb_c322.csv: zone_type 값 {'0': 235, '1': 208}
+  스쿨존 208틱 (시작 s 10.19), 최고 29.61 km/h (tick 14642, s 26.05), 30.0 초과 0틱 → PASS
+video_s2_d45_prop_c322.csv: zone_type 값 {'0': 88, '1': 599}
+  스쿨존 599틱 (시작 s 10.19), 최고 29.61 km/h (tick 18850, s 26.05), 30.0 초과 0틱 → PASS
+video_s2_d45_slow_c322.csv: zone_type 값 {'0': 235, '1': 839}
+  스쿨존 839틱 (시작 s 10.06), 최고 7.08 km/h (tick 22992, s 10.06), 30.0 초과 0틱 → PASS
+video_s2_d14_prop_c322.csv: zone_type 값 {'0': 88, '1': 601}
+  스쿨존 601틱 (시작 s 10.19), 최고 29.61 km/h (tick 28244, s 26.05), 30.0 초과 0틱 → PASS
+video_s2_d14_aeb_c322.csv: zone_type 값 {'0': 88, '1': 542}
+  스쿨존 542틱 (시작 s 10.19), 최고 29.61 km/h (tick 32539, s 26.05), 30.0 초과 0틱 → PASS
+video_s3_creep_c322.csv: zone_type 값 {'0': 144, '1': 686}
+  스쿨존 686틱 (시작 s 10.19), 최고 29.61 km/h (tick 36594, s 26.05), 30.0 초과 0틱 → PASS
+video_s3_nocreep_c322.csv: zone_type 값 {'0': 88, '1': 602}
+  스쿨존 602틱 (시작 s 10.19), 최고 29.61 km/h (tick 41043, s 26.05), 30.0 초과 0틱 → PASS

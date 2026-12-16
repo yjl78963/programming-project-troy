@@ -1,315 +1,338 @@
-# 생활도로 돌발 위험 대응 자율주행 시스템
+# 스쿨존 가림 보행자 대응 저속 자율주행 (CARLA + ROS 2)
 
-**CARLA 기반 L4 운용 개념의 생활도로 저속 자율주행 · 핵심 기능: 스쿨존 가림 보행자 선제 대응**
+2026학년도 2학기 **프로그래밍 프로젝트**(충북대학교 지능로봇공학과) · 팀 **트로이**: 김재원(팀장), 이용재
 
-일반도로, 신호 교차로, 스쿨존, 이면도로가 이어진 생활도로 경로를 자율주행하는 시스템을 CARLA 시뮬레이터와 ROS 2로 개발한다. 핵심은 **불법 주정차 차량 등에 가려 보이지 않는 보행자에 미리 대비하는 기능**이다. 보행자를 본 뒤에야 제동하는 반응형 방식과 같은 조건에서 비교해, 충돌과 급제동은 줄이면서 통과 시간 손해는 작게 유지하는지 정량적으로 평가한다.
+불법 주정차 차량에 가려 보이지 않는 어린이에 미리 대비하는 L4 운용 개념의 저속 자율주행 시스템이다. CARLA 0.9.15 시뮬레이터와 ROS 2 Humble 위에서 인지(카메라 YOLO + LiDAR), 판단(가림 구간 선제 감속, 보행자 양보, 도로교통법 27조 규칙 정지), 제어(Stanley + 속도 프로파일)를 직접 구현했다. 스쿨존 30 km/h 상한은 어떤 경우에도 넘지 않는 것을 기본 조건으로 둔다.
 
 | 항목 | 내용 |
 | --- | --- |
-| 과목 | 2026학년도 2학기 프로그래밍 프로젝트 (충북대학교 지능로봇공학과) |
-| 팀 | 김재원(팀장), 이용재 |
-| 기간 | 2026년 9월 ~ 12월 |
-| 현재 상태 | 개별 개발 단계 (2026-11-05). 브리지·시나리오(S2·S5·S6·F1)·검출·자동 라벨링 동작, 판단·제어 개발 중, 첫 통합 11/11. 7절 목표 수치는 아직 계획값이다 |
+| 제출 기준 | 2026-12-16 최종 자료 (결과 발표 2026-12-17) |
+| 시뮬레이터 | CARLA 0.9.15, 동기 모드 Δt = 0.05 s (20 Hz), 락스텝 |
+| 미들웨어 | ROS 2 Humble, rosbag2 (mcap) |
+| 시연 | `python3 scripts/demo.py <번호>` 한 줄로 시나리오 실행 (7절) |
+| 라이선스 | AGPL-3.0 (Ultralytics YOLO 사용, 13절) |
+
+> 이 README는 12/16 기준으로 다시 썼다. 11월 계획 단계 README는 [`docs/archive/README_2026-11-10.md`](docs/archive/README_2026-11-10.md)에 그대로 남겼다.
+
+---
+
+## 목차
+
+1. [왜 필요한가](#1-왜-필요한가)
+2. [운행 설계 영역(ODD)](#2-운행-설계-영역odd)
+3. [시나리오](#3-시나리오)
+4. [시스템 구조](#4-시스템-구조)
+5. [핵심 판단 방법](#5-핵심-판단-방법)
+6. [설치](#6-설치)
+7. [실행](#7-실행)
+8. [결과](#8-결과)
+9. [한계와 실패 사례](#9-한계와-실패-사례)
+10. [역할 분담](#10-역할-분담)
+11. [저장소 구조와 문서](#11-저장소-구조와-문서)
+12. [브랜치와 통합 상태](#12-브랜치와-통합-상태)
+13. [라이선스](#13-라이선스)
 
 ---
 
 ## 1. 왜 필요한가
 
-| 관점 | 문제 | 이 프로젝트에서 보일 것 |
+| 관점 | 문제 | 이 프로젝트에서 보이는 것 |
 | --- | --- | --- |
-| 사회적 | 2021년부터 어린이보호구역 주정차가 전면 금지됐지만 불법 주정차는 남아 있고, 키 작은 어린이를 가린다 | 가림 구간 돌발 횡단에서의 충돌·정지 여유 |
-| 기술적 | 보행자를 본 뒤 제동하는 방식은 가려진 보행자가 가까이서 나오면 정지 거리가 부족하다 | 보이기 전 선제 감속의 효과와 과잉 감속 여부 |
-| 산업적 | 저속 셔틀·배송 차량이 다니는 생활도로에는 반복 가능한 시나리오 평가가 필요하다 | 오픈소스 기반으로 재현 가능한 시나리오·로그·평가 절차 |
+| 사회적 | 어린이보호구역 주정차는 2021년부터 전면 금지됐지만 불법 주정차는 남아 있고, 키 작은 어린이를 가린다 | 가림 구간 돌발 횡단에서 충돌·정지 여유 |
+| 기술적 | 보행자를 본 뒤에야 제동하면 가까이서 나오는 아이 앞에서 정지 거리가 모자란다 | 보이기 전 선제 감속의 효과와 과잉 감속 여부 |
+| 산업적 | 저속 셔틀·배송 차량이 다닐 생활도로에는 반복 가능한 시나리오 평가가 필요하다 | 오픈소스 기반의 재현 가능한 시나리오·로그·평가 절차 |
 
-시뮬레이션 기반 교육용 과제이며, 실제 도로에서의 안전성을 주장하지 않는다.
+시뮬레이션 기반 교육용 과제이며 실제 도로에서의 안전성을 주장하지 않는다. 현행법상 어린이보호구역은 수동 운전이 원칙이므로, 향후 저속 자율주행 차량이 허용되는 상황을 전제로 그때 필요한 안전 로직을 시뮬레이션에서 확인한다.
 
-**전제:** 현행법상 어린이보호구역에서는 수동 운전이 원칙이다. 본 과제는 향후 저속 자율주행 차량(셔틀, 배송)이 허용되는 상황을 전제로, 그때 필요한 안전 로직을 시뮬레이션에서 검증한다. 스쿨존은 차량이 스스로 알아보는 것이 아니라 정밀 지도·V2I로 받는 구간 정보로 가정한다.
-
-## 2. 운행 설계 영역(ODD)과 자율주행 수준
-
-### ODD
+## 2. 운행 설계 영역(ODD)
 
 | 항목 | 설정 |
 | --- | --- |
-| 경로 | CARLA 지도 위 고정 경로 (일반도로 → 신호 교차로 → 스쿨존 → 이면도로) |
-| 도로 환경 | R1 이면도로(주정차로 실질 1차로) · R2 왕복 2차로 · R3 편도 2차로 이상 |
+| 경로 | CARLA 지도 위 고정 경로 (Town10HD_Opt 편도 2차로, Town01·02 왕복 2차로·이면도로) |
 | 속도 | 일반도로 ≤ 50 km/h, 스쿨존 ≤ 30 km/h |
-| 교통 참여자 | 어린이 포함 보행자, 주정차 차량, 대향·앞·옆 차로 차량, (확장) 자전거 |
-| 환경 | 주간·맑음 기본, 야간·우천은 확장 |
-| 범위 밖 | 차로 변경·추월, 위치 추정(자차 위치는 시뮬레이터 값 사용) |
-| 이상 발생 시 | 운전자 개입 없이 최소위험 조작(MRM)으로 차로 내 정지(MRC) |
+| 교통 참여자 | 어린이 포함 보행자, 주정차 차량(승합차·버스), 정차 통학버스, 차로를 막은 정지 차량 |
+| 환경 | 주간 맑음 기본, 밤·비·밤+비(시나리오 S5 날씨 조건) |
+| 차로 변경 | **자차 차로를 막은 정지 차량을 피하는 경우에 한해** 같은 방향 왼쪽 차로로 변경 후 복귀 (시나리오 8). 추월·합류 등 일반 차로 변경은 범위 밖 |
+| 신호 | 신호 인식은 범위 밖. 한 바퀴 시나리오의 신호 교차로는 녹색으로 고정 |
+| 스쿨존 구간 | 정밀 지도·V2I로 받는 구간 정보로 가정(시나리오 yaml의 `zones`). 30 km/h 표지 인식은 교차 확인용 (시나리오 3) |
+| 위치 추정 | 범위 밖. 자차 위치는 시뮬레이터 값 사용 |
+| 이상 발생 시 | 운전자 개입 없이 최소위험 조작(MRM)으로 차로 안에서 정지(MRC), 재출발은 운영자 리셋 |
 
-스쿨존은 CARLA 지도에 따로 있지 않으므로, 경로 위 구간을 좌표로 지정해 모사한다.
+**L4 운용 개념:** SAE J3016의 L4처럼 정해진 ODD 안에서 이상이 생겼을 때의 대응(DDT fallback)까지 시스템이 맡는다. 센서 데이터가 끊기면 사람에게 넘기지 않고 스스로 정지한다. 완전한 L4 차량을 만든다는 뜻은 아니다.
 
-### 자율주행 수준: L4 운용 개념
+**정답 데이터 사용 원칙:** 시뮬레이터가 아는 숨은 보행자의 위치·속도는 평가에만 쓰고 제어에는 쓰지 않는다. 판단 입력은 카메라·LiDAR·자차 상태·지도(구간·횡단보도 위치)뿐이다.
 
-SAE J3016 기준 L4는 정해진 ODD 안에서 **문제가 생겼을 때 대응(DDT fallback)까지 시스템이 책임지는** 수준이다. 이 프로젝트는 그 책임 구조를 좁은 ODD에 적용한다. 센서 데이터가 끊기면 운전자에게 넘기지 않고 시스템이 스스로 안전 정지한다.
+## 3. 시나리오
 
-완전한 L4 차량을 만든다는 뜻은 아니다. 위치 추정, 전역 경로 계획, 실제 차량 검증은 범위 밖이다.
+번호는 결과 발표의 시나리오 번호이며 `scripts/demo.py`의 번호와 같다. 최종 수집기(`run_final_matrix.py`)의 라벨도 함께 적는다.
 
-## 3. 기능
+| 번호 | 상황 | 확인할 동작 | 시나리오 파일 | 지도 | 담당 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 주정차 승합차 뒤 아이 돌발 횡단 | 가림 선제 감속, 양보 정지, 횡단 후 재출발 | `s2_parked_crossing.yaml` (수집기 S2 4.5/8/14 m, R1/R2) | Town10 / 01 / 02 | 이용재 |
+| 2 | 가림 구간, 보행자 없음 | 과잉 감속 없이 통과(크리프·통과 시간) | `s3_occlusion_only.yaml` (수집기 S3 R1/R2/R3) | Town10 / 01 / 02 | 이용재 |
+| 3 | 스쿨존 진입: 30 km/h 표지 + 지도 구간 | 카메라 표지 인식과 지도 구간 둘 다 상한으로, 일치 여부 기록 | `s3_sign_school_entry.yaml` | Town01 | 김재원 |
+| 4 | 주행 중 카메라 고장 | Health 고장 → MRM → 차로 안 정지 | `s2_f1_camera_drop.yaml` (수집기 F1) | Town10 | 이용재 |
+| 5 | 스쿨존 신호 없는 횡단보도 (27조 7항) | 보행자가 없어도 정지선 앞 정지 2 s 후 출발 | `s5_crosswalk_stop.yaml` | Town10 | 김재원 |
+| 6 | 정차한 어린이 통학버스 | 버스 뒤 정지 3 s, 확인 후 10 km/h 이하로 통과 | `s6_school_bus.yaml` | Town10 | 김재원 |
+| 7 | 연속 보행자 (재출발 직후 두 번째 출현) | 양보 → 재출발 → 다시 양보 | `s7_consecutive_final_restart.yaml` (수집기 S7) | Town10 | 이용재 |
+| 8 | 고장 차량이 자차 차로를 막음 | LiDAR로 정지 장애물 검출 → 왼쪽 차로 변경 → 복귀 (옆 차로가 없으면 정지) | `s8_lane_blocked.yaml` | Town10 | 김재원 |
+| lap | Town10 한 바퀴(380 m, 우회전 3회) | 8 → 5 → 5 → 6 을 한 경로에서 연속으로 | `lap_town10.yaml` | Town10 | 김재원 |
+| lap_zone6 | 위 한 바퀴를 실제 어린이보호구역처럼 꾸민 판 | 빨간 차로·노면 표시·표지판·펜스 등 직접 만든 소품 24종 | `lap_town10_zone6.yaml` | Town10 | 김재원 |
 
-| 구분 | 기능 | 설명 |
-| --- | --- | --- |
-| 필수 | 구간별 속도 관리 | 스쿨존 경계 전 30 km/h까지 계획 감속, 이탈 후 재가속 |
-| 필수 | 보행자 인지 | YOLO 검출(CARLA 자동 라벨 데이터로 직접 미세조정) + 카메라-LiDAR 거리 추정 + 추적·속도 추정 |
-| 필수 | **가림 구간 선제 감속 (핵심)** | 보이지 않는 보행자를 가정해 정지 가능 또는 선통과 가능한 최대 속도로 제한 |
-| 필수 | 보행자 충돌 판단 | 진행 통로 진입 시각과 자차 도달 시각 비교 → 감속·정지, 횡단 후 재출발 |
-| 필수 | 센서 감시 + MRM | 센서 데이터 중단·지연 감지 시 즉시 차로 내 정지, 재출발은 운영자 리셋 |
-| 필수 | 보행자 양보 규칙 | 도로교통법 제27조: 스쿨존 무신호 횡단보도 일시정지, 건너는 중·건너려는 보행자 앞 정지, 횡단보도 없는 곳 횡단 보행자 앞 정지 |
-| 필수 | 차량 제어 직접 구현 | Stanley 조향 + 가속도·저크 제한 속도 프로파일 + PID, CARLA LocalPlanner와 비교 |
-| 필수 | 비교용 baseline | 반응형 AEB, 고정 서행 |
-| 확장 | 앞차 추종 | 차간 시간 유지, 앞차 급정거 대응 |
-| 확장 | 신호 교차로 | 신호 정보(V2I 수신 가정)에 따른 정지선 정지·출발 |
-| 확장 | 보행자 양보 확장 | 정차 통학버스 옆 일시정지 후 서행, 우회전 시 횡단 보행자 |
-| 확장 | 가림 차량 센서 인식 | 주정차 위치 사전 정보 대신 인식한 정지 차량으로 가림 구간 계산(사전 정보와 비교 실험) |
-| 확장 | 검출기 경량화 | TensorRT FP16/INT8, 지연 대 정지 여유 실험 |
-| 확장 | 다차로 가림 | 옆 차로 정지 차량 사이 보행자 대응 |
-| 확장 | 성능 저하 운행 | 카메라 이상 시 LiDAR 위주 저속 운행(DEGRADED) |
+그 밖에 최종 수집기 조건으로 S5 날씨(밤/비/밤+비, `s5_*.yaml`), S6 옆 차로 큰 차 가림(승합차/버스, `s6_van.yaml`, `s6_bus.yaml`), S1 일반도로 → 스쿨존 진입·이탈(`s1_school_entry_r2.yaml`)이 있다. 수집기 조건 목록은 [`docs/final_handoff_20261209.md`](docs/final_handoff_20261209.md) 3절.
 
-확장 기능은 필수 기능과 통합 시험을 마친 뒤 위 순서로 진행하며, 일정에 따라 조정한다.
+한 바퀴 시나리오는 시나리오 1(아이 횡단)을 넣지 않았다. 횡단 후 재출발이 안 되는 문제(9절)가 남아 있어, 넣으면 그 뒤 항목을 보여 줄 수 없기 때문이다. 시나리오 1은 단독으로 실행한다.
 
 ## 4. 시스템 구조
 
 ```mermaid
 flowchart LR
-    carla["CARLA 0.9.15<br/>동기 모드 Δt=0.05 s"] <--> bridge["carla_bridge<br/>센서·자차 상태 발행<br/>제어 적용(LocalPlanner / 직접 구현)"]
-    bridge -- image --> yolo["yolo_detector"]
-    yolo -- detections --> fusion["fusion_tracker"]
-    bridge -- points, ego_state --> fusion
-    fusion -- objects --> risk["risk_evaluator"]
-    zone["zone_manager"] -- zone_info --> risk
-    zone -- speed_request --> sup["supervisor"]
+    carla["CARLA 0.9.15<br/>동기 Δt=0.05 s"] <--> bridge["pp_bridge<br/>센서·자차 상태 발행<br/>제어기·차로 변경 경로"]
+    bridge -- image --> yolo["yolo_detector<br/>(C3: CARLA 데이터로 미세조정)"]
+    yolo -- detections --> fusion["fusion_tracker<br/>카메라-LiDAR 거리·추적"]
+    bridge -- points, ego --> fusion
+    fusion -- objects --> rule_det["rule_detector<br/>(rule_v1: 버스·30 표지)"]
+    bridge -- image --> rule_det
+    fusion -- objects --> risk["rule_risk<br/>= risk_evaluator(가림·양보)<br/>+ 규칙 정지·차로 막힘"]
+    rule_det -- rule_detections --> risk
+    bridge -- points --> risk
+    zone["zone_manager<br/>(구간·LiDAR 가림)"] -- zone_info --> risk
+    zone -- speed_request --> sup["supervisor<br/>최소 속도 선택·MRM"]
     risk -- speed_request --> sup
-    fusion -- objects --> aeb["aeb_baseline<br/>(비교 실험 시)"]
-    aeb -- speed_request --> sup
     health["health_monitor"] -- health --> sup
-    sup -- target_speed --> bridge
-    sup -- mode --> bridge
+    sup -- target_speed, mode --> bridge
 ```
 
-- **속도 결정은 한 곳에서:** 모든 판단 노드는 허용 속도를 `speed_requests`로 보내고, `supervisor`가 가장 낮은 값을 골라 제어기로 보낸다. 새 기능은 요청만 추가하면 된다.
-- **제어 명령 경로는 하나:** 차량 제어는 브리지 안에서만 적용한다. 파라미터 `controller: lp | own`으로 CARLA LocalPlanner와 직접 구현 제어기를 바꿔 끼우며, 토픽은 같다. 실제 적용한 명령은 `/control/cmd`로 기록한다.
-- **락스텝 실행:** 브리지는 매 틱 센서를 발행한 뒤 그 틱의 목표 속도를 받을 때까지 기다렸다가 다음 틱을 진행한다. 계산 속도와 관계없이 같은 조건이면 같은 결과가 나온다. 실시간 데모용으로만 대기 없이 실행하는 설정을 둔다.
-- 토픽·메시지·좌표계·단위·판단 규칙의 상세 정의는 [`docs/interface_agreement.md`](docs/interface_agreement.md) (인터페이스 합의서)를 따른다.
+- **속도 결정은 한 곳에서:** 모든 판단 노드는 허용 속도를 `speed_requests`로 보내고 `supervisor`가 가장 낮은 값을 골라 제어기로 보낸다. 규칙 정지(횡단보도·통학버스·차로 막힘)도 별도 노드가 아니라 risk의 속도 요청을 낮추는 방식으로 얹었다(`pp_integration/rule_risk.py`). supervisor가 정해진 출처(zone/risk/aeb) 외의 요청을 받지 않게 되어 있어서다.
+- **기존 판단 코드는 수정하지 않음:** 이용재의 최종 판단 launch(`presentation_trial.launch.py`, 해시 고정)를 `pp_bringup/launch/demo.launch.py`가 감싸서 risk 노드만 `pp_integration.rule_risk`로 바꿔 띄운다. `rule_stops:=false`면 원래 구성 그대로 돌아 비교 기준이 된다.
+- **규칙 탐지기는 퓨전 뒤에:** 버스·표지 탐지기(두 번째 YOLO)가 보행자 탐지기와 같은 순간 GPU를 쓰면 인지→판단 지연 p95가 56 → 66–80 ms로 늘어서, 그 틱의 퓨전이 끝난 뒤 돌게 했다(`pp_integration/rule_detector.py`).
+- **락스텝 실행:** 브리지는 매 틱 센서를 발행한 뒤 그 틱의 목표 속도를 받을 때까지 기다린다. 같은 조건이면 계산 속도와 관계없이 같은 주행이 나온다.
+- 토픽·메시지·좌표계·단위는 [`docs/interface_agreement.md`](docs/interface_agreement.md)(인터페이스 합의서)를 따른다.
 
 ## 5. 핵심 판단 방법
 
-### 판단 규칙: 도로교통법 제27조
-1. 스쿨존 신호 없는 횡단보도: 보행자가 없어도 정지선 앞 일시정지 (7항)
-2. 횡단보도를 건너는 중이거나 건너려는 보행자: 정지 (1항)
-3. 횡단보도가 없는 곳을 건너는 보행자: 정지 (5항, S2)
+### 가림 구간 선제 감속 (핵심)
+가림 끝에서 보행자가 나온다고 가정하고 아래 둘 중 하나를 만족하는 최대 속도로 제한한다. 다가가며 가림 너머가 보이고 아무도 없으면 제한을 푼다.
 
-"건너려는 중"은 차도 가장자리 1.5 m 이내 + 차로 쪽 0.3 m/s 이상을 잠정 기준으로 하고 실험으로 조정한다. CARLA 기본 오토파일럿은 경로 안에 들어온 보행자에게만 제동하므로 이 규칙과 다르다.
+- 정지 조건: `d − d_margin ≥ v·t_r + v² / (2·a_brake)` (가림 끝까지 거리 d 안에 멈출 수 있음)
+- 선통과 조건: `(충돌 지점까지 거리 + 차량 길이 + 여유) / v < w_lat / v_p` (보행자가 통로에 닿기 전에 지나감)
 
-### 보행자가 보일 때
-YOLO 박스 안의 LiDAR 점(지면·배경 제거 후) 중앙값으로 거리를 구하고, 추적으로 지도 좌표 기준 속도를 구한다. 보행자가 자차 진행 통로에 들어오는 시각과 자차가 그 지점에 도달하는 시각을 비교해 감속·정지한다.
+가림 차량은 LiDAR로 차로 가장자리의 정지 물체를 찾아 정한다(`pp_planning` LiDAR 가림 모듈).
 
-### 보행자가 아직 보이지 않을 때 (가림 구간)
-가림 끝에서 보행자가 나온다고 가정하고, 아래 두 조건 중 하나를 만족하는 최대 속도를 고른다.
+### 보행자 양보 (도로교통법 27조)
+YOLO 박스 안 LiDAR 점(지면·배경 제거)의 중앙값으로 거리를 구하고 추적으로 속도를 구한 뒤, 진행 통로 진입 시각과 자차 도달 시각을 비교해 감속·정지한다. 횡단을 마친 것이 확인되면 재출발한다.
 
-- **정지 조건** (나오면 멈출 수 있다): `d − d_margin ≥ v·t_r + v² / (2·a_brake)`
-  - `d`: 가림 끝까지 거리, `d_margin`: 남길 여유, `t_r`: 반응 지연, `a_brake`: 비상 제동 감속도
-  - 공주거리 + 제동거리로 이루어진 표준 정지거리 식이다
-- **선통과 조건** (나오기 전에 지나간다): `(충돌 지점까지 거리 + 차량 길이 + 여유) / v < w_lat / v_p`
-  - `w_lat`: 가림 끝에서 진행 통로까지 옆 거리, `v_p`: 가정한 보행 속도 (보이지 않으므로 가정값)
-- **제한 해제:** 다가가며 가림 너머가 보이고 보행자가 없으면 제한을 푼다. 가림 앞에서 멈춰 버리는 것을 막기 위해서다.
-
-`a_brake`, `t_r`, `v_p`, `d_margin`은 차량 제동 시험과 예비 실험으로 정한다.
-
-### 정답 데이터 사용 원칙
-- 시뮬레이터가 아는 숨은 보행자의 위치·속도는 **평가에만** 쓰고 제어에는 쓰지 않는다.
-- 자차 위치와 갓길 주정차 차량의 위치·형상은 실험 가정으로 제어에 사용한다. 11/11 통합 뒤에는 센서로 인식한 정지 차량으로 바꾼 방식도 만들어 둘을 비교한다(`occluder_source: map | perception`).
-- 인지가 완성되기 전 판단 로직만 시험할 때는 정답 인지를 쓸 수 있지만, 그 결과는 `oracle` 모드로 표시하고 센서 기반 결과와 섞지 않는다.
-
-## 6. 시나리오
-
-시험은 **도로 환경 × 주행 상황 × 고장**의 조합으로 구성한다. 모든 조합을 돌리지 않고, 가림 시나리오(S2·S3)는 도로 환경 3종 모두에서, 나머지는 맞는 도로에서 시험한다.
-
-| ID | 상황 | 확인할 동작 | 단계 |
+### 규칙 정지 (시나리오 3·5·6·8, `pp_integration`)
+| 규칙 | 입력 | 동작 | 왜 이렇게 했나 |
 | --- | --- | --- | --- |
-| S1 | 일반도로 → 스쿨존 진입·이탈 | 경계 전 감속 완료, 이탈 후 재가속 | 필수 |
-| S2 | 주정차 차량 뒤 보행자 돌발 횡단 | 선제 감속, 충돌 회피, 정지 여유 | 필수 |
-| S3 | 가림 구간, 보행자 없음 | 과잉 감속·통과 시간 | 필수 |
-| S4 | 공이 굴러온 뒤 보행자 출현 | 선행 단서에 따른 추가 감속 | 확장 |
-| S5 | 야간·우천 돌발 횡단 (밤 / 비 / 밤+비, 안개·노면 젖음 고정) | 인지 저하 시 대응 | 필수 |
-| S6 | 큰 차 뒤 보행자 (옆 차로 정차 승합차 / 버스) | 긴 가림에서의 감속 | 필수 |
-| S7 | 연속 보행자 (재출발 직후 두 번째 출현) | 재출발 중 재대응 | 필수 |
-| S8 | 정차한 어린이 통학버스 | 일시정지 후 서행, 버스 뒤 가림 | 확장 |
-| S9 | 스쿨존 무신호 횡단보도 | 일시정지 | 확장 |
-| S10 | 앞차 추종 + 앞차 급정거 | 차간 거리 유지, 충돌 회피 | 확장 |
-| S11 | 신호 교차로 | 신호 준수, 정지선 정지 정확도 | 확장 |
-| S12 | 교차로 우회전 시 횡단 보행자 | 일시정지·양보 | 확장 |
-| S13 | 일반도로 정류장 정차 버스 뒤 보행자 (50 km/h) | 가림 대응의 일반화 | 확장 |
+| 횡단보도 일시정지 (5) | 지도의 신호 없는 횡단보도 위치(`scripts/find_crosswalks.py`가 CARLA `get_crosswalks()`와 신호등 정지선으로 찾음) | 1.5 m/s² 이하로 감속해 정지선 0.5 m 앞 정지, 2 s 후 출발 | 판단 노드의 규칙 입력은 bool이고 True면 즉시 0 m/s라서 승차감이 나쁨 → 속도 상한을 거리에 맞춰 낮추는 방식 |
+| 통학버스 (6) | 카메라 `bus` 검출 + LiDAR 후보 위치 + LiDAR 옆면 윗모서리 높이 2.9–3.8 m | 버스 뒤 2 m 정지 3 s → 2.78 m/s(10 km/h) 이하로 통과 | 복구 모드의 LiDAR 후보 길이는 항상 6 m라 길이로 버스를 가를 수 없음. 카메라만 쓰면 승합차(sprinter)를 버스로 오검출 → 높이로 거름 |
+| 차로 막힘 (8) | LiDAR 자차 통로(±1.2 m) 안의 정지 물체, 차로 폭 방향 1.2 m 이상이면 차량 | 같은 방향 왼쪽 차로가 있으면 30 m에 걸쳐 차로 변경 후 복귀, 없으면 3 m 뒤 정지 | 기존 가림 모듈은 차로 가장자리만, 보행자 검출기는 사람만 봐서 차로 한가운데 정지 차량을 아무도 못 봄(규칙 노드 유무와 관계없이 29 km/h 충돌 재현) |
+| 30 km/h 표지 (3) | 카메라 `speed_limit_30` 검출(1280 폭, 10 px 이상 박스) | 지도 구간과 함께 상한, 둘의 일치 여부 로그 | 구간 정보는 지도(V2I)가 1차, 표지는 교차 확인 |
 
-| ID | 고장 (주행 시나리오 위에 주입) | 기대 동작 | 단계 |
-| --- | --- | --- | --- |
-| F1 | 카메라 데이터 중단 | 즉시 MRM | 필수 |
-| F2 | 카메라 이상 후 LiDAR 위주 운행 | DEGRADED 저속 운행 | 확장 |
-| F3 | LiDAR 데이터 중단 | 즉시 MRM | 확장 |
-| F4 | 센서 데이터 지연 | 지연 감지·대응 | 확장 |
-| F5 | 검출 누락·거리 오차 주입 | 성능 저하 지점 확인 | 확장 |
+규칙 탐지기 `rule_v1`은 `scripts/collect_rule_dataset.py`로 CARLA에서 직접 모은 데이터(bus / speed_limit_30 / traffic_sign)로 YOLO11n을 학습한 모델이다(mAP50 약 0.72–0.77).
 
-시나리오 목록은 진행하면서 조정하고, 변경 내역은 이 표에 반영한다.
+### 센서 감시와 MRM
+HealthMonitor가 센서 중단·지연을 감지하면 supervisor가 MRM으로 바꾸고 차로 안에서 정지한다. 재출발은 운영자 리셋으로만 한다.
 
-- 교수님 피드백(시나리오 5개 이상)에 따라 S5·S6·S7을 필수로 올렸다(11월). 도로 환경은 R3 = Town10, R1·R2 = Town01·02.
-- S6 트럭 조건은 CARLA 트럭(5.2×2.6×2.5 m)이 승합차와 크기가 거의 같아 빼고, 승합차(기준)와 버스 두 조건으로 한다. 버스는 갓길에 두면 연석에 걸려 기울어서 자차는 안쪽 차로, 가림 차량은 바깥 차로에 정차시킨다.
+## 6. 설치
 
-## 7. 평가 방법
-
-### 비교 대상
-
-| 이름 | 구성 | 목적 |
-| --- | --- | --- |
-| 제안 방식 | 구간 속도 관리 + 가림 선제 감속 + 보행자 판단 + MRM | — |
-| Baseline A: 반응형 AEB | 같은 구간 속도 관리, 보행자 검출 후 TTC ≤ 임계값이면 최대 제동 | 선제 감속의 효과 |
-| Baseline B: 고정 서행 | 스쿨존에서 항상 낮은 고정 속도 | "그냥 천천히 가는 것"보다 나은지 |
-| Ablation | 선통과 OFF / 속도 추정 OFF / 센서 감시 OFF(F1) | 구성 요소별 기여 |
-
-확장 기능도 단순한 비교 대상을 하나씩 둔다 (예: 앞차 추종은 고정 차간 거리 방식).
-
-### 지표와 잠정 목표
-
-| 지표 | 잠정 목표 | 측정 방법 |
-| --- | --- | --- |
-| 스쿨존 경계 통과 시 속도 | ≤ 30 km/h, 100% | 경계 통과 틱의 자차 속도 |
-| 계획 감속 시 최대 감속도 | ≤ 3.0 m/s² | 구간 진입 감속 중 최대값 |
-| 충돌 | 회피 가능 조건에서 0건 | 충돌 센서. 실패 사례도 공개 |
-| 정지 여유 | ≥ 2.0 m | 정지 시 차량 전면 ~ 보행자 외곽 최소 거리 |
-| 통과 시간 증가 (S3) | Baseline A 대비 ≤ +20% | 같은 시작·끝 지점 사이 시간 |
-| 보행자 검출 재현율 | 시야 내, 30 m 이내 ≥ 90% | 정답과 매칭한 객체 단위 |
-| 관측 → 제동 명령 | ≤ 2틱 (0.1 s) | 시뮬레이션 시간 기준 |
-| 틱당 인지+판단 처리 시간 | ≤ 50 ms | 호스트 시계, 평균·p95 함께 보고 |
-| 센서 중단 → 정지 시작 | ≤ 0.5 s, 정지 완료 100% | F1 주입 시각부터 |
-| 승차감 | 최대 감속도, jerk | 비교용 |
-
-수치는 예비 실험 후 확정한다.
-
-### 실험 규칙
-- **같은 조건 비교:** 제안 방식과 비교 대상은 같은 지도·경로·센서·차량 물리·날씨·시드·출현 규칙으로 실행한다.
-- **조건 격자:** 출현 거리 × 보행 속도 × 진입 속도 × 보행자 유무를 조합한다. 일부 조건은 반복 실행해 결과가 같은지 확인한다.
-- **출현 트리거:** 보행자 출현은 "자차와의 거리"처럼 한 가지 기준으로 정하고, 자차가 감속해도 같은 규칙을 적용한다. 실제 출현 시각은 로그로 남긴다.
-- **회피 불가 조건 사전 정의:** 출현 거리가 이론 정지거리보다 짧은 조건은 실험 전에 정해 두고, 결과를 따로 보고한다. 모든 비교 대상에 같은 기준을 쓴다.
-- **두 가지 시계:** 주행 사건은 시뮬레이션 시간, 처리 시간은 호스트의 단조 증가 시계로 잰다. 두 시계의 값을 서로 빼지 않는다.
-- **날씨 해석:** CARLA 날씨는 주로 카메라에 보이는 효과이며 노면 마찰은 자동으로 바뀌지 않는다. 날씨 실험은 인지 변화로 해석한다.
-- **한계:** 결과는 시뮬레이션 조건 범위로 한정한다.
-
-## 8. 개발 환경
-
-| 구분 | 구성 | 라이선스 |
-| --- | --- | --- |
-| OS · 언어 | Ubuntu 22.04, Python 3.10 (rclpy), 필요 시 C++ | — |
-| 미들웨어 | ROS 2 Humble, rosbag2 (mcap), RViz2 | Apache-2.0 |
-| 시뮬레이터 | CARLA 0.9.15, ScenarioRunner 0.9.15 | MIT (에셋 CC-BY) |
-| 제어 | 직접 구현(`pp_bridge/controller.py`), 비교용 CARLA PythonAPI agents (LocalPlanner) | MIT |
-| 인지 | Ultralytics YOLO11n (COCO 사전학습 → CARLA 데이터 미세조정) + 추적기 | AGPL-3.0 |
-| 영상·점군 | OpenCV, Open3D | Apache-2.0, MIT |
-| 분석 | pandas, matplotlib | BSD 계열 |
-
-### 센서·시뮬레이션 설정
-
-| 항목 | 값 |
-| --- | --- |
-| 시뮬레이션 | 동기 모드, Δt = 0.05 s (20 Hz) |
-| 전방 카메라 | 1280×720, FOV 90° |
-| 전방 카메라 장착 | 차량 중심 앞 1.5 m, 높이 1.6 m |
-| LiDAR | 64채널, 회전 20 Hz (= 1/Δt), range 50 m, 초당 약 128만 점 (11/05 측정 후 32 → 64: 틱 속도 차이 없음, 10~16 m 어린이 적중 점 약 2배) |
-| 가시성 정답(평가용) | RGB와 같은 위치·화각의 인스턴스 분할 카메라 |
-| 자차 기준점 (base_link) | 차량 중심 |
-
-설정값은 `src/pp_bringup/config/sensors.yaml`에서 관리한다.
-
-## 9. 실행 방법
-
-환경 구축은 [`docs/setup.md`](docs/setup.md). 아래는 연구실 PC에서 확인한 명령이다. `ros2 launch`는 저장소 폴더에서 실행한다.
+연구실 PC(Ubuntu 22.04, RTX 2080 Ti, NVIDIA 드라이버 595)에서 확인한 구성이다. 세부 기록은 [`docs/setup.md`](docs/setup.md).
 
 ```bash
-# 빌드
+# 1) CARLA 0.9.15 (~8 GB)
+mkdir -p ~/carla && cd ~/carla
+wget https://carla-releases.s3.us-east-005.backblazeb2.com/Linux/CARLA_0.9.15.tar.gz
+tar -xzf CARLA_0.9.15.tar.gz && rm CARLA_0.9.15.tar.gz
+sudo apt install -y libomp5 libvulkan1 vulkan-tools python3-pip
+pip3 install --user carla==0.9.15 "numpy<2" ultralytics
+
+# 2) ROS 2 Humble (https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
+sudo apt install -y ros-humble-desktop ros-dev-tools ros-humble-rosbag2-storage-mcap
+
+# 3) 저장소 빌드 (pp_planning의 C 확장도 여기서 빌드됨)
+git clone https://github.com/yjl78963/programming-project-troy.git ~/programming-project-troy
+cd ~/programming-project-troy
+source /opt/ros/humble/setup.bash
 colcon build --symlink-install && source install/setup.bash
 
-# 1) CARLA 서버 (다른 터미널)
-cd ~/carla && ./CarlaUE4.sh -quality-level=Epic -prefernvidia
+# 4) 모델 가중치 (저장소 models/ 에 포함, SHA256은 models/README.md)
+mkdir -p ~/pp_models && cp models/carla_c3_v1.pt models/rule_v1.pt ~/pp_models/
 
-# 2) 시나리오 실행 (판단 노드 대신 고정 속도 스텁)
-ros2 launch pp_bringup s2.launch.py scenario:=$PWD/scenarios/s2_parked_crossing.yaml detection:=true gt:=true
-
-# 3) 녹화 (2보다 먼저 시작, 이름·meta.yaml 자동)
-python3 scripts/record_bag.py --scenario scenarios/s2_parked_crossing.yaml --all
-
-# 여러 시나리오를 녹화+검출+채점까지 연달아
-scripts/record_batch.sh scenarios/s2_parked_crossing_dev.yaml scenarios/s6_bus.yaml
-
-# 녹화본에서 검출기 재채점 (여러 모델, 신뢰도 기준 sweep)
-python3 scripts/eval_detector.py ~/pp_bags/<묶음> --models <a.pt> <b.pt> --sweep 0.3 0.4 0.5 0.6
+# 5) 스쿨존 소품 패키지 (lap_zone6 등 꾸민 한 바퀴에만 필요)
+cd ~/carla && tar -xzf ~/programming-project-troy/assets/schoolzone/package/SchoolZone_slim.tar.gz
 ```
 
-녹화본 재생은 `ros2 bag play <폴더>` (녹화본에 `/clock`이 있으므로 `--clock`은 붙이지 않는다). 판단 노드 통합 뒤 실행 명령을 추가한다.
+- `numpy<2` 고정: apt의 cv_bridge 등이 numpy 1.x 기준이다.
+- 소품 패키지를 만드는 과정(소스 빌드, 24종 목록, 배치 규칙)은 [`assets/schoolzone/README.md`](assets/schoolzone/README.md).
+- CARLA 없이 설치·기능만 확인: `python3 -B scripts/run_final_local_checks.py --output ~/pp_final_runs/local_checks_01`
 
-## 10. 저장소 구조
+## 7. 실행
+
+### 시연 (한 줄)
+
+```bash
+# 터미널 1: CARLA 서버 (맵 로드까지 약 30–60 s)
+cd ~/carla && ./CarlaUE4.sh -quality-level=Epic -prefernvidia
+
+# 터미널 2: 저장소 루트에서
+source /opt/ros/humble/setup.bash && source install/setup.bash
+python3 scripts/demo.py list          # 시나리오 목록
+python3 scripts/demo.py 6             # 통학버스
+python3 scripts/demo.py lap_zone6     # 꾸민 Town10 한 바퀴 (약 95 s 주행)
+python3 scripts/demo.py 1 --method aeb        # 비교 기준(반응형 AEB)으로 같은 시나리오
+python3 scripts/demo.py 8 --no-rules          # 규칙 노드 없이 (비교용)
+python3 scripts/demo.py lap_zone6 --rate 0.1  # 검증 때와 같은 느린 락스텝
+```
+
+- `demo.py`는 최종 수집기와 같은 launch 인자를 쓰되 bag·GT 카메라 없이 RViz를 켠다. ROS 도메인(97, localhost 전용)도 스스로 설정한다. 시나리오의 지도가 지금 지도와 다르면 CARLA를 다시 띄운다.
+- 기본 `--rate`는 1.0(실시간)이다. 8절의 검증 결과는 모두 `realtime_rate 0.1`(느린 락스텝)에서 나왔다(9절).
+- 실행 전마다 `scripts/carla_clean.py`(CARLA에 남은 차량·보행자 정리)를 부른다. 단독 실행도 된다: `python3 scripts/carla_clean.py`.
+
+### 결과 수집과 평가 (이용재 최종 수집기)
+
+```bash
+export CARLA_ROOT=~/carla
+python3 -B scripts/run_final_matrix.py prepare --suite smoke --seeds 1 --output ~/pp_final_runs/smoke_01
+python3 -B scripts/run_final_matrix.py run --batch ~/pp_final_runs/smoke_01 --carla-root "$CARLA_ROOT"
+python3 -B scripts/run_final_matrix.py review --batch ~/pp_final_runs/smoke_01 --output ~/pp_final_runs/smoke_review_01
+```
+
+`--suite comparison`은 같은 16조건 × 제안/AEB/고정 서행, `--suite grid`는 출현 거리 × 보행 속도 × 진입 속도 격자다. 판정 기준과 지표 정의는 [`docs/final_handoff_20261209.md`](docs/final_handoff_20261209.md) 5–6절.
+
+### 규칙 시나리오 수집 (김재원)
+
+```bash
+# 이용재 수집기와 같은 인자·출력, launch만 demo.launch.py로 바꿈. 결과: bag, capture.json, 평가 로그
+python3 scripts/run_rule_capture.py --case custom --scenario scenarios/s6_school_bus.yaml \
+    --output ~/pp_final_runs/rules/s6 --carla-root ~/carla            # --rule-stops false = 규칙 없이
+```
+
+## 8. 결과
+
+연구실 PC(CARLA 0.9.15, `realtime_rate 0.1` 락스텝)에서 실제로 돌린 결과만 적는다. 모든 수치에 실행 횟수 n을 적었고, 1회짜리는 단일 사례다.
+
+### 한 바퀴 (Town10, 380 m, 차로 변경 → 횡단보도 2곳 → 통학버스)
+
+| 실행 | 판 | 완주 | 주행 시간 | 충돌 | 스쿨존 30 km/h 초과 틱 | 감속도 p95 (v>0.3 m/s) | 인지→판단 p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| rules8 (12/15) | `lap` (꾸미기 없음) | 2/2 | 95.2 / 98.2 s | 0 | 0 | 1.8 m/s² | 74–78 ms |
+| rules11 (12/15) | `lap_school_props` (소품만) | 1/1 | 97.6 s | 0 | 0 | – | – |
+| rules12 (12/16) | `lap_zone` / `lap_zone_red` | 2/2 | 95.2 / 94.7 s | 0 | 0 | 1.81 / 1.75 m/s² | 76 / 73 ms |
+| rules14 (12/16) | `lap_zone6` / `lap` | 2/2 | 96.6 / 95.2 s | 0 | 0 | 1.82 / 1.81 m/s² | 76.0 / 72.3 ms |
+
+- 꾸미기(빨간 차로·노면 글자·표지판·펜스 등)를 더해도 주행 시간·감속도·지연에 회귀가 없었다(rules14, 같은 코드로 `lap_zone6` 대 `lap` 각 1회).
+- 감속도 p95 1.8 m/s²는 편안한 감속 기준(보통 2–3 m/s² 이하) 안이다. 정지 순간 한 틱의 큰 값(10–24 m/s²)은 0.5 m/s → 0 으로 멈추는 마지막 틱 값이라 v > 0.3 m/s 구간만 집계했다.
+- 보도 위에 아이를 둔 판(`lap_school`)은 완주하지 못했다(9절).
+
+### 규칙 시나리오 (김재원 담당)
+
+| 번호 | 결과 | n |
+| --- | --- | --- |
+| 5 횡단보도 | 단독: 정지선 앞 정지, 2 s 후 출발. 스쿨존 시작을 s 10으로 옮겨 진입 초과 해소 | 단독 2회(12/14) + 한 바퀴 완주 7회에 포함(2곳씩) |
+| 6 통학버스 | 버스 뒤 정지 3 s, 통과 속도 ≤ 2.69 m/s(10 km/h 이하) | 단독 3회(12/14 rules2·rules5, 12/16 rules13은 이용재 PR #5 결합본) + 한 바퀴 완주 7회에 포함 |
+| 8 차로 막힘 | 장애물 48.7 m 앞에서 검출, 왼쪽 차로로 변경 후 복귀, 충돌 0. 규칙 노드 없이는 29 km/h 충돌(재현) | 단독 1회(12/14 rules3) + 한 바퀴 완주 7회에 포함 |
+| 3 표지 | 640 폭·20 px 필터일 때 차량 앞 11 m에서야 인식 → 1280 폭·10 px로 바꾼 뒤 꾸민 한 바퀴에서 30 표지 인식 확인(정확한 인식 거리는 미집계) | 1회 + 1회 |
+
+### 이용재 담당 시나리오
+
+최종 수집기 smoke 16조건(12/12, 이용재 12/9 전달본, 각 1회)을 모두 실행했고(16/16 종료 코드 0), 16개 중 15개는 스쿨존 30 km/h 초과 0틱이었다. S1(R2 학교 진입)은 경계 직후 6틱 초과(최대 33.8 km/h)였다. 이후 수정과 재시험은 이용재 Draft PR #4–#6에서 진행 중이다(12절). 비교 기준(AEB·고정 서행) 대비 결과는 최종 버전으로 아직 수집하지 않았다(9절).
+
+### 인지 (중간 발표 기준, 각 1회)
+CARLA 자동 라벨 데이터로 미세조정한 보행자 검출기(C3, 신뢰도 0.6)는 6개 조건(S2, 밤, 비, 밤+비, S6 승합차·버스) 합계 재현율 85.5%를 유지하면서 배경 오검출을 139 → 24개로 줄였다. 비가 주된 저하 요인이었다.
+
+## 9. 한계와 실패 사례
+
+숨기지 않고 원인까지 확인한 것을 적는다.
+
+| 항목 | 현상 | 확인한 원인 | 상태 |
+| --- | --- | --- | --- |
+| 시나리오 1 재출발 | 아이 앞 양보 정지는 되지만 횡단 후 다시 출발하지 않음 | 정지 상태에서 아이 박스가 화면 끝에 잘림(TRUNCATED_BOX) → 퓨전이 위치를 확정하지 못해 보류 → 판단이 "건넜다"는 근거를 얻지 못함. 안전 쪽 실패(멈춰 있음) | 이용재 PR #5·#6에서 보완 중, 미해결 |
+| 보도 위 아이 | 한 바퀴에 보도를 걷는 아이를 두면 s 184 부근에서 영구 정지 | 퓨전 위치 미확정(LIDAR_DEPTH_DISAGREEMENT/INSUFFICIENT_POINTS) → risk 응답 없음 → supervisor 입력 누락 잠금 | 한 바퀴 시연은 아이 없는 판 사용 |
+| 버스 s 290 위치 | 버스를 첫 위치(s 290)에 두면 2/2 모두 s 276에서 영구 정지 | 버스 근처 사람 검출의 깊이 분산이 커서(DEPTH_SPREAD_TOO_LARGE) 퓨전 보류가 반복 → 위와 같은 잠금 | 버스를 s 362로 옮김(감춘 것이 아니라 원인 확인 후 이동). 근본 수정은 이용재 PR |
+| 판단 지연 | 인지→판단 p95 72–78 ms (목표 50 ms) | 원인 분리 실험은 아직 안 함(추정: 1280×720 이미지 전달, CARLA 렌더링과의 GPU 공유). 규칙 탐지기가 보행자 검출기와 동시에 GPU를 쓰면 p95가 56 → 66–80 ms로 늘어 퓨전 뒤로 옮김 | 락스텝이라 주행 결과는 지연에 영향받지 않음. 실시간 성능 목표는 미달 |
+| 실행 배속 | 검증은 모두 `realtime_rate 0.1` | ROS 준비 시간을 확보하는 최종 수집기 기본값 | 1배속 기록은 시연 리허설로 따로 확인 필요 |
+| 비교 기준 | 제안 방식 대 AEB·고정 서행 비교를 최종 버전으로 돌리지 않음 | 일정 | `run_final_matrix.py --suite comparison`으로 재현 가능 |
+| 첫 횡단보도 정지 시간 | 설정 2 s인데 한 바퀴 첫 횡단보도에서 약 7 s 정지 (rules8) | 미확인 | 기록만 |
+| S1 진입 초과 | 12/12 smoke S1에서 스쿨존 경계 직후 6틱 30 km/h 초과(최대 33.8 km/h, 1회) | 경계 전 감속 여유 부족 | 이용재 PR #4에서 보완(이 main 반영 범위 밖) |
+| 표지 인식 거리 | 1280 폭으로 바꾼 뒤 인식 거리 미집계 | – | 로그(`grep "sign confirmed"`)로 집계 가능 |
+| 신호 | 신호등을 읽지 않음 | ODD 밖 | 한 바퀴 신호는 녹색 고정 |
+
+## 10. 역할 분담
+
+| | 김재원 (팀장) | 이용재 |
+| --- | --- | --- |
+| 시뮬레이션·환경 | CARLA 환경·브리지(`pp_bridge`), 센서 구성, 시나리오 작성, 가시성 정답·자동 라벨링, 연구실 PC 실주행 전부 | – |
+| 인지 | 보행자 검출기 C3 학습(CARLA 자동 라벨), 규칙 탐지기 rule_v1(버스·30 표지) 데이터 수집·학습 | 카메라-LiDAR 거리 추정·추적(`pp_tracking`), LiDAR 가림 인식 |
+| 판단 | 규칙 정지(횡단보도·통학버스·표지), 차로 막힘 검출·차로 변경(`pp_integration`) | 구간·가림 선제 감속, 보행자 양보(`pp_planning` zone/risk), supervisor·MRM, HealthMonitor, AEB 기준(`pp_safety`) |
+| 제어 | Stanley 조향 + 저크 제한 속도 프로파일 + PID 직접 구현(`pp_bridge/controller.py`) | – |
+| 시나리오 | 3·5·6·8, 한 바퀴, 스쿨존 소품 24종 | 1·2·4·7, S5 날씨·S6 가림 조건 |
+| 평가 | 규칙 시나리오 수집기(`run_rule_capture.py`), 시연 실행기(`demo.py`) | 최종 수집·평가 도구(`run_final_matrix.py`, `pp_eval`), 재생 검사 |
+
+이용재는 CARLA를 자기 PC에서 돌릴 수 없어, 모든 실주행은 김재원 연구실 PC에서 했고 결과를 공유 폴더로 넘겨 함께 분석했다.
+
+## 11. 저장소 구조와 문서
 
 ```text
 .
 ├── README.md
-├── docs/
-│   ├── interface_agreement.md  # 토픽·메시지·좌표계·판단 규칙 합의서 (원본)
-│   └── setup.md           # 환경 구축 기록
-├── src/                   # colcon 워크스페이스 패키지
-│   ├── pp_msgs/           # 공동: 메시지 정의
-│   ├── pp_bridge/         # CARLA 브리지, 제어기, 날씨·시나리오·교통, 고장 주입, 가시성 정답
-│   ├── pp_detection/      # YOLO 검출
-│   ├── pp_tracking/       # 거리 추정·추적
-│   ├── pp_planning/       # zone_manager, risk_evaluator, supervisor
-│   ├── pp_safety/         # health_monitor, aeb_baseline
-│   ├── pp_eval/           # 지표 계산·그래프
-│   └── pp_bringup/        # 공동: launch, 파라미터, RViz 설정
-├── scenarios/             # 시나리오·조건 격자 설정
-├── scripts/               # 배치 실행·결과 정리
-└── results/               # 결과 요약 표·그래프 (소용량만)
+├── LICENSE                 # AGPL-3.0
+├── models/                 # carla_c3_v1.pt(보행자), rule_v1.pt(버스·표지) + SHA256
+├── assets/schoolzone/      # 스쿨존 소품 24종: 생성 스크립트, FBX 원본, CARLA 설치 패키지
+├── scenarios/              # 시나리오 yaml (3절 표)
+├── scripts/                # demo.py, 수집기, 평가, find_crosswalks/find_signs/find_lap 등
+├── src/
+│   ├── pp_msgs/            # 메시지 정의
+│   ├── pp_bridge/          # CARLA 브리지, 제어기, 날씨·교통, 고장 주입, 가시성 정답, 꾸미기(dressing.py)
+│   ├── pp_detection/       # YOLO 검출
+│   ├── pp_tracking/        # 거리 추정·추적
+│   ├── pp_planning/        # zone_manager, risk_evaluator, supervisor, LiDAR 가림
+│   ├── pp_safety/          # health_monitor, aeb_baseline
+│   ├── pp_integration/     # 규칙 정지(rule_risk), 규칙 탐지기, 차로 막힘 검출
+│   ├── pp_eval/            # 지표 계산·그래프
+│   └── pp_bringup/         # launch, 파라미터 (demo.launch.py, presentation_trial.launch.py)
+├── results/                # 결과 요약 (소용량)
+└── docs/                   # 합의서, 설계·검증 기록
 ```
 
-- rosbag, 모델 가중치 같은 대용량 파일은 저장소에 넣지 않는다. 공유 폴더에 두고, 받는 방법·버전을 `docs/`에 기록한다.
-- rosbag 이름은 `YYYYMMDD_<시나리오>_<조건>_seed<번호>`, 같은 폴더에 `meta.yaml`(조건, 시드, 센서 설정, git 커밋)을 둔다.
+주요 문서
 
-## 11. 협업 규칙과 역할
+- [인터페이스 합의서](docs/interface_agreement.md): 토픽·메시지·좌표계·판단 규칙
+- [최종 통합 전달(이용재, 12/9)](docs/final_handoff_20261209.md): 수집기 조건·지표 정의·판정 기준
+- [스쿨존 소품](assets/schoolzone/README.md): 만드는 과정, 빌드 문제와 해결
+- [모델 기록](docs/models/carla_c3_v1.md), [환경 구축](docs/setup.md)
+- 11월 계획 단계 README: [docs/archive/README_2026-11-10.md](docs/archive/README_2026-11-10.md)
 
-- `main`은 항상 빌드되는 상태로 유지한다. 작업은 `feat/<이름>-<내용>` 브랜치에서 하고 PR로 합친다. 상대방 리뷰 1회 후 병합한다.
-- 토픽·메시지 변경은 `docs/interface_agreement.md`를 먼저 고친 뒤 `pp_msgs`를 수정한다.
-- 임계값 등 파라미터는 코드에 직접 쓰지 않고 `pp_bringup/config/`에 둔다.
+rosbag 등 대용량 원본은 저장소에 넣지 않고 팀 공유 폴더에 둔다.
 
-| 담당 | 김재원 | 이용재 |
+## 12. 브랜치와 통합 상태
+
+| 브랜치 | 내용 | main 반영 |
 | --- | --- | --- |
-| 필수 | CARLA 환경·브리지·시나리오(S1~S3, S5~S7, F1), 도로 환경 R1·R2(Town01/02), 가시성 정답·자동 라벨링, YOLO 검출·직접 학습, 제어 직접 구현, 실험 실행·RViz 화면 | 거리 추정·추적, 구간·가림 판단(27조 규칙), Supervisor·MRM, HealthMonitor, AEB baseline, 가림 차량 센서 인식, 지표 분석 |
-| 확장 (가안) | 검출기 경량화(TensorRT), 앞차 추종, 신호 교차로 | 횡단보도·통학버스·우회전 보행자 양보, 다차로 가림 |
+| `feat/yongjae-final-validation-20261130` | 이용재 12/9 최종 전달본 (85cb880) | 이번 반영에 포함 |
+| `feat/jaewon-final-scenarios` | 김재원 시나리오 3·5·6·8, 한 바퀴, 꾸미기 (85cb880 위) | 이번 반영에 포함 |
+| `feat/jaewon-schoolzone-assets` | 스쿨존 소품 24종 | 이번 반영에 포함 |
+| `feat/yongjae-lab-smoke-20261214` (PR #4) → `feat/yongjae-response-yield-20261215` (PR #5) → `feat/yongjae-rules13-evidence-20261216` (PR #6) | 이용재 연구실 smoke 후속 수정, 퓨전 보류 시 잠금 방지·양보 해제 보완 | 연구실 재시험 결과를 보고 결정 |
+| `test/jaewon-pr5-combined` | 위 PR과 김재원 브랜치를 합친 시험용 | 시험용, 반영하지 않음 |
 
-역할은 11/04 조정했다(HealthMonitor·AEB baseline → 이용재, 시나리오·학습·제어 확장 → 김재원). 노드별 담당은 합의서 토픽 표의 담당 열과 같다.
+## 13. 라이선스
 
-## 12. 일정
+이 저장소는 [GNU AGPL-3.0](LICENSE)으로 배포한다. 보행자·규칙 탐지에 쓰는 Ultralytics YOLO가 AGPL-3.0이고, 그 위에서 학습한 가중치(`models/`)를 함께 배포하기 때문이다.
 
-| 시기 | 작업 | 완료 기준 |
-| --- | --- | --- |
-| 11월 1주 | 환경 구축, 브리지, 첫 rosbag | 녹화본 재생 시 RViz에서 장면 확인 (11/5) — 완료 |
-| 11월 2주 | 인지·판단 스텁 통합 | 브리지 → 인지 → 판단 → 제어 한 바퀴 동작 (11/11) |
-| 11월 3~4주 | 필수 기능 완성, S1~S3·F1 | baseline 비교 1차 결과 |
-| 12월 1~2주 | 확장 기능, 조건 격자 실험 | 기능별 시나리오 결과 |
-| 12월 3주 | 분석·문서·발표 | 결과 표·그래프, 실패 사례, 재현 스크립트 |
+| 구성 요소 | 라이선스 |
+| --- | --- |
+| CARLA 0.9.15 | MIT (에셋 CC-BY) |
+| ROS 2 Humble | Apache-2.0 |
+| Ultralytics YOLO11 | AGPL-3.0 |
+| OpenCV / Open3D | Apache-2.0 / MIT |
+| 스쿨존 소품의 한글 글꼴 Noto Sans CJK | SIL OFL 1.1 |
 
-일정이 밀리면 필수 기능과 비교 평가를 먼저 완성하고 확장 범위를 줄인다.
-
-## 13. 결과
-
-판단 노드 통합 전 중간 결과(인지)만 있다. 판단·제어 결과, 비교 그래프, 실패 사례, 데모 영상은 통합 후 추가한다.
-
-- 기존 YOLO11n(신뢰도 0.25), 가려진 어린이가 40 px 이상·30 m 이내로 보이는 틱 기준 재현율(각 1회): S2 94%, 밤 91%, 비 76%, 밤+비 76%, S6 승합차 88%, 버스 87%. 비가 주된 저하 요인.
-- CARLA 자동 라벨 데이터로 미세조정한 모델(신뢰도 0.6): 6개 조건 합계 재현율 85.5%를 유지하면서 배경 오검출 139 → 24개, 차로 위 위험 구역 오검출 0개.
-
-## 14. 라이선스
-
-프로젝트 라이선스는 미정이다. Ultralytics YOLO(AGPL-3.0)를 함께 배포하므로, 공개 시 AGPL-3.0과 호환되는 라이선스로 정한다. 사용한 오픈소스의 라이선스 고지를 보존한다.
+스쿨존 소품의 형상·텍스처는 스크립트로 직접 만들었고 외부 3D 모델은 쓰지 않았다.
 
 ## 참고 자료
 
 - [CARLA 0.9.15 문서](https://carla.readthedocs.io/en/0.9.15/)
-- [CARLA ScenarioRunner](https://github.com/carla-simulator/scenario_runner) · [변경 사항 (0.9.15 ParkingCrossingPedestrian)](https://github.com/carla-simulator/scenario_runner/blob/master/Docs/CHANGELOG.md)
 - [Autoware Occlusion Spot 모듈 (설계 참고)](https://autowarefoundation.github.io/autoware_universe/latest/planning/behavior_velocity_planner/autoware_behavior_velocity_occlusion_spot_module/)
 - [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)
 - [SAE J3016 자동화 수준](https://www.sae.org/standards/content/j3016_202104/)
+- 도로교통법 제27조(보행자의 보호)

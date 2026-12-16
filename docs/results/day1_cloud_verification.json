@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "evidence_type": "assistant_observed",
+  "execution_environment": "cloud / existing troy-dev container / ROS 2 Humble",
+  "source_base_commit": "4b6ca85",
+  "source_state": "new uncommitted scripts/check_stub_roundtrip.py; existing supervisor unchanged",
+  "ros_domain_id": 74,
+  "ros_localhost_only": true,
+  "laptop_execution": false,
+  "checks": [
+    {
+      "expected_status": "passed",
+      "expectation_met": true,
+      "report": {
+        "schema_version": 1,
+        "check": "stub_roundtrip",
+        "observed_at_utc": "2026-11-03T18:22:47.933602+00:00",
+        "status": "passed",
+        "configured_speed_mps": 5.0,
+        "expected_speed_mps": 5.0,
+        "responses": [
+          {
+            "tick": 42,
+            "speed_mps": 5.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 42000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          },
+          {
+            "tick": 43,
+            "speed_mps": 5.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 43000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          },
+          {
+            "tick": 44,
+            "speed_mps": 5.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 44000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          }
+        ],
+        "scope": "synthetic ROS roundtrip; not CARLA, perception, or vehicle safety validation"
+      }
+    },
+    {
+      "expected_status": "passed",
+      "expectation_met": true,
+      "report": {
+        "schema_version": 1,
+        "check": "stub_roundtrip",
+        "observed_at_utc": "2026-11-03T18:22:48.403842+00:00",
+        "status": "passed",
+        "configured_speed_mps": 3.0,
+        "expected_speed_mps": 3.0,
+        "responses": [
+          {
+            "tick": 42,
+            "speed_mps": 3.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 42000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          },
+          {
+            "tick": 43,
+            "speed_mps": 3.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 43000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          },
+          {
+            "tick": 44,
+            "speed_mps": 3.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 44000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": true,
+              "emergency": true,
+              "source": true
+            }
+          }
+        ],
+        "scope": "synthetic ROS roundtrip; not CARLA, perception, or vehicle safety validation"
+      }
+    },
+    {
+      "expected_status": "failed",
+      "expectation_met": true,
+      "report": {
+        "schema_version": 1,
+        "check": "stub_roundtrip",
+        "observed_at_utc": "2026-11-03T18:23:11.499538+00:00",
+        "status": "failed",
+        "configured_speed_mps": 5.0,
+        "expected_speed_mps": 6.0,
+        "responses": [
+          {
+            "tick": 42,
+            "speed_mps": 5.0,
+            "frame_id": "map",
+            "stamp_sec": 10,
+            "stamp_nanosec": 42000,
+            "emergency": false,
+            "source": "stub",
+            "checks": {
+              "tick": true,
+              "header": true,
+              "speed": false,
+              "emergency": true,
+              "source": true
+            }
+          }
+        ],
+        "scope": "synthetic ROS roundtrip; not CARLA, perception, or vehicle safety validation",
+        "error": "RuntimeError: tick 42: failed checks: speed"
+      }
+    }
+  ],
+  "note": "The third check deliberately used an incorrect expected speed and returned exit code 1. This confirms failure detection, not a product defect."
+}

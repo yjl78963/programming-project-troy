@@ -1,0 +1,65 @@
+{
+  "status": "user_report_verified",
+  "date_kst": "2026-11-08",
+  "part": "risk",
+  "case_count": 6,
+  "cases": [
+    {
+      "name": "risk_negative_boundary_raw_copy_diagnostics_and_real_output",
+      "status": "passed"
+    },
+    {
+      "name": "risk_reverse_and_nonfinite_inputs_still_withheld",
+      "status": "passed"
+    },
+    {
+      "name": "risk_speed_correction_does_not_create_missing_context",
+      "status": "passed"
+    },
+    {
+      "name": "risk_duplicate_does_not_recount_and_tolerance_is_immutable",
+      "status": "passed"
+    },
+    {
+      "name": "risk_negative_route_s_still_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "normalizer_exact_inclusive_boundary",
+      "status": "passed"
+    }
+  ],
+  "completion_marker": "INTEGRATION_P0_ROS_CHECK_PASS",
+  "reported_result_dir": "/home/jaey/pp_notes/integration_p0/integration_p0__ar10f5q",
+  "uploaded_summary_sha256": "d02a0781fa3dca07fab983fda3102dd80ae4d8f9bfcd5899d348801a08fd992b",
+  "preserved_summary": "/workspace/artifacts/integration_p0_risk_user_20261108/summary.json",
+  "verification": {
+    "expected_case_set_matches": true,
+    "all_6_cases_passed": true,
+    "recorded_source_hashes_verified": 6,
+    "recorded_sources_match_previous_supervisor_run": true,
+    "reviewed_comment_only_sources": [
+      "src/pp_planning/pp_planning/supervisor_node.py"
+    ],
+    "valid_input_outputs_and_invalid_input_withholding_checked": true
+  },
+  "recorded_source_sha256": {
+    "scripts/check_integration_p0_ros.py": "50e67ef5ad70d4eeab2b2d1214d90bac4503a445f2137b8069b937dafa1e664b",
+    "src/pp_planning/pp_planning/supervisor_node.py": "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/risk_speed_trial.py": "367380c3e91ee709780299c1b1ad50030572cfb1074310669ad008e5a49df2be",
+    "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc"
+  },
+  "real_ROS_nodes_exercised": true,
+  "synthetic_inputs": true,
+  "actual_CARLA_run": false,
+  "legacy_default_nodes_changed": false,
+  "user_laptop_P0_synthetic_suites": {
+    "supervisor": 19,
+    "risk": 6,
+    "total": 25
+  },
+  "user_laptop_D45_completed": false,
+  "next_step": "Review yield release and per-object Fusion proposals; save reply draft without posting"
+}

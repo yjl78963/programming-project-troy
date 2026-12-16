@@ -1,0 +1,42 @@
+{
+  "injection_count": 1,
+  "phases": [
+    {
+      "injection": {
+        "tick": 84116,
+        "stamp_ns": 418627538013,
+        "fault_id": "F1",
+        "target": "camera_front",
+        "active": true
+      },
+      "injection_end": null,
+      "moving_at_injection": true,
+      "decelerating_before_injection": false,
+      "first_camera_fault": null,
+      "first_MRM": null,
+      "first_brake_command": null,
+      "first_measured_deceleration": {
+        "tick": 84117,
+        "stamp_ns": 418677538014,
+        "delay_s": 0.050000001
+      },
+      "sustained_stop": null,
+      "coverage": {
+        "health": false,
+        "mode": false,
+        "command": false,
+        "acceleration": true
+      },
+      "deceleration_within_0p5s": true,
+      "MRM_observed": null,
+      "stop_completed": false
+    }
+  ],
+  "scenario_passed": null,
+  "qualification": "Simulation header times. Braking command, measured deceleration and sustained physical stop are distinct. A stationary injection does not establish stopping performance. Missing/duplicate telemetry stays unknown.",
+  "origin": "legacy_original_recording_20261103",
+  "rows": 294,
+  "bag_sha256": "918c6d59a8510615c182c25071aeac962c18ab430f86118912de7bd92ff7731e",
+  "new_source_CARLA_run": false,
+  "source_revision_independently_verified": false
+}

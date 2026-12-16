@@ -1,0 +1,34 @@
+{
+  "status": "verified",
+  "verified_date_kst": "2026-11-09",
+  "GPU_report_sha256": "8310ea7c79a79363e92684793dd20039a0679434689d6d363b58da17225b2d10",
+  "preparer_sha256": "43659de777ba38b58057bae2b659a7686eb2a3266559b2384d8055ebe23e9811",
+  "context_link_verified": true,
+  "HTML_exact_match": true,
+  "CUDA_C3_and_ROS_smoke_passed": true,
+  "CPU_environment_unchanged": true,
+  "original_source_unchanged": true,
+  "original_ROS_overlay_unchanged": true,
+  "GPU": "NVIDIA GeForce GTX 1650 Ti",
+  "compute_capability": [
+    7,
+    5
+  ],
+  "versions": {
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "ultralytics": "8.3.228",
+    "numpy": "1.26.4",
+    "opencv-python": "4.10.0.84",
+    "carla": "0.9.15"
+  },
+  "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+  "peak_reserved_MiB": 192.0,
+  "free_gpu_MiB_after_warmup": 3413.9375,
+  "model_warmup_ms": 288.46328699910373,
+  "warmup_is_not_frame_throughput": true,
+  "CARLA_server_started": false,
+  "simultaneous_CARLA_C3_GPU_memory_validated": false,
+  "whole_pipeline_ready": false,
+  "next_step": "Priority A: opt-in bounded Supervisor response-loss check; CARLA server draft saved and deferred per latest PR experiment report"
+}

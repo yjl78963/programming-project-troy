@@ -1,11 +1,16 @@
-# YOLO detector (pp_detection). Weights are not in git: downloaded to `model` on first run.
+# YOLO detector (pp_detection). Weights are not in git.
+# 11/06 decision: CARLA fine-tuned c3 (C1+C2, val seed24+seed31) at conf 0.6, chosen on 8
+# evaluation bags (Town10 S2/S5/S6 + R1/R2): zone FP 0 for conf 0.3..0.7, bg FP 27, recall 85.7 %
+# (c1 86.0 % / 30, a tie), better on the unseen roads (R1 94.6 vs 89.2 %, R2 88.6 vs 85.7 %).
+# Copy it to ~/pp_models/carla_c3_v1.pt on every PC. Stock model: model:=~/pp_models/yolo11n.pt
+# (downloaded on first run), conf 0.25.
 yolo_detector:
   ros__parameters:
-    model: ~/pp_models/yolo11n.pt
+    model: ~/pp_models/carla_c3_v1.pt
     device: cuda:0
     half: true
     imgsz: 1280
-    conf: 0.25
+    conf: 0.6
     iou: 0.5
     classes: [person]
     min_box_height: 15.0   # px, drop far background false positives (child at 30 m ~ 23 px)

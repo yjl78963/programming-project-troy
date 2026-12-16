@@ -1,0 +1,204 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "speed": 1.0,
+      "case": "cap",
+      "status": "passed",
+      "target_speed": 1.0
+    },
+    {
+      "speed": 1.0,
+      "case": "above",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.0,
+      "case": "child",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.0,
+      "case": "missing",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.0,
+      "case": "blocked",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.0,
+      "case": "sensor",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.0,
+      "case": "frozen",
+      "status": "passed",
+      "target_speed": 1.0
+    },
+    {
+      "speed": 1.5,
+      "case": "cap",
+      "status": "passed",
+      "target_speed": 1.5
+    },
+    {
+      "speed": 1.5,
+      "case": "above",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.5,
+      "case": "child",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.5,
+      "case": "missing",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.5,
+      "case": "blocked",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.5,
+      "case": "sensor",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 1.5,
+      "case": "frozen",
+      "status": "passed",
+      "target_speed": 1.5
+    },
+    {
+      "speed": 2.0,
+      "case": "cap",
+      "status": "passed",
+      "target_speed": 2.0
+    },
+    {
+      "speed": 2.0,
+      "case": "above",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 2.0,
+      "case": "child",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 2.0,
+      "case": "missing",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 2.0,
+      "case": "blocked",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 2.0,
+      "case": "sensor",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 2.0,
+      "case": "frozen",
+      "status": "passed",
+      "target_speed": 2.0
+    },
+    {
+      "speed": 3.0,
+      "case": "cap",
+      "status": "passed",
+      "target_speed": 3.0
+    },
+    {
+      "speed": 3.0,
+      "case": "above",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 3.0,
+      "case": "child",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 3.0,
+      "case": "missing",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 3.0,
+      "case": "blocked",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 3.0,
+      "case": "sensor",
+      "status": "passed",
+      "target_speed": 0.0
+    },
+    {
+      "speed": 3.0,
+      "case": "frozen",
+      "status": "passed",
+      "target_speed": 3.0
+    }
+  ],
+  "launch_cases": [
+    {
+      "enabled": "false",
+      "speed": "3.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "1.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "1.5",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "2.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "3.",
+      "status": "passed"
+    }
+  ],
+  "synthetic_inputs": true,
+  "actual_ROS_nodes": true,
+  "CARLA_closed_loop_run": false,
+  "selected_operational_speed": null
+}

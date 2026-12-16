@@ -1,0 +1,27 @@
+
+Files:             closed_s3_prop_replay_det_0.mcap
+Bag size:          2.5 GiB
+Storage id:        mcap
+Duration:          424.479386141s
+Start:             Nov 11 2026 12:19:59.344024031 (1794367199.344024031)
+End:               Nov 11 2026 12:27:03.823410172 (1794367623.823410172)
+Messages:          12452
+Topic information: Topic: /perception/detections | Type: pp_msgs/msg/Detection2DArray | Count: 830 | Serialization Format: cdr
+                   Topic: /system/supervisor_response_grace | Type: std_msgs/msg/String | Count: 825 | Serialization Format: cdr
+                   Topic: /system/mode | Type: pp_msgs/msg/DrivingMode | Count: 831 | Serialization Format: cdr
+                   Topic: /planning/zone_info | Type: pp_msgs/msg/ZoneInfo | Count: 830 | Serialization Format: cdr
+                   Topic: /map/zones | Type: pp_msgs/msg/ZoneMap | Count: 1 | Serialization Format: cdr
+                   Topic: /planning/risk_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 830 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 830 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 830 | Serialization Format: cdr
+                   Topic: /control/cmd | Type: pp_msgs/msg/ControlCmd | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/camera/front/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 830 | Serialization Format: cdr
+                   Topic: /map/route | Type: nav_msgs/msg/Path | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/state | Type: pp_msgs/msg/EgoState | Count: 830 | Serialization Format: cdr
+                   Topic: /control/target_speed | Type: pp_msgs/msg/TargetSpeed | Count: 830 | Serialization Format: cdr
+                   Topic: /perception/fusion_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 830 | Serialization Format: cdr
+                   Topic: /perception/objects | Type: pp_msgs/msg/ObjectArray | Count: 830 | Serialization Format: cdr
+                   Topic: /sim/events | Type: pp_msgs/msg/SimEvent | Count: 3 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr

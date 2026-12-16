@@ -1,0 +1,19 @@
+{
+  "tests": 18,
+  "status": "passed",
+  "new_CARLA_run": false,
+  "original_bag_ego_ticks": 627,
+  "original_video_frames": 627,
+  "source_bag_unchanged": true,
+  "files": {
+    "scripts/run_final_carla_validation.py": "6f1eb008c65225203eb5419e9c32f100f376f9cff8b4d87bb42051afc2c5c20f",
+    "scripts/evaluate_final_carla_capture.py": "3a389351fad354b4b034c8b13ea49c3500f5fa2e51273ba63396e58115d7fa54",
+    "scripts/final_validation_core.py": "d198d452d2e51534c4d8949339b6b325345988ca1ee97aaa34c0d43ebbd3a043",
+    "scripts/test_final_carla_capture.py": "a87cf281938a0482eacd02f4e9ab8594757ef35072892d4849df6fc58d2533a1",
+    "scripts/package_final_carla_handoff.py": "ea9788a230705fb881954a2a9dc0ba495473e819eaab50b86bb3de18b4b58d33",
+    "src/pp_bridge/pp_bridge/bridge_node.py": "80b693884bc259a6ec3ba4d82407b69cca790953d01c2ef7f5c3cd7f3dfb089e",
+    "src/pp_bridge/pp_bridge/evaluation_capture.py": "39b45d65140ce13e71012d0c88ca0c51642f7bc146c142aa6d36d54e96ebf90a"
+  },
+  "syntax_files": 7,
+  "command": "source /opt/ros/humble/setup.bash && source install/setup.bash && PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B scripts/test_final_carla_capture.py"
+}

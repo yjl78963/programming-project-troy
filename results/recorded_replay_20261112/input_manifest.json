@@ -1,0 +1,62 @@
+[
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261110_aeb_audit.tar",
+    "member": "closed_s2_d14_aeb_audit_det/metadata.yaml",
+    "bytes": 5435,
+    "sha256": "95e54ef5021b33cfd3d467407f83cb8952a5ddbc6974131592ec42622c21b244"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261110_aeb_audit.tar",
+    "member": "closed_s2_d14_aeb_audit_det/closed_s2_d14_aeb_audit_det_0.mcap",
+    "bytes": 899708,
+    "sha256": "f2942a6c393b943030219f400a759d6a3582c9a4547e017c037c29f59499d973"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261110_lidar.tar",
+    "member": "closed_s3_prop_lidar_det/metadata.yaml",
+    "bytes": 6877,
+    "sha256": "83506147dfd43a8da42c300f4c93cce67f76e626e340b4e0a73a28ce9140b279"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261110_lidar.tar",
+    "member": "closed_s3_prop_lidar_det/closed_s3_prop_lidar_det_0.mcap",
+    "bytes": 550200964,
+    "sha256": "2de3a69e0555808470de283191536caac983ad66e879cf13bf8836a20793e7e9"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s3_prop_rec_det/metadata.yaml",
+    "bytes": 7361,
+    "sha256": "b979b8dbd3744f7ac9d09c99c897d2c26358239091e22ef7cf11f9df7bb07ba4"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s3_prop_rec_det/closed_s3_prop_rec_det_0.mcap",
+    "bytes": 591993218,
+    "sha256": "0749e6ffc8eff6fc5e4f86fac7beca6d67415d5512f367667e26af049d11c688"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s2_d14_aeb_rec_det/closed_s2_d14_aeb_rec_det_0.mcap",
+    "bytes": 218530283,
+    "sha256": "bb05130c22bda86644ffbbafbbc2fde42b4d896502d6bda7ce9df575f7c20537"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s2_d14_aeb_rec_det/metadata.yaml",
+    "bytes": 7347,
+    "sha256": "6855b7202a499ebbc7cbfd4dd61115b3ecbc969d29122404e246840c5e13a198"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s2_d14_prop_rec_det/metadata.yaml",
+    "bytes": 7355,
+    "sha256": "1e49e7d35fc507a099ea14944501bf8d2b3210cbe40dfe0fe8c3ca4be548fa4e"
+  },
+  {
+    "archive": "/workspace/drive_data/pp_runs/integ/share_20261111_rec.tar",
+    "member": "closed_s2_d14_prop_rec_det/closed_s2_d14_prop_rec_det_0.mcap",
+    "bytes": 339349010,
+    "sha256": "f2064964b4bc5d82041e2bb3abed15f850d8362766b11fab4f2430c91664f158"
+  }
+]

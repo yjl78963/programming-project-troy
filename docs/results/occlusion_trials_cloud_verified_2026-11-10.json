@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "source_basis": "File hashes; delivery commit is pinned in the shared VERSION_FREEZE.json",
+  "request": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6764116643",
+  "control_reference": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "control_delta": "Only pp_bridge/controller.py changed since 6229322; four protected integration files unchanged",
+  "pure_cases": {
+    "creep": 18,
+    "lidar": 16
+  },
+  "ROS_cases": 16,
+  "ROS_case_names": [
+    "creep_at_side_end_with_current_providers",
+    "visible_child_and_unreobserved_child_override_creep",
+    "above_creep_still_enforces_stopping_envelope",
+    "missing_objects_do_not_enable_creep",
+    "zero_creep_retains_original_stop",
+    "creep_parameter_frozen_at_runtime",
+    "corridor_obstacle_is_not_crept_through",
+    "sensor_TF_to_map_five_frames_candidate_matches_fixture_map",
+    "moving_cluster_never_published_as_stationary",
+    "missing_LiDAR_does_not_fall_back_to_map",
+    "invalid_sensor_layout_is_unknown",
+    "wrong_sensor_stamp_does_not_match_ego",
+    "no_TF_means_no_sensor_candidate",
+    "no_route_means_no_sensor_candidate",
+    "missing_tick_restarts_stationarity_evidence",
+    "LiDAR_zone_Risk_Health_Supervisor_startup_creep_and_child_stop"
+  ],
+  "source_sha256": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "b09bb6b9c7623dae26f58d27ada395f5dfc7c03ef2b2361a5d355aa9d9516cc2",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "5d38bd0990010032353219ce2f48d79b50526d6ebf7f4e59ce252ceb54dadb18",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "dad6065a3a3d8c21122418ce1954fc4e131db0bf8162ea6c02abf43183ec41e5",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "6b83fc454fee7b28f59e2fd23dc446a060dca074368e2172f935dee269ef5032",
+    "src/pp_planning/pp_planning/risk_core.py": "8751f851ab305de73a4e31bdf62c1a6e0d169631bd36cf1eeb31bf0246e0b70a",
+    "src/pp_planning/pp_planning/risk_integration.py": "aa32eb348ff6540589fb0f81ebd1aad2f1f45e739077d78e40317c8a547af822",
+    "src/pp_planning/pp_planning/risk_node.py": "bcb72ae8b2f4e8ac398b003e3f90038b92e9cf79867610430d3b7aa4cac41811",
+    "src/pp_planning/pp_planning/presentation_risk.py": "15b749fdac4908bb9d856aa11c9906ae82961b1b0b74347e526e811664a7e5ba",
+    "src/pp_planning/pp_planning/zone_node.py": "1d27843aa1fb6b7415d55dda31223c8cf42241bcf32a5c5e6b97fab41fa12ff3",
+    "src/pp_planning/pp_planning/zone_info_node.py": "244ba4714be1c370f6f8a02246ccb19dc00da0be2fcec56afff9039d665c5521",
+    "src/pp_tracking/pp_tracking/fusion_ros_adapter.py": "9dc0cf97c179bcb5ffdf41402620b3d5136c75389eb4091729a5056dc53b601c",
+    "scripts/check_occlusion_trials_ros.py": "9329fe28fae98f6eb937e490ed1c5446a95a509b501a8b331f30296c3e3b16b7"
+  },
+  "integration_provider_sha256": {
+    "pp_integration.risk_ctx": "c2557fce701d84c9c25a4ccff284b0a0e91c784866cdb9d803d657d8add5c42d",
+    "pp_integration.context": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d"
+  },
+  "payload_sha256": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "b09bb6b9c7623dae26f58d27ada395f5dfc7c03ef2b2361a5d355aa9d9516cc2",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "5d38bd0990010032353219ce2f48d79b50526d6ebf7f4e59ce252ceb54dadb18",
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "dad6065a3a3d8c21122418ce1954fc4e131db0bf8162ea6c02abf43183ec41e5",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "6b83fc454fee7b28f59e2fd23dc446a060dca074368e2172f935dee269ef5032",
+    "src/pp_planning/test/test_occlusion_creep.py": "a9e7b659d4f46a108565174425670bf8c4270b2e538c2d016b53886abff3bb57",
+    "src/pp_planning/test/test_lidar_occluders.py": "54a05ec9b23ffcd3e42f8382dff4f25f1a014ab51cc072c8a46e7bf97cac3d0d",
+    "scripts/check_occlusion_trials_ros.py": "9329fe28fae98f6eb937e490ed1c5446a95a509b501a8b331f30296c3e3b16b7",
+    "scripts/run_occlusion_trials_checks.sh": "e7f756f08d8c47063a43bc2f52d4d748ffd52bddbae60b6fa5fb4fac35abfe7a",
+    "src/pp_safety/pp_safety/aeb_attitude_audit.py": "dae80a621f0fb0c93c2a651e624aa292ab10d3c554eed7f78358150f07400473",
+    "scripts/audit_aeb_attitude.py": "aa0b526a7b323eae6d0cea3d666efbaa801be504287d2dcec6e9de5df13bd5e6",
+    "scripts/run_aeb_attitude_audit.sh": "f1c4f17331c43d75fc78d87ae5e27bfe4f981a21686b207ae499528ee381ccf5",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "dfd40d9ec2d1eb3bf87d49a4ab2291c2d8a1ea3c2efb51f6fb99083d02818578",
+    "scripts/install_presentation_trials.sh": "5444f3349f1bbb2e163a797f71053c1527cc455bda539d98531e0626a5d3d18a",
+    "scripts/install_integration_p0_trials.sh": "6970a4d4c73635f5c20eb776ca59f88ccc377fdb76dd4e76fdf72ad3fba79567"
+  },
+  "legacy_default_regression_cases": 48,
+  "launch_matrix_and_guards": 27,
+  "installer_guards": {
+    "laptop": 7,
+    "native": 6
+  },
+  "AEB_audit_fixture_classifications": 6,
+  "AEB_audit_fixture_input_unchanged": true,
+  "native_protected_sources_and_private_user_Fusion_preserved": true,
+  "default_occlusion_creep": false,
+  "default_occluder_source": "map",
+  "sensor_source_uses_obstacle_map_or_GT": false,
+  "CARLA_started": false,
+  "actual_sensor_candidate_one_metre_match_verified": false,
+  "actual_AEB_braking_tilt_cause_verified": false,
+  "scope": "Synthetic pure/ROS/launch/install checks only; latest existing live results remain teammate-reported, not independently audited"
+}

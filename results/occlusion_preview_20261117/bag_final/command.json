@@ -1,0 +1,11 @@
+{
+  "invocation": [
+    "scripts/replay_occlusion_preview.py",
+    "--bag",
+    "/tmp/troy-s3-inputs/extracted/closed_s3_prop_replay_det",
+    "--output",
+    "/home/jaey/programming-project-troy-reclone-20261117/results/occlusion_preview_20261117/bag_final",
+    "--synchronized"
+  ],
+  "native_player_command": null
+}

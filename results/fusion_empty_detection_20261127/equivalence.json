@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cases": 1000,
+  "reference_commit": "8b5d2168040d6e96b77f87cd7720713051ced591",
+  "seed": 20261118,
+  "scope": "Support-result equivalence on seeded synthetic geometry, duplicates, exact gates and invalid coordinates",
+  "source_sha256": {
+    "scripts/check_fusion_projection_equivalence.py": "5b383e558a4ddbf2a2381a555f33557e76eab4491fadea9759fc9c656be94d01",
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e"
+  }
+}

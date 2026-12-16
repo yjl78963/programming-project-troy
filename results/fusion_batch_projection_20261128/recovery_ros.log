@@ -1,0 +1,56 @@
+[INFO] [1795868709.436427166] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Supervisor_rebound_inclusive_point_two_and_raw_copy:passed
+[INFO] [1795868709.861795806] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Supervisor_true_reverse_still_latches:passed
+[INFO] [1795868710.135878025] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=rebound_recovers_after_transient_loss_and_policy_is_frozen:passed
+[INFO] [1795868710.580401559] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=estop_is_not_released_by_rebound_normalization:passed
+[INFO] [1795868710.881189407] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1795868710.888499644] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1795868710.904584263] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1795868710.908025624] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1795868711.012551065] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1795868711.017033895] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+INTEGRATION_RECOVERY_CASE=Risk_and_Supervisor_share_rebound_boundary:passed
+[INFO] [1795868711.377772296] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1795868711.385942776] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1795868711.401544824] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1795868711.403468816] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1795868711.436704096] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_point_0303_pitch_and_rebound_now_publish:passed
+[INFO] [1795868711.688503271] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1795868711.696244564] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1795868711.710783951] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1795868711.712669129] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1795868711.817657782] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_pitch_above_point_05_still_withheld:passed
+[INFO] [1795868712.854238314] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1795868712.861796192] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1795868712.876186005] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1795868712.878168710] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1795868712.913425177] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_first_observation_uncertainty_returns_stop_not_missing:passed
+[INFO] [1795868713.154891123] [zone_manager]: waiting for /map/zones and /ego/state
+INTEGRATION_RECOVERY_CASE=rear_face_provisional_ZoneInfo_every_tick_then_same_confirmed_ID:passed
+[INFO] [1795868713.498915198] [zone_manager]: waiting for /map/zones and /ego/state
+INTEGRATION_RECOVERY_CASE=moving_clusters_publish_provisional_without_claiming_stationary:passed
+[INFO] [1795868713.935961557] [zone_manager]: waiting for /map/zones and /ego/state
+INTEGRATION_RECOVERY_CASE=missing_sensor_publishes_unknown_stop_not_free_ZoneInfo:passed
+[INFO] [1795868714.058947245] [zone_manager]: waiting for /map/zones and /ego/state
+INTEGRATION_RECOVERY_CASE=malformed_sensor_publishes_unknown_stop_not_free_ZoneInfo:passed
+[INFO] [1795868714.182433794] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1795868714.189845584] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1795868714.204144185] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1795868714.206203786] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1795868714.315830931] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1795868714.319216171] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[INFO] [1795868714.331883762] [zone_manager]: waiting for /map/zones and /ego/state
+INTEGRATION_RECOVERY_CASE=provisional_LiDAR_Risk_Supervisor_no_response_gap_and_child_priority:passed
+[INFO] [1795868714.821899494] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+[INFO] [1795868714.846126915] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1795868714.854349879] [supervisor]: method=aeb; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Fusion_to_AEB_to_Supervisor_partial_hold_and_recovery:passed
+REPORT_HTML=/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/recovery_ros/integration_recovery_09sk028m/index.html
+RESULT_DIR=/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/recovery_ros/integration_recovery_09sk028m
+INTEGRATION_RECOVERY_CHECK_PASS

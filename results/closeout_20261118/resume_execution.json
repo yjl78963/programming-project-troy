@@ -1,0 +1,111 @@
+{
+  "status": "stopped_by_user_checkpoint",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "checkpoint": "c611edc4a2dc479e865e565b41ca955c14170bdb",
+  "implementation_commit": "523562e74e8be34699957df662448edf40d18efc",
+  "build": {
+    "full_packages_passed": 7,
+    "final_tracking_packages_passed": 1
+  },
+  "validation": {
+    "decoder_tests": 5,
+    "layout_combinations": 96,
+    "core_tests": 60,
+    "seeded_equivalence_scenes": 1000,
+    "ROS_cases": 33
+  },
+  "evidence": [
+    "fusion_final_regressions.json",
+    "fusion_optimization_comparison.json",
+    "fusion_projection_equivalence.json",
+    "evaluation_provenance_audit.json"
+  ],
+  "next": [
+    "P05: connect same-run geometry and whole-pipeline monotonic receipts when supplied",
+    "P02: run reviewed 2/3/4.5m creep grid after scenario/offset/unoccluded baseline/CARLA inputs arrive",
+    "P09: measure general Fusion on lab PC at 1x, p95 <=40ms and SUPERSEDED0; whole-pipeline 20Hz remains unvalidated"
+  ],
+  "P09_incomplete": true,
+  "whole_pipeline_20hz_validated": false,
+  "original_bag_replayed": true,
+  "full_external_refresh_performed": false,
+  "published": false,
+  "pr_comment_posted": false,
+  "active_session_processes": false,
+  "latest_execution_date_KST": "2026-11-28",
+  "original_AEB_replay": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "total_ego_ticks": 627,
+    "TTC_through_end_ticks": 429,
+    "stopped_hold_ticks": 418,
+    "result_path": "results/aeb_original_replay_20261127/summary.json"
+  },
+  "latest_external_refresh": {
+    "date_KST": "2026-11-27",
+    "Gmail_PR_remote_checked": true,
+    "Drive_rclone_authentication_restored": true,
+    "original_archive_hashes_match": true
+  },
+  "recorded_Fusion_profile": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "frames": 627,
+    "CSV_compared_fields": 39,
+    "differing_frames": 0,
+    "drain_mean_ms": 231.14319623444976,
+    "drain_p95_ms": 265.782948,
+    "over_50ms": 627,
+    "result_path": "results/fusion_recorded_profile_20261127/profile.json"
+  },
+  "fusion_empty_detection_optimization": {
+    "status": "passed",
+    "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+    "source_sha256": {
+      "src/pp_tracking/pp_tracking/fusion_distance_core.py": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e",
+      "src/pp_tracking/test/test_fusion_empty_detection.py": "1d1252e86b907e265c9e8e121ca2005370030ee27b7547d9a61636b635c43e20",
+      "scripts/profile_recorded_fusion.py": "b42114f7c6461759361c60900f974df1c9d7e5757522a847e0cfa0b6533b4487",
+      "scripts/test_recorded_fusion_profile.py": "4c37e043f95d3b9c4f427030d9d1304f88bd0ddfd564508744f718930e4b995f"
+    },
+    "result_path": "results/fusion_empty_detection_20261127/profile.json",
+    "unit_tests": 93,
+    "tool_tests": 5,
+    "ROS_cases": 29,
+    "equivalence_scenes": 1000,
+    "real_frames": 627,
+    "differing_frames": 0,
+    "performance": {
+      "empty_detection_frames": 539,
+      "empty_p95_ms": 25.681044,
+      "empty_over_50ms": 0,
+      "all_mean_ms": 47.64470940350878,
+      "all_p95_ms": 237.616833,
+      "all_over_50ms": 88
+    },
+    "storage": "Local checkpoint commit containing checkpoint_20261127.json"
+  },
+  "stop_requested": true,
+  "checkpoint_record": "results/closeout_20261118/checkpoint_20261128.json",
+  "checkpoint_commit_locator": "git log -1 --format=%H -- results/closeout_20261118/checkpoint_20261128.json",
+  "checkpoint_parent": "c611edc4a2dc479e865e565b41ca955c14170bdb",
+  "next_first_command": "git -C /home/jaey/programming-project-troy-closeout-20261118 status --short --branch",
+  "latest_implementation_parent": "c611edc4a2dc479e865e565b41ca955c14170bdb",
+  "latest_result": "results/fusion_batch_projection_20261128/validation.json",
+  "latest_commit_locator": "git log -1 --format=%H -- results/fusion_batch_projection_20261128",
+  "fusion_batch_projection": {
+    "status": "passed",
+    "unit_tests": 98,
+    "ROS_cases": 29,
+    "real_frames": 627,
+    "CSV_fields": 39,
+    "differing_frames": 0,
+    "mean_ms": 15.046798577352472,
+    "p95_ms": 37.748467,
+    "maximum_ms": 43.487646,
+    "over_50ms": 0,
+    "with_detections_p95_ms": 41.577377,
+    "TTC_response_ticks": 429,
+    "stopped_hold_ticks": 418
+  }
+}

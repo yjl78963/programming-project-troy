@@ -1,0 +1,11 @@
+노트북에는 meta.yaml과 metadata.yaml만 있어 원본 메시지를 읽을 수 없습니다.
+20261103_S2_d25m_vp2_seed1 폴더 전체를 우선 전달 부탁드립니다.
+필수 파일:
+  metadata.yaml
+  meta.yaml
+  20261103_S2_d25m_vp2_seed1_0.mcap
+
+그다음 d8m 정상본과 d8m F1 카메라 고장본도 같은 방식으로 요청합니다.
+각 폴더에서 metadata.yaml의 relative_file_paths에 적힌 MCAP을 빠짐없이 포함해주세요.
+읽기 검사를 먼저 진행할 예정이며 CARLA나 GPU는 필요하지 않습니다.
+대용량 파일은 팀 공유 저장소로 전달하고 노트북에 내려받으면 됩니다.

@@ -1,0 +1,10 @@
+test_exceptions_record_time_without_changing_error (test_recorded_fusion_profile.RecordedProfileTests) ... ok
+test_nested_times_remain_inclusive_and_retries_accumulate (test_recorded_fusion_profile.RecordedProfileTests) ... ok
+test_p95_boundary_and_empty_group (test_recorded_fusion_profile.RecordedProfileTests) ... ok
+test_source_comparison_requires_exact_explicit_changes (test_recorded_fusion_profile.RecordedProfileTests) ... ok
+test_time_only_changes_allowed_but_output_changes_and_duplicate_ticks_fail (test_recorded_fusion_profile.RecordedProfileTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+OK

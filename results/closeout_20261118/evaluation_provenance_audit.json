@@ -1,0 +1,275 @@
+{
+  "status": "insufficient_provenance",
+  "bags": [
+    {
+      "path": "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1",
+      "metadata_sha256": "82c45b841816b151d62c370f20d17070f72ab1e34137d2df59139de0ab557b2e",
+      "run_meta_sha256": "b6dc64bbdf50ee9f378f814a3c8dd79011ad858093badee7bf8a360ba7000729",
+      "declared_source_commit": "c1a705a6a2010e318954dd2314451ca65b6e3456",
+      "messages_declared": 2065,
+      "topics": [
+        {
+          "name": "/sim/gt/actors",
+          "type": "pp_msgs/msg/ActorArray",
+          "count": 294
+        },
+        {
+          "name": "/sim/fault",
+          "type": "pp_msgs/msg/FaultEvent",
+          "count": 0
+        },
+        {
+          "name": "/map/zones",
+          "type": "pp_msgs/msg/ZoneMap",
+          "count": 1
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/map/static_obstacles",
+          "type": "pp_msgs/msg/ObstacleArray",
+          "count": 1
+        },
+        {
+          "name": "/sim/events",
+          "type": "pp_msgs/msg/SimEvent",
+          "count": 3
+        },
+        {
+          "name": "/ego/state",
+          "type": "pp_msgs/msg/EgoState",
+          "count": 294
+        },
+        {
+          "name": "/ego/lidar/points",
+          "type": "sensor_msgs/msg/PointCloud2",
+          "count": 294
+        },
+        {
+          "name": "/ego/camera/front/image_raw",
+          "type": "sensor_msgs/msg/Image",
+          "count": 294
+        },
+        {
+          "name": "/map/route",
+          "type": "nav_msgs/msg/Path",
+          "count": 1
+        },
+        {
+          "name": "/ego/camera/front/camera_info",
+          "type": "sensor_msgs/msg/CameraInfo",
+          "count": 294
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 294
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 294
+        }
+      ],
+      "scope": "Metadata only; MCAP not replayed or decoded in this audit",
+      "limitations": [
+        "Not the requested closed_s2_d14_aeb_replay_det original run",
+        "No verified same-run ego bounding-box transform/extents or per-tick host timing receipt",
+        "Recorded source revision unavailable locally; current Actor schema is not proof of old wire compatibility"
+      ]
+    },
+    {
+      "path": "/home/jaey/pp_bags/20261103_S2_d8m_vp2_F1_seed1",
+      "metadata_sha256": "ab776a0004e57c4bbce4b0e8bb1bca6b0415f98cddb32af3def66f36aebd83b5",
+      "run_meta_sha256": "ccbeac1f5b16e9009d4c081058b1c7897de222979a108d6752ec2878e3586ac3",
+      "declared_source_commit": "c1a705a6a2010e318954dd2314451ca65b6e3456",
+      "messages_declared": 1694,
+      "topics": [
+        {
+          "name": "/sim/gt/actors",
+          "type": "pp_msgs/msg/ActorArray",
+          "count": 294
+        },
+        {
+          "name": "/sim/fault",
+          "type": "pp_msgs/msg/FaultEvent",
+          "count": 1
+        },
+        {
+          "name": "/map/zones",
+          "type": "pp_msgs/msg/ZoneMap",
+          "count": 1
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/map/static_obstacles",
+          "type": "pp_msgs/msg/ObstacleArray",
+          "count": 1
+        },
+        {
+          "name": "/sim/events",
+          "type": "pp_msgs/msg/SimEvent",
+          "count": 3
+        },
+        {
+          "name": "/ego/state",
+          "type": "pp_msgs/msg/EgoState",
+          "count": 294
+        },
+        {
+          "name": "/ego/lidar/points",
+          "type": "sensor_msgs/msg/PointCloud2",
+          "count": 294
+        },
+        {
+          "name": "/ego/camera/front/image_raw",
+          "type": "sensor_msgs/msg/Image",
+          "count": 108
+        },
+        {
+          "name": "/map/route",
+          "type": "nav_msgs/msg/Path",
+          "count": 1
+        },
+        {
+          "name": "/ego/camera/front/camera_info",
+          "type": "sensor_msgs/msg/CameraInfo",
+          "count": 108
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 294
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 294
+        }
+      ],
+      "scope": "Metadata only; MCAP not replayed or decoded in this audit",
+      "limitations": [
+        "Not the requested closed_s2_d14_aeb_replay_det original run",
+        "No verified same-run ego bounding-box transform/extents or per-tick host timing receipt",
+        "Recorded source revision unavailable locally; current Actor schema is not proof of old wire compatibility"
+      ]
+    },
+    {
+      "path": "/home/jaey/pp_bags/20261103_S2_d8m_vp2_seed1",
+      "metadata_sha256": "36376f8c395252c8197e2bd107e98aa0c3845b1f44974d8a68b9b83209722e3b",
+      "run_meta_sha256": "175cd99aea26e5f96465f8fa0236b73dc35be9c72f3f0a8600695466d83c40aa",
+      "declared_source_commit": "c1a705a6a2010e318954dd2314451ca65b6e3456",
+      "messages_declared": 2065,
+      "topics": [
+        {
+          "name": "/map/zones",
+          "type": "pp_msgs/msg/ZoneMap",
+          "count": 1
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/map/static_obstacles",
+          "type": "pp_msgs/msg/ObstacleArray",
+          "count": 1
+        },
+        {
+          "name": "/sim/gt/actors",
+          "type": "pp_msgs/msg/ActorArray",
+          "count": 294
+        },
+        {
+          "name": "/sim/fault",
+          "type": "pp_msgs/msg/FaultEvent",
+          "count": 0
+        },
+        {
+          "name": "/sim/events",
+          "type": "pp_msgs/msg/SimEvent",
+          "count": 3
+        },
+        {
+          "name": "/ego/state",
+          "type": "pp_msgs/msg/EgoState",
+          "count": 294
+        },
+        {
+          "name": "/ego/lidar/points",
+          "type": "sensor_msgs/msg/PointCloud2",
+          "count": 294
+        },
+        {
+          "name": "/ego/camera/front/image_raw",
+          "type": "sensor_msgs/msg/Image",
+          "count": 294
+        },
+        {
+          "name": "/map/route",
+          "type": "nav_msgs/msg/Path",
+          "count": 1
+        },
+        {
+          "name": "/ego/camera/front/camera_info",
+          "type": "sensor_msgs/msg/CameraInfo",
+          "count": 294
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 294
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "count": 294
+        }
+      ],
+      "scope": "Metadata only; MCAP not replayed or decoded in this audit",
+      "limitations": [
+        "Not the requested closed_s2_d14_aeb_replay_det original run",
+        "No verified same-run ego bounding-box transform/extents or per-tick host timing receipt",
+        "Recorded source revision unavailable locally; current Actor schema is not proof of old wire compatibility"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/pp_msgs/msg/EgoState.msg": "6cf404a85b4d1293593f38fcaeb528fd57ec3f7e0d194400ae83a9ad2e544e47",
+    "src/pp_msgs/msg/Actor.msg": "47773cce2eaab4f9efa8b606c81eb417802381d5b31bb2dc23cbb09d230fd54a",
+    "src/pp_bridge/pp_bridge/bridge_node.py": "e5bcd6cc5bf3a3131654e11cdadea571059a6bb8eb47a3f5486c15d138e36477",
+    "src/pp_eval/pp_eval/driving_bag.py": "09388a0522cce523fabf6ce4fcb3a3b3f17b415b971203684c343ceb96eb60fb"
+  },
+  "verified_current_source_facts": [
+    "EgoState has map pose and kinematics, but no bounding-box local pose or extents",
+    "Current bridge omits ego from ActorArray; Actor.size is insufficient for same-run ego geometry",
+    "Current bridge uses ego bounding_box.extent.x internally but does not publish a full ego geometry receipt",
+    "Existing driving_bag converter explicitly leaves front_clearance_m and processing_ns absent",
+    "Fusion profiler measures final drain only, not whole-pipeline processing_ns"
+  ],
+  "csv_archive": {
+    "path": "/home/jaey/pp_notes/closeout_20261118/share_20261111_csv.tar.gz",
+    "drive": "https://drive.google.com/file/d/1Tatm9WT-O6Vot_PYW8TcTXqzO7JU83eN/view",
+    "reused_audit": "s1_stop_audit.json",
+    "reread_original_csv": false
+  },
+  "unknown_metrics": [
+    "front_clearance_m",
+    "whole_pipeline_processing_ns"
+  ],
+  "required_evidence": [
+    "Exact same run: ego bbox local transform/extents and pedestrian world bbox corners or equivalent verified full geometry, units, tick/stamp, actor IDs and CARLA/source versions",
+    "Per tick: same-process monotonic start/end ns, named processing scope, tick/stamp/session/run_id, clock identity and source hash; record missing/dropped/deadline cases",
+    "Original closed_s2_d14_aeb_replay_det bag (not another S2 seed or trigger distance)"
+  ],
+  "synthetic_profiling_does_not_supply_closed_loop_metrics": true,
+  "production_evaluation_unchanged": true
+}

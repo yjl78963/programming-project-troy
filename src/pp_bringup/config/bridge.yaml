@@ -11,9 +11,12 @@ carla_bridge:
     sensor_timeout: 1.0        # s (real time)
     start_delay: 2.0           # s before the first tick, so rosbag/other nodes can subscribe
     realtime: false            # true = pace to 20 Hz wall clock (watching / demo)
+    realtime_rate: 1.0         # with realtime: 0.25 = 5 ticks/s wall clock (slow nodes, P0 startup)
     follow_spectator: true
     exit_on_finish: true
     max_ticks: 0               # 0 = until route end
     max_brake_pid: 0.5         # PID brake limit; emergency target uses 1.0
+    # controller: lp | own (set by the launch arg controller:=..., default lp).
+    # own.* gains: defaults in pp_bridge/controller.py Gains; override here, e.g. own.k_stanley: 2.0
     gt_visibility: false       # true = instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
                                # (evaluation / auto-labeling runs only: extra rendering cost)

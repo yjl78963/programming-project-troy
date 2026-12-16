@@ -1,0 +1,8 @@
+{
+  "purpose": "D51 additive AEB adapter: verify the existing AEB parent and policy before starting nodes",
+  "required_source_sha256": {
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_bringup/config/aeb_baseline.yaml": "26889251f1843bdb364fdd3ab23efe3fc3f65129bfaddaddaeb07c07e69efd20"
+  }
+}

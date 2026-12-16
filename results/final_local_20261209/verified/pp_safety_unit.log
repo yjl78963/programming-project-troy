@@ -1,0 +1,42 @@
+test_braking_can_restart_after_safe_release (test_aeb_brake_hold.BrakeTest) ... ok
+test_changed_duplicate_does_not_release (test_aeb_brake_hold.BrakeTest) ... ok
+test_duplicate_does_not_credit_safe_frames (test_aeb_brake_hold.BrakeTest) ... ok
+test_empty_or_missing_is_not_a_release (test_aeb_brake_hold.BrakeTest) ... ok
+test_gap_restarts_safe_evidence (test_aeb_brake_hold.BrakeTest) ... ok
+test_invalid_speed_does_not_release_stopped_hold (test_aeb_brake_hold.BrakeTest) ... ok
+test_new_ttc_resets_safe_streak (test_aeb_brake_hold.BrakeTest) ... ok
+test_rebound_below_stop_magnitude_releases (test_aeb_brake_hold.BrakeTest) ... ok
+test_reverse_magnitude_and_nonfinite_speed_cannot_release (test_aeb_brake_hold.BrakeTest) ... ok
+test_rewind_does_not_clear_braking (test_aeb_brake_hold.BrakeTest) ... ok
+test_stopped_missing_input_does_not_invent_a_prior_TTC_trigger (test_aeb_brake_hold.BrakeTest) ... ok
+test_stopped_threshold_is_strict (test_aeb_brake_hold.BrakeTest) ... ok
+test_stopped_unknown_remains_latched_until_three_safe_ttc (test_aeb_brake_hold.BrakeTest) ... ok
+test_three_safe_frames_required (test_aeb_brake_hold.BrakeTest) ... ok
+test_ttc_trigger_starts_braking (test_aeb_brake_hold.BrakeTest) ... ok
+test_unknown_interrupts_safe_streak (test_aeb_brake_hold.BrakeTest) ... ok
+test_unknown_resets_stopped_safe_streak_and_duplicate_does_not_advance (test_aeb_brake_hold.BrakeTest) ... ok
+test_counter_saturates_at_uint32 (test_health_core.HealthCoreTest) ... ok
+test_current_samples_are_healthy (test_health_core.HealthCoreTest) ... ok
+test_delay_at_limit_is_fault (test_health_core.HealthCoreTest) ... ok
+test_delay_below_limit_is_healthy (test_health_core.HealthCoreTest) ... ok
+test_ego_fault_maps_to_supervisor_hard_stop (test_health_core.HealthCoreTest) ... ok
+test_ego_not_received (test_health_core.HealthCoreTest) ... ok
+test_ego_timeout_boundary (test_health_core.HealthCoreTest) ... ok
+test_five_missing_ticks_are_within_grace (test_health_core.HealthCoreTest) ... ok
+test_future_sensor_tick_is_not_used (test_health_core.HealthCoreTest) ... ok
+test_invalid_ego_time (test_health_core.HealthCoreTest) ... ok
+test_invalid_policy (test_health_core.HealthCoreTest) ... ok
+test_invalid_sensor_times (test_health_core.HealthCoreTest) ... ok
+test_invalid_tick_and_now (test_health_core.HealthCoreTest) ... ok
+test_never_received_is_not_healthy_zero_counter (test_health_core.HealthCoreTest) ... ok
+test_no_sensor_messages_still_returns_required_names (test_health_core.HealthCoreTest) ... ok
+test_sensor_fault_maps_to_supervisor_soft_stop (test_health_core.HealthCoreTest) ... ok
+test_sensor_order_follows_configuration (test_health_core.HealthCoreTest) ... ok
+test_sensor_recovery (test_health_core.HealthCoreTest) ... ok
+test_sensor_wall_timeout_with_unchanged_tick (test_health_core.HealthCoreTest) ... ok
+test_six_missing_ticks_are_fault (test_health_core.HealthCoreTest) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.003s
+
+OK

@@ -1,0 +1,224 @@
+## 2026-12-09 사용자 요청에 따른 GitHub·Drive 게시
+
+사용자가 오늘 작업의 GitHub 커밋·push와 Drive 공유 폴더 업로드를 요청했다. 최종 검증 브랜치 feat/yongjae-final-validation-20261130에 구현·결과·문서를 커밋한다. 기존 PR3은 closed이며 그 브랜치를 덮어쓰지 않는다.
+
+Drive pp_share 업로드 완료: https://drive.google.com/file/d/1IKK0dBv8Ne_3rJ9ZgwEdrebgUfMJBHu9/view?usp=drivesdk
+크기6,198,813B·SHA256 7eb3f9bdece24516f425847bc706412f1e8b63226f8597591fbc0c88880ce60a 및 shared=true/부모 폴더를 readback으로 확인했다. 기능·평가574건/합성ROS34경우/새8패키지 빌드 통과. 패키지 소스1,184개가 Git 작업본과 일치함을 확인했다. 오늘 기능 소스 변경 없이 게시 안내와 이 기록만 추가했다. 상세 전달/재개 기준은 docs/published_handoff_20261209.md다. GitHub push 영수증은 저장소 밖 pp_notes/final_closeout_v2_20261209/publication_receipt.json에 보관한다.
+
+---
+
+## 2026-12-09 최종 V2 로컬 범위 종료
+
+현재 작업본: programming-project-troy-final-20261130 / feat/yongjae-final-validation-20261130, baseline HEAD 726d065903ed53784b4b62f7d2924f071dd297cd. 아래 이전 중단 기록·CARLA 다운로드 재개 지시는 역사 기록이며 현재 지시가 아니다. 이용재 PC의 CARLA 실행은 하지 않는다.
+
+D5/E2/B/C/G, 크리프51조건·속도격자90조건, S7 final_restart_0p2, 불가피 제외0개, 인지+판단 계측과 평가를 반영했다. 원본830틱 재생은 계산 최대48.76319ms·발행28.26734ms로 PASS했다. 최신 검증은 results/final_closeout_v2_20261209와 docs/final_scope_closure_20261209.md를 따른다. 한 개 최종 전달 압축을 별도 설치/빌드/회귀 확인 후 제공한다. raw bag·모델·빌드·인증정보는 압축 소스에 넣지 않는다. 김재원 실제 주행 뒤 이용재 결과 분석·수정·발표 확정은 남아 있다. GitHub push/PR/메일 발송은 하지 않았다.
+
+---
+
+# 남은 로컬 작업 통합 마무리 — 2026-12-09
+
+사용자 “남은 로컬 작업 진행”, “작업 계속 진행”에 따라6~8순위의 이용재 쪽 준비를 완료했다. 기존 중간 전달본은 추가 적용하지 않고 최종 troy-final-20261209.tar.gz 하나로 전달한다. 팀 메시지 발송·GitHub push 없음. 실제 CARLA 확인은 김재원 담당이며 성공 판정은 아직 미확인이다.
+
+- 6순위: S6 차로·R1/R2 도로폭 기본값,16개 필수 조건, F1 주입/Health/MRM/제동/감속/정지 단계, 가시성 근거 기반 재현율·관측→제동, 기존 S1/S3/S2/S7 상세 분석을 통합했다. 원본 시나리오와 공식 S7 조건은 보존했다.
+- 7순위: 제안/AEB/고정서행48회 비교·90회 격자·시드/반복 실행표, 소스/모델/물리/날씨/파라미터가 같은 실행만 비교, 배속/자료 변조·누락 거부를 준비했다. 구간 속도 상한을 실제 진입 속도로 간주하지 않는다. 회피 불가 조건 분류에는 실제 제동/형상 근거가 필요하다.
+- LiDAR: 동일 binary64 연산 순서의 해시 검증 C 확장을 빌드했다. GIL 없이 투영을 수행하고 미빌드/다른 소스는 NumPy로 복귀한다. 최종 수집기는 native_verified와 고정 C3를 요구한다. 원본830틱 전체 출력이 이전 NumPy와 일치했다.
+- 원본830틱 ROS 50ms 입력 실험: 실제 평균50.107ms, 계산 최대44.774ms/p9526.918ms,50ms 초과0. 발행 최대31.111ms. 전체 파이프라인이나 CARLA 폐루프20Hz를 입증한 결과가 아니다. 이전 초과 기록은 보존했다.
+- 8순위: 코어/직렬화/평가551개+합성 ROS13건 PASS. scripts/run_final_local_checks.py, run_final_matrix.py, 최종 설치기와 결과 그래프를 연결했다. C3 모델 SHA와 공식 S7/C 소스를 final_validation_runtime.json에 고정했다.
+- 근거: results/final_local_20261209/summary.json, frozen_checks/, 원본 동등성/성능/계획 감사. 단일 안내 docs/final_handoff_20261209.md.
+- 최종 전달 파일은 로컬 Git bundle+정확한 patch/overlay+소스 해시+루트 README.md/INSTALL.py이며 기존 압축 파일을 중첩하지 않는다. 별도 작업폴더에서 설치·빌드·검사를 재현해 전달본을 검증한다.
+- 다음 실제 단계: 최종 파일 한 번 전달→김재원 CARLA 수집→S1 원인/공식 S7 트리거/최신 S3 목표/전체 성능·충돌·정지 여유 확인→결과표·그래프·시연 영상 확정. 로컬 합격을 실제 시나리오 성공으로 표시하지 않는다.
+
+---
+
+# 잔여 작업 점검·전달 방식 변경 — 2026-12-09
+
+사용자 요청: 중간 파일이 많아 팀원이 혼동할 수 있으므로 현재 남은 작업을 먼저 파악하고, 이용재 쪽 작업을 마친 후 한 번에 전달한다. 앞으로 우선순위별 전달 압축 파일·별도 요청서를 추가 생성하지 않는다. 기존 Downloads 전달본은 과거 스냅샷으로 보존하고 지금 전달하지 않는다. 팀 메시지 발송 없음.
+
+## 현재 점검 기준
+
+작업 경로 /home/jaey/programming-project-troy-final-20261130, 브랜치 feat/yongjae-final-validation-20261130, HEAD726d065903ed53784b4b62f7d2924f071dd297cd 및 현재 미커밋 변경. README의 필수 시나리오/평가 기준과12월9일 검증 기록을 대조했다. 이번 점검에서 Gmail/GitHub/Drive 전체 새 조회나 새 실주행을 수행하지 않았다. 실제 CARLA는 김재원 담당이며 이용재 PC 설치·실행을 다시 선행 조건으로 삼지 않는다.
+
+## 전달 전 남은 준비 — 큰 작업3묶음
+
+1. 6순위 통합 시나리오·평가 보완: 기존 수집기의 F1/S5/S6 실행 선택은 준비되어 있다. F1 고장 주입→감지/MRM/감속 시작/정지 완료의 실제 sim 시각 평가, S5 밤/비/밤+비 및 S6 승합차/버스의 실행 조건·판정표, R1/R2의 시나리오·도로 폭·같은 조건 비교를 묶어 검증한다. 필수 S2/S3의 도로 환경 범위도 README와 대조한다. 원본 주행 전에는 미확인 지표를 채우지 않는다.
+2. 7순위 성능·비교 실험 준비: LiDAR 원본830틱에서 계산3틱이50ms 초과(최대58.001ms)한 문제, 전체 인지+판단의50ms 측정 범위와 결과, 제안/AEB/고정서행의 같은 조건 비교와 필요한 격자·반복/시드/회피불가 조건을 정리한다. S3의 접근 급정지와 Baseline A 대비 통과시간+20% 여부, 계획 감속3m/s²·정지 여유2m·관측→제동2틱·검출 재현율 지표도 실제 평가 항목으로 남는다. Fusion 일부 비용이나 bridge 전체 대기 구간을 같은 지표라고 취급하지 않는다.
+3. 8순위 최종 정리: 수정된 범위의 통합 회귀, 실행/결과 분석 순서 통일, 적용 소스/파라미터/모델 버전 고정, 결과표·그래프·영상/발표 근거 연결. 이용재 쪽 코드·도구 준비가 끝난 뒤 설치 안내·실행표·검사·소스를 최종 압축 파일1개로 묶는다. 이전 전달용 압축 파일을 여러 개 중첩하지 않는다.
+
+## 이미 진행했지만 실제 완료 판정이 남은 항목
+
+- 1순위: 김재원 PC에서 CARLA 환경·최종 통합본 실행/실제 수집 확인.
+- 2순위: 수집·형상/시각 계측·CSV/이벤트/영상 추출은 로컬 검증 완료. 실제 CARLA RPC와 파라미터/recorder 종료/통합 처리시간은 실행 후 검증한다.
+- 3순위 S3: 분석·크리프 관련 로컬 준비, 과거 원본 비교 완료. 접근 급정지·학교구역 통과시간 목표와 최신 실행의 감속/여유/충돌 판정은 미완료. 사용자가 완료 판정을 보류했다.
+- 4순위 S2/S7: 양보/재출발 로컬 수정과 ROS 검증 완료. 공식 S7 두 번째 출현 최소속도1.0m/s와 실제 크리프 약0.76m/s 조건의 불일치는 최종 조건 검토가 필요하다. 별도0.2m/s trial을 공식 결과와 섞지 않는다. 팀원 CARLA 확인 보류 유지.
+- 5순위 S1: 내부 꼭짓점 투영 오류 수정·진단·분석 로컬 준비 완료. 같은 실행의 cloud/TF/route가 없는 과거 S1 정지 원인과 최신 실제 완주는 미확인이다.
+
+## 한 번에 전달한 뒤의 단계
+
+이용재 로컬 준비 완료 → 최종 전달 파일1개 → 김재원 실제 CARLA 수집 → 이용재 결과 분석·필요한 결함 수정 → 최종 발표 자료/리허설. 실제 주행이 필요한 완료 판정은 전달 전에 완료했다고 표시하지 않는다. 코드 수정이 필요한 현장 결함이 나오면 후속 수정이 발생할 수 있다. 지금은 새 전달본·팀원 발송을 수행하지 않고 잔여 작업만 점검했다. 다음 착수는6순위 로컬 통합 준비다.
+
+---
+
+# 5순위 S1 LiDAR 정지 후속 — 2026-12-09
+
+사용자 요청으로 4순위 S2/S7 팀원 CARLA 확인을 보류하고 S1을 진행했다. 실제 S1 실행과 완료 판정은 계속 미확인이다.
+
+- 내부 경로 꼭짓점에서 LiDAR 거리 투영이 차량·Risk와 달랐던 오류를 재현·수정했다. 경로 양 끝 연장과 실제 장애물/센서 누락 정지는 유지했다. 과거 S1 정지 원인으로 확정하지 않았다.
+- 경로 끝까지 실제 거리·후보 경과 tick·Zone 요청 사유 진단을 추가했다. CSV에 실제 Zone 요청/ZoneInfo 후보 및 누락·중복을 보존하고, 새 analyze_s1_stop.py로 학교구역 속도·이탈 후 가속·차단/UNKNOWN 구간을 분석한다.
+- S1 YAML은 control ef5a29c 원본과 바이트 일치, lane_width4.0 수집 --plan 확인. 원본 S1 CSV689틱 분석에서도 차단178틱·학교 최고29.4192km/h·마지막 target누락이 유지됐다. 같은 실행 cloud/TF/route는 없어 물리 차단 여부와 route_finished를 확정할 수 없다.
+- 단위/회귀63개 PASS, ROS S1 4건+Zone deadline6건 PASS(합성 입력). S3 원본830틱 재생에서 후보ID/형상 유지·매 틱 발행·원본 입력 검사는 PASS. 최종 계산3틱이50ms 초과(최대58.001ms), 성능 gate는 FAIL로 보존했다. 발행 지연 최대29.161ms. 성능 완료를 선언하지 않는다.
+- 설명 docs/s1_stop_followup_20261209.md, 실제 실행 보류 재개안 docs/handoffs/2026-12-09-jaewon-s1.md, 결과 results/s1_finish_20261209. 원본 MCAP은 /home/jaey/pp_notes/s1_finish_20261209/raw에 보존하고 Git/전달본에서 제외했다.
+- 새 전달본 troy-s1-lidar-20261209.tar.gz는 기존 전달본과 별도로 Downloads에 보관한다. 이전 S3/S2/S7 변경을 포함하되 CARLA 확인을 지금 요청/발송하지 않는다.
+- 다음 예정: 6순위 F1/S5/S6/R1/R2 통합 준비. S1 실제 원본·완주 확인과50ms 계산 상한은 남은 검증이다. S3 완료 판정 및4순위 CARLA 확인 보류 유지. 커밋·push·팀 메시지 발송 없음.
+
+---
+
+# 4순위 S2 양보 해제 및 S7 — 2026-12-09
+
+사용자 요청으로 3순위 S3 완료 판정을 보류하고4순위로 이동했다. 실제 CARLA는 김재원 담당이며 이용재 쪽 로컬 수정·검증을 수행한다.
+
+- TimedObservationYield의 one-shot 관측 누락, 역행/잘못된 tick 누적, 잘못된 stamp 다음 복구, 경로 변경 후 stale 해제 진단과 남은 ID 사유를 보완했다. 긍정 관측1초 기준·가림 속도 상한·MRM/MRC latch는 유지했다.
+- release_evidence/held_track_ids 진단을 추가하고 수집 CSV에 실제 RiskState 결정·critical_track_id·object track IDs를 보존했다.
+- analyze_yield_sequence.py로 첫 정지/해제/실제 재출발→두 번째 actor trigger/정지/해제/재출발을 평가한다. actor ID와 track ID를 같다고 가정하지 않는다.
+- 공식 S7(min_ego_speed1.0)은 보존했다. 실제 taper 약0.76과의 트리거 조건 충돌을 실제 scenario.update 함수에 합성 actor로 재현했다. 별도0.2m/s 시험 YAML을 준비했으며 최종 채택·공식 판정은 김재원과 조건 검토 후 한다.
+- 실제 ROS3건에서 두 아이 양보·재제동, 첫 해제 틱의 다른 아이 유지, 센서 fault latch 유지 확인. 합성 입력이며 차량 운동을 검증한 것은 아니다.
+- 설명 docs/yield_restart_20261209.md, 김재원 요청 docs/handoffs/2026-12-09-jaewon-s2-s7.md. 검증 results/yield_restart_20261209.
+- 다음: 새 전달본으로 김재원 S2 8m→4.5/14m 원본을 받아 해제 근거·재출발/정지 후 접촉을 평가하고, 공식 S7 및 별도 trial의 실제 두 번째 trigger를 구분해 확인한다.
+- 이전 미커밋 작업 보존. GitHub push·PR 댓글·팀 메시지 발송 없음. S3와 S2/S7의 CARLA 완료 판정은 미완료다.
+
+---
+
+# 이용재 S3 감속·크리프 후속 — 2026-12-09
+
+사용자 “다음 우선순위 작업”에 따라 3순위 S3 감속·크리프의 원본 분석과 자동 평가를 진행했다. 실제 CARLA 실행은 김재원 담당이라는 조건을 유지한다.
+
+- 신규 scripts/analyze_s3_motion.py: 접근/크리프/학교구역 gate 보간시간, emergency, 정지 진입·한 틱 급정지, 측정 accel/속도차분 감속 분리. 시간·요청 누락과 미통과 구간은 UNKNOWN.
+- scripts/evaluate_final_carla_capture.py에 실제 Risk SpeedRequest의 개수·사유·emergency를 CSV로 보존하고 출력 해시를 추가했다. 기존 전달 패키지의 bag에도 해당 토픽이 있어 이용재 측 재처리가 가능하다.
+- 원본 cb1/taper 비교: 접근 emergency12→13틱, 크리프 보간20.592→10.671초, 표본 평균0.395→0.759m/s, |speed|≤0.1 진입25→0회. 서로 다른 과거 실행이며 최신 A/B 실주행 또는 통제된 인과 비교가 아니다.
+- 크리프 없는 원본은 gate61m를 통과하지 않아 시간/성공을 생성하지 않았다. 옛 CSV의 시간은 명시적0.05초/틱 가정이며 실제 accel·collision completeness·전면 여유·20% 목표는 미확인.
+- taper 원본108882바이트와 Drive MD5를 대조해 /home/jaey/pp_notes/s3_finish_20261209에 보관. 원본을 Git에 추가하지 않았다.
+- 최종 검증: S3 분석12개 + 수집기 회귀18개 PASS, 변경 Python5파일 구문·diff 공백 검사 PASS. 원본 archive/CSV SHA256 전후 동일. results/s3_finish_20261209/validation.json 참조.
+- 설명 docs/s3_motion_audit_20261209.md, 결과 results/s3_finish_20261209, 그래프 s3_motion_comparison.png.
+- 기존 troy-final-capture-20261209.tar.gz는 전달 당시의 동결 자료다. 이번 후속은 로컬 분석 코드이며 원본을 받으면 새 평가기로 분석한다.
+- 다음: 김재원의 최신 S3 수집 자료를 받아 같은 실행의 실제 accel·emergency·형상·이벤트를 평가. 자료 대기 중에는 S2 양보 해제/S7의 기존 코드·검증 경계를 확인할 수 있다. 이번 작업은 양보 정책·MRM/MRC latch·크리프 속도·반응시간을 바꾸지 않았다.
+- 커밋·push·PR/팀 메시지 발송 없음. 이전 수집·평가 변경을 보존했다.
+
+---
+
+# 이용재 최종 발표 준비 — 2026-12-09 수집·평가 도구
+
+사용자 확인: 이용재 컴퓨터에서는 CARLA를 실행할 수 없다. 실제 환경 확보·통합 버전 적용·CARLA 실행은 김재원 담당이며, 이용재는 2순위 수집·평가 도구부터 진행한다. 12월 17일 발표, 12월 16일 마감이다. 아래 11월 30일 노트북 CARLA 설치 재개 절차는 과거 체크포인트이며 현재 착수 작업이 아니다.
+
+## 작업 위치와 변경
+
+- /home/jaey/programming-project-troy-final-20261130
+- feat/yongjae-final-validation-20261130, 기준 HEAD 726d065903ed53784b4b62f7d2924f071dd297cd.
+- 시작 시 clean. 이번 변경은 로컬 작업 트리이며 GitHub push·PR 댓글·팀 메시지를 발송하지 않았다.
+- 수집기: ros2cli 반환 코드 전파, 실제 노드 파라미터·C3 모델·도로 폭 확인, Humble 중첩 YAML 해제, 비교 방식·custom 시나리오·F1/S5/S6 선택, 원본 topic/QoS·로그·해시 보존, 소유한 프로세스만 정리.
+- 브리지: 환경 변수로 선택한 실행에만 같은 틱의 실제 바운딩박스·차량 물리·날씨·단조시계 처리 구간을 파일로 기록. ego_vehicle 역할 사용. 평가 GT는 판단 입력으로 사용하지 않는다.
+- 오프라인 평가: ticks.csv/events.json/summary.json, 실제 전면 face와 보행자 bbox 외곽의 평면 최단거리, 정지 후 충돌 이벤트, 완주·누락·처리시간 확인.
+- 영상: 원본 timestamp 인덱스와 RGB/BGR/행 padding 지원, F1 카메라 누락은 표시용 검은 프레임으로 구분.
+- 김재원 요청서: docs/handoffs/2026-12-09-jaewon-final-capture.md.
+- 설명: docs/final_capture_tools_20261209.md.
+
+## 실제 검증
+
+- 도구 검사 18개 PASS. 실제 ROS CDR SQLite bag을 생성해 누락·이벤트·해시 거부·영상 인코딩과 재생 프레임 수를 확인했다. 시뮬레이션 주행은 하지 않았다.
+- 변경 Python 7파일 구문 검사 PASS.
+- 기존 share_20261111_replay.tar의 closed_s2_d14_aeb_replay_det 원본627틱(4212..4838)을 읽기 전용 추출했다.
+- 원본의 JSON String 진단 토픽도 추출되며, 마지막 target 미기록4838과 기존 collision4424를 숨기지 않았다.
+- 원본 카메라627프레임 MP4 생성·재생 프레임 수 확인. 경로 /home/jaey/pp_notes/final_capture_tools_20261209/original_camera.mp4.
+- 원본 MCAP SHA256 8d550b4d1793ad1ae0f7dfbb591e8f83ce04277576459497dc4cc3e03b0c0a92, 검사 전후 동일.
+- 같은 실행의 신규 형상/전체 처리시간이 없는 과거 bag의 두 지표는 UNKNOWN이다.
+- 검증 로그/해시: results/final_capture_tools_20261209/validation.json, tests.log, original_bag_extraction.json.
+
+## 다음 단계
+
+김재원에게 요청서와 troy-final-capture-20261209.tar.gz/.sha256을 전달한다. 전달 패키지는 기준 Git bundle+이번 tracked diff+신규 파일 overlay로 구성되며 기존 연구실 작업본과 별도 폴더에 설치한다. 패키지 생성 뒤 clone/apply/overlay/소스 checksum/--plan을 로컬에서 확인한다.
+
+김재원의 실제 수집 자료를 받으면 capture.json과 bridge_evaluation.jsonl의 실행ID·시나리오/소스 해시·tick/stamp를 대조하고 S3→S2→S7 순서로 평가한다. 실제 RPC 형상·파라미터·recorder flush와 폐루프 성능은 아직 검증하지 않았다. 자동 시나리오 합격/충돌 로그 완전성은 선언하지 않는다.
+
+처리시간은 world.tick 반환 후 센서 대기 시작부터 제어 적용 종료까지 같은 브리지 PID의 monotonic_ns 구간이며 CPU 계산시간이 아니다. S3 시간 증가율·계획 감속만의 최대값·관측→제동·F1 반응 시간·S7 전체 성공 판정은 실제 자료와 단계별 평가로 이어간다.
+
+---
+
+# 이용재 최종 발표 준비 — 2026-11-30 중단 체크포인트
+
+최종 발표: **2026-12-17**. 사용자 `$troy-work 중단 후 커밋` 요청으로 신규 구현과 장시간 시험을 중단했다. **실제 CARLA 실행 0회**이며 S3·S2·S7 통과 또는 실패를 판정할 측정값은 없다. 이번 커밋은 미완성 실행 준비 WIP다. Push·PR 게시·병합은 하지 않았다.
+
+## 작업 위치와 보존
+
+- 작업 경로: `/home/jaey/programming-project-troy-final-20261130`
+- 브랜치: `feat/yongjae-final-validation-20261130`
+- 부모 HEAD: `419b3cc4ffa2a0f4a2f4e6718e2c634d417f77c3` (11/28 Fusion 최적화 체크포인트).
+- 체크포인트 SHA: `git log -1 --format=%H -- docs/progress/yongjae.md`로 확인한다.
+- 기존 closeout worktree는 clean을 유지했다. `programming-project-troy-reclone-20261117`의 미커밋 세 파일(`check_presentation_ros.py`, `prepare_isolated_integration.py`, `presentation_baseline.json`)과 기존 원본 작업본을 보존했다. 보존 상태와 diff 해시는 `results/final_validation_20261130/checkpoint.json`에 있다.
+
+## 확인과 완료한 준비
+
+현재 원격을 `git ls-remote`로 확인했다. control `ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed`, 이용재 원격 `d3037b5121fcc2ad847603a21c8b3d414bd20d95`로 로컬 추적 정보와 일치했다. `origin/feat/jaewon-control:docs/commit_map_20261116.md`와 소스를 대조했다. 예전 c322bd0→b9975a4, 13c625d→dddc7a4, cb15635→e4673b7이다.
+
+최신 체크포인트는 A `occlusion_preview`(c616273)와 B `occlusion_envelope_tolerance`(af6710e)를 이미 포함한다. 김재원의 taper는 기존 실행 bridge에는 없어서 별도 worktree에 현재 control SHA의 bridge·detector·제공자·S2 4.5/8/14m·S3·S7 시나리오를 가져왔다. 기존 보호 integ.launch/context/risk_ctx/fusion_ctx는 현재 control의 원본 바이트다. `s2.launch.py`와 `presentation_trial.launch.py`에는 `cap_guard_taper`와 `carla_pythonapi` 선택을 추가했으며 실제 파라미터 적용은 아직 검증하지 않았다. 기본 taper는 0.0을 유지한다.
+
+Gmail 프로젝트 알림을 조회하고 [PR #3](https://github.com/yjl78963/programming-project-troy/pull/3)의 전체 코멘트와 리뷰를 확인했다. 최신 팀 요청의 실제 작성자는 `kkjjww62`, [S3 요청](https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6916006715)이다. 마지막 코멘트는 이용재의 B 결과 보고이며 새 팀 요청을 발견하지 못했다. 정식 리뷰는 0개다. Gmail 첫 8건의 검색 결과를 읽었고 더 오래된 알림 페이지는 이번에 추가 조회하지 않았다.
+
+Drive `gdrive:pp_share`와 `pp_runs`를 지정된 config/shared-with-me로 조회했다. 최신 관련 파일은 `integ/closed_s3_prop_taper.csv`(108882B, 11/16 21:03:56 KST), 원본 `integ/share_20261111_replay.tar`(4748974080B), CSV archive(1146363B)다. 새 S3/S2/S7 주행 자료는 목록에서 발견하지 못했다. 과거 bag 재생 결과를 실제 새 CARLA 결과로 사용하지 않는다.
+
+## 환경 확보와 중단 상태
+
+호스트 읽기 검사에서 GTX1650Ti/4096MiB/driver580.178.04가 정상이다. 샌드박스 안의 nvidia-smi 실패는 실제 호스트 GPU 부재가 아니었다. CARLA 서버 설치·프로세스·RPC2000 포트는 없었다. 공식 패키지 HEAD는 HTTP200, 8386636048B, Accept-Ranges bytes를 반환했다.
+
+기존 검증 설치기를 사용했다. 과거 참조 bc99becc→현재 fb0bead0의 GPU preparer 바이트 SHA256은 모두 `43659de777ba38b58057bae2b659a7686eb2a3266559b2384d8055ebe23e9811`로 같았고, 설치기 자체도 해당 참조 SHA 변경 외에는 바이트가 동일함을 확인했다. 기존 저장소를 수정하지 않고 `/home/jaey/pp_notes/final_validation_20261130/prepare_carla_server_verified_legacy.py`에 보관했다.
+
+1. 필수 libomp5 부재로 사전 점검 실패.
+2. 시스템 설치 시도는 sudo 비밀번호 필요로 실패(패키지 변경 없음).
+3. 공식 Ubuntu libomp5/libomp5-14 deb를 작업 전용 경로에 추출하고 libomp.so 링크를 생성했다. `LD_LIBRARY_PATH`와 `LIBRARY_PATH`로 사용하면 런타임 검사를 통과했다.
+4. 설치기 Python urllib 다운로드는 HTTP403으로 실패했다.
+5. curl 다운로드는 진행됐으나 사용자 중단으로 PID11235에 SIGINT, exit130. 부분 파일 **6501986304B**를 보존했고 세션 작업 프로세스는 남지 않았다. 서버는 아직 시작하지 않았다.
+
+원본 실패 보고서와 runtime log는 `results/final_validation_20261130/`에 복사했다. 다운로드 파일·deb·빌드·인증정보는 Git에서 제외했다.
+
+## 검증 결과와 미완성 부분
+
+- 새 worktree `colcon build --symlink-install --base-paths src --event-handlers console_cohesion+`: **8패키지 성공, 37.3초**. Python 패키지 실행 shebang은 GPU venv Python을 사용한다. 원본 빌드 로그: `log/latest_build/`.
+- `scripts/run_final_carla_validation.py`의 `py_compile` 통과. tracked diff 공백 검사 통과.
+- 새 ROS·launch 회귀 및 실제 live parameter dump: **미실행**.
+- S3 접근 envelope emergency, 감속, 크리프 반복, 가림·스쿨존 시간, 제한속도, route_finished: **측정값 없음**.
+- S2 4.5/8/14m 충돌·중심거리·범퍼 외곽 여유·정지 이후 접촉: **측정값 없음**.
+- S7 첫 보행자 후 재출발·두 번째 재제동: **미실행**. 양보 해제 코드 변경 없음. MRM/MRC latch 변경 없음.
+
+새 수집기는 원본 bag·live parameters·RPC 평가 형상·물리·날씨를 저장하고 자신이 시작한 stack/recorder만 정리하도록 초안 작성했다. **실행 전 반드시 수정할 알려진 문제:**
+
+- RPC ego 역할을 `'ego'`로 찾지만 현재 bridge는 `'ego_vehicle'`를 사용한다. 그대로면 물리 캡처 검증이 실패한다.
+- Python `-c` ros2cli wrapper에서 `main()` 반환 코드를 `SystemExit`로 전파해야 한다.
+- ticks CSV·이벤트 평가·실제 범퍼와 보행자 외곽의 형상 거리 계산·영상 exporter는 아직 없다. 수집기 manifest의 경로는 예정 경로이며 실제 산출물이 아니다.
+- 통합 source의 live parameter 적용, scenario/seed/날씨/차량 물리/제어 조건 일치, 충돌 센서와 정지 후 이벤트 관찰을 확인해야 한다.
+
+기존 유효한 Fusion 원본 627프레임/39필드 동등성 및 로컬 성능 결과는 변경 영향이 없으면 재사용한다. 이번 작업은 Fusion 논리를 수정하지 않았다. 모든 검증은 원본 체크포인트 범위를 넘겨 해석하지 않는다.
+
+## 재개 첫 명령과 순서
+
+```bash
+curl --fail --location --retry 2 --continue-at - --max-time 1200 --output /home/jaey/pp_notes/final_validation_20261130/CARLA_0.9.15.tar.gz https://downloads.carlasim.com/Linux/CARLA_0.9.15.tar.gz
+```
+
+완전 다운로드 크기와 gzip CRC를 확인한 뒤, 다음으로 서버 설치·Town02+C3 GPU smoke를 수행한다. 로컬 런타임과 GPU 보고서를 유지한다.
+
+```bash
+cd /home/jaey/programming-project-troy
+export LD_LIBRARY_PATH=/home/jaey/pp_notes/final_validation_20261130/runtime_libs/extracted/usr/lib/llvm-14/lib:${LD_LIBRARY_PATH:-}
+export LIBRARY_PATH=/home/jaey/pp_notes/final_validation_20261130/runtime_libs/extracted/usr/lib/llvm-14/lib:${LIBRARY_PATH:-}
+/usr/bin/python3 -B /home/jaey/pp_notes/final_validation_20261130/prepare_carla_server_verified_legacy.py --gpu-report-sha256 8310ea7c79a79363e92684793dd20039a0679434689d6d363b58da17225b2d10 --archive /home/jaey/pp_notes/final_validation_20261130/CARLA_0.9.15.tar.gz
+```
+
+설치기는 smoke 후 자신이 시작한 서버를 종료하므로 실제 주행 전에 생성된 `start_server_low.sh`와 Town10 로딩을 확인한다. 수집기와 평가기를 완성하고 관련 회귀를 통과한 뒤 기능 단위 커밋을 남긴다. 실제 주행 시:
+
+```bash
+cd /home/jaey/programming-project-troy-final-20261130
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+# 아직 실행 금지: 위 수집기 미완성 항목부터 수정·검증해야 한다.
+/home/jaey/pp_venvs/detector_gpu_aeb_5pcikvjt/bin/python scripts/run_final_carla_validation.py --case s3_baseline --output /home/jaey/pp_notes/final_validation_20261130/s3_baseline_01 --carla-root <설치된_package_경로>
+```
+
+순서는 S3 baseline/latest(같은 C3/conf0.7/half=false/seed1/realtime0.1/1m/s, A+B+taper만 비교 선택) → 실패 분석·영향 시험 재실행 → S2 4.5/8/14m → 선행 통과 뒤 양보·재관측 정책과 S7이다. GT는 평가 전용으로만 쓴다. MRM/MRC는 일반 양보 정지와 구분하고 운영자 리셋 없이 자동 해제하지 않는다. 최종 커밋·push·PR 정책은 **로컬 커밋만**이다.

@@ -1,0 +1,42 @@
+# S7: consecutive pedestrians. Same scene as S2 (parked van, child darts out). A second child,
+# waiting out of sight and stepping into the same hidden spot, starts only after the first one has finished crossing AND the
+# ego is moving again (>= 1 m/s) within 10 m of the crossing line -> "right after restarting".
+# The rule is the same for every method; if the ego never restarts, the second child never goes.
+# Needs a planner that stops for the first child (judgment node, or a stub_profile that stops).
+id: S7
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
+
+route:
+  start_spawn_index: 10
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrians:
+  - blueprint: child
+    ahead_of_occluder: 0.6
+    side_gap: 0.3
+    trigger_distance: 8.0
+    speed: 2.0
+    cross_distance: 7.0
+  - blueprint: child
+    ahead_of_occluder: 0.6   # same hidden spot as the first child (11/05: side_gap 1.2 was visible
+    side_gap: 0.3            # from 58 m, up to 111 px, through the gap in front of the van)
+    trigger_distance: 10.0
+    after_previous: true
+    enter_after_previous: true   # waits out of sight, steps into the spot when the first has crossed
+    min_ego_speed: 1.0
+    speed: 2.0
+    cross_distance: 8.0

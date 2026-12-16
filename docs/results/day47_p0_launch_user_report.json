@@ -1,0 +1,88 @@
+{
+  "status": "user_report_verified",
+  "date_kst": "2026-11-08",
+  "reported_result_dir": "/home/jaey/pp_notes/day47/p0_launch_preflight_hmqsui79",
+  "completion_marker": "P0_INTEGRATION_PREFLIGHT_COMPLETE",
+  "core_trial_ready": true,
+  "checks": 16,
+  "pending_items": [
+    "installed_package:pp_integration",
+    "reviewed_C3_model",
+    "current_detector_selects_C3_conf_0_6"
+  ],
+  "verification": {
+    "HTML_exact_match": true,
+    "preflight_source_hashes_verified": 3,
+    "D46_source_continuity_flags_checked": 14,
+    "all_core_requirements_passed": true
+  },
+  "uploaded_sha256": {
+    "summary.json": "10c6754e28e1151a989e8f14b2c7ec71b28d3af727d835fd390a386f24181f4f",
+    "index.html": "fcca00c4aa16f64077b03234874dba485e8638cbfa495c1b075d2a6c8b2ea349"
+  },
+  "resources": {
+    "object_velocity_unknown_field_present": false,
+    "package_prefixes": {
+      "pp_bringup": "/home/jaey/programming-project-troy/install/pp_bringup",
+      "pp_integration": null,
+      "pp_tracking": "/home/jaey/programming-project-troy/install/pp_tracking",
+      "pp_detection": "/home/jaey/programming-project-troy/install/pp_detection",
+      "rosbag2_storage_mcap": "/opt/ros/humble"
+    },
+    "python": {
+      "executable": "/home/jaey/pp_venvs/detector_cpu/bin/python",
+      "version": "3.10.12"
+    },
+    "package_versions": {
+      "ultralytics": "8.3.228",
+      "torch": "2.5.1+cpu",
+      "numpy": "1.26.4"
+    },
+    "bag": {
+      "path": "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1",
+      "metadata_exists": true,
+      "storage": "mcap",
+      "message_count": 2065,
+      "missing_required_topics": [],
+      "files": [
+        {
+          "path": "20261103_S2_d25m_vp2_seed1_0.mcap",
+          "exists": true,
+          "bytes": 885276966
+        }
+      ],
+      "empty_required_topics": []
+    },
+    "model": {
+      "path": "/home/jaey/pp_models/carla_c3_v1.pt",
+      "exists": false,
+      "expected_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41"
+    },
+    "current_detector_config": {
+      "model": "~/pp_models/yolo11n.pt",
+      "device": "cuda:0",
+      "half": true,
+      "imgsz": 1280,
+      "conf": 0.25,
+      "iou": 0.5,
+      "classes": [
+        "person"
+      ],
+      "min_box_height": 15.0,
+      "contain_thresh": 0.7,
+      "publish_debug_image": true,
+      "log_every": 100
+    },
+    "provider_review": "Flat ground/feet visibility and partial-object proposals remain unaccepted; core launch does not start Fusion."
+  },
+  "source_sha256": {
+    "/home/jaey/programming-project-troy/src/pp_bringup/launch/p0_core_trial.launch.py": "b1bc3b6566ae10b7c9f058cd3c8f099d13a2b670dea13933f0394df814571cb9",
+    "/home/jaey/programming-project-troy/scripts/prepare_p0_launch.py": "255bea38c861259268c723290b718659fa13dd8546371f246b2f7f00d0e7c678",
+    "/home/jaey/programming-project-troy/scripts/run_p0_launch_preflight.sh": "6729dad058975bcac9e2a76716bb1ba820b9bb40b340d72eba38a3367d9ca4b8"
+  },
+  "inference_run": false,
+  "ROS_nodes_started": false,
+  "full_bag_trial_run": false,
+  "CARLA_closed_loop_run": false,
+  "next_priority": "Place reviewed C3 model and validate loading/inference using CPU, half=false, conf=0.6 without changing detection.yaml"
+}

@@ -1,0 +1,134 @@
+{
+  "hits": [
+    {
+      "file": "scripts/check_replay_sensor_inputs.py",
+      "line": 68,
+      "old": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+      "new": "ff7003319c189e13d9430897b4e5b4caebbd573a"
+    },
+    {
+      "file": "scripts/collect_aeb_runtime_context.py",
+      "line": 16,
+      "old": "d08ad5876a8197c1c97cbf3cfcffe8e9abd20e46",
+      "new": "de2cf75129b841ac4340c1eb9313fa5991e78b30"
+    },
+    {
+      "file": "scripts/integration_p0_baseline.json",
+      "line": 2,
+      "old": "acb285f878ffbf653402de169894edefbb7495f5",
+      "new": "a658f176e2e3dd87f7eb641b6cd1f0e95121c7b9"
+    },
+    {
+      "file": "scripts/materialize_replay_context.py",
+      "line": 8,
+      "old": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+      "new": "b9975a494a58b2d9b42fc40c055ad3819501e2b8"
+    },
+    {
+      "file": "scripts/prepare_aeb14_workspace.py",
+      "line": 9,
+      "old": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+      "new": "b9975a494a58b2d9b42fc40c055ad3819501e2b8"
+    },
+    {
+      "file": "scripts/prepare_aeb14_workspace.py",
+      "line": 10,
+      "old": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+      "new": "ff7003319c189e13d9430897b4e5b4caebbd573a"
+    },
+    {
+      "file": "scripts/prepare_aeb_gpu_environment.py",
+      "line": 17,
+      "old": "09a53bc0dc39ea3620a1dab4bf37324c6b845a9a",
+      "new": "2aa8cb2ccea5c7262b858ae0df4fb4625761e6c5"
+    },
+    {
+      "file": "scripts/prepare_carla_server.py",
+      "line": 27,
+      "old": "bc99becc9ab474458fc895d5ef337053b6f2d71b",
+      "new": "fb0bead05a1a281fc7f7ad9506590fed4c7360c5"
+    },
+    {
+      "file": "scripts/replay_full_sensor_bag.py",
+      "line": 13,
+      "old": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+      "new": "ff7003319c189e13d9430897b4e5b4caebbd573a"
+    },
+    {
+      "file": "scripts/replay_recorded_release.py",
+      "line": 292,
+      "old": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+      "new": "b9975a494a58b2d9b42fc40c055ad3819501e2b8"
+    },
+    {
+      "file": "scripts/replay_recorded_release.py",
+      "line": 292,
+      "old": "490797adc00d41da5b64b7ca03b48ee6fe35d556",
+      "new": "d6c8dc35d14728de154cf520d01f8e83e16c2283"
+    },
+    {
+      "file": "src/pp_planning/pp_planning/_integration_reference/reference.json",
+      "line": 2,
+      "old": "790f8fe2a72ee18719b1cba20160adbc482c23f9",
+      "new": "04b53a1f088bfbde3fc50c81a6b9b0d370e5f9a4"
+    }
+  ],
+  "pairs": [
+    {
+      "old": "d08ad5876a8197c1c97cbf3cfcffe8e9abd20e46",
+      "new": "de2cf75129b841ac4340c1eb9313fa5991e78b30",
+      "old_tree": "18a397c35e57ffd402326bee6ef02451acb015a5",
+      "new_tree": "18a397c35e57ffd402326bee6ef02451acb015a5",
+      "identical_trees": true
+    },
+    {
+      "old": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+      "new": "b9975a494a58b2d9b42fc40c055ad3819501e2b8",
+      "old_tree": "d368a5b5b2d8f0d0684be0fd3302e3eee2fcb55d",
+      "new_tree": "d368a5b5b2d8f0d0684be0fd3302e3eee2fcb55d",
+      "identical_trees": true
+    },
+    {
+      "old": "790f8fe2a72ee18719b1cba20160adbc482c23f9",
+      "new": "04b53a1f088bfbde3fc50c81a6b9b0d370e5f9a4",
+      "old_tree": "decdaeaf11a38a1a80ab78e0e428ade6e4271c5b",
+      "new_tree": "decdaeaf11a38a1a80ab78e0e428ade6e4271c5b",
+      "identical_trees": true
+    },
+    {
+      "old": "acb285f878ffbf653402de169894edefbb7495f5",
+      "new": "a658f176e2e3dd87f7eb641b6cd1f0e95121c7b9",
+      "old_tree": "296dfdc34464a2c227f85ce62e7c9f2b445bc246",
+      "new_tree": "296dfdc34464a2c227f85ce62e7c9f2b445bc246",
+      "identical_trees": true
+    },
+    {
+      "old": "bc99becc9ab474458fc895d5ef337053b6f2d71b",
+      "new": "fb0bead05a1a281fc7f7ad9506590fed4c7360c5",
+      "old_tree": "45a52486f1dc4c8b67c06b9bd0e6eb623c1bd2c2",
+      "new_tree": "45a52486f1dc4c8b67c06b9bd0e6eb623c1bd2c2",
+      "identical_trees": true
+    },
+    {
+      "old": "490797adc00d41da5b64b7ca03b48ee6fe35d556",
+      "new": "d6c8dc35d14728de154cf520d01f8e83e16c2283",
+      "old_tree": "fb94034e8541585e1f56bd73ffe1e4fb8e42af36",
+      "new_tree": "fb94034e8541585e1f56bd73ffe1e4fb8e42af36",
+      "identical_trees": true
+    },
+    {
+      "old": "fe5c7f71044b6075a42b0c3632b164a4b0fbe182",
+      "new": "ff7003319c189e13d9430897b4e5b4caebbd573a",
+      "old_tree": "6c43e6adc7e9bd98b4d32b7491b7d7b85a9ac6c1",
+      "new_tree": "6c43e6adc7e9bd98b4d32b7491b7d7b85a9ac6c1",
+      "identical_trees": true
+    },
+    {
+      "old": "09a53bc0dc39ea3620a1dab4bf37324c6b845a9a",
+      "new": "2aa8cb2ccea5c7262b858ae0df4fb4625761e6c5",
+      "old_tree": "88a366a77224bcc1a05f1f964c378803a3c4b386",
+      "new_tree": "88a366a77224bcc1a05f1f964c378803a3c4b386",
+      "identical_trees": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pp_planning</name>
+  <version>0.0.0</version>
+  <description>Planning and supervisor components</description>
+  <maintainer email="maintainer@example.com">Project Troy</maintainer>
+  <license>TBD</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>pp_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <build_depend>python3-dev</build_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>pp_tracking</exec_depend>
+</package>

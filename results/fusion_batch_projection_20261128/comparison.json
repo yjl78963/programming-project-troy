@@ -1,0 +1,163 @@
+{
+  "baseline_directory": "results/fusion_empty_detection_20261127",
+  "baseline_source_checkpoint": "c611edc4a2dc479e865e565b41ca955c14170bdb",
+  "metrics": {
+    "all": {
+      "before": {
+        "wall_ns": {
+          "samples": 627,
+          "mean_ms": 47.64470940350878,
+          "p95_ms": 237.616833,
+          "maximum_ms": 262.104348,
+          "over_50ms": 88
+        },
+        "thread_cpu_ns": {
+          "samples": 627,
+          "mean_ms": 47.589075980861246,
+          "p95_ms": 237.604969,
+          "maximum_ms": 262.036617,
+          "over_50ms": 88
+        }
+      },
+      "after": {
+        "wall_ns": {
+          "samples": 627,
+          "mean_ms": 15.046798577352472,
+          "p95_ms": 37.748467,
+          "maximum_ms": 43.487646,
+          "over_50ms": 0
+        },
+        "thread_cpu_ns": {
+          "samples": 627,
+          "mean_ms": 15.04285242105263,
+          "p95_ms": 37.74609,
+          "maximum_ms": 43.485116,
+          "over_50ms": 0
+        }
+      }
+    },
+    "empty_detections": {
+      "before": {
+        "wall_ns": {
+          "samples": 539,
+          "mean_ms": 16.983657773654915,
+          "p95_ms": 25.681044,
+          "maximum_ms": 44.00526,
+          "over_50ms": 0
+        },
+        "thread_cpu_ns": {
+          "samples": 539,
+          "mean_ms": 16.925718018552878,
+          "p95_ms": 25.365215,
+          "maximum_ms": 38.007106,
+          "over_50ms": 0
+        }
+      },
+      "after": {
+        "wall_ns": {
+          "samples": 539,
+          "mean_ms": 12.459860391465677,
+          "p95_ms": 16.679974,
+          "maximum_ms": 31.069041,
+          "over_50ms": 0
+        },
+        "thread_cpu_ns": {
+          "samples": 539,
+          "mean_ms": 12.455827020408163,
+          "p95_ms": 16.676537,
+          "maximum_ms": 31.067069,
+          "over_50ms": 0
+        }
+      }
+    },
+    "with_detections": {
+      "before": {
+        "wall_ns": {
+          "samples": 88,
+          "mean_ms": 235.44365063636363,
+          "p95_ms": 255.123825,
+          "maximum_ms": 262.104348,
+          "over_50ms": 88
+        },
+        "thread_cpu_ns": {
+          "samples": 88,
+          "mean_ms": 235.4021435,
+          "p95_ms": 255.119037,
+          "maximum_ms": 262.036617,
+          "over_50ms": 88
+        }
+      },
+      "after": {
+        "wall_ns": {
+          "samples": 88,
+          "mean_ms": 30.89179496590909,
+          "p95_ms": 41.577377,
+          "maximum_ms": 43.487646,
+          "over_50ms": 0
+        },
+        "thread_cpu_ns": {
+          "samples": 88,
+          "mean_ms": 30.888383,
+          "p95_ms": 41.569238,
+          "maximum_ms": 43.485116,
+          "over_50ms": 0
+        }
+      }
+    }
+  },
+  "semantic_comparison": {
+    "equal": true,
+    "frames": 627,
+    "compared_fields": [
+      "bag",
+      "scenario",
+      "tick",
+      "stamp_ns",
+      "ego_s",
+      "ego_speed",
+      "school_zone",
+      "over_30_kmh",
+      "candidate_id",
+      "s_start",
+      "s_end",
+      "lateral_gap",
+      "stationary_confirmed",
+      "candidates",
+      "occluder_status",
+      "ego_points_removed",
+      "zone_info_messages",
+      "objects_count",
+      "objects_publish_state",
+      "objects_count_display",
+      "objects_message_counts",
+      "fusion_status",
+      "aeb_response_missing",
+      "aeb_response_count",
+      "aeb_braking",
+      "aeb_reason",
+      "raw_aeb_reason",
+      "ttc",
+      "brake_hold_active",
+      "safe_ttc_streak",
+      "brake_transition",
+      "aeb_request_speeds",
+      "aeb_emergencies",
+      "input_barrier_ready",
+      "missing_frame_inputs",
+      "zone_source",
+      "reused_confirmed",
+      "unknown_stop",
+      "zone_occlusions"
+    ],
+    "excluded_time_fields": [
+      "processing_ms",
+      "publish_latency_ms",
+      "response_wait_ms"
+    ],
+    "differing_frames": 0,
+    "failures": [],
+    "scope": "Replay CSV fields; not complete ROS CDR byte equivalence"
+  },
+  "scope": "Instrumented active Fusion callback execution only. Excludes source reading, DDS/input waits between callbacks, detection, Risk, AEB, control and CARLA.",
+  "sequential_observations_not_WCET": true
+}

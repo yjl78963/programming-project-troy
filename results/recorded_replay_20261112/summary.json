@@ -1,0 +1,377 @@
+{
+  "status": "PARTIAL_VERIFICATION_4_PASSED_1_INPUT_BLOCKED",
+  "branch": "fix/recorded-replay-20261112",
+  "base_commit": "919e12101f5bfe1c97fffd6250c591e8317c5053",
+  "result_commit_resolution": "git log -1 --format=%H -- results/recorded_replay_20261112",
+  "control": "c322bd0b8e2c7f63d6dfd0a8f10bc9d1902b1c54",
+  "trial": "490797adc00d41da5b64b7ca03b48ee6fe35d556",
+  "requested_launch_options": {
+    "p0_trial": true,
+    "response_grace": true,
+    "integration_recovery": true
+  },
+  "execution": "Individual ROS nodes selected by these trial options; Supervisor/response_grace and CARLA were not replayed as a complete system.",
+  "auxiliary_context": "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+  "conditional_context": "Actual recorded constant route/zones/calibration; per-tick route_s and own static TF checked; clock derived from recorded ego header; no synthetic sensor samples.",
+  "closed_loop_collision_avoidance_validated": false,
+  "CARLA_retest_required": true,
+  "remote_push_performed": false,
+  "cases": [
+    {
+      "name": "latest_aeb",
+      "status": "passed",
+      "bag": "share_20261111_rec.tar/closed_s2_d14_aeb_rec_det",
+      "total_ticks": 443,
+      "first_tick": 1008059,
+      "last_tick": 1008501,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "target_tick_coverage": true,
+        "zero_empty_objects": true,
+        "nonvacuous_objects": true,
+        "TTC_braking_started": true,
+        "one_AEB_request_per_target_tick": true,
+        "hold_brake_never_leaks_free_speed": true,
+        "withheld_after_TTC_keeps_braking": true
+      },
+      "blocked_by": [],
+      "school_ticks": 229,
+      "school_over_30_kmh_ticks": 0,
+      "csv": "latest_aeb/ticks.csv",
+      "csv_sha256": "e03c863596543cb03b6df4a0d8478668dfb1e46179fdcadc2cc2f44c016a12b5",
+      "summary": "latest_aeb/summary.json",
+      "command": [
+        "scripts/replay_recorded_release.py",
+        "--bag",
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s2_d14_aeb_rec_det",
+        "--mode",
+        "aeb",
+        "--scenario",
+        "S2_14m",
+        "--source-label",
+        "share_20261111_rec.tar/closed_s2_d14_aeb_rec_det",
+        "--start-tick",
+        "1008255",
+        "--end-tick",
+        "1008270",
+        "--context-bag",
+        "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+        "--clock-from-ego",
+        "--output-root",
+        "/workspace/restore-review-20261111/recorded_release/v4_latest_aeb"
+      ],
+      "ROS_DOMAIN_ID": 94,
+      "source_files_sha256": {
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s2_d14_aeb_rec_det/closed_s2_d14_aeb_rec_det_0.mcap": "bb05130c22bda86644ffbbafbbc2fde42b4d896502d6bda7ce9df575f7c20537"
+      },
+      "auxiliary_context_consistency": {
+        "static_TF_same_geometry": true,
+        "max_ego_route_s_error_m": 1.4210854715202004e-14,
+        "max_ego_lateral_m": 0.2275807975600115,
+        "route_ego_ticks_checked": 443
+      },
+      "target_tick_window": [
+        1008255,
+        1008270
+      ],
+      "empty_objects_ticks": [],
+      "withheld_ticks": [
+        1008261,
+        1008262,
+        1008263,
+        1008264,
+        1008265,
+        1008266,
+        1008267,
+        1008268,
+        1008269,
+        1008270
+      ],
+      "first_emergency_brake_tick": 1008255,
+      "first_emergency_brake_reason": "AEB_UNCONFIRMED_OBJECT_STOP",
+      "TTC_hold_start": [
+        {
+          "tick": 1008258,
+          "reason": "TTC_TRIGGERED"
+        }
+      ],
+      "hold_release": [
+        {
+          "tick": 1008367,
+          "reason": "STOPPED",
+          "ego_speed": 0.07761290679884521,
+          "min_ttc": "None"
+        }
+      ],
+      "window_min_TTC_s": 0.3133566188830563,
+      "all_withheld_ticks_braking": true,
+      "max_safe_streak": 0
+    },
+    {
+      "name": "aeb_audit",
+      "status": "inconclusive",
+      "bag": "share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det",
+      "total_ticks": 511,
+      "first_tick": 272857,
+      "last_tick": 273367,
+      "checks": {},
+      "blocked_by": [
+        "/ego/lidar/points",
+        "/tf_static from this recording (auxiliary TF alone is insufficient)"
+      ],
+      "school_ticks": 423,
+      "school_over_30_kmh_ticks": 0,
+      "csv": "aeb_audit/ticks.csv",
+      "csv_sha256": "cc0aec0a516630e4463bac23197d43f5a43e60e3792c008e4605ba78f165ecc2",
+      "summary": "aeb_audit/summary.json",
+      "command": [
+        "scripts/replay_recorded_release.py",
+        "--bag",
+        "/workspace/analysis_report/extracted/share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det",
+        "--mode",
+        "aeb",
+        "--scenario",
+        "S2_14m",
+        "--source-label",
+        "share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det",
+        "--start-tick",
+        "273054",
+        "--end-tick",
+        "273070",
+        "--context-bag",
+        "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+        "--clock-from-ego",
+        "--output-root",
+        "/workspace/restore-review-20261111/recorded_release/v4_aeb_audit"
+      ],
+      "ROS_DOMAIN_ID": 95,
+      "source_files_sha256": {
+        "/workspace/analysis_report/extracted/share_20261110_aeb_audit.tar/closed_s2_d14_aeb_audit_det/closed_s2_d14_aeb_audit_det_0.mcap": "f2942a6c393b943030219f400a759d6a3582c9a4547e017c037c29f59499d973"
+      },
+      "auxiliary_context_consistency": {
+        "max_ego_route_s_error_m": 7.105427357601002e-15,
+        "max_ego_lateral_m": 0.019610774350607735,
+        "route_ego_ticks_checked": 511
+      },
+      "target_tick_window": [
+        273054,
+        273070
+      ],
+      "target_tick_count": 17,
+      "ROS_nodes_ran": false,
+      "empty_objects_ticks": null,
+      "withheld_ticks": null
+    },
+    {
+      "name": "old_s3",
+      "status": "passed",
+      "bag": "share_20261110_lidar.tar/closed_s3_prop_lidar_det",
+      "total_ticks": 1120,
+      "first_tick": 35868,
+      "last_tick": 36987,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "confirmed_target_van_found": true,
+        "same_id_and_s_interval_until_end": true,
+        "lateral_gap_point2_to_point5_until_end": true,
+        "new_ZoneInfo_every_tick": true
+      },
+      "blocked_by": [],
+      "school_ticks": 1030,
+      "school_over_30_kmh_ticks": 0,
+      "csv": "old_s3/ticks.csv",
+      "csv_sha256": "87da1aa1de1519ff1119d239a5dac26d5a833a5a1e274439e8e543c0a8a95e02",
+      "summary": "old_s3/summary.json",
+      "command": [
+        "scripts/replay_recorded_release.py",
+        "--bag",
+        "/workspace/analysis_report/extracted/share_20261110_lidar.tar/closed_s3_prop_lidar_det",
+        "--mode",
+        "lidar",
+        "--scenario",
+        "S3",
+        "--source-label",
+        "share_20261110_lidar.tar/closed_s3_prop_lidar_det",
+        "--context-bag",
+        "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+        "--clock-from-ego",
+        "--output-root",
+        "/workspace/restore-review-20261111/recorded_release/v4_old_s3"
+      ],
+      "ROS_DOMAIN_ID": 91,
+      "source_files_sha256": {
+        "/workspace/analysis_report/extracted/share_20261110_lidar.tar/closed_s3_prop_lidar_det/closed_s3_prop_lidar_det_0.mcap": "2de3a69e0555808470de283191536caac983ad66e879cf13bf8836a20793e7e9"
+      },
+      "auxiliary_context_consistency": {
+        "static_TF_same_geometry": true,
+        "max_ego_route_s_error_m": 7.105427357601002e-15,
+        "max_ego_lateral_m": 0.019659773772836068,
+        "route_ego_ticks_checked": 1120
+      },
+      "candidate_id": 12,
+      "confirmed_from_tick": 36024,
+      "checked_through_tick": 36987,
+      "confirmed_ticks": 964,
+      "s_start_min": 52.0,
+      "s_start_max": 52.0,
+      "s_end_min": 58.0,
+      "s_end_max": 58.0,
+      "lateral_gap_min": 0.4586649806634231,
+      "lateral_gap_max": 0.4586649806634231,
+      "zero_gap_ticks": 0,
+      "lost_or_unconfirmed_ticks": 0,
+      "ego_points_removed_min": 1367,
+      "ego_points_removed_max": 1549,
+      "objects_evaluation": "not_applicable: LiDAR-only replay",
+      "gap_vs_map_absolute_error_m": 0.008664980663423083,
+      "s_interval_vs_map_error_m": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "latest_s3",
+      "status": "passed",
+      "bag": "share_20261111_rec.tar/closed_s3_prop_rec_det",
+      "total_ticks": 1200,
+      "first_tick": 1004482,
+      "last_tick": 1005681,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "confirmed_target_van_found": true,
+        "same_id_and_s_interval_until_end": true,
+        "lateral_gap_point2_to_point5_until_end": true,
+        "new_ZoneInfo_every_tick": true
+      },
+      "blocked_by": [],
+      "school_ticks": 1112,
+      "school_over_30_kmh_ticks": 0,
+      "csv": "latest_s3/ticks.csv",
+      "csv_sha256": "2d21b369e5fcc1a35c2d947389740243a141276f9878c6e3b49aaaf715adcf0a",
+      "summary": "latest_s3/summary.json",
+      "command": [
+        "scripts/replay_recorded_release.py",
+        "--bag",
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s3_prop_rec_det",
+        "--mode",
+        "lidar",
+        "--scenario",
+        "S3",
+        "--source-label",
+        "share_20261111_rec.tar/closed_s3_prop_rec_det",
+        "--context-bag",
+        "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+        "--clock-from-ego",
+        "--output-root",
+        "/workspace/restore-review-20261111/recorded_release/v4_latest_s3"
+      ],
+      "ROS_DOMAIN_ID": 91,
+      "source_files_sha256": {
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s3_prop_rec_det/closed_s3_prop_rec_det_0.mcap": "0749e6ffc8eff6fc5e4f86fac7beca6d67415d5512f367667e26af049d11c688"
+      },
+      "auxiliary_context_consistency": {
+        "static_TF_same_geometry": true,
+        "max_ego_route_s_error_m": 7.105427357601002e-15,
+        "max_ego_lateral_m": 0.019610774350607735,
+        "route_ego_ticks_checked": 1200
+      },
+      "candidate_id": 9,
+      "confirmed_from_tick": 1004629,
+      "checked_through_tick": 1005681,
+      "confirmed_ticks": 1053,
+      "s_start_min": 52.0,
+      "s_start_max": 52.0,
+      "s_end_min": 58.0,
+      "s_end_max": 58.0,
+      "lateral_gap_min": 0.4915763857210178,
+      "lateral_gap_max": 0.4915763857210178,
+      "zero_gap_ticks": 0,
+      "lost_or_unconfirmed_ticks": 0,
+      "ego_points_removed_min": 1367,
+      "ego_points_removed_max": 1549,
+      "objects_evaluation": "not_applicable: LiDAR-only replay",
+      "gap_vs_map_absolute_error_m": 0.041576385721017795,
+      "s_interval_vs_map_error_m": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "latest_proposed14",
+      "status": "passed",
+      "bag": "share_20261111_rec.tar/closed_s2_d14_prop_rec_det",
+      "total_ticks": 689,
+      "first_tick": 1011032,
+      "last_tick": 1011720,
+      "checks": {
+        "all_target_frame_inputs_present": true,
+        "confirmed_target_van_found": true,
+        "same_id_and_s_interval_until_end": true,
+        "lateral_gap_point2_to_point5_until_end": true,
+        "new_ZoneInfo_every_tick": true
+      },
+      "blocked_by": [],
+      "school_ticks": 601,
+      "school_over_30_kmh_ticks": 0,
+      "csv": "latest_proposed14/ticks.csv",
+      "csv_sha256": "160120a1221c0fbeecd0ecfb2729fb58b952bcb2d9ffda9e11f2f0d87b10bd40",
+      "summary": "latest_proposed14/summary.json",
+      "command": [
+        "scripts/replay_recorded_release.py",
+        "--bag",
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s2_d14_prop_rec_det",
+        "--mode",
+        "lidar",
+        "--scenario",
+        "S2_14m",
+        "--source-label",
+        "share_20261111_rec.tar/closed_s2_d14_prop_rec_det",
+        "--context-bag",
+        "/workspace/drive_data/pp_bags/20261105_handoff/20261105_S2_d25m_vp2_seed1",
+        "--clock-from-ego",
+        "--output-root",
+        "/workspace/restore-review-20261111/recorded_release/v4_latest_proposed14"
+      ],
+      "ROS_DOMAIN_ID": 91,
+      "source_files_sha256": {
+        "/workspace/analysis_report/extracted/share_20261111_rec.tar/closed_s2_d14_prop_rec_det/closed_s2_d14_prop_rec_det_0.mcap": "f2064964b4bc5d82041e2bb3abed15f850d8362766b11fab4f2430c91664f158"
+      },
+      "auxiliary_context_consistency": {
+        "static_TF_same_geometry": true,
+        "max_ego_route_s_error_m": 3.552713678800501e-15,
+        "max_ego_lateral_m": 0.019610774350607735,
+        "route_ego_ticks_checked": 689
+      },
+      "candidate_id": 9,
+      "confirmed_from_tick": 1011179,
+      "checked_through_tick": 1011720,
+      "confirmed_ticks": 542,
+      "s_start_min": 52.0,
+      "s_start_max": 52.0,
+      "s_end_min": 58.0,
+      "s_end_max": 58.0,
+      "lateral_gap_min": 0.4915763857210178,
+      "lateral_gap_max": 0.4915763857210178,
+      "zero_gap_ticks": 0,
+      "lost_or_unconfirmed_ticks": 0,
+      "ego_points_removed_min": 1367,
+      "ego_points_removed_max": 1525,
+      "objects_evaluation": "not_applicable: LiDAR-only replay",
+      "gap_vs_map_absolute_error_m": 0.041576385721017795,
+      "s_interval_vs_map_error_m": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "checks": {
+    "brake_and_mask_pure": 35,
+    "brake_and_mask_ROS": 9,
+    "recovery_pure": 30,
+    "recovery_ROS": 14,
+    "default_regression": 48,
+    "colcon_packages": 8
+  },
+  "first_attempts": "Preserved failed actual replays in first_attempt/. Intermediate v3 replay was superseded/cancelled after a further source correction; not counted.",
+  "drive_data_unchanged": true
+}

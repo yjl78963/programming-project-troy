@@ -1,0 +1,117 @@
+# One lap of Town10 dressed as a school street (Kim Jaewon 12/15): same route and events as
+# lap_town10.yaml, plus props and children on the sidewalk (pp_bridge dressing.py).
+# One lap of Town10 through a school area (Kim Jaewon 12/14): the scenario events on one
+# continuous route, driven by the same stack (pp_bringup demo.launch.py, rule_stops:=true).
+# Route from scripts/find_lap.py (12/14 lab run): spawn 10, right turns at branch points
+# s 161.8 / 301.0 / 366.2; straights 0-97, 249-303, 326-368. After the third turn the route is
+# back on the start road (check_lap.py, 12/14 rules5: 0.84 m from the start at s 391), so the lap
+# is the block of three right turns and ends at s 380, just before the start point.
+#
+#   s   50   S8  van stopped in the ego lane -> LiDAR in-lane obstacle -> left lane, back after it
+#   s  167   S5  unsignalled crosswalk (after the first right turn): stop, 2 s, go
+#   s  189   S5  unsignalled crosswalk: stop, 2 s, go
+#   s  362   S6  school bus stopped at the kerb (after the second right turn): stop behind it 3 s,
+#                pass at <= 10 km/h
+# 12/15: with the bus at s 290 the supervisor latched both laps (rules6/rules7) at s 276 behind the
+# bus: a C3 person detection there had an unconfirmed position (DEPTH_SPREAD_TOO_LARGE), fusion held
+# the objects, risk sent nothing for 11 ticks (> response_grace_ticks 10) -> INPUT_MISSING_LATCH,
+# never released (reported to Lee). S2 (child behind a van) is not in the lap: the base stack does
+# not resume after that crossing (TRACK_NOT_REOBSERVED, also with Lee's draft PR 4); it runs on its own.
+#
+# The whole lap is a school zone (30 km/h). The stack does not read traffic signals (out of
+# scope), so the signalled junctions (crosswalks at s 316 / 368 / 383) are held green.
+# Speed-limit-30 signs do not exist in Town10: scenario 3 (sign) runs on Town01 (find_signs.py).
+id: LAP
+variant: town10_lap_zone6
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 4000
+
+traffic_lights: green
+
+route:
+  start_spawn_index: 10
+  turns: [right, right, right]
+  length: 380.0             # back on the start road at ~s 389 (612/690 m overlapped the start:
+                            # AMBIGUOUS_ROUTE_PROJECTION)
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 375.0, speed_limit: 8.33}
+
+rule_stops:
+  - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
+  - {kind: CROSSWALK, s: 188.0, dwell: 2.0}
+
+lane_change:
+  enabled: true
+  length: 30.0
+  return_after: 18.0        # m in the left lane after the shift, then back over the same length
+
+events:
+  - name: S8_van_in_lane
+    occluder:
+      blueprint: vehicle.mercedes.sprinter
+      s: 50.0
+      placement: ego_lane
+      spawn_dz: 0.3
+  - name: S6_school_bus
+    occluder:
+      blueprint: vehicle.mitsubishi.fusorosa
+      front_s: 362.0
+      lane_intrusion: 0.3     # stopped at the kerb, 0.3 m in the lane
+      physics: false          # 12/14 lab: with physics it rolled off the kerb (drift 7.6 m, roll -30 deg)
+      spawn_dz: 0.05
+
+school_dressing:
+  props:
+    # start street: benches, plant pots and bins on the sidewalk
+    - {blueprint: static.prop.bench01, s: 20.0, until_s: 80.0, every: 30.0, side: right, at: back, yaw: 180}
+    - {blueprint: static.prop.plantpot01, s: 15.0, until_s: 90.0, every: 15.0, side: right, at: back}
+    - {blueprint: static.prop.trashcan01, s: 35.0, side: right, at: back}
+    # after the first right turn (crosswalks at s 167 / 189): school front, guard chain along the
+    # back of the sidewalk, a small playground (swing, trampoline, swing couch)
+    - {blueprint: static.prop.chainbarrier, s: 200.0, until_s: 240.0, every: 2.5, side: right, at: back}
+    - {blueprint: static.prop.swing, s: 212.0, side: right, at: back, yaw: 90}
+    - {blueprint: static.prop.trampoline, s: 222.0, side: right, at: back}
+    - {blueprint: static.prop.swingcouch, s: 232.0, side: right, at: back, yaw: 90}
+    - {blueprint: static.prop.bench02, s: 205.0, until_s: 235.0, every: 15.0, side: left, at: back, yaw: 180}
+    # third street: bus stop beside the stopped school bus, vending machine, kiosk
+    - {blueprint: static.prop.busstop, s: 340.0, side: right, at: back, yaw: 180}
+    - {blueprint: static.prop.vendingmachine, s: 280.0, side: right, at: back, yaw: 180}
+    - {blueprint: static.prop.kiosk_01, s: 290.0, side: left, at: back}
+    # school-zone package (dorm build 12/15, installed in ~/carla/CarlaUE4/Content/SchoolZone):
+    # boards at the zone entrances facing the oncoming ego (yaw +180), yellow fence along the kerb
+    # in front of the shops / the playground. Spawned dz above the projected ground (ground: true).
+    - {blueprint: static.prop.schoolzoneboard, s: 10.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzoneboard, s: 150.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzoneboard, s: 300.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonefence, s: 20.0, until_s: 90.0, every: 2.0, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzonefence, s: 197.0, until_s: 243.0, every: 2.0, side: right, at: kerb, ground: true}
+    # v6 package (12/16): exit board, drop-off zone at the school bus, no-parking board by the S8 van
+    - {blueprint: static.prop.schoolzoneendboard, s: 375.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonedropoffmark, s: 345.0, place: road, lateral: 0.4, yaw: 180}
+    - {blueprint: static.prop.schoolzonedropoffboard, s: 352.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonenoparkboard, s: 45.0, side: right, at: kerb, yaw: 180, ground: true}
+    # v7 package (12/16): speed warning sign at the entry, enforcement CCTV by the S8 van, bollards
+    # along the kerb before both crosswalks, planters. All on the sidewalk lane found from the map
+    # (side/at), 0.4 m inside the kerb: nothing roadside may stand on the shoulder (LiDAR obstacle).
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonecctvpole, s: 56.0, side: right, at: kerb, yaw: -90, ground: true}
+    - {blueprint: static.prop.schoolzonebollard, s: 159.5, until_s: 165.5, every: 0.9, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzonebollard, s: 181.0, until_s: 186.5, every: 0.9, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzoneplanter, s: 100.0, until_s: 140.0, every: 8.0, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzoneplanter, s: 305.0, until_s: 330.0, every: 8.0, side: right, at: kerb, ground: true}
+  # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 0: the v6 marks
+  # read upside down from the ego at 180 (rules14 preview s020), unlike the old red patch
+  zone_marking:
+    s_start: 10.0
+    s_end: 375.0
+    entry_len: 30.0
+    crosswalks: [166.7, 188.0]
+    bus_stop_s: 350.0
+    speed_circle_every: 90.0
+    paint_yaw: 0.0
+  children: []

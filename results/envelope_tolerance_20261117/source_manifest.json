@@ -1,0 +1,20 @@
+{
+  "original_base": "e4673b7d68496065e14f5c1126013873575ef5ea",
+  "prerequisite_A": "c616273e44a397f515d0efb60b0145553b9d4f8a",
+  "local_branch": "feat/yongjae-s3-preview-20261117",
+  "target_remote_branch": "feat/yongjae-prototype-checkpoint",
+  "related_PR": 3,
+  "provider_control": "b9975a494a58b2d9b42fc40c055ad3819501e2b8",
+  "unit_passed": 106,
+  "ROS_passed": 16,
+  "launch_passed": 9,
+  "CARLA_run": false,
+  "source_sha256": {
+    "src/pp_planning/pp_planning/occlusion_creep.py": "2581c5ef0b1f85e656355f14ab201c39d9d5a0593049e6613c6cdd2617e247d7",
+    "src/pp_planning/pp_planning/presentation_creep_risk.py": "cb428a72ac00b0f73ca7177d045f981e007ab4755bb5cffb8f749621f5ae3377",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "22a1e67379c40adac89a47e6ae67277e3ce9948c21fd60a84f4bdac1c5ab77d4",
+    "scripts/replay_occlusion_preview.py": "7ade0e14805136aafc8c6318cb03393beb9915829aa3e8ccc9af6a8f30dd28c1",
+    "scripts/check_envelope_tolerance_ros.py": "0c3eb2d9e3b10e5c806f6779bb2a81b65db5057aaa842b1a566446f27b422d06",
+    "src/pp_planning/test/test_envelope_tolerance.py": "6b3a19be063630f9c09d98442b07599d524e4407a3a7432e650a1d4b7d954e29"
+  }
+}

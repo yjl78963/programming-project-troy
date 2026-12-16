@@ -1,0 +1,123 @@
+{
+  "status": "verified_from_uploaded_artifacts",
+  "date_kst": "2026-11-09",
+  "stage": "D51 notebook AEB P0 synthetic ROS",
+  "method": "aeb",
+  "case_count": 13,
+  "cases": [
+    {
+      "name": "actual_four_nodes_three_tick_startup_and_release",
+      "status": "passed"
+    },
+    {
+      "name": "tiny_negative_boundary_copy_and_duplicate",
+      "status": "passed"
+    },
+    {
+      "name": "confirmed_TTC_reaches_actual_supervisor",
+      "status": "passed"
+    },
+    {
+      "name": "urgent_during_startup_is_not_hidden",
+      "status": "passed"
+    },
+    {
+      "name": "missing_objects_latches_and_recovery_does_not_release",
+      "status": "passed"
+    },
+    {
+      "name": "mismatched_objects_never_become_clear",
+      "status": "passed"
+    },
+    {
+      "name": "actual_reverse_remains_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "nonfinite_speed_remains_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "first_observation_uncertainty_not_zero_velocity",
+      "status": "passed"
+    },
+    {
+      "name": "known_urgent_not_masked_by_uncertain_person",
+      "status": "passed"
+    },
+    {
+      "name": "estop_retains_priority",
+      "status": "passed"
+    },
+    {
+      "name": "actual_health_camera_loss_is_not_hidden",
+      "status": "passed"
+    },
+    {
+      "name": "explicit_unknown_velocity_guard_and_frozen_policy",
+      "status": "passed"
+    }
+  ],
+  "exact_HTML_match": true,
+  "uploaded_summary_sha256": "0858281d33241ab4a1bbafbe8490d081daca3c54d39e919bb4f9407de9981d1d",
+  "uploaded_html_sha256": "b8694412b6952a8282518fe32195a24956fbcc9ab8e4c162089248f8ea8488c1",
+  "input_sha256": {
+    "scripts/check_p0_aeb_ros.py": "ef1ee4de7421d32b25cfce7c0d2beb5f664767bfe88e6a10fe5112547e453bc7",
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_core.py": "438e7ba45c1c96faa675418e4798c1140aac5dcb11b52cd598386aca5ed79e02",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "09db0c6bbc1fddbcd92fae9fc2b5eb9805a203d7e9a9a303e95239b19d34dc2c",
+    "src/pp_safety/pp_safety/health_node.py": "6a3c2bd1f24e91e46d8d27fe8d712362cde63e1687071cd2218cb56a7b6ebf8a",
+    "src/pp_planning/pp_planning/supervisor_startup_trial.py": "6a450367248cb8306eb0a83d973b37bbca7b4df9aa9e770894219af8f4dfc696",
+    "src/pp_planning/pp_planning/supervisor_node.py": "e077fd7c21127128d942e52a8c2e17e6075ea766de832cfad9cac1c35532e67d",
+    "src/pp_planning/pp_planning/zone_info_node.py": "244ba4714be1c370f6f8a02246ccb19dc00da0be2fcec56afff9039d665c5521",
+    "src/pp_bringup/config/aeb_baseline.yaml": "26889251f1843bdb364fdd3ab23efe3fc3f65129bfaddaddaeb07c07e69efd20",
+    "src/pp_bringup/config/zone_manager.yaml": "8b899414df1c17a834834b0f7fd05198028c2f834d0eb911f4d40894400581ff",
+    "src/pp_msgs/msg/Object.msg": "2f234db13b552b79070a91b53842957cf9cea211ae3d9fa62def01eefef1f8fc",
+    "src/pp_bringup/launch/p0_aeb_trial.launch.py": "d167b2e551fcf1b2510ead0ac0d12ac16b15e3bd3a70617891fa162211b8ef33",
+    "scripts/check_health_ros.py": "19ac62d938d87565a3d141a819724b6222401966c36bf9693626f1fe0ca919c5",
+    "scripts/check_zone_ros.py": "6bfa5d1bee7ff3223ab9ade28758368ec96399e6678a948ceebb594112912fec",
+    "scripts/check_zone_info_ros.py": "04b2e7e26f0255deeea1bfec2a387fc844c4eff283cda4010c744509616daa57",
+    "scripts/p0_aeb_baseline.json": "4dc5442f52bae3530c6dbcefa47530fc340492f1e7060188186e813770b711df"
+  },
+  "reviewed_comment_only_sources": [
+    "src/pp_planning/pp_planning/supervisor_node.py"
+  ],
+  "normalizations": [
+    {
+      "reason": "AEB_EGO_SPEED_NORMALIZED",
+      "tick": 1,
+      "stamp_ns": 100050000000,
+      "raw_speed": -0.0001,
+      "used_speed": 0.0
+    },
+    {
+      "reason": "AEB_EGO_SPEED_NORMALIZED",
+      "tick": 2,
+      "stamp_ns": 100100000000,
+      "raw_speed": -0.05,
+      "used_speed": 0.0
+    },
+    {
+      "reason": "AEB_EGO_SPEED_NORMALIZED",
+      "tick": 3,
+      "stamp_ns": 100150000000,
+      "raw_speed": -0.0,
+      "used_speed": 0.0
+    }
+  ],
+  "three_tick_hold_and_next_tick_release_verified": true,
+  "TTC_request_and_target_verified": true,
+  "expected_error_stop_cases_verified": true,
+  "actual_ROS_nodes": [
+    "StartupSupervisor",
+    "SpeedToleranceAeb",
+    "HealthMonitor",
+    "ZoneInfoManager"
+  ],
+  "synthetic_inputs": true,
+  "C3_inference_run": false,
+  "Fusion_started": false,
+  "CARLA_closed_loop_run": false,
+  "real_braking_performance_verified": false,
+  "verification_limit": "Uploaded report, observations, source hashes and exact HTML checked; no independent execution on user laptop or research PC."
+}

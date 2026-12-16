@@ -1,0 +1,9 @@
+{
+  "stage": "D8-3",
+  "status": "user_reported_pass",
+  "marker": "DETECTION_BAG_CHECK_PASS",
+  "tests_run": 15,
+  "evidence": "User supplied laptop screenshot",
+  "laptop_log_contents_read_by_cloud": false,
+  "real_model_performance_evaluated": false
+}

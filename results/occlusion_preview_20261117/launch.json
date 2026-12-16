@@ -1,0 +1,25 @@
+[
+  {
+    "preview": "false",
+    "creep": "false",
+    "passed": true
+  },
+  {
+    "preview": "false",
+    "creep": "true",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "false",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "true",
+    "passed": true
+  },
+  {
+    "invalid_flag_rejected": true
+  }
+]

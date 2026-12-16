@@ -1,0 +1,316 @@
+"""Risk evaluator + traffic-rule stops (scenarios 5 and 6, Kim Jaewon 12/14).
+
+Runs the same risk class the presentation launch would run and lowers its speed request with
+rule_stop_core.RuleStopCore. Nothing in the risk class is changed: only the outgoing
+SpeedRequest is capped, so the rule can make the car slower, never faster.
+
+    python3 -m pp_integration.rule_risk --base pp_planning.presentation_creep_risk --ros-args ...
+
+Started by pp_bringup/launch/demo.launch.py (wraps presentation_trial.launch.py, so the
+hash-pinned integ.launch.py / risk_ctx.py are not touched).
+
+Bus recognition: the camera rule detector (/perception/rule_detections, a second yolo_detector
+with stock COCO weights, class "bus") must see a bus in bus_frames of the last bus_window_frames
+frames; the LiDAR stationary candidate beside the ego lane gives its position.
+
+Static stops come from the scenario file (rule_stops: list of {kind, s, dwell[, pass_speed,
+pass_until]}; scripts/find_crosswalks.py fills it from the CARLA map). School-bus stops are
+added at run time from the LiDAR stationary candidates in /planning/zone_info.
+Status (one JSON per tick with a cap or a transition): /planning/rule_status.
+"""
+import importlib
+import json
+import math
+import os
+import sys
+
+import rclpy
+import yaml
+from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+
+from .lane_obstacle_core import LaneObstacle
+from .rule_stop_core import RuleStopCore, SignLimit, lane_change_start
+
+BASES = {
+    'pp_planning.presentation_creep_risk': 'PresentationCreepRisk',
+    'pp_planning.presentation_risk': 'PresentationRisk',
+    'pp_integration.risk_ctx': 'RiskEvaluatorCtx',
+    'pp_integration.risk_ctx_p0': 'RiskEvaluatorCtxP0',
+}
+PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_stop=0.1,
+              rule_front=2.4, rule_rear=2.4, crosswalk_dwell=2.0, school_bus=True,
+              bus_length=12.0, bus_max_gap=4.0, bus_dwell=3.0, bus_pass_speed=2.78,
+              bus_class='bus', bus_min_score=0.5, bus_min_height_px=40.0, bus_frames=3,
+              bus_window_frames=5, lane_change=True, lane_change_length=30.0,
+              lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
+              sign_min_height_px=10.0, sign_frames=3, sign_limit=8.33,
+              lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
+              lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9)
+
+
+def make_class(base):
+    class RuleRisk(base):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            for name, value in PARAMS.items():
+                self.declare_parameter(name, value)
+            p = lambda n: self.get_parameter(n).value
+            self.rule = RuleStopCore(decel=float(p('rule_decel')), stop_margin=float(p('rule_stop_margin')),
+                                     v_stop=float(p('rule_v_stop')), front=float(p('rule_front')),
+                                     rear=float(p('rule_rear')), bus_length=float(p('bus_length')),
+                                     bus_max_gap=float(p('bus_max_gap')), bus_dwell=float(p('bus_dwell')),
+                                     bus_pass_speed=float(p('bus_pass_speed')))
+            self.school_bus = bool(p('school_bus'))
+            # a school bus is taller than a van: LiDAR roof height of the candidate (12/14 S2 run:
+            # rule_v1 called the 2.56 m sprinter a bus and the car stopped for a bus that was not there)
+            self.bus_min_top = float(p('bus_min_top_m'))
+            self._bus_heights = {}
+            path = os.path.expanduser(str(p('rule_scenario')))
+            stops = []
+            if path:
+                stops = (yaml.safe_load(open(path)) or {}).get('rule_stops') or []
+            for item in stops:
+                self.rule.add_static(str(item['kind']), float(item['s']),
+                                     float(item.get('dwell', p('crosswalk_dwell'))),
+                                     item.get('pass_speed'), item.get('pass_until'))
+            self.rule_pub = self.create_publisher(
+                DiagnosticArray, '/planning/rule_status',
+                QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE))
+            self._rule_ego = {}
+            # camera rule detector (second yolo_detector, demo.launch.py): bus boxes per frame
+            self.bus_class, self.bus_min_score = str(p('bus_class')), float(p('bus_min_score'))
+            self.bus_min_height = float(p('bus_min_height_px'))
+            self.bus_frames, self.bus_window = int(p('bus_frames')), int(p('bus_window_frames'))
+            self._bus_hits = []
+            # scenario 3: speed-limit-30 sign from the same camera rule detector (rule_v1 weights)
+            self.sign_class, self.sign_min_score = str(p('sign_class')), float(p('sign_min_score'))
+            self.sign_min_height, self.sign_frames = float(p('sign_min_height_px')), int(p('sign_frames'))
+            self._sign_hits = []
+            self.sign = SignLimit(limit=float(p('sign_limit')), decel=float(p('rule_decel')))
+            # scenario 8: lane-change request to the bridge (acted on only with lane_change.enabled
+            # in the scenario file and a same-direction lane on the left in the HD map)
+            from std_msgs.msg import Float64MultiArray
+            self.lane_change = bool(p('lane_change'))
+            self.lc_length, self.lc_margin = float(p('lane_change_length')), float(p('lane_change_margin'))
+            self.lc_sent, self.lc_last_reason = False, None
+            self.lc_pub = self.create_publisher(Float64MultiArray, '/planning/lane_change', QoSProfile(
+                depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+            self._Float64 = Float64MultiArray
+            # in-lane stationary obstacle from the LiDAR (lane_obstacle_core.py): lane change or stop
+            self.lane_obstacle = bool(p('lane_obstacle'))
+            self.lo_gap = float(p('lane_obstacle_gap'))
+            self.lc_min_length = float(p('lane_obstacle_min_length'))
+            self.lo = LaneObstacle(front=float(p('rule_front')), horizon=float(p('lane_obstacle_horizon')),
+                                   lidar_z=float(p('lidar_z')))
+            self.lo_clouds, self.lo_route, self.lo_last = {}, None, None
+            if self.lane_obstacle:
+                from nav_msgs.msg import Path
+                from sensor_msgs.msg import PointCloud2
+                from pp_planning.lidar_occluder_core import project_points
+                from pp_planning.zone_info_node import route_points
+                from pp_tracking.fusion_ros_adapter import xyz_array
+                self._project, self._route_points, self._xyz = project_points, route_points, xyz_array
+                self.create_subscription(Path, '/map/route', self._on_lo_route, QoSProfile(
+                    depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+                self.create_subscription(PointCloud2, '/ego/lidar/points', self._on_lo_points,
+                                         QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT))
+            from pp_msgs.msg import Detection2DArray
+            self.create_subscription(Detection2DArray, '/perception/rule_detections', self._on_rule_det,
+                                     QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE))
+            publish = self.request_pub.publish
+
+            def ruled(msg):
+                ego = self._rule_ego.pop(msg.tick, None)
+                if ego is not None:
+                    self._apply_rule(msg, ego)
+                publish(msg)
+            self.request_pub.publish = ruled
+            self.get_logger().info(f'rule stops: {len(stops)} static from {path or "-"}, '
+                                   f'school_bus={self.school_bus}, decel={self.rule.decel}')
+
+        def _on_rule_det(self, msg):
+            hit = any(d.class_name == self.bus_class and d.score >= self.bus_min_score
+                      and d.y_max-d.y_min >= self.bus_min_height for d in msg.detections)
+            self._bus_hits = (self._bus_hits+[hit])[-self.bus_window:]
+            sign = any(d.class_name == self.sign_class and d.score >= self.sign_min_score
+                       and d.y_max-d.y_min >= self.sign_min_height for d in msg.detections)
+            self._sign_hits = (self._sign_hits+[sign])[-self.bus_window:]
+
+        def _on_lo_route(self, msg):
+            try:
+                self.lo_route = self._route_points(msg)
+            except ValueError:
+                self.lo_route = None
+            self.lo.reset()
+
+        def _on_lo_points(self, msg):
+            key = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
+            self.lo_clouds[key] = msg
+            while len(self.lo_clouds) > 8:
+                del self.lo_clouds[min(self.lo_clouds)]
+
+        def _lane_obstacle(self, ego):
+            """(s_near, stationary, points) of the nearest obstacle in the ego corridor, or None."""
+            key = ego.header.stamp.sec*1_000_000_000+ego.header.stamp.nanosec
+            cloud = self.lo_clouds.pop(key, None)
+            if cloud is None or self.lo_route is None or len(self.lo_route) < 2:
+                return self.lo_last          # no new frame for this tick: keep the last result
+            q, o = ego.pose.orientation, ego.pose.position
+            try:
+                self.lo_last = self.lo.update(self._xyz(cloud, 200000), (o.x, o.y, o.z),
+                                              (q.x, q.y, q.z, q.w), ego.route_s, self.lo_route,
+                                              self._project)
+            except ValueError as error:
+                self.get_logger().warn(f'lane obstacle: {error}', throttle_duration_sec=5.0)
+                self.lo_last = None
+            return self.lo_last
+
+        def bus_seen(self):
+            return sum(self._bus_hits) >= self.bus_frames
+
+        def _lane_change(self, ego, zone):
+            s0, why = lane_change_start(ego.route_s, [
+                (o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions],
+                length=self.lc_length, margin=self.lc_margin, front=self.rule.front)
+            if s0 is None:
+                if why != self.lc_last_reason and why != 'NO_BLOCKING_OBSTACLE':
+                    self.get_logger().info(f'lane change: {why} at ego s={ego.route_s:.1f}')
+                self.lc_last_reason = why
+                return
+            self.lc_sent = True
+            self.lc_pub.publish(self._Float64(data=[float(s0), float(self.lc_length)]))
+            self.get_logger().info(f'lane change requested: obstacle {why} blocks the lane, shift '
+                                   f'from s={s0:.1f} over {self.lc_length:.0f} m (ego s={ego.route_s:.1f})')
+
+        def on_ego(self, msg):
+            self._rule_ego[msg.tick] = msg
+            if len(self._rule_ego) > 50:
+                for tick in sorted(self._rule_ego)[:-50]:
+                    del self._rule_ego[tick]
+            return super().on_ego(msg)
+
+        def _apply_rule(self, msg, ego):
+            t = ego.header.stamp.sec+ego.header.stamp.nanosec*1e-9
+            added = []
+            zone = self.message('zone', ego.tick)
+            obstacle = self._lane_obstacle(ego) if self.lane_obstacle else None
+            if zone is not None:
+                if self.school_bus:
+                    occl = [(o.obstacle_id, o.s_start, o.s_end, o.lateral_gap) for o in zone.occlusions]
+                    seen = self.bus_seen()
+                    if seen and self.lane_obstacle:
+                        tall = []
+                        for o in occl:
+                            # the candidate body: |lateral| from its near edge (1.0+gap) 2 m outward (bus 2.5 m wide)
+                            n, ds, dl = self.lo.tall_in(o[1], o[1]+12.0, max(0.0, 0.8+o[3]), 3.0+o[3],
+                                                        self.bus_min_top, 4.5)
+                            best = self._bus_heights.get(o[0], (0, 0.0, 0.0))
+                            self._bus_heights[o[0]] = (max(best[0], n), max(best[1], ds), max(best[2], dl))
+                            n, ds, dl = self._bus_heights[o[0]]
+                            ok = n >= 5 and (ds >= 1.5 or dl >= 1.0)
+                            if ok:
+                                tall.append(o)
+                            key = ('logged', o[0])
+                            if key not in self._bus_heights and (ok or o[1]-(ego.route_s+self.rule.front) < 15.0):
+                                self._bus_heights[key] = True
+                                self.get_logger().info(
+                                    f'bus check: camera bus, LiDAR candidate {o[0]} at s={o[1]:.1f}: {n} returns '
+                                    f'{self.bus_min_top:.1f}-4.5 m high, {ds:.1f} m long x {dl:.1f} m wide -> '
+                                    f'{"school bus" if ok else "too low for a bus (van?)"}')
+                        occl = tall
+                    added = self.rule.observe_occlusions(ego.route_s, occl, seen)
+                if self.lane_change and not self.lc_sent:
+                    self._lane_change(ego, zone)
+            cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
+            if obstacle is not None:
+                s_near, still, n, vehicle = obstacle
+                if still and vehicle and self.lane_change and not self.lc_sent:
+                    occl = [('LIDAR_LANE', s_near, s_near+6.0, 0.0)]
+                    for length in (self.lc_length, 0.5*(self.lc_length+self.lc_min_length), self.lc_min_length):
+                        s0, why = lane_change_start(ego.route_s, occl, length=length,
+                                                    margin=self.lc_margin, front=self.rule.front)
+                        if s0 is not None:
+                            self.lc_sent = True
+                            self.lc_pub.publish(self._Float64(data=[float(s0), float(length)]))
+                            self.get_logger().info(
+                                f'lane change requested: stationary obstacle in the lane at s={s_near:.1f} '
+                                f'({n} LiDAR points), shift from s={s0:.1f} over {length:.0f} m '
+                                f'(ego s={ego.route_s:.1f} v={ego.speed:.2f})')
+                            break
+                    else:
+                        if why != self.lc_last_reason:
+                            self.get_logger().info(f'lane change: {why} (obstacle s={s_near:.1f}, ego s={ego.route_s:.1f})')
+                        self.lc_last_reason = why
+                # stop behind it unless the lane is changed (then it leaves the corridor)
+                d = s_near-self.lo_gap-(ego.route_s+self.rule.front)
+                ocap = math.sqrt(2.0*self.rule.decel*max(0.0, d-self.rule.stop_margin))
+                ocap = 0.0 if ocap < 0.3 else ocap
+                if cap is None or ocap < cap:
+                    cap, reason = ocap, f'RULE_LANE_OBSTACLE d={d:.1f}{" still" if still else ""}'
+            sign_seen = sum(self._sign_hits) >= self.sign_frames
+            school = zone is not None and zone.zone_type == 1
+            next_school = zone is not None and zone.next_speed_limit <= self.sign.limit+0.01 \
+                and zone.next_speed_limit > 0 and zone.dist_to_next_zone < 60.0
+            first = self.sign.seen is None and sign_seen
+            sign_cap, sign_reason, agrees = self.sign.update(t, ego.route_s, ego.speed, sign_seen,
+                                                            school, next_school)
+            if first:
+                self.get_logger().info(f'speed limit 30 sign confirmed at ego s={ego.route_s:.1f} '
+                                       f'v={ego.speed:.2f}, map school zone '
+                                       f'{"here" if school else "ahead" if next_school else "not on the map"}')
+            if sign_reason == 'RULE_SIGN30_END':
+                self.get_logger().info(f'speed limit 30 cap released at ego s={ego.route_s:.1f}')
+            if sign_cap is not None and (cap is None or sign_cap < cap):
+                cap, reason = sign_cap, sign_reason
+            applied = cap is not None and cap < msg.speed
+            if applied:
+                msg.speed, msg.reason = float(cap), f'{reason}; {msg.reason}'
+            for stop in added:
+                self.get_logger().info(f'school bus stop added: stop_s={stop.stop_s:.1f} '
+                                       f'pass_until={stop.pass_until_s:.1f} key={stop.key}')
+            for event in events:
+                self.get_logger().info(f'rule {event[0]} {event[1]}: {event[2]} -> {event[3]} '
+                                       f'd={event[4]} t={event[5]}')
+            if cap is not None or events or added or first:
+                st = DiagnosticStatus(name='rule_stop', message=reason or '', values=[
+                    KeyValue(key='tick', value=str(ego.tick)),
+                    KeyValue(key='json', value=json.dumps(dict(
+                        tick=ego.tick, route_s=round(ego.route_s, 2), speed=round(ego.speed, 3),
+                        cap=None if cap is None else round(cap, 3), applied=applied,
+                        bus_seen=self.bus_seen() if self.school_bus else None,
+                        sign_seen=sign_seen, sign_map_agrees=agrees,
+                        events=[list(map(str, e)) for e in events],
+                        stops=[(s.kind, round(s.stop_s, 1), s.state) for s in self.rule.stops])))])
+                out = DiagnosticArray(status=[st])
+                out.header = ego.header
+                self.rule_pub.publish(out)
+    return RuleRisk
+
+
+def main():
+    args = list(sys.argv[1:])
+    base_module = 'pp_planning.presentation_creep_risk'
+    if '--base' in args:
+        i = args.index('--base')
+        base_module = args[i+1]
+        del args[i:i+2]
+    if base_module not in BASES:
+        raise SystemExit(f'unknown --base {base_module}')
+    base = getattr(importlib.import_module(base_module), BASES[base_module])
+    rclpy.init(args=[sys.argv[0], *args])
+    node = None
+    try:
+        node = make_class(base)()
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if node is not None:
+            node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,73 @@
+LOG_FILE=/workspace/restore-review-20261111/release_recovery_v4/integration_recovery.us6uzP.log
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.020s
+
+OK
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+OK
+[INFO] [1794364472.765631853] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Supervisor_rebound_inclusive_point_two_and_raw_copy:passed
+[INFO] [1794364473.133296086] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Supervisor_true_reverse_still_latches:passed
+[INFO] [1794364473.383900192] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=rebound_recovers_after_transient_loss_and_policy_is_frozen:passed
+[INFO] [1794364473.797279985] [supervisor]: method=proposed; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=estop_is_not_released_by_rebound_normalization:passed
+[INFO] [1794364474.076963268] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364474.079287726] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794364474.097186271] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364474.099550809] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364474.198699661] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794364474.202155667] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 5.25 m / left 1.75 m from lane centre
+INTEGRATION_RECOVERY_CASE=Risk_and_Supervisor_share_rebound_boundary:passed
+[INFO] [1794364474.447549985] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364474.451441712] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364474.460795909] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364474.461913216] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364474.493975824] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_point_0303_pitch_and_rebound_now_publish:passed
+[INFO] [1794364474.700563381] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364474.702712277] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364474.712008368] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364474.712840649] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364474.737509766] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_pitch_above_point_05_still_withheld:passed
+[INFO] [1794364475.765287116] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364475.768833767] [supervisor]: method=aeb; waiting for /ego/state
+[INFO] [1794364475.778622051] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364475.780169300] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364475.811073700] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+INTEGRATION_RECOVERY_CASE=AEB_first_observation_uncertainty_returns_stop_not_missing:passed
+[INFO] [1794364476.028781714] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364476.080960286] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+INTEGRATION_RECOVERY_CASE=rear_face_provisional_ZoneInfo_every_tick_then_same_confirmed_ID:passed
+[INFO] [1794364476.577827011] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364476.629520448] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+INTEGRATION_RECOVERY_CASE=moving_clusters_publish_provisional_without_claiming_stationary:passed
+[INFO] [1794364477.293876219] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364477.345302200] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+INTEGRATION_RECOVERY_CASE=missing_sensor_does_not_publish_empty_ZoneInfo:passed
+[INFO] [1794364477.404687346] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364477.457046459] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+[WARN] [1794364477.457983467] [zone_manager]: ValueError:INVALID_POINTCLOUD_LAYOUT: zone request withheld
+INTEGRATION_RECOVERY_CASE=malformed_sensor_does_not_publish_empty_ZoneInfo:passed
+[INFO] [1794364477.514677839] [health_monitor]: waiting for ego, camera and lidar; time limits are provisional
+[INFO] [1794364477.517835880] [supervisor]: method=proposed; waiting for /ego/state
+[INFO] [1794364477.527578297] [zone_manager]: waiting for /map/zones and /ego/state
+[INFO] [1794364477.528712629] [zone_manager]: map candidates enabled; waiting for route and obstacle map
+[INFO] [1794364477.561826938] [risk_evaluator]: waiting for inputs; missing rule/profile providers remain UNKNOWN
+[INFO] [1794364477.563741485] [risk_evaluator]: providers: rule=False, profile(rear=3.0, half_width=1.0, source=map), road edge right 1.75 m / left 5.25 m from lane centre
+[INFO] [1794364477.568990696] [zone_manager]: waiting for /map/zones and /ego/state
+[WARN] [1794364477.574579365] [zone_manager]: ValueError:LIDAR_NOT_CURRENT: zone request withheld
+INTEGRATION_RECOVERY_CASE=provisional_LiDAR_Risk_Supervisor_no_response_gap_and_child_priority:passed
+[INFO] [1794364478.035664111] [fusion_tracker]: waiting for ROS inputs; scope=synthetic_fixture
+[INFO] [1794364478.048868803] [aeb_baseline]: synthetic-stage AEB; waiting for ego, objects and zone_info
+[INFO] [1794364478.051439829] [supervisor]: method=aeb; waiting for /ego/state
+INTEGRATION_RECOVERY_CASE=Fusion_to_AEB_to_Supervisor_partial_hold_and_recovery:passed
+REPORT_HTML=/workspace/restore-review-20261111/release_recovery_v4/integration_recovery_kuulyfpi/index.html
+RESULT_DIR=/workspace/restore-review-20261111/release_recovery_v4/integration_recovery_kuulyfpi
+INTEGRATION_RECOVERY_CHECK_PASS

@@ -1,0 +1,59 @@
+{
+  "historical_snapshot": true,
+  "superseded_by": "results/recorded_replay_20261112/summary.json",
+  "status": "BLOCKED_REAL_BAG_ACCESS",
+  "real_replays_completed": 0,
+  "drive_latest_updates_checked": false,
+  "Google_Drive_connector_tools_available": false,
+  "HTTP_request_host": "drive.google.com",
+  "HTTP_CONNECT_status": 403,
+  "server": "envoy",
+  "network_domain_draft_saved": true,
+  "network_domain_draft_applied": false,
+  "ready_for_CARLA_retest": false,
+  "remote_code_push_performed": false,
+  "cases": [
+    {
+      "archive": "share_20261110_lidar.tar",
+      "run": "S3",
+      "mode": "lidar",
+      "target_tick_window": null,
+      "status": "NOT_RUN_INPUT_UNAVAILABLE",
+      "archive_sha256": null,
+      "ticks_csv": null
+    },
+    {
+      "archive": "share_20261111_rec.tar",
+      "run": "S3",
+      "mode": "lidar",
+      "target_tick_window": null,
+      "status": "NOT_RUN_INPUT_UNAVAILABLE",
+      "archive_sha256": null,
+      "ticks_csv": null
+    },
+    {
+      "archive": "share_20261110_aeb_audit.tar",
+      "run": "AEB14m",
+      "mode": "aeb",
+      "target_tick_window": [
+        273054,
+        273070
+      ],
+      "status": "NOT_RUN_INPUT_UNAVAILABLE",
+      "archive_sha256": null,
+      "ticks_csv": null
+    },
+    {
+      "archive": "share_20261111_rec.tar",
+      "run": "AEB14m",
+      "mode": "aeb",
+      "target_tick_window": [
+        1008255,
+        1008270
+      ],
+      "status": "NOT_RUN_INPUT_UNAVAILABLE",
+      "archive_sha256": null,
+      "ticks_csv": null
+    }
+  ]
+}

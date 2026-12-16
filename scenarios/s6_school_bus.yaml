@@ -1,0 +1,43 @@
+# S6 school bus (Kim Jaewon 12/14): Road Traffic Act art. 51: a children's school bus is stopped in
+# the outer lane; the ego in the next lane stops briefly before the bus rear, then passes at
+# <= 10 km/h. Same scene as s6_bus.yaml without the child, so only the bus rule acts.
+# Bus recognition: LiDAR stationary candidate >= 8 m long beside the ego lane (rule_risk.py).
+# Run with pp_bringup demo.launch.py, left_lanes:=0 right_lanes:=1.
+# S6 (bus): a large vehicle stopped in the outer lane (bus stop / delivery stop); the ego drives
+# in the inner lane (route.lane_shift: 1), the child steps out past its front end and crosses
+# the outer lane into the ego lane. Same road, zone and occluder front position as S2.
+# The child walks one lane further than in S2, so the trigger distance is larger to keep the same
+# conflict timing as S2 d8m at 8.33 m/s.
+# S2: ~2.8 m to the ego path; here bus bbox 3.94 m wide -> child starts 5.8 m right of the ego lane center.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+id: S6
+variant: school_bus
+road_env: R3              # Town10 road 7: 2 lanes each way; ego in the inner lane, occluder in the outer lane
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  lane_shift: 1           # inner lane (one lane left of the S2 lane)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mitsubishi.fusorosa
+  front_s: 58.0           # front end; same crossing line as S2 (S2 log: "front s=..."; adjust if it differs)
+  placement: right_lane   # centered in the outer lane
+  physics: true
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: false
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 16.0  # see header
+  speed: 2.0
+  cross_distance: 9.5     # outer lane + ego lane

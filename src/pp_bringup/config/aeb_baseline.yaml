@@ -1,0 +1,17 @@
+aeb_baseline:
+  ros__parameters:
+    use_sim_time: true
+    reply_timeout: 0.6
+    max_sensor_delay: 0.3
+    ttc_threshold: 1.5
+    front_offset: 2.0
+    rear_offset: 2.0
+    ego_half_width: 1.0
+    pedestrian_radius: 0.3
+    lateral_margin: 0.2
+    min_confidence: 0.5
+    min_points: 3
+    min_age: 2
+    max_yaw_rate: 0.01
+    max_tilt: 0.02
+    max_height_difference: 0.5

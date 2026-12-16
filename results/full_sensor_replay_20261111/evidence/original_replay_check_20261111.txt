@@ -1,0 +1,61 @@
+=== closed_s3_prop_replay
+1011 | 38.2 | 8.027 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+1016 | 40.12 | 7.134 |  | OCCLUSION_STOP_BOUND | 7.257 | risk | READY
+1038 | 45.91 | 4.995 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+1041 | 46.63 | 4.536 |  | OCCLUSION_STOP_BOUND | 4.637 | risk | READY
+1050 | 48.35 | 3.421 |  | OCCLUSION_STOP_BOUND | 3.802 | risk | READY
+1056 | 49.35 | 3.3 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+1059 | 49.83 | 2.9 |  | OCCLUSION_STOP_BOUND | 3.004 | risk | READY
+1075 | 51.57 | 1.947 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+1077 | 51.76 | 1.725 |  | OCCLUSION_STOP_BOUND | 1.797 | risk | READY
+1100 | 52.71 | 1.147 |  | STOPPING_ENVELOPE_EXCEEDED | 0.0 | risk | READY
+1101 | 52.74 | 0.192 |  | OCCLUSION_STOP_BOUND | 1.07 | risk | READY
+1108 | 52.85 | 0.407 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+1150 | 53.76 | 0.191 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+1250 | 55.76 | 0.439 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+1350 | 57.87 | 0.919 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+1450 | 59.92 | 0.257 |  | OCCLUSION_CREEP_BOUND | 1.0 | risk | READY
+1505 | 60.97 | 0.579 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+1550 | 65.84 | 4.066 |  | NO_KNOWN_RESTRICTION | 8.33 | risk | READY
+1650 | 96.24 | 2.754 |  | NO_KNOWN_RESTRICTION | 12.0 | risk | READY
+1679 | 98.44 | 0.008 |  | NO_KNOWN_RESTRICTION | 12.0 | risk | READY
+Duration:          424.479386141s
+                   Topic: /map/zones | Type: pp_msgs/msg/ZoneMap | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 830 | Serialization Format: cdr
+                   Topic: /ego/camera/front/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 830 | Serialization Format: cdr
+                   Topic: /map/route | Type: nav_msgs/msg/Path | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 830 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+=== closed_s2_d14_aeb_replay
+4410 | 53.41 | 7.704 | 5.38 |  | 0.0 | aeb_baseline | RESPONSE_RECOVERED:aeb_baseline
+4411 | 53.79 | 7.434 | 4.99 |  | 0.0 | aeb_baseline | READY
+4412 | 54.15 | 7.208 | 4.61 |  | 0.0 | aeb_baseline | READY
+4413 | 54.5 | 6.904 | 4.25 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=1
+4414 | 54.84 | 6.688 | 3.9 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=2
+4415 | 55.15 | 5.952 | 3.57 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=3
+4416 | 55.43 | 5.408 | 3.27 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=4
+4417 | 55.66 | 4.072 | 3.03 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=5
+4418 | 55.82 | 2.745 | 2.84 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=6
+4419 | 55.91 | 1.436 | 2.73 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=7
+4420 | 55.95 | 0.245 | 2.67 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=8
+4421 | 55.95 | -0.002 | 2.66 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=9
+4422 | 55.95 | -0.01 | 2.65 |  | 0.0 | supervisor | INPUT_MISSING_GRACE:aeb_baseline;count=10
+4423 | 55.95 | -0.013 | 2.63 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+4512 | 55.96 | -0.0 | 3.81 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+4612 | 55.96 | -0.0 | 4.26 |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+4712 | 55.96 | 0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+4812 | 55.96 | -0.0 |  |  | 0.0 | supervisor | INPUT_MISSING_LATCH:aeb_baseline;count=11;budget=expired
+4838 | 55.96 | 0.0 |  |  |  |  | 
+min gt_child_dist = 2.63
+Duration:          352.546641909s
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/lidar/points | Type: sensor_msgs/msg/PointCloud2 | Count: 627 | Serialization Format: cdr
+                   Topic: /planning/aeb_status | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 626 | Serialization Format: cdr
+                   Topic: /map/route | Type: nav_msgs/msg/Path | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 627 | Serialization Format: cdr
+                   Topic: /map/zones | Type: pp_msgs/msg/ZoneMap | Count: 1 | Serialization Format: cdr
+                   Topic: /ego/camera/front/image_raw | Type: sensor_msgs/msg/Image | Count: 627 | Serialization Format: cdr
+closed_s3_prop_replay.csv: zone_type 값 {'0': 144, '1': 686}
+  스쿨존 686틱 (시작 s 10.19), 최고 29.61 km/h (tick 981, s 26.05), 30.0 초과 0틱 → PASS
+closed_s2_d14_aeb_replay.csv: zone_type 값 {'0': 87, '1': 540}
+  스쿨존 540틱 (시작 s 10.18), 최고 29.61 km/h (tick 4342, s 26.04), 30.0 초과 0틱 → PASS

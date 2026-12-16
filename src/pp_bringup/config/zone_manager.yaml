@@ -1,0 +1,15 @@
+zone_manager:
+  ros__parameters:
+    use_sim_time: true
+    # Development values; vehicle braking capability is not yet measured.
+    default_limit: 12.0
+    decel: 2.0
+    buffer_distance: 2.0
+    # Keep at or below the Supervisor response budget, currently 0.8 s.
+    reply_timeout: 0.8
+    occluder_source: map
+    # Geometry test values; replace with measured vehicle width before integration.
+    ego_half_width: 1.0
+    occlusion_margin: 0.0
+    # Match Risk rear_offset + pass_margin; these are test dimensions.
+    occlusion_rear_buffer: 3.0

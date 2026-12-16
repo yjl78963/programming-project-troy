@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "verified_date_kst": "2026-11-09",
+  "revision": "d08ad5876a8197c1c97cbf3cfcffe8e9abd20e46",
+  "control_revision": "f0494ebe590428d60d75705ca570b2e7653aedd4",
+  "reported_cases": 48,
+  "materialized_control_files_verified": 11,
+  "html_exact_match": true,
+  "reported_original_source_unchanged": true,
+  "child_summary_sha256_recorded": "0a460067fa5e96eaceddadfab03d0069a9c82c14d8d7134b335d3a856844edf1",
+  "child_summary_uploaded": false,
+  "original_before_after_uploaded": false,
+  "CARLA_started": false,
+  "raw_upload_sha256": "5c299ca8029ec07e5c276e1bd02a4c827ebaa727633b2d3d37472f85be6c0889",
+  "html_upload_sha256": "4cc915724cfd970524f3b2dd7a62e105354f2b6574913b59baabed4f6eb0bf77",
+  "CARLA_installation_user_answer": "not installed or unsure",
+  "next_step": "Collect current laptop hardware and CARLA installation context; no software installation or simulation"
+}

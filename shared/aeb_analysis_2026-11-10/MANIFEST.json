@@ -1,0 +1,19 @@
+{
+  "package": "aeb_analysis_tools_20261110",
+  "analysis_source_revision": "42f5b1c9eee3809de8b330e45f614a5405162398",
+  "vehicle_source_revision_unchanged": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760",
+  "source_files_fetched_into_new_tools_directory": true,
+  "actual_recording_included": false,
+  "payload_files_sha256": {
+    "README.md": "0f2a0401ed4e9af078f043fd97f18e9b0ce0a4db71fd56fcfe7aa09e62110989",
+    "RUN_AEB_ANALYSIS.sh": "4b3c8c3f15df8b7c66b10f4b768337873e2afde2753254909452cdd1256b1536",
+    "VERIFICATION.json": "69c005aa3f05ba151d727e9b949db4f1a59f1a4efff6019cb7ebc0341b705806"
+  },
+  "analysis_source_files_sha256": {
+    "scripts/audit_aeb_attitude.py": "61d9d5aa76bef2ac7572ab43f54cde9cf4db6855a0f5215edaef7857b33a7a91",
+    "scripts/export_aeb_audit_input.py": "609f6cb0fe5d9d04a12a574645064418388351c038e0a2fe33d01ef988cce833",
+    "src/pp_safety/pp_safety/aeb_attitude_audit.py": "dae80a621f0fb0c93c2a651e624aa292ab10d3c554eed7f78358150f07400473",
+    "scripts/run_aeb_input_export.sh": "f1cc24f8d6d490805a4467f0d69e357003ec7f5cbd7361303f030b7e50833631",
+    "scripts/check_aeb_audit_io.py": "2abb5ad1df7010ded343f9be55d4432e23cdbbc4914e3cef0e003741518d2d20"
+  }
+}

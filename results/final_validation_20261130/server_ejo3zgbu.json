@@ -1,0 +1,34 @@
+{
+  "status": "error",
+  "installer_sha256": "bf4931151e4c4a4399456ebfdccfc18f417cc483d7a6a5cb17de7cdfb17f26b4",
+  "CARLA_server_started": false,
+  "ROS_nodes_started": false,
+  "whole_pipeline_ready": false,
+  "S2_stop_validated": false,
+  "CARLA_C3_smoke_memory_validated": false,
+  "smoke_map": "Town02",
+  "server_arguments": [
+    "/Game/Carla/Maps/Town02",
+    "-quality-level=Low",
+    "-RenderOffScreen",
+    "-nosound",
+    "-ResX=640",
+    "-ResY=360",
+    "-benchmark",
+    "-fps=20",
+    "-carla-rpc-port=2000"
+  ],
+  "scope": "Owned server installation and small-map/black-image GPU smoke only",
+  "nvidia_gpus": [
+    "NVIDIA GeForce GTX 1650 Ti, 4096, 580.178.04"
+  ],
+  "GPU_report_sha256": "8310ea7c79a79363e92684793dd20039a0679434689d6d363b58da17225b2d10",
+  "gpu_python": "/home/jaey/pp_venvs/detector_gpu_aeb_5pcikvjt/bin/python",
+  "phase": "preflight",
+  "CPU_environment_unchanged": true,
+  "GPU_environment_unchanged": true,
+  "original_source_unchanged": true,
+  "original_ROS_overlay_unchanged": true,
+  "interrupted": false,
+  "error": "ValueError: MISSING_RUNTIME_LIBRARIES:libomp5:use --install-runtime-libs"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "cloud_verified_user_preflight_pending",
+  "date_kst": "2026-11-08",
+  "source_sha256": {
+    "src/pp_bringup/launch/p0_core_trial.launch.py": "b1bc3b6566ae10b7c9f058cd3c8f099d13a2b670dea13933f0394df814571cb9",
+    "scripts/prepare_p0_launch.py": "255bea38c861259268c723290b718659fa13dd8546371f246b2f7f00d0e7c678",
+    "scripts/run_p0_launch_preflight.sh": "6729dad058975bcac9e2a76716bb1ba820b9bb40b340d72eba38a3367d9ca4b8"
+  },
+  "launch_smoke": {
+    "status": "passed",
+    "actual_launch_processes": 4,
+    "virtualenv_executable_preserved": true,
+    "invalid_geometry_rejected": true,
+    "unique_publishers_checked": true,
+    "trial_parameters_checked": true,
+    "synthetic_three_tick_hold_and_next_tick_release": true,
+    "actual_bag_or_C3_run": false,
+    "targets": [
+      {
+        "tick": 1,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 2,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 3,
+        "speed": 0.0,
+        "emergency": false
+      },
+      {
+        "tick": 4,
+        "speed": 12.0,
+        "emergency": false
+      }
+    ]
+  },
+  "preflight_validation": {
+    "status": "passed",
+    "case_count": 9,
+    "cases": [
+      {
+        "name": "missing_bag_does_not_fabricate_readiness",
+        "status": "passed"
+      },
+      {
+        "name": "reviewed_model_SHA_without_loading",
+        "status": "passed"
+      },
+      {
+        "name": "no_ROS_nodes_or_model_imports",
+        "status": "passed"
+      },
+      {
+        "name": "metadata_and_storage_file_presence_checked",
+        "status": "passed"
+      },
+      {
+        "name": "missing_required_bag_topic_is_pending",
+        "status": "passed"
+      },
+      {
+        "name": "bag_path_escape_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "changed_D46_source_hash_blocks_core",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_model_hash_is_pending",
+        "status": "passed"
+      },
+      {
+        "name": "existing_source_and_config_files_preserved",
+        "status": "passed"
+      }
+    ],
+    "fixtures_are_metadata_only": true,
+    "actual_MCAP_parsing_or_inference": false
+  },
+  "preflight_report_core_ready": true,
+  "artifact_dir": "/workspace/artifacts/day47_cloud_checks",
+  "user_laptop_D47_completed": false,
+  "actual_user_bag_replayed": false,
+  "C3_model_loaded": false,
+  "inference_run": false,
+  "CARLA_closed_loop_run": false,
+  "full_bag_launch_prepared": false
+}

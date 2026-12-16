@@ -1,0 +1,30 @@
+{
+  "checked_at_kst": "2026-11-10T19:42:22.638823+09:00",
+  "control_revision": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "new_control_files": [
+    "src/pp_bridge/pp_bridge/controller.py"
+  ],
+  "four_protected_integration_files_changed": false,
+  "PR3_state": "open",
+  "PR3_merged": false,
+  "new_team_comment_ids": [
+    6762221968,
+    6763235742,
+    6763801920,
+    6764116643
+  ],
+  "latest_request": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6764116643",
+  "latest_reported_results": 11,
+  "raw_originals_independently_audited": false,
+  "today_priority": [
+    "Opt-in side-occlusion creep first",
+    "LiDAR occluder candidates second",
+    "Update 11-result presentation/version notes",
+    "Read-only AEB braking attitude audit"
+  ],
+  "new_trial_revision": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760",
+  "new_trial_pure_cases": 34,
+  "new_trial_ROS_cases": 16,
+  "legacy_regression_cases": 48,
+  "live_creep_or_lidar_results_received": false
+}

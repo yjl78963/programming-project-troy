@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "enabled": "false",
+      "speed": "3.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "1.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "1.5",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "2.",
+      "status": "passed"
+    },
+    {
+      "enabled": "true",
+      "speed": "3.",
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "recovery_ticks": 1,
+      "status": "passed"
+    },
+    {
+      "method": "proposed",
+      "recovery_ticks": 5,
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "recovery_ticks": 1,
+      "status": "passed"
+    },
+    {
+      "method": "aeb",
+      "recovery_ticks": 5,
+      "status": "passed"
+    }
+  ]
+}

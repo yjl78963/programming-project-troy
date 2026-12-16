@@ -1,0 +1,7 @@
+status,scenario,method,response_grace,trial_revision,control_revision,conf,realtime_rate,scenario_sha256,seed,controller,half,full_command,baseline_off_reference,first_missing_tick,missing_count,recovery_tick,persistent_latch,stop_reason,collision,restarted,min_distance_m,installation_json,precheck_summary,csv_path,trace_dir,video_path,notes
+PENDING,s3_occlusion_only.yaml,proposed,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,
+PENDING,s2_parked_crossing_d4.5m.yaml,proposed,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,
+PENDING,s2_parked_crossing_d14m.yaml,proposed,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,
+PENDING,s3_occlusion_only.yaml,aeb,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,
+PENDING,s2_parked_crossing_d4.5m.yaml,aeb,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,
+PENDING,s2_parked_crossing_d14m.yaml,aeb,true,4bd1995bab3876cacdfa900346823d64dbd128b1,622932216002fd72b6b7cc7a9f5217ecc86e65bb,0.7,0.1,,,,,,,,,,,,,,,,,,,,

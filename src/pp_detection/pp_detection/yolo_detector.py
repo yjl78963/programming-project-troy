@@ -51,6 +51,11 @@ class YoloDetector(Node):
         LOGGER.setLevel(logging.ERROR)  # silence per-frame deprecation warnings
         path = os.path.expanduser(p('model'))
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) and not os.path.basename(path).startswith('yolo'):
+            # only stock weights (yolo11n.pt ...) are downloaded; our fine-tuned ones are not in git
+            raise RuntimeError(f'model {path} not found: copy the fine-tuned weights there '
+                               f'(c3: pp_runs/c3_coco/weights/best.pt -> ~/pp_models/carla_c3_v1.pt) '
+                               f'or run with model:=~/pp_models/yolo11n.pt')
         self.model = YOLO(path)
         names = self.model.names
         want = set(p('classes'))

@@ -1,0 +1,8 @@
+{
+  "stage": "D9-3 driving metrics core",
+  "evidence_type": "user_provided_terminal_screenshot",
+  "reported_tests": 18,
+  "reported_marker": "DRIVING_METRICS_CORE_CHECK_PASS",
+  "raw_laptop_report_reviewed": false,
+  "actual_driving_performance_evaluated": false
+}

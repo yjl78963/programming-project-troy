@@ -1,0 +1,18 @@
+Starting >>> pp_msgs
+Finished <<< pp_msgs [0.45s]
+Starting >>> pp_tracking
+Starting >>> pp_bridge
+Starting >>> pp_detection
+Starting >>> pp_safety
+Finished <<< pp_bridge [1.41s]
+Finished <<< pp_detection [1.59s]
+Starting >>> pp_bringup
+Finished <<< pp_safety [1.73s]
+Finished <<< pp_tracking [1.75s]
+Starting >>> pp_planning
+Finished <<< pp_bringup [0.82s]
+Finished <<< pp_planning [0.72s]
+Starting >>> pp_integration
+Finished <<< pp_integration [0.62s]
+
+Summary: 8 packages finished [3.67s]

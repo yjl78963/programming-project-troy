@@ -1,0 +1,32 @@
+{
+  "count": 21,
+  "next_page_token": null,
+  "recent": [
+    {
+      "id": "1a1e45f013acb9d3",
+      "date": "2026-11-16T04:39:53-08:00",
+      "subject": "Re: [yjl78963/programming-project-troy] 발표 전 통합 수정: 가림 크리프·LiDAR 후보와 응답 누락 복구 (PR #3)",
+      "snippet": "Closed #3. — Reply to this email directly, view it on GitHub, or unsubscribe. You are receiving this because you modified the open/close state. Message ID: <yjl78963/programming-project-troy/pull/3/"
+    },
+    {
+      "id": "1a1e443a36e76849",
+      "date": "2026-11-16T04:09:59-08:00",
+      "subject": "Re: [yjl78963/programming-project-troy] 발표 전 통합 수정: 가림 크리프·LiDAR 후보와 응답 누락 복구 (PR #3)",
+      "snippet": "kkjjww62 left a comment (yjl78963/programming-project-troy#3) S3 가림 구간 주행 분석 (closed_s3_prop_cb1.csv, closed_s3_prop_taper.csv, 판단 cb15635) 접근 구간 비상 제동 (38–52.6 m) 현상(cb1): STOPPING_ENVELOPE_EXCEEDED"
+    },
+    {
+      "id": "1a1cad836f93975b",
+      "date": "2026-11-11T05:42:09-08:00",
+      "subject": "Re: [yjl78963/programming-project-troy] 발표 전 통합 수정: 가림 크리프·LiDAR 후보와 응답 누락 복구 (PR #3)",
+      "snippet": "kkjjww62 left a comment (yjl78963/programming-project-troy#3) 발표 요약 갱신 — docs/presentation_brief_20261112.md ( ba0e315 ): 🔴 [갱신 예정] 칸 전부 cb15635 최종값으로 채움. PPT의 빨간 표시 칸을 이 값으로 바꾸고 표시 지우면 됨 S2 8 m 제안"
+    },
+    {
+      "id": "1a1cabfca3e154e1",
+      "date": "2026-11-11T05:15:28-08:00",
+      "subject": "Re: [yjl78963/programming-project-troy] 발표 전 통합 수정: 가림 크리프·LiDAR 후보와 응답 누락 복구 (PR #3)",
+      "snippet": "kkjjww62 left a comment (yjl78963/programming-project-troy#3) 발표 초안용 요약 올림 — docs/presentation_brief_20261112.md ( feat/jaewon-control , 커밋 dd45e50 ) cb15635 실제 CARLA 재시험 결과: S3(LiDAR 가림 + 크리프) 통과(입력"
+    }
+  ],
+  "request_author_verified": "kkjjww62",
+  "request_url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6916006715"
+}

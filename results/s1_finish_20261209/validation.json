@@ -1,0 +1,65 @@
+{
+  "status": "local_functional_checks_passed_performance_gate_failed",
+  "unit_tests": {
+    "lidar": 37,
+    "s1_analyzer": 8,
+    "capture": 18,
+    "total": 63
+  },
+  "ROS_suites": {
+    "s1_cases": 4,
+    "zone_deadline_cases": 6,
+    "synthetic_inputs": true
+  },
+  "original_sensor_replay": {
+    "status": "failed",
+    "ego_ticks": 830,
+    "checks": {
+      "zone_every_tick_once": true,
+      "all_publications_measured": true,
+      "publish_target_50ms": true,
+      "processing_target_50ms": false,
+      "confirmed_candidate_observed": true,
+      "confirmed_geometry_stable_in_recorded_range": true,
+      "no_reused_candidate_marked_cleared": true,
+      "all_recorded_input_CDR_replayed": true,
+      "all_frame_inputs_present": true,
+      "all_input_barriers_ready": true
+    },
+    "processing": {
+      "count": 830,
+      "maximum_ms": 58.00052899940056,
+      "p95_ms": 29.74452375065084,
+      "over_50ms": 3
+    },
+    "publish_latency": {
+      "count": 830,
+      "maximum_ms": 29.160609001337434,
+      "p95_ms": 26.609716599159583,
+      "over_50ms": 0
+    },
+    "source_unchanged_checked_by_replayer": true
+  },
+  "scenario_matches_control_ref": "ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed",
+  "source_sha256": {
+    "src/pp_planning/pp_planning/lidar_occluder_core.py": "ba058c90c59f3c7a2651b746bb23c8360938fb800b3bd86b12aa262741e2730c",
+    "src/pp_planning/pp_planning/lidar_zone_trial.py": "46ebbbff3fa3070d78a01fdca03a604eec3537e99d750f92f356f3891350bf2a",
+    "src/pp_planning/test/test_lidar_route_projection.py": "af1f0d0f6db9fcd0a28ee4eb967d7bf93afe7ba03871b7d7e4fc4560288ce32b",
+    "scripts/evaluate_final_carla_capture.py": "8eaf8106e15a2ab955fb59fdb6bf99d23fb95dae094846c1405326f7300f9654",
+    "scripts/test_final_carla_capture.py": "0874f43d29732b69de359797111e1b54b5c16620c95f04b9aa5a356d8bc8f3f1",
+    "scripts/analyze_s1_stop.py": "141f545a83ee6424dc211c764732958b4c16c5e2d0f832e955b92c04611103f6",
+    "scripts/test_s1_stop.py": "f462f937c45723c359074f1c59e2a0af3131e88cf64ad83a8ba6c3eb670bb177",
+    "scripts/check_s1_lidar_ros.py": "ac1e3b52852b8fc4c0c1caf1e93c1c2df9664c1107203004ea7bd08be597c792",
+    "scripts/run_final_carla_validation.py": "6f1eb008c65225203eb5419e9c32f100f376f9cff8b4d87bb42051afc2c5c20f",
+    "scenarios/s1_school_entry_r2.yaml": "93d0c32ecfbee9bb3b957cbd08248535a3f31a746e55ff7d3df2f79abef5c070"
+  },
+  "head": "726d065903ed53784b4b62f7d2924f071dd297cd",
+  "CARLA_closed_loop_run": false,
+  "actual_S1_raw_sensor_bag_available": false,
+  "S3_completion_status": "deferred_by_user",
+  "S2_S7_CARLA_status": "deferred_by_user",
+  "scenario_passed": null,
+  "syntax_files": 9,
+  "diff_whitespace_check": "passed",
+  "capture_plan": "plan_only_no_files_written"
+}

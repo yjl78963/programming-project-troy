@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-11-09T11:56:36.630820+00:00",
+  "branch_heads": {
+    "feat/jaewon-bridge": "98122333200ddcaf56acce627254fd29c0fc784d",
+    "feat/jaewon-control": "ba12bd6d6dd601f818faf91228ae8d6f569148e9",
+    "feat/yongjae-prototype-checkpoint": "043e3de6ef251c281396a05bfa5115dcb6e1e4ba",
+    "main": "b3a2a26ced008de8293b4f203c18ac5be7f9274e"
+  },
+  "source_comment": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6737166395",
+  "source_comment_updated_at_utc": "2026-11-09T09:56:16Z",
+  "teammate_report_treated_as_report_not_independently_verified_CARLA_run": true,
+  "candidate_revision": "d61fae270d106cc60f7a3f5131f31cf4b126e88e",
+  "source_sha256": {
+    "src/pp_bringup/config/aeb_straight_trial.yaml": "3c1ab148a05c27dc1713ea9e0493a571cb1c411106f1600ace386cf5e3f9784b",
+    "src/pp_bringup/config/aeb_baseline.yaml": "26889251f1843bdb364fdd3ab23efe3fc3f65129bfaddaddaeb07c07e69efd20",
+    "src/pp_bringup/launch/presentation_trial.launch.py": "4ae34136f3383e4064ac349d342a80420f61fe5a9d5ddc147947c3a64b57169c",
+    "src/pp_bringup/launch/p0_aeb_trial.launch.py": "304fd649266aea554ff16129af249e9fff39465bc038a8eeaff449aeb40959b7",
+    "src/pp_safety/pp_safety/aeb_node.py": "a40aa2eaf10b3f771d5eb991fbf9b9bf9e6193988024c362285104cf64bca239",
+    "src/pp_safety/pp_safety/aeb_speed_trial.py": "09db0c6bbc1fddbcd92fae9fc2b5eb9805a203d7e9a9a303e95239b19d34dc2c",
+    "scripts/check_p0_aeb_ros.py": "fc141ba341abae1ba1ae6a9b1aad61ebb1e81e7fcc67112a9475670f1be09ae7",
+    "scripts/check_aeb_yaw_profile_ros.py": "4f320c8791eef3e7c88b84c41b648d9bc8a8833f6894b29f9b211d0a888d67f0"
+  },
+  "effective_straight_profile_max_yaw_rate": 0.05,
+  "retained_max_tilt": 0.02,
+  "legacy_base_yaml_unchanged": true,
+  "legacy_failure_reproduced": true,
+  "reported_spike_responds_without_latch": true,
+  "aeb_ros_cases": 13,
+  "aeb_yaw_profile_ros_cases": 9,
+  "presentation_pure_cases": {
+    "timed_yield": 14,
+    "range_omission": 8
+  },
+  "presentation_ros_cases": 4,
+  "combined_cases": 48,
+  "launch_selection": {
+    "status": "passed",
+    "case_count": 5,
+    "cases": [
+      {
+        "name": "aeb_team_pipeline_selection_and_profile",
+        "status": "passed"
+      },
+      {
+        "name": "proposed_team_pipeline_selection_and_profile",
+        "status": "passed"
+      },
+      {
+        "name": "non_P0_still_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "unreviewed_control_launch_still_rejected",
+        "status": "passed"
+      },
+      {
+        "name": "standalone_four_process_plan_appends_same_profile",
+        "status": "passed"
+      }
+    ],
+    "CARLA_started": false,
+    "C3_inference_run": false
+  },
+  "installer_guards": {
+    "notebook": 7,
+    "combined_workspace": 6
+  },
+  "check_runner_guards": 8,
+  "isolated_setup_guards": 6,
+  "original_source_files_checked": 366,
+  "original_source_unchanged": true,
+  "original_fusion_sha256": "64be570c1534f45484d20b3d6d5211511462b01f775b5b89a6d8ba82d7262c32",
+  "CARLA_retest_performed": false,
+  "C3_inference_run": false,
+  "actual_report_csv_or_video_received": false,
+  "new_S1_scenario_sha256": "6f65ab8a20bf469d4780dae9e01182cdbf6272f556391a7980cde774301eb3a8",
+  "S1_semantics": "School-zone speed-limit entry and exit, no occluder or pedestrian; not a crosswalk yield test",
+  "PR3_comment_count": 3,
+  "recent_review_comments": 0,
+  "PR3_reviews": 0,
+  "installer_payload_files": {
+    "notebook": 75,
+    "combined_workspace": 25
+  }
+}

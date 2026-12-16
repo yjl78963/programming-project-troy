@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "date_KST": "2026-11-27",
+  "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "uncommitted_implementation": true,
+  "source_sha256": {
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e",
+    "src/pp_tracking/test/test_fusion_empty_detection.py": "1d1252e86b907e265c9e8e121ca2005370030ee27b7547d9a61636b635c43e20",
+    "scripts/profile_recorded_fusion.py": "b42114f7c6461759361c60900f974df1c9d7e5757522a847e0cfa0b6533b4487",
+    "scripts/test_recorded_fusion_profile.py": "4c37e043f95d3b9c4f427030d9d1304f88bd0ddfd564508744f718930e4b995f"
+  },
+  "before_snapshot": "/home/jaey/pp_notes/aeb_replay_20261127/empty_detection_work/before",
+  "initial_source_hashes": {
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "bc3d21a1f7e4d4d0ef22a138165b86ab6085e66671c6fec724abdb651f6cffde",
+    "scripts/profile_recorded_fusion.py": "f5e681153ab6de8a748af4fcfc1f987b984a9dae090a68d18a9f64f4d64ae2f6",
+    "scripts/test_recorded_fusion_profile.py": "83929bbfe236f62f16222266efaa308a0b5e7cb1cb05eb33caed2de62365b244",
+    "docs/progress_2026-11-05.md": "5119a11235fc81af13ff5ad1caecec1b3b814ead7879dbf08c01db858d248370",
+    "results/closeout_20261118/resume_execution.json": "305916e1accf4fd946a7bb4c80f54f1a377e9c10663491ad165f9706bda31055"
+  },
+  "remote_trial": "d3037b5121fcc2ad847603a21c8b3d414bd20d95",
+  "remote_control": "ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed",
+  "request_url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6916006715",
+  "request_author_verified": "kkjjww62",
+  "new_project_mail_after_20261117": false,
+  "PR_reviews": 0,
+  "Drive_latest_related_modified_KST": "2026-11-16 21:03:56",
+  "Drive_latest_related_file": "pp_runs/integ/closed_s3_prop_taper.csv",
+  "input_archive": {
+    "path": "gdrive:pp_share/pp_runs/integ/share_20261111_replay.tar",
+    "url": "https://drive.google.com/file/d/1zuvG8QgxaULVG-SWOR3BlE1xH0YKXv2M/view",
+    "size": 4748974080,
+    "modified_UTC": "2026-11-11T03:35:23.590Z",
+    "md5": "47730a55e82442014969fc0f066a8e69",
+    "sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "local_md5_and_sha256_match": true,
+    "authentication_restored": true
+  },
+  "build": {
+    "package": "pp_tracking",
+    "status": "passed"
+  },
+  "tracking_tests": 93,
+  "new_empty_detection_tests": 4,
+  "seeded_empty_float_scenes": 100,
+  "profile_tool_tests": 5,
+  "checkpoint_equivalence": {
+    "status": "passed",
+    "cases": 1000,
+    "reference_commit": "8b5d2168040d6e96b77f87cd7720713051ced591",
+    "seed": 20261118,
+    "scope": "Support-result equivalence on seeded synthetic geometry, duplicates, exact gates and invalid coordinates",
+    "source_sha256": {
+      "scripts/check_fusion_projection_equivalence.py": "5b383e558a4ddbf2a2381a555f33557e76eab4491fadea9759fc9c656be94d01",
+      "src/pp_tracking/pp_tracking/fusion_distance_core.py": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e"
+    }
+  },
+  "ROS_cases": {
+    "fusion": 15,
+    "integration_recovery": 14
+  },
+  "real_sensor_frames": 627,
+  "profile_checks": {
+    "declared_source_changes_only": true,
+    "replay_passed": true,
+    "original_bag_matches_baseline": true,
+    "every_frame_profiled": true,
+    "every_frame_completed": true,
+    "CSV_semantics_match_unprofiled_baseline": true
+  },
+  "replay_checks": {
+    "TTC_trigger_observed": true,
+    "measured_stop_observed": true,
+    "every_AEB_response_once": true,
+    "complete_end_coverage": true,
+    "active_hold_always_zero_emergency": true,
+    "releases_only_on_three_safe_TTC": true,
+    "all_recorded_input_CDR_replayed": true,
+    "all_frame_inputs_present": true,
+    "all_input_barriers_ready": true
+  },
+  "compared_CSV_fields": 39,
+  "differing_frames": 0,
+  "previous_artifacts_unchanged": true,
+  "declared_decision_source_changes": {
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": {
+      "baseline": "bc3d21a1f7e4d4d0ef22a138165b86ab6085e66671c6fec724abdb651f6cffde",
+      "profiled": "e4454f8d6efa0fe01998e54490b8717d97c57e06496519400f6ca37548face6e"
+    }
+  },
+  "performance": {
+    "empty_detection_frames": 539,
+    "empty_p95_ms": 25.681044,
+    "empty_over_50ms": 0,
+    "all_mean_ms": 47.64470940350878,
+    "all_p95_ms": 237.616833,
+    "all_over_50ms": 88
+  },
+  "whole_pipeline_20hz_validated": false,
+  "CARLA_closed_loop_validated": false,
+  "input_index_removed": true,
+  "artifact_sha256": {
+    "build.log": "4e2742ae1266402e2cbfe1a9232d830e7d299dcdeb56e8b1b7100f28e270eb02",
+    "fusion_ros_summary.json": "c289f173fb9a89887b88286273f18b793e55ac30304bbf75319687a09287a6b3",
+    "summary.json": "5bed117be8cfcb80475d27f82ff2d8cf11d2789189154076943c94e85ae8c5b9",
+    "profile_unit.log": "15b541e2599bb222fdcf2419045b8a44c5459e45ae047f5c186c0c03b3d1fdaa",
+    "ticks.csv": "7667e4ae9f89952a945879d22620f0d2811cc93c073083fb65f89039d94d240e",
+    "equivalence.json": "fa367d22429284658f007450146cc6be74faf51a1349d3a54e133c6818e07644",
+    "profile.json": "e49ff34dd20830024ad64447a6c8e751e74c56a5198e1a72c4fa1d0d6fa5d62c",
+    "recovery_ros_summary.json": "c57eed2cc98f4a4b04db014bf74528ae771298817293fc06a07dc3831b0e78eb",
+    "replay.log": "e4dca093917c7f30e2068cc780f26dd2f63c5c1371c13dadfcaa27f42aeb8cc7",
+    "unit.log": "29fc79f038be2e2e820d575baa52213c23a58589c68cbb084fd9dd820db4d3e7",
+    "comparison.json": "6528a3a14d9aacbadf815b32d07b6e99d1bb012c422b44cc0a95ea1353667511"
+  },
+  "commit_created": false,
+  "pushed": false,
+  "PR_comment_posted": false
+}

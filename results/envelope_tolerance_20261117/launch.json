@@ -1,0 +1,53 @@
+[
+  {
+    "preview": "false",
+    "creep": "false",
+    "tolerance": "false",
+    "passed": true
+  },
+  {
+    "preview": "false",
+    "creep": "false",
+    "tolerance": "true",
+    "passed": true
+  },
+  {
+    "preview": "false",
+    "creep": "true",
+    "tolerance": "false",
+    "passed": true
+  },
+  {
+    "preview": "false",
+    "creep": "true",
+    "tolerance": "true",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "false",
+    "tolerance": "false",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "false",
+    "tolerance": "true",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "true",
+    "tolerance": "false",
+    "passed": true
+  },
+  {
+    "preview": "true",
+    "creep": "true",
+    "tolerance": "true",
+    "passed": true
+  },
+  {
+    "invalid_flag_rejected": true
+  }
+]

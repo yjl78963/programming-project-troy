@@ -1,0 +1,2172 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "preview",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "disabled",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 8.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "child",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "PEDESTRIAN_YIELD"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 5,
+            "decision": 3,
+            "v_allowed": 0.0,
+            "track_id": 7,
+            "min_ttc": 1000000.0,
+            "reason": "PEDESTRIAN_YIELD; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 2,
+            "reason": "INPUT_MISSING:risk"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "emergency",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 5,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          },
+          {
+            "tick": 5,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 26.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          },
+          {
+            "tick": 5,
+            "speed": 0.0,
+            "emergency": true,
+            "reason": "STOPPING_ENVELOPE_EXCEEDED"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "frozen",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rewind",
+      "status": "passed",
+      "observations": {
+        "health": [
+          {
+            "tick": 1,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "ego_ok": true,
+            "sensors": [
+              {
+                "name": "camera_front",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              },
+              {
+                "name": "lidar_top",
+                "ok": true,
+                "missing": 0,
+                "delay_s": 0.0
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "tick": 1,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 3,
+            "speed": 0.0,
+            "emergency": false
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false
+          },
+          {
+            "tick": 2,
+            "speed": 0.0,
+            "emergency": true
+          }
+        ],
+        "modes": [
+          {
+            "tick": 1,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 2,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_WAIT_INPUTS"
+          },
+          {
+            "tick": 3,
+            "mode": 0,
+            "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+          },
+          {
+            "tick": 4,
+            "mode": 1,
+            "reason": "READY"
+          },
+          {
+            "tick": 2,
+            "mode": 2,
+            "reason": "TIME_REVERSED"
+          }
+        ],
+        "zone_requests": [
+          {
+            "tick": 1,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 2,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 3,
+            "speed": 11.661903789690601,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:APPROACH_LOWER_LIMIT"
+          },
+          {
+            "tick": 4,
+            "speed": 8.0,
+            "emergency": false,
+            "frame": "map",
+            "reason": "map:ZONE_LIMIT"
+          }
+        ],
+        "zone_info": [
+          {
+            "tick": 1,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "zone_type": 0,
+            "speed_limit": 12.0,
+            "distance_to_next": 20.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "zone_type": 1,
+            "speed_limit": 8.0,
+            "distance_to_next": 50.0,
+            "occlusions": [
+              {
+                "id": 1,
+                "s_start": 47.0,
+                "s_end": 53.0,
+                "gap": 1.0,
+                "cleared": false
+              }
+            ]
+          }
+        ],
+        "risk_requests": [
+          {
+            "tick": 1,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 2,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 3,
+            "speed": 12.0,
+            "emergency": false,
+            "reason": "OCCLUSION_STOP_BOUND"
+          },
+          {
+            "tick": 4,
+            "speed": 7.30777376752359,
+            "emergency": false,
+            "reason": "OCCLUSION_PREVIEW_BOUND"
+          }
+        ],
+        "risk_states": [
+          {
+            "tick": 1,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 2,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 3,
+            "decision": 1,
+            "v_allowed": 12.0,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_STOP_BOUND; obstacle_id=1"
+          },
+          {
+            "tick": 4,
+            "decision": 1,
+            "v_allowed": 7.30777376752359,
+            "track_id": 0,
+            "min_ttc": 1000000.0,
+            "reason": "OCCLUSION_PREVIEW_BOUND; obstacle_id=1"
+          }
+        ]
+      }
+    }
+  ],
+  "synthetic_inputs": true,
+  "actual_ROS_nodes": true
+}

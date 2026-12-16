@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "counts": {
+    "smoke": 16,
+    "comparison": 48,
+    "grid": 90,
+    "creep": 51
+  },
+  "suites": {
+    "smoke": {
+      "scenarios": 16,
+      "commands_verified": 16
+    },
+    "comparison": {
+      "scenarios": 16,
+      "commands_verified": 48
+    },
+    "grid": {
+      "scenarios": 30,
+      "commands_verified": 90
+    },
+    "creep": {
+      "scenarios": 17,
+      "commands_verified": 51
+    }
+  },
+  "CARLA_started": false,
+  "execution": "Plan construction only"
+}

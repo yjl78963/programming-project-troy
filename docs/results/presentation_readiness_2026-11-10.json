@@ -1,0 +1,21 @@
+{
+  "status": "new_opt_in_code_prepared_pending_team_live_retest",
+  "trial_revision": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760",
+  "control_revision": "bf12c9e787e5c776b6b078225e985cf73e3bebdc",
+  "new_pure_ROS_checks": 50,
+  "legacy_checks": 48,
+  "launch_checks": 27,
+  "installer_guards": 13,
+  "team_reported_comparison_runs": 11,
+  "team_reported_originals_independently_audited": false,
+  "AEB_braking_tilt_cause_confirmed": false,
+  "read_only_AEB_auditor_prepared": true,
+  "archive_sha256": "f3568975bcfb013660ec90f3a362321555d075825c5b569d33ccfe60468b7c62",
+  "archive_bytes": 30737,
+  "zip_files": 18,
+  "ZIP_CRC_JSON_CSV_links_and_shell_syntax_verified": true,
+  "preexisting_user_sources_preserved": true,
+  "protected_native_four_files_modified": false,
+  "team_comments_posted": false,
+  "today_request_review": "shared/presentation_2026-11-12/REQUEST_STATUS.json"
+}

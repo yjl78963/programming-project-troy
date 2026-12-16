@@ -1,0 +1,42 @@
+test_actual_box_transforms_and_same_process_receipt (test_final_carla_capture.BridgeReceiptTests) ... ok
+test_opt_in_disabled_creates_no_file (test_final_carla_capture.BridgeReceiptTests) ... ok
+test_custom_scenario_and_comparison_method (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_invalid_arguments_and_custom_missing_scenario (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_nested_ros_parameter_dump_and_mismatched_live_settings (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_plan_does_not_create_output_or_start_subprocess (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_ros_cli_exit_code_propagates (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_stop_only_owns_created_process_group (test_final_carla_capture.CaptureRunnerTests) ... ok
+test_front_edge_distance_is_not_center_distance (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_missing_finish_and_poststop_collision_not_hidden (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_missing_geometry_stays_unknown (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_missing_one_receipt_prevents_aggregate_timing_clearance (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_missing_start_duplicate_ego_and_orphan_event_rejected (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_receipt_timestamp_mismatch_rejected (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_rotated_offaxis_box_uses_edges_and_corners (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_run_clock_role_and_duplicate_receipt_guards (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_touching_containment_and_nonfinite (test_final_carla_capture.GeometryEvidenceTests) ... ok
+test_real_cdr_missing_receipts_video_and_hash_guard (test_final_carla_capture.SerializedBagTests) ... [INFO] [1796802699.006103192] [rosbag2_storage]: Opened database '/tmp/tmp0sh8omxz/bag/bag_0.db3' for READ_WRITE.
+ok
+test_all_required_scenes_and_exact_comparison_conditions (test_final_matrix.MatrixTests) ... ok
+test_changed_physics_seed_or_missing_metadata_withholds_ratio (test_final_matrix.MatrixTests) ... ok
+test_changed_source_cannot_resume_or_start (test_final_matrix.MatrixTests) ... ok
+test_grid_is_explicit_and_entry_speed_not_assumed (test_final_matrix.MatrixTests) ... ok
+test_method_labels_and_invalid_plan_rejected (test_final_matrix.MatrixTests) ... ok
+test_missing_runs_remain_not_run (test_final_matrix.MatrixTests) ... ok
+test_same_recorded_conditions_enable_S3_comparison (test_final_matrix.MatrixTests) ... ok
+test_unfinished_baseline_never_gets_20percent_pass (test_final_matrix.MatrixTests) ... ok
+test_existing_deceleration_is_not_attributed_to_fault (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_incomplete_school_and_unmeasured_metrics_not_passed (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_injection_health_MRM_command_motion_and_stop_are_separate (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_late_physical_response_fails_even_if_command_was_early (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_missing_acceleration_and_duplicate_mode_remain_unknown (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_reaction_requires_object_ID_link_and_new_braking (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_scenario_specific_lane_defaults_and_explicit_override (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_stationary_injection_does_not_prove_stopping_performance (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_visibility_receipt_and_missing_predictions_gate_recall (test_final_scenario_review.ScenarioReviewTests) ... ok
+test_wrong_stamp_or_sequence_is_rejected (test_final_scenario_review.ScenarioReviewTests) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.135s
+
+OK

@@ -1,0 +1,23 @@
+{
+  "status": "extracted",
+  "source": "original S3 bag recorded outputs (not new controller outputs)",
+  "ego_frames": 830,
+  "selected_topic_counts": {
+    "/map/route": 1,
+    "/clock": 830,
+    "/ego/state": 830,
+    "/sim/events": 3,
+    "/planning/zone_info": 830,
+    "/control/target_speed": 830,
+    "/system/mode": 831,
+    "/control/cmd": 830,
+    "/perception/detections": 830,
+    "/planning/risk_status": 830,
+    "/perception/objects": 830,
+    "/perception/fusion_status": 830,
+    "/system/supervisor_response_grace": 825
+  },
+  "map_reference_frames": 0,
+  "comparisons": [],
+  "CARLA_started": false
+}

@@ -1,0 +1,6 @@
+tick,stamp_ns,status,tp,fp,fn,ignored_predictions,eligible_gt
+1,1100000000,evaluated,1,2,1,0,2
+2,1200000000,evaluated,0,1,0,0,0
+3,1300000000,evaluated,2,0,0,0,2
+4,1400000000,evaluated,0,0,0,1,0
+5,1500000000,evaluated,0,0,1,0,1

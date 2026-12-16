@@ -1,0 +1,264 @@
+{
+  "status": "verified",
+  "recorded_date_kst": "2026-11-08",
+  "uploaded_D44_full_summary_and_HTML_processed": true,
+  "actual_user_MCAP_replayed": false,
+  "new_ROS_replay_performed": false,
+  "regression_cases_passed": 30,
+  "cases": [
+    {
+      "name": "uploaded_all_runs_rejections_and_totals_retained",
+      "status": "passed"
+    },
+    {
+      "name": "predecessor_overlap_observed_in_real_traces",
+      "status": "passed"
+    },
+    {
+      "name": "original_400ms_remaining_budget_and_negative_differences",
+      "status": "passed"
+    },
+    {
+      "name": "all_late_and_rejected_context_and_all_frame_csv",
+      "status": "passed"
+    },
+    {
+      "name": "predecessor_does_not_cross_run_boundaries",
+      "status": "passed"
+    },
+    {
+      "name": "signed_wall_minus_cpu_preserved",
+      "status": "passed"
+    },
+    {
+      "name": "nonfinite_time_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "coverage_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "case_p95_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "phase_p95_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "reordered_rows_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "omission_success_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "qos_extra_factor_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "exact_clock_flag_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "clock_correlation_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "deadline_flag_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "rejected_frame_counted_as_matched_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "expired_preparation_retained_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "false_preserved_status_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "readiness_sum_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "timestamp_order_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "wait_counter_change_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "protected_cache_eviction_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "feedback_suppression_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "negative_cpu_time_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "50ms_boundary_is_strict",
+      "status": "passed"
+    },
+    {
+      "name": "locked_native_incomplete_expired_traces_accepted",
+      "status": "passed"
+    },
+    {
+      "name": "changed_D44_runner_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "changed_D44_input_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "read_only_inputs_and_standard_library_only",
+      "status": "passed"
+    }
+  ],
+  "Python_310_AST_verified": true,
+  "standard_library_only": true,
+  "native_locked_source_chain_verified": true,
+  "native_output_status": {
+    "best_effort": "OUTPUT_LOSS_REMAINS",
+    "reliable": "RECORDED_OUTPUTS_PRESERVED"
+  },
+  "native_modes": {
+    "best_effort": {
+      "frames": 15,
+      "matched": 10,
+      "rejected": 5,
+      "late_frames": 5,
+      "late_profiled_frames": 0,
+      "late_largest": {},
+      "rejection_reasons": {
+        "STREAM_RECEIPT_EXPIRED": 5
+      },
+      "first_drain_at_least_10ms": 0,
+      "queue_without_predecessor": 0,
+      "predecessor_overlap_at_least_95pct": 0,
+      "ready_at_least_10ms": 0,
+      "total": {
+        "samples": 15,
+        "median_ms": 19.620826,
+        "p95_ms": 412.0594233,
+        "max_ms": 413.156835,
+        "over_50ms_samples": 5
+      }
+    },
+    "reliable": {
+      "frames": 15,
+      "matched": 15,
+      "rejected": 0,
+      "late_frames": 3,
+      "late_profiled_frames": 3,
+      "late_largest": {
+        "ready_to_ground_ms": 1,
+        "ego_to_first_drain_ms": 2
+      },
+      "rejection_reasons": {},
+      "first_drain_at_least_10ms": 3,
+      "queue_without_predecessor": 0,
+      "predecessor_overlap_at_least_95pct": 1,
+      "ready_at_least_10ms": 1,
+      "total": {
+        "samples": 15,
+        "median_ms": 18.129754,
+        "p95_ms": 132.85949599999995,
+        "max_ms": 165.45872,
+        "over_50ms_samples": 3
+      }
+    }
+  },
+  "uploaded_D44_modes": {
+    "best_effort": {
+      "frames": 882,
+      "matched": 882,
+      "rejected": 0,
+      "late_frames": 103,
+      "late_profiled_frames": 103,
+      "late_largest": {
+        "inputs_after_first_drain_ms": 23,
+        "ready_to_ground_ms": 15,
+        "ego_to_first_drain_ms": 13,
+        "send_to_ego_ms": 36,
+        "ground_provider_ms": 15,
+        "prepare_to_core_ms": 1
+      },
+      "rejection_reasons": {},
+      "first_drain_at_least_10ms": 15,
+      "queue_without_predecessor": 0,
+      "predecessor_overlap_at_least_95pct": 11,
+      "ready_at_least_10ms": 23,
+      "total": {
+        "samples": 882,
+        "median_ms": 19.8832135,
+        "p95_ms": 77.44681890000001,
+        "max_ms": 128.776373,
+        "over_50ms_samples": 103
+      }
+    },
+    "reliable": {
+      "frames": 882,
+      "matched": 880,
+      "rejected": 2,
+      "late_frames": 237,
+      "late_profiled_frames": 237,
+      "late_largest": {
+        "ready_to_ground_ms": 33,
+        "inputs_after_first_drain_ms": 8,
+        "ego_to_first_drain_ms": 179,
+        "prepare_to_core_ms": 1,
+        "ground_provider_ms": 7,
+        "send_to_ego_ms": 9
+      },
+      "rejection_reasons": {
+        "COMPUTE_DEADLINE": 2
+      },
+      "first_drain_at_least_10ms": 217,
+      "queue_without_predecessor": 0,
+      "predecessor_overlap_at_least_95pct": 217,
+      "ready_at_least_10ms": 36,
+      "total": {
+        "samples": 882,
+        "median_ms": 27.385845500000002,
+        "p95_ms": 324.56158309999995,
+        "max_ms": 472.656334,
+        "over_50ms_samples": 237
+      }
+    }
+  },
+  "uploaded_D44_original_laptop_paths_verified": false,
+  "source_sha256": "0d80990e2d784c3ff09a36216cd66e0003a8dabfc01353ed794558e1edb63eec",
+  "delivery_validation": {
+    "status": "passed",
+    "python_310_AST": true,
+    "bash_syntax": true,
+    "installed_source_exact": true,
+    "existing_source_backed_up": true,
+    "completed_output_loss_baseline_accepted": true,
+    "newer_error_and_missing_baselines_ignored": true,
+    "missing_baseline_stops": true,
+    "source_sha256": "0d80990e2d784c3ff09a36216cd66e0003a8dabfc01353ed794558e1edb63eec",
+    "installer_sha256": "02cb3c2d89e7f4de4412c2200e25b29eba71e8b97bcc35fc579d429c84140702",
+    "run_sha256": "dd3b401512fbce4e8cd7b9439a8ee1556fe1227c4d8312cf6ec5349b2b368d7a",
+    "validation_dir": "/tmp/d45_delivery__qiaqfwp"
+  },
+  "user_report_artifacts": "/workspace/artifacts/d45_uploaded_D44_analysis",
+  "native_report_artifacts": "/workspace/artifacts/d45_fusion_clock_qos_audit_final",
+  "test_artifacts": "/workspace/artifacts/d45_fusion_clock_qos_audit_tests",
+  "input_files_unchanged": true,
+  "operational_default_changed": false,
+  "whole_pipeline_20hz_validated": false
+}

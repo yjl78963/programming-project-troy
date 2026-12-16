@@ -1,0 +1,711 @@
+{
+  "status": "passed",
+  "scope": "Synthetic ROS transport/TF, supplied boxes and ground/feet fixtures; no sensor accuracy",
+  "cases": [
+    {
+      "name": "nominal_and_arrival_order",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "received_empty",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "EMPTY_DETECTIONS",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 1,
+            "frame": "map",
+            "objects": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_each_input",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "WAIT_IMAGE",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "WAIT_INFO",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "WAIT_POINTS",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "WAIT_DETECTIONS",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "invalid_frames_and_layouts",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "HEADER_MISMATCH:camera_front_optical",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "UNSUPPORTED_CAMERA:()",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "INVALID_POINTCLOUD_LAYOUT",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "HEADER_MISMATCH:camera_front_optical",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 5,
+            "reason": "INVALID_POSE_QUATERNION",
+            "values": {
+              "tick": "5",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 6,
+            "reason": "UNSUPPORTED_IMAGE_OR_CAMERA",
+            "values": {
+              "tick": "6",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 7,
+            "reason": "OVERLAPPING_POINT_FIELDS",
+            "values": {
+              "tick": "7",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 8,
+            "reason": "INVALID_POINTCLOUD_LAYOUT",
+            "values": {
+              "tick": "8",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 9,
+            "reason": "WAIT_DETECTIONS",
+            "values": {
+              "tick": "9",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "unknown_context",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "CONTEXT_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "TEST_PROVIDER_FAILURE",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "unknown_feet",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "POSITION_UNCONFIRMED:((0, 'FOOT_MODEL_UNCONFIRMED'),)",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "missing_tf",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "TF_NOT_READY",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "late_within_budget",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "deadline_and_duplicate_ego",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "WAIT_POINTS",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "loss_and_new_id",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "WAIT_POINTS",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.09999928080246,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  0.9999928080246434,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.09999942779541,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 2,
+                "position": [
+                  110.29999748535218,
+                  20.0,
+                  2.220446049250313e-16
+                ],
+                "velocity": [
+                  1.000005981441916,
+                  0.0,
+                  2.220446049250313e-15
+                ],
+                "distance": 10.299997329711914,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "big_endian_row_padding",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 3,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.39999746093812,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  2.0000057373013647,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.39999771118164,
+                "confidence": 0.8999999761581421,
+                "age": 3,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "nan_and_no_support",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "POSITION_UNCONFIRMED:((0, 'INSUFFICIENT_POINTS'),)",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "session_restart",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 10,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "10",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 11,
+            "reason": "PUBLISHED",
+            "values": {
+              "tick": "11",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 1,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "1",
+              "session": "2",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "tick": 11,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 1,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          },
+          {
+            "tick": 2,
+            "frame": "map",
+            "objects": [
+              {
+                "id": 2,
+                "position": [
+                  110.19999688720799,
+                  20.0,
+                  0.0
+                ],
+                "velocity": [
+                  1.9999688720798758,
+                  0.0,
+                  0.0
+                ],
+                "distance": 10.199996948242188,
+                "confidence": 0.8999999761581421,
+                "age": 2,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "clock_not_ready",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "CLOCK_NOT_READY",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 2,
+            "reason": "VELOCITY_UNCONFIRMED",
+            "values": {
+              "tick": "2",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 3,
+            "reason": "EGO_CLOCK_NOT_ADVANCED",
+            "values": {
+              "tick": "3",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          },
+          {
+            "tick": 4,
+            "reason": "EGO_STAMP_STALE",
+            "values": {
+              "tick": "4",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "name": "slow_compute_and_locked_configuration",
+      "status": "passed",
+      "observations": {
+        "statuses": [
+          {
+            "tick": 1,
+            "reason": "COMPUTE_DEADLINE",
+            "values": {
+              "tick": "1",
+              "session": "1",
+              "scope": "synthetic_fixture"
+            }
+          }
+        ],
+        "outputs": []
+      }
+    }
+  ]
+}

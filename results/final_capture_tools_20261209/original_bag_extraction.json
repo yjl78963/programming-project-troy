@@ -1,0 +1,77 @@
+{
+  "origin": "existing_20261111_recording_read_only_extraction",
+  "new_CARLA_run": false,
+  "bag": "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det",
+  "bag_sha256": {
+    "closed_s2_d14_aeb_replay_det_0.mcap": "8d550b4d1793ad1ae0f7dfbb591e8f83ce04277576459497dc4cc3e03b0c0a92"
+  },
+  "ego_ticks": 627,
+  "first_tick": 4212,
+  "last_tick": 4838,
+  "selected_topic_counts": {
+    "/clock": 627,
+    "/control/target_speed": 626,
+    "/system/mode": 627,
+    "/planning/zone_info": 627,
+    "/control/cmd": 626,
+    "/ego/state": 627,
+    "/sim/events": 4,
+    "/perception/fusion_status": 626,
+    "/perception/objects": 540,
+    "/planning/aeb_status": 626,
+    "/system/supervisor_response_grace": 622
+  },
+  "events": [
+    {
+      "tick": 4212,
+      "stamp_ns": 62814844476,
+      "event": "scenario_start",
+      "actor_id": 0,
+      "value": 0.0,
+      "detail": "S2 seed 1"
+    },
+    {
+      "tick": 4212,
+      "stamp_ns": 62814844476,
+      "event": "weather",
+      "actor_id": 0,
+      "value": 45.0,
+      "detail": "default: precipitation 0, wetness 0, fog 2, headlights off"
+    },
+    {
+      "tick": 4382,
+      "stamp_ns": 71314844602,
+      "event": "pedestrian_trigger",
+      "actor_id": 32,
+      "value": 13.908069803033683,
+      "detail": "gap 13.91 m, ego 8.03 m/s"
+    },
+    {
+      "tick": 4424,
+      "stamp_ns": 73414844634,
+      "event": "collision",
+      "actor_id": 32,
+      "value": 7.460122666351165,
+      "detail": "ego hit walker.pedestrian.0009"
+    }
+  ],
+  "faults": [],
+  "target_missing_or_duplicate_ticks": [
+    4838
+  ],
+  "old_bag_geometry_and_processing_remain_unknown": true,
+  "source_files_unchanged": true,
+  "video": {
+    "path": "original_camera.mp4",
+    "frames": 627,
+    "fps": 20.0,
+    "sha256": "d00f24bf5ce39f14bb4344480c30bfb0c23717733f528192b6e245b201cd4426",
+    "missing_camera_placeholders": 0,
+    "output_directory": "/home/jaey/pp_notes/final_capture_tools_20261209"
+  },
+  "extraction_wall_seconds": 12.371137611999984,
+  "tool_sha256": {
+    "evaluate_final_carla_capture.py": "3a389351fad354b4b034c8b13ea49c3500f5fa2e51273ba63396e58115d7fa54",
+    "final_validation_core.py": "d198d452d2e51534c4d8949339b6b325345988ca1ee97aaa34c0d43ebbd3a043"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  "source /opt/ros/humble/setup.bash",
+  "source install/setup.bash",
+  "export PYTHONPATH=\"$PWD/src/pp_planning:$PWD/src/pp_tracking:$PWD/src/pp_safety:/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration:${PYTHONPATH:-}\"",
+  "export ROS_DOMAIN_ID=99 ROS_LOCALHOST_ONLY=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1",
+  "export ROS_LOG_DIR=/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/ros_logs",
+  "export FASTRTPS_DEFAULT_PROFILES_FILE=\"$PWD/scripts/fastdds_local.xml\""
+]

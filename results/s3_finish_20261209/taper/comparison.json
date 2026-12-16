@@ -1,0 +1,30 @@
+{
+  "before": "cb1",
+  "after": "taper",
+  "deltas": {
+    "approach": {
+      "interpolated_duration_s": 0.2863821138211331,
+      "envelope_emergency_count": 1,
+      "sample_speed_mean_mps": -0.2694762472077459,
+      "max_measured_deceleration_mps2": null,
+      "stop_entry_count_delta": 0
+    },
+    "creep": {
+      "interpolated_duration_s": -9.920833333333327,
+      "envelope_emergency_count": 0,
+      "sample_speed_mean_mps": 0.3642792857468435,
+      "max_measured_deceleration_mps2": null,
+      "stop_entry_count_delta": -25
+    },
+    "school": {
+      "interpolated_duration_s": -10.086703296703302,
+      "envelope_emergency_count": 1,
+      "sample_speed_mean_mps": 0.9242606990014197,
+      "max_measured_deceleration_mps2": null,
+      "stop_entry_count_delta": -25
+    }
+  },
+  "same_conditions_verified": false,
+  "causal_improvement_verified": false,
+  "scope": "Descriptive differences between recorded runs; not a controlled counterfactual or scenario PASS."
+}

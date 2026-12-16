@@ -33,11 +33,13 @@ from pp_msgs.msg import (Actor, ActorArray, ControlCmd, DrivingMode, EgoState, F
                          Zone, ZoneMap)
 
 from . import gt_vis
+from .controller import Gains, OwnController
 
 from .conversions import (euler_to_quat, loc_to_ros, make_tf, ros_mount_to_carla, rot_to_ros,
                           to_time_msg, transform_to_pose, vec_to_ros)
 from .route import Route
-from .scenario import ParkedCrossing
+from .scenario import MultiScene, ParkedCrossing, initialize_scenario_velocity
+from .dressing import SchoolDressing
 from .traffic import Traffic
 from .weather import SceneWeather
 
@@ -75,10 +77,14 @@ class CarlaBridge(Node):
         P('command_delay_ticks', 0)
         P('sensor_timeout', 1.0)          # s, real time
         P('realtime', False)              # pace ticks to wall clock (demo / watching)
+        P('realtime_rate', 1.0)           # with realtime: sim speed / wall clock (0.25 = 4x slower)
         P('follow_spectator', True)
         P('exit_on_finish', True)
         P('max_ticks', 0)                 # 0 = until route end
         P('max_brake_pid', 0.5)           # LocalPlanner PID brake limit (emergency uses 1.0)
+        P('controller', 'lp')             # lp = CARLA LocalPlanner + PID, own = pp_bridge/controller.py
+        for k, v in vars(Gains()).items():  # own.* gains (defaults in controller.Gains)
+            P(f'own.{k}', float(v))
         P('start_delay', 2.0)             # s (wall) before the first tick: lets rosbag/nodes discover topics
         P('gt_visibility', False)         # instance-segmentation camera -> visible pixels/bbox in /sim/gt/actors
         # sensors (sensors.yaml) — mount in base_link, ROS convention, degrees
@@ -134,6 +140,15 @@ class CarlaBridge(Node):
         self.create_subscription(TargetSpeed, '/control/target_speed', self._on_cmd, QOS_TICK)
         self.mode = None
         self.create_subscription(DrivingMode, '/system/mode', self._on_mode, QOS_TICK)
+        # scenario 8: lane-change request (route s where the shift starts) from the planner
+        # (pp_integration/rule_risk.py); acted on only if the scenario has lane_change.enabled
+        self.lane_change_req = None
+        self.lane_change_done = False
+        from std_msgs.msg import Float64MultiArray
+        # [s0, length]: the planner picks the shift length it planned with (30 m, shorter if late)
+        self.create_subscription(Float64MultiArray, '/planning/lane_change',
+                                 lambda m: setattr(self, 'lane_change_req', tuple(float(v) for v in m.data)),
+                                 QOS_LATCH)
 
         # CARLA
         self.client = carla.Client(self.p('host'), self.p('port'))
@@ -153,6 +168,8 @@ class CarlaBridge(Node):
         self.weather = None
         self.base_lights = 0
         self.traffic = None
+        self.dressing = None
+        self.evaluation_capture = None
 
     # ── callbacks ─────────────────────────────────────────
     def _on_cmd(self, msg):
@@ -177,16 +194,32 @@ class CarlaBridge(Node):
         # weather (S5) before anything is spawned; restored in cleanup()
         self.weather = SceneWeather(carla, self.world, self.scn.get('weather'), self.get_logger())
         self.weather.apply()
+        # traffic lights: the stack does not read signals (out of scope). The one-lap route passes
+        # signalled junctions, so the scenario can hold every light green ("traffic_lights: green")
+        # instead of letting the car run a red light. Restored (unfrozen) in cleanup().
+        self.lights_frozen = False
+        if str(self.scn.get('traffic_lights', '')).lower() == 'green':
+            for tl in self.world.get_actors().filter('traffic.traffic_light'):
+                tl.set_state(carla.TrafficLightState.Green)
+                tl.set_green_time(10000.0)
+            self.world.freeze_all_traffic_lights(True)
+            self.lights_frozen = True
+            self.get_logger().info('traffic lights: all green and frozen for this scenario')
         self.world.tick()
 
         # route + ego
         rc = self.scn['route']
         spawn_tf = self.map.get_spawn_points()[rc['start_spawn_index']]
         self.route = Route(carla, self.map, spawn_tf.location, rc['length'], rc.get('step', 2.0),
-                           lane_shift=int(rc.get('lane_shift', 0)))
+                           lane_shift=int(rc.get('lane_shift', 0)), turns=rc.get('turns'))
         start_wp = self.route.wps[0]
-        ego_tf = carla.Transform(start_wp.transform.location + carla.Location(z=0.5),
-                                 start_wp.transform.rotation)
+        # route.ego_offset: ego drives this many m left (+) of the lane centre (R1, own only)
+        self.ego_offset = float(rc.get('ego_offset', 0.0))
+        if self.ego_offset and p('controller') != 'own':
+            raise RuntimeError('route.ego_offset needs controller:=own '
+                               '(LocalPlanner follows the lane centre)')
+        start_loc, _ = self.route.offset_location(0.0, -self.ego_offset, dz=0.5)
+        ego_tf = carla.Transform(start_loc, start_wp.transform.rotation)
         bp = self.world.get_blueprint_library().find(p('ego_blueprint'))
         bp.set_attribute('role_name', 'ego_vehicle')
         self.ego = self.world.spawn_actor(bp, ego_tf)
@@ -198,12 +231,23 @@ class CarlaBridge(Node):
             self.get_logger().info('ego headlights ON (low beam)')
         self.get_logger().info(f'route {self.route.length:.1f} m from spawn point '
                                f'{rc["start_spawn_index"]} ({len(self.route.wps)} waypoints), '
-                               f'road {self.route.start_lane[0]} lane {self.route.start_lane[1]}')
+                               f'road {self.route.start_lane[0]} lane {self.route.start_lane[1]}'
+                               + (f', ego line {self.ego_offset:+.2f} m left of lane centre'
+                                  if self.ego_offset else ''))
 
         # scenario actors
-        if self.scn.get('occluder'):
+        if self.scn.get('events'):   # one-lap route: several occluder / pedestrian events
+            self.scenario = MultiScene(carla, self.world, self.route, self.scn, self.get_logger())
+            self.scenario.spawn()
+            self._log_clearance('as placed', self.scenario.occluder_lateral)
+        elif self.scn.get('occluder'):
             self.scenario = ParkedCrossing(carla, self.world, self.route, self.scn, self.get_logger())
             self.scenario.spawn()
+            self._log_clearance('as placed', self.scenario.occluder_lateral)
+        if self.scn.get('school_dressing'):  # props + children on the sidewalk (12/15)
+            self.dressing = SchoolDressing(carla, self.world, self.route, self.scn['school_dressing'],
+                                           self.get_logger())
+            self.dressing.spawn()
         if self.scn.get('traffic'):  # data-collection scenes: background vehicles + walkers
             self.traffic = Traffic(carla, self.client, self.world, self.scn['traffic'],
                                    seed, self.get_logger())
@@ -215,16 +259,36 @@ class CarlaBridge(Node):
             self.world.tick()
         if self.scenario:
             self.scenario.check_settled()
+            self._log_clearance('after settle', self.scenario.occluder_settled_lateral)
         for q in self.queues.values():
             while not q.empty():
                 q.get_nowait()
 
-        # controller (LocalPlanner + PID), runs inside the bridge
-        self.lp = self.LocalPlanner(self.ego, opt_dict={
-            'dt': DT, 'target_speed': 0.0, 'sampling_radius': 2.0,
-            'max_brake': float(p('max_brake_pid'))})
-        self.lp.set_global_plan(self.route.global_plan(self.RoadOption),
-                                stop_waypoint_creation=True, clean_queue=True)
+        # controller, runs inside the bridge: LocalPlanner + PID (lp) or our own (own)
+        self.own = None
+        self.lp = None
+        if p('controller') == 'own':
+            phys = self.ego.get_physics_control()
+            w = phys.wheels  # positions in cm, world frame: front pair first
+            front = ((w[0].position.x + w[1].position.x) / 2, (w[0].position.y + w[1].position.y) / 2)
+            rear = ((w[2].position.x + w[3].position.x) / 2, (w[2].position.y + w[3].position.y) / 2)
+            wheelbase = math.hypot(front[0] - rear[0], front[1] - rear[1]) / 100.0
+            max_steer = float(w[0].max_steer_angle)
+            gains = Gains(**{k: float(p(f'own.{k}')) for k in vars(Gains())})
+            self.own = OwnController(self.route.drive_xy(self.ego_offset), DT, wheelbase,
+                                     max_steer, gains)
+            self.own.reset(0.0)
+            self.get_logger().info(f'controller: own (Stanley + speed profile + PID), wheelbase '
+                                   f'{wheelbase:.2f} m, max steer {max_steer:.0f} deg, gains {vars(gains)}')
+        elif p('controller') == 'lp':
+            self.lp = self.LocalPlanner(self.ego, opt_dict={
+                'dt': DT, 'target_speed': 0.0, 'sampling_radius': 2.0,
+                'max_brake': float(p('max_brake_pid'))})
+            self.lp.set_global_plan(self.route.global_plan(self.RoadOption),
+                                    stop_waypoint_creation=True, clean_queue=True)
+            self.get_logger().info('controller: lp (CARLA LocalPlanner + PID)')
+        else:
+            raise RuntimeError(f'controller must be lp or own, got "{p("controller")}"')
         self.cmd_hist = deque(maxlen=int(p('command_delay_ticks')) + 1)
 
         stamp = to_time_msg(self.world.get_snapshot().timestamp.elapsed_seconds)
@@ -306,16 +370,62 @@ class CarlaBridge(Node):
                            euler_to_quat(-math.pi / 2, 0.0, -math.pi / 2)))
         self.static_br.sendTransform(tfs)
 
+    def _log_clearance(self, when, occluder_lateral):
+        """Side clearance ego <-> occluder on the driving line (bounding boxes; mirrors stick
+        out ~0.2 m more on each car, so keep this >= ~0.5 m)."""
+        ego_w = 2.0 * self.ego.bounding_box.extent.y
+        clear = occluder_lateral - self.scenario.occluder_width / 2.0 - (ego_w / 2.0 - self.ego_offset)
+        msg = (f'side clearance to occluder {clear:.2f} m {when} (boxes, ego width {ego_w:.2f} m, '
+               f'ego line {self.ego_offset:+.2f} m)')
+        if clear < 0.5:
+            self.get_logger().warn(msg + ' < 0.5 m: the ego may touch it')
+        else:
+            self.get_logger().info(msg)
+
+    def _publish_route(self, stamp):
+        # route.xy is the lane centre, or the shifted line after a scenario-8 lane change
+        path = Path()
+        path.header.stamp = stamp
+        path.header.frame_id = 'map'
+        for (x, y), wp in zip(self.route.xy, self.route.wps):
+            ps = PoseStamped()
+            ps.header = path.header
+            tf = wp.transform
+            ps.pose = transform_to_pose(self.carla.Transform(
+                self.carla.Location(x=x, y=y, z=tf.location.z), tf.rotation))
+            path.poses.append(ps)
+        self.pub_route.publish(path)
+
+    def _maybe_lane_change(self, stamp, frame):
+        """Scenario 8: shift the route (controller path, route_s, /map/route) into the left lane
+        once the planner asks for it. The bridge only checks the HD map (a same-direction lane
+        exists on the left); the decision (lane blocked by a stationary vehicle) is the planner's."""
+        cfg = self.scn.get('lane_change') or {}
+        if self.lane_change_req is None or self.lane_change_done or not cfg.get('enabled'):
+            return
+        self.lane_change_done = True
+        req = self.lane_change_req
+        s0 = req[0]
+        length = req[1] if len(req) > 1 else float(cfg.get('length', 30.0))
+        hold = cfg.get('return_after')       # m in the left lane before coming back (None: stay)
+        hold = None if hold is None else float(hold)
+        width = self.route.change_lane_left(s0, length, hold)
+        if width is None:
+            self.get_logger().warn(f'lane change at s={s0:.1f} refused: no same-direction lane on the left')
+            self._event(stamp, frame, 'lane_change_refused', 0, s0, 'no left lane')
+            return
+        if self.own is not None:
+            self.own.set_path(self.route.drive_xy(self.ego_offset))
+        self._publish_route(stamp)
+        back = '' if hold is None else f', back from s={s0 + length + hold:.1f}'
+        self.get_logger().info(f'lane change: left {width:.2f} m from s={s0:.1f} over {length:.0f} m{back}')
+        self._event(stamp, frame, 'lane_change', 0, s0, f'left {width:.2f} m over {length:.0f} m{back}')
+
     def _publish_map(self, stamp):
         path = Path()
         path.header.stamp = stamp
         path.header.frame_id = 'map'
-        for wp in self.route.wps:
-            ps = PoseStamped()
-            ps.header = path.header
-            ps.pose = transform_to_pose(wp.transform)
-            path.poses.append(ps)
-        self.pub_route.publish(path)
+        self._publish_route(stamp)
 
         zm = ZoneMap()
         zm.header.stamp = stamp
@@ -540,6 +650,15 @@ class CarlaBridge(Node):
             ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
         elif use is None:
             ctrl = carla.VehicleControl(throttle=0.0, brake=1.0, steer=0.0)
+        elif self.own is not None:
+            tf = self.ego.get_transform()
+            fwd = tf.get_forward_vector()
+            vel = self.ego.get_velocity()
+            v = vel.x * fwd.x + vel.y * fwd.y + vel.z * fwd.z
+            yaw_rate = math.radians(self.ego.get_angular_velocity().z)  # CARLA sign (clockwise +)
+            thr, brk, st = self.own.step(tf.location.x, tf.location.y, tf.rotation.yaw, v, yaw_rate,
+                                         use.speed, bool(use.emergency))
+            ctrl = carla.VehicleControl(throttle=float(thr), brake=float(brk), steer=float(st))
         elif use.emergency:
             self.lp.set_speed(0.0)
             ctrl = self.lp.run_step()
@@ -561,8 +680,16 @@ class CarlaBridge(Node):
         m.hazard_lights = hazard
         self.pub_cmd.publish(m)
 
+    def _route_done(self):
+        if self.own is not None:
+            tf = self.ego.get_transform()
+            return self.own.done(tf.location.x, tf.location.y, tf.rotation.yaw)
+        return self.lp.done()
+
     # ── main loop ─────────────────────────────────────────
     def run(self):
+        from .evaluation_capture import EvaluationCapture
+        self.evaluation_capture = EvaluationCapture.from_environment()
         p = self.p
         n, misses, self.timeouts, self.hazard_on = 0, 0, 0, False
         self.route_s = 0.0
@@ -576,8 +703,10 @@ class CarlaBridge(Node):
             end = time.monotonic() + p('start_delay')
             while time.monotonic() < end:
                 rclpy.spin_once(self, timeout_sec=0.05)
+        initialize_scenario_velocity(self.ego,self.own,self.carla,self.scn)
         while rclpy.ok():
             frame = self.world.tick()
+            evaluation_start_ns = time.monotonic_ns() if self.evaluation_capture else 0
             snap = self.world.get_snapshot()
             sim_t = snap.timestamp.elapsed_seconds
             stamp = to_time_msg(sim_t)
@@ -594,11 +723,17 @@ class CarlaBridge(Node):
                 except queue.Empty:
                     misses += 1
                     self.get_logger().warn(f'tick {frame}: {name} sensor timeout')
+            self._maybe_lane_change(stamp, frame)
             tf = self.ego.get_transform()
             self.route_s = self.route.project(tf.location.x, tf.location.y)
+            if -0.05 < self.route_s < 0.0:
+                # standing on the first route point: float noise gave s = -1.5e-5 (12/14 Town01
+                # spawn 234) and zone/occlusion/risk reject s < 0 (INVALID_POSITION: no start)
+                self.route_s = 0.0
             if sim_start is None:
                 sim_start = sim_t
             self._update_faults(stamp, frame, sim_t - sim_start)
+            decision_start_ns=time.monotonic_ns() if self.evaluation_capture else None
             if 'camera' in got and not self._dropped('camera_front'):
                 self.pub_img.publish(self._image_msg(got['camera'], stamp))
                 self.camera_info.header.stamp = stamp
@@ -627,15 +762,26 @@ class CarlaBridge(Node):
                             f'wetness {w.wetness:.0f}, fog {w.fog_density:.0f}, '
                             f'headlights {"on" if self.base_lights else "off"}')
             self._drain_collisions(stamp, frame)
+            if self.dressing is not None:
+                self.dressing.update(frame, DT)
             if self.scenario:
-                was = self.scenario.triggered
-                self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len)
-                if self.scenario.triggered and not was:
-                    gap = self.scenario.cross_s - (self.route_s + self.ego_half_len)
-                    self._event(stamp, frame, 'pedestrian_trigger', self.scenario.walker.id, gap,
-                                f'gap {gap:.2f} m')
+                v_ego = self.ego.get_velocity()
+                fwd = tf.get_forward_vector()
+                v_fwd = v_ego.x * fwd.x + v_ego.y * fwd.y + v_ego.z * fwd.z
+                for wid, gap in self.scenario.update(frame, sim_t, self.route_s + self.ego_half_len, v_fwd):
+                    self._event(stamp, frame, 'pedestrian_trigger', wid, gap,
+                                f'gap {gap:.2f} m, ego {v_fwd:.2f} m/s')
 
-            self._apply(self._wait_command(frame), frame, stamp)
+            command = self._wait_command(frame)
+            decision_end_ns=time.monotonic_ns() if self.evaluation_capture else None
+            self._apply(command, frame, stamp)
+            if self.evaluation_capture:
+                evaluation_end_ns = time.monotonic_ns()
+                self.evaluation_capture.record(self, snap, stamp, actors,
+                    evaluation_start_ns, evaluation_end_ns,
+                    command is not None and int(command.tick) == int(frame),
+                    visibility_available='inst' in got,decision_start_ns=decision_start_ns,decision_end_ns=decision_end_ns,
+                    perception_inputs_current=('camera' in got and 'lidar' in got and not self._dropped('camera_front') and not self._dropped('lidar_top')))
 
             if p('follow_spectator'):
                 back = tf.location - tf.get_forward_vector() * 10 + self.carla.Location(z=5)
@@ -648,6 +794,8 @@ class CarlaBridge(Node):
                 self.get_logger().info(
                     f'{n} ticks, route_s {self.route_s:.1f}/{self.route.length:.1f} m, '
                     f'{n / el:.1f} ticks/s, sensor misses {misses}, cmd timeouts {self.timeouts}'
+                    + (f', own: cross-track {self.own.last.get("cross_track", 0.0):+.2f} m, '
+                       f'profile {self.own.last.get("v_prof", 0.0):.2f} m/s' if self.own is not None else '')
                     + (f', GT segments/tick {self.vis_stats[0] / self.vis_stats[2]:.1f} '
                        f'(matched to actors {self.vis_stats[1] / self.vis_stats[2]:.1f})'
                        if self.vis_stats[2] else ''))
@@ -655,13 +803,15 @@ class CarlaBridge(Node):
             if max_ticks and n >= max_ticks:
                 self.get_logger().info('max_ticks reached')
                 break
-            if p('exit_on_finish') and self.lp.done() and \
+            if p('exit_on_finish') and self._route_done() and \
                     self.ego.get_velocity().length() < 0.1:
                 self._event(stamp, frame, 'route_finished', 0, self.route_s, 'route finished')
                 time.sleep(0.2)  # let late subscribers (rosbag) receive the last messages
                 break
             if p('realtime'):
-                next_wall += DT
+                # realtime_rate < 1 leaves slow nodes time to answer inside a tick
+                # (P0 startup supervisor counts a tick only if its inputs arrive before the next one)
+                next_wall += DT / max(float(p('realtime_rate')), 0.01)
                 sl = next_wall - time.perf_counter()
                 if sl > 0:
                     time.sleep(sl)
@@ -671,18 +821,31 @@ class CarlaBridge(Node):
             self.get_logger().info(f'scenario summary: {self.scenario.summary()}')
 
     def cleanup(self):
+        if self.evaluation_capture is not None:
+            try:
+                self.evaluation_capture.close()
+            except Exception as error:
+                self.get_logger().error(f'evaluation receipt close failed: {error}')
         try:
             if self.traffic is not None:
                 self.traffic.destroy()
             for s in self.sensors:
                 s.stop()
                 s.destroy()
+            if self.dressing is not None:
+                self.dressing.destroy()
             if self.scenario:
                 self.scenario.destroy()
             if self.ego is not None:
                 self.ego.destroy()
             self.world.tick()
         finally:
+            if getattr(self, 'lights_frozen', False):
+                try:
+                    self.world.freeze_all_traffic_lights(False)
+                    self.world.reset_all_traffic_lights()
+                except RuntimeError as e:
+                    self.get_logger().error(f'traffic light restore failed: {e}')
             if self.weather is not None:
                 try:
                     self.weather.restore()

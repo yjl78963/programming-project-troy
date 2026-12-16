@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "planning_tests": 86,
+  "sequence_tests": 8,
+  "capture_tests": 18,
+  "actual_ROS_cases": 3,
+  "actual_ROS_inputs": "synthetic",
+  "CARLA_closed_loop_run": false,
+  "official_S7_unchanged": true,
+  "official_S7_sha256": "298eca7517226e06e3805cbad2ac971496cc5900be6558436d14589b89922499",
+  "trial_S7_sha256": "d183ffff712124a4fb3c83ee511b3c786d7628365155b52cb7280c620d82d87f",
+  "source_sha256": {
+    "src/pp_planning/pp_planning/presentation_yield.py": "382791900bf0e901c1245c9023fa461170404e8994740cd4e1e3418147c43f62",
+    "src/pp_planning/pp_planning/presentation_risk.py": "9e9a239344cc83d2e5905bbc299582e2e9a6f09dc7495ccf0c2f98bbd1af4b35",
+    "src/pp_planning/test/test_yield_restart.py": "181611b63c032491918e69df50b9d15874664702e1a2edb3f0c211897235ebeb",
+    "scripts/check_yield_restart_ros.py": "c1f081cd97fa96e0e33d3fc3fffd61195f438938622e51f92b9d7f9101a51764",
+    "scripts/analyze_yield_sequence.py": "9882110f34b15c51038d7acf6368d4c99c552dcec9785ed2df46daa4353659ec",
+    "scripts/test_yield_sequence.py": "6ea4dd3ce0c29d0bf0873933b80cb710675272752aa8baa0e7707a6b155531a1",
+    "scripts/evaluate_final_carla_capture.py": "9eabadf32c39ba74c6eb0609c8ace8740758d46dd267236d69b7cd2c7e75d432",
+    "scripts/test_final_carla_capture.py": "f6236bb13e1a4cd77013713cc88c438c5d240e698d8d13ee763594f09b7e01f1"
+  },
+  "ROS_report": "ros_final.json",
+  "S3_completion_status": "deferred_by_user",
+  "scenario_passed": null,
+  "note": "Positive-observation release remains one simulation second; no expiry-only release or MRM/MRC automatic reset."
+}

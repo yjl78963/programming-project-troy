@@ -1,0 +1,77 @@
+{
+  "executed_date_KST": "2026-11-27",
+  "status": "passed",
+  "worktree": "/home/jaey/programming-project-troy-closeout-20261118",
+  "branch": "feat/yongjae-project-closeout-20261118",
+  "source_HEAD": "5a14c2929341990a2ef3e48ac2508d6375c1ef71",
+  "remote_trial_HEAD": "d3037b5121fcc2ad847603a21c8b3d414bd20d95",
+  "remote_control_HEAD": "ef5a29c7d65f34c6b2ca56e3decba2bac043d9ed",
+  "request_url": "https://github.com/yjl78963/programming-project-troy/pull/3#issuecomment-6916006715",
+  "request_author_verified": "kkjjww62",
+  "new_project_mail_after_20261117": false,
+  "PR_reviews": 0,
+  "drive": {
+    "path": "gdrive:pp_share/pp_runs/integ/share_20261111_replay.tar",
+    "url": "https://drive.google.com/file/d/1zuvG8QgxaULVG-SWOR3BlE1xH0YKXv2M/view",
+    "size": 4748974080,
+    "modified_UTC": "2026-11-11T03:35:23.590Z",
+    "md5": "47730a55e82442014969fc0f066a8e69",
+    "sha256": "1f0d2318c6ab363b073376b1560927f90641aa16e7273bd1501052690bdb7d63",
+    "local_md5_and_sha256_match": true,
+    "authentication_restored": true
+  },
+  "local_archive": "/home/jaey/pp_notes/aeb_replay_20261127/share_20261111_replay.tar",
+  "local_bag": "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det",
+  "input_mcap_sha256_before_after_verified_by_replay": {
+    "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det/closed_s2_d14_aeb_replay_det_0.mcap": "8d550b4d1793ad1ae0f7dfbb591e8f83ce04277576459497dc4cc3e03b0c0a92"
+  },
+  "recording_notes_sha256": {
+    "replay_version_20261111.txt": "b76cfad15c5e227c35eb2ae4dff0e68021b9b685ce2a7af7f76bd013de48391c",
+    "replay_check_20261111.txt": "75aea451314eada49f9e62721846ea2703a597ea18d95241e92c7e7e4a39f8cd",
+    "closed_s2_d14_aeb_replay_det/metadata.yaml": "264c954a678259b5f527825e4179d0a3f0868a04e0fdb491842cdc3a83f1b0c4"
+  },
+  "runtime_files_sha256": {
+    "/home/jaey/programming-project-troy-closeout-20261118/src/pp_bringup/config/fusion_tracker.yaml": "8781394ef361290ad16084778372f50eeba1e053e8ca6e3ea70b4819634623dc",
+    "/home/jaey/programming-project-troy-closeout-20261118/scripts/fastdds_local.xml": "038e757366865cf0f3ad12311c1d696da67e2dc12dc4c77306a6c9273efdfef1",
+    "/home/jaey/pp_notes/closeout_20261118/runtime/src/pp_integration/pp_integration/context.py": "b9cfe87f986b489a6855e1071043f91adde8173145fad437f26dc94ac142702d"
+  },
+  "reader": "rosbag2_py SequentialReader with mcap storage plugin (Python mcap module unavailable)",
+  "python": "3.10.12",
+  "ROS_distribution": "humble",
+  "ROS_DOMAIN_ID": 99,
+  "ROS_LOCALHOST_ONLY": 1,
+  "input_clock": "Original recorded /clock; no derived clock",
+  "geometry_context": "Original recorded zone_info and own TF; flat_ground(0) replay provider; no same-run geometry receipt for evaluation front clearance",
+  "checks": {
+    "TTC_trigger_observed": true,
+    "measured_stop_observed": true,
+    "every_AEB_response_once": true,
+    "complete_end_coverage": true,
+    "active_hold_always_zero_emergency": true,
+    "releases_only_on_three_safe_TTC": true,
+    "all_recorded_input_CDR_replayed": true,
+    "all_frame_inputs_present": true,
+    "all_input_barriers_ready": true
+  },
+  "independent_CSV_assertions": {
+    "rows": 627,
+    "first_TTC_through_end": 429,
+    "all_zero_speed_emergency_once": true
+  },
+  "validation_limits": [
+    "Header-aligned ROS node replay; original DDS arrival delays not reproduced",
+    "Original ego trajectory fixed; no new CARLA closed-loop collision or stop-clearance claim",
+    "No safe TTC release event in this bag; release path not exercised by this replay"
+  ],
+  "implementation_source_changed": false,
+  "new_build_or_unit_tests_run": false,
+  "input_index_removed": true,
+  "published": false,
+  "pr_comment_posted": false,
+  "local_commit_created": false,
+  "artifact_sha256": {
+    "summary.json": "1a5b8f3b0304a6a0c87a126dbe7bcc5df9c0417e5ace3ad521ce204790f77c89",
+    "ticks.csv": "78cee292c69659ca4304cad513c65faa6eacb7b96e2e7ea44db55eda7bcb150a",
+    "execution.log": "681aa25df05b5d9c12f952f29be6e33fa69d8eacd8f63d68c0be715f7ab11568"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "case_count": 10,
+  "cases": [
+    {
+      "name": "TTC_then_empty_lists_hold_zero_even_after_measured_stop",
+      "status": "passed"
+    },
+    {
+      "name": "three_current_safe_TTC_frames_release_brake",
+      "status": "passed"
+    },
+    {
+      "name": "nonempty_but_no_valid_TTC_does_not_credit_safe_streak",
+      "status": "passed"
+    },
+    {
+      "name": "hold_stop_uses_raw_magnitude_before_rebound_normalization",
+      "status": "passed"
+    },
+    {
+      "name": "missing_objects_after_TTC_publish_known_brake_hold",
+      "status": "passed"
+    },
+    {
+      "name": "stopped_unknown_replies_once_and_releases_only_after_three_finite_safe_TTC",
+      "status": "passed"
+    },
+    {
+      "name": "unmatched_box_is_withheld_not_empty_and_AEB_stays_braking",
+      "status": "passed"
+    },
+    {
+      "name": "short_detector_gap_after_unlocalized_box_is_not_confirmed_empty",
+      "status": "passed"
+    },
+    {
+      "name": "base_link_self_mask_keeps_van_gap_through_s_52_point_74",
+      "status": "passed"
+    },
+    {
+      "name": "valid_body_only_cloud_is_not_a_missing_sensor",
+      "status": "passed"
+    }
+  ],
+  "synthetic_inputs": true,
+  "real_recorded_bags_replayed": false,
+  "CARLA_started": false
+}

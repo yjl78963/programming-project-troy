@@ -1,0 +1,70 @@
+[
+  {
+    "log": "unit.log",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "src/pp_tracking/test",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  {
+    "log": "equivalence.log",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/check_fusion_projection_equivalence.py",
+      "--output",
+      "/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/equivalence.json"
+    ]
+  },
+  {
+    "log": "build.log",
+    "argv": [
+      "colcon",
+      "build",
+      "--packages-select",
+      "pp_tracking",
+      "--event-handlers",
+      "console_cohesion+"
+    ]
+  },
+  {
+    "log": "fusion_ros.log",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/check_fusion_ros.py",
+      "--output-root",
+      "/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/fusion_ros"
+    ]
+  },
+  {
+    "log": "recovery_ros.log",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/check_integration_recovery_ros.py",
+      "--output-root",
+      "/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_checks/recovery_ros"
+    ]
+  },
+  {
+    "log": "replay.log",
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "scripts/profile_recorded_fusion.py",
+      "--bag",
+      "/home/jaey/pp_notes/aeb_replay_20261127/raw/closed_s2_d14_aeb_replay_det",
+      "--baseline",
+      "results/fusion_empty_detection_20261127",
+      "--allow-source-change",
+      "src/pp_tracking/pp_tracking/fusion_distance_core.py",
+      "--output-root",
+      "/home/jaey/pp_notes/aeb_replay_20261128/batch_projection/accepted_profile"
+    ]
+  }
+]

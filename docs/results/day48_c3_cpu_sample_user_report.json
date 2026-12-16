@@ -1,0 +1,108 @@
+{
+  "status": "user_report_verified",
+  "date_kst": "2026-11-08",
+  "reported_result_dir": "/home/jaey/pp_notes/day48/c3_cpu_sample_sm6f2hti",
+  "completion_marker": "C3_CPU_SAMPLE_CHECK_PASS",
+  "model": {
+    "path": "/home/jaey/pp_models/carla_c3_v1.pt",
+    "created": true,
+    "source": "/home/jaey/Downloads/carla_c3_v1.pt",
+    "sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41"
+  },
+  "runtime_versions": {
+    "ultralytics": "8.3.228",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4"
+  },
+  "trial_config": {
+    "model": "/home/jaey/pp_models/carla_c3_v1.pt",
+    "device": "cpu",
+    "half": false,
+    "imgsz": 1280,
+    "conf": 0.6,
+    "iou": 0.5,
+    "classes": [
+      "person"
+    ],
+    "min_box_height": 15.0,
+    "contain_thresh": 0.7,
+    "publish_debug_image": false,
+    "log_every": 100
+  },
+  "source_input_sha256": {
+    "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/metadata.yaml": "82c45b841816b151d62c370f20d17070f72ab1e34137d2df59139de0ab557b2e",
+    "/home/jaey/pp_bags/20261103_S2_d25m_vp2_seed1/20261103_S2_d25m_vp2_seed1_0.mcap": "7b37b3345b9d467b0d1c78745726fd8a6f18b2762300e5f0785ec2fac6188d1c"
+  },
+  "sample_count": 3,
+  "samples": [
+    {
+      "image_index": 0,
+      "tick": 19993,
+      "stamp_ns": 136283111492,
+      "width": 1280,
+      "height": 720,
+      "encoding": "bgr8",
+      "image_sha256": "a6fadfe2cfe246d3ee7234f7cf20d171d04aaceb19e283b946c4b398f505f8d7",
+      "inference_ms": 155.27567900062422,
+      "raw_person_boxes": 0,
+      "kept_person_boxes": 0,
+      "detections": []
+    },
+    {
+      "image_index": 146,
+      "tick": 20139,
+      "stamp_ns": 143583111601,
+      "width": 1280,
+      "height": 720,
+      "encoding": "bgr8",
+      "image_sha256": "9df439207a8b88173fe19f01db99b2a0b03bc4db73e7cf72b1b41db8a78c7073",
+      "inference_ms": 147.84098399832146,
+      "raw_person_boxes": 1,
+      "kept_person_boxes": 1,
+      "detections": [
+        {
+          "class_name": "person",
+          "score": 0.8522009253501892,
+          "xyxy": [
+            672.6863403320312,
+            389.4088134765625,
+            704.5098266601562,
+            447.843505859375
+          ]
+        }
+      ]
+    },
+    {
+      "image_index": 293,
+      "tick": 20286,
+      "stamp_ns": 150933111711,
+      "width": 1280,
+      "height": 720,
+      "encoding": "bgr8",
+      "image_sha256": "8f0d1ce9aaf61ca1389dfe1fc4f6bbf55b71cc986a7d1b2ca2e9c3b63209bc0c",
+      "inference_ms": 134.91228199927718,
+      "raw_person_boxes": 0,
+      "kept_person_boxes": 0,
+      "detections": []
+    }
+  ],
+  "verification": {
+    "HTML_exact_match": true,
+    "reviewed_model_hash_matches": true,
+    "source_bag_hashes_match_D45": true,
+    "runner_hash_matches": true,
+    "original_config_unchanged": true,
+    "all_3_samples_aligned": true
+  },
+  "uploaded_sha256": {
+    "summary.json": "0c1acb5ceb7978eaf46efbe2e959b3bd1f2cc0be155d8705cd3971f10cc1533c",
+    "index.html": "52e2887f04d7e612d4c318c41479145d6525a21e332397aceb980edcdd3d6fd2"
+  },
+  "user_laptop_D48_completed": true,
+  "actual_user_MCAP_read": true,
+  "C3_inference_run": true,
+  "full_bag_inference_run": false,
+  "accuracy_evaluated": false,
+  "whole_pipeline_20hz_validated": false,
+  "next_step": "Offline C3 inference of every frame and detection-only MCAP export with readback verification"
+}

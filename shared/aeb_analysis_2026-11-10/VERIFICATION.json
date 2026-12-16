@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "source_tool_checks": {
+    "status": "passed",
+    "synthetic_fixtures_only": true,
+    "cases": 8,
+    "validated": [
+      "eight cause/pairing classifications",
+      "unverified headers do not imply tilt cause",
+      "out-of-range tick filter is inconclusive",
+      "SQLite selected bytes and timestamps preserved",
+      "missing required topic produces no ready ZIP",
+      "conflicting Ego data rejected",
+      "MCAP CDR roundtrip preserved",
+      "missing path explicit error"
+    ],
+    "export_and_audit_CLI_verified": true,
+    "ROS2_bag_info_reads_generated_metadata": true,
+    "installer_guards": {
+      "laptop": 7,
+      "native": 6
+    },
+    "dependency_test_target": "/tmp/aeb_audit_test_deps",
+    "MCAP_dependencies": {
+      "mcap": "1.3.1",
+      "lz4": "4.4.5",
+      "zstandard": "0.25.0"
+    },
+    "source_sha256": {
+      "scripts/audit_aeb_attitude.py": "61d9d5aa76bef2ac7572ab43f54cde9cf4db6855a0f5215edaef7857b33a7a91",
+      "scripts/export_aeb_audit_input.py": "609f6cb0fe5d9d04a12a574645064418388351c038e0a2fe33d01ef988cce833",
+      "src/pp_safety/pp_safety/aeb_attitude_audit.py": "dae80a621f0fb0c93c2a651e624aa292ab10d3c554eed7f78358150f07400473",
+      "scripts/run_aeb_input_export.sh": "f1cc24f8d6d490805a4467f0d69e357003ec7f5cbd7361303f030b7e50833631",
+      "scripts/check_aeb_audit_io.py": "2abb5ad1df7010ded343f9be55d4432e23cdbbc4914e3cef0e003741518d2d20"
+    },
+    "actual_AEB_14m_raw_recording_available": false,
+    "actual_tilt_cause_confirmed": false,
+    "vehicle_control_code_modified": false,
+    "read_only_source_bags": true
+  },
+  "standalone_launcher_check": {
+    "status": "passed",
+    "test_type": "synthetic_fixture_only",
+    "pinned_tool_source": "42f5b1c9eee3809de8b330e45f614a5405162398",
+    "standalone_export_launcher": true,
+    "standalone_audit_launcher": true,
+    "source_bag_SHA256_unchanged": true,
+    "existing_checkout_status_unchanged": true,
+    "classification_count": 8,
+    "recording_origin_verified": false,
+    "actual_AEB_cause_confirmed": false
+  },
+  "actual_AEB_14m_analysis": "pending_input_recording",
+  "vehicle_trial_source_unchanged": "37bd81f0e9dc990cfe8dee14b7d059cad0ca3760"
+}

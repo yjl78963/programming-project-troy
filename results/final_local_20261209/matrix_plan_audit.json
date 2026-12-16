@@ -1,0 +1,20 @@
+{
+  "smoke": {
+    "entries": 16,
+    "scenarios": 16,
+    "CARLA_started": false,
+    "all_commands_resolved": true
+  },
+  "comparison": {
+    "entries": 48,
+    "scenarios": 16,
+    "CARLA_started": false,
+    "all_commands_resolved": true
+  },
+  "grid": {
+    "entries": 90,
+    "scenarios": 30,
+    "CARLA_started": false,
+    "all_commands_resolved": true
+  }
+}
