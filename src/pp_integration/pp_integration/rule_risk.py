@@ -369,7 +369,9 @@ def make_class(base):
 
         def _corridor_clear(self, ego):
             if self.lo.last is None:
-                return False
+                # None after a processed frame = no return 0.3-5 m high anywhere ahead: clear
+                # (was read as "not clear" and kept s6_van stopped on an empty road, dorm 12/16)
+                return getattr(self.lo, 'frames', 0) > 0
             s, lat, h = self.lo.last
             front = ego.route_s+self.rule.front
             m = ((s > front-0.5) & (s < front+self.st_clear) & (abs(lat-self.lo.offset) <= self.st_half)

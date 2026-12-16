@@ -116,6 +116,7 @@ class LaneObstacle:
         p = p[keep]
         found = None
         self.last = None
+        self.frames = getattr(self, 'frames', 0)+1   # a frame was processed (last None = nothing 0.3-5 m high ahead)
         if len(p):
             world = p @ quat_to_rot(*ego_quat).T + np.asarray(ego_xyz, dtype=float)
             h = world[:, 2]-ego_xyz[2]
