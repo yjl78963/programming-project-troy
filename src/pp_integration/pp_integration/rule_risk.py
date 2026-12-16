@@ -132,6 +132,7 @@ def make_class(base):
             self.lo = LaneObstacle(front=float(p('rule_front')), horizon=float(p('lane_obstacle_horizon')),
                                    lidar_z=float(p('lidar_z')))
             self.lo_clouds, self.lo_route, self.lo_last = {}, None, None
+            self._lo_egos, self._lo_done = {}, {}
             if self.lane_obstacle:
                 from nav_msgs.msg import Path
                 from sensor_msgs.msg import PointCloud2
@@ -179,10 +180,24 @@ def make_class(base):
             self.lo_clouds[key] = msg
             while len(self.lo_clouds) > 8:
                 del self.lo_clouds[min(self.lo_clouds)]
+            self._lo_precompute(key)
+
+        def _lo_precompute(self, key):
+            """Run the LiDAR corridor step as soon as the cloud and the ego state of a tick are
+            both here (~2 ms after the camera), not when the risk result is published (~30 ms
+            later, after fusion): it was on the camera->command path (12/16 latency check)."""
+            ego = self._lo_egos.get(key)
+            if ego is None or key not in self.lo_clouds or key in self._lo_done:
+                return
+            self._lo_done[key] = self._lane_obstacle(ego)
+            while len(self._lo_done) > 8:
+                del self._lo_done[min(self._lo_done)]
 
         def _lane_obstacle(self, ego):
             """(s_near, stationary, points) of the nearest obstacle in the ego corridor, or None."""
             key = ego.header.stamp.sec*1_000_000_000+ego.header.stamp.nanosec
+            if key in self._lo_done:
+                return self._lo_done.pop(key)
             cloud = self.lo_clouds.pop(key, None)
             if cloud is None or self.lo_route is None or len(self.lo_route) < 2:
                 return self.lo_last          # no new frame for this tick: keep the last result
@@ -348,6 +363,12 @@ def make_class(base):
 
         def on_ego(self, msg):
             self._rule_ego[msg.tick] = msg
+            if self.lane_obstacle:
+                key = msg.header.stamp.sec*1_000_000_000+msg.header.stamp.nanosec
+                self._lo_egos[key] = msg
+                while len(self._lo_egos) > 8:
+                    del self._lo_egos[min(self._lo_egos)]
+                self._lo_precompute(key)
             if len(self._rule_ego) > 50:
                 for tick in sorted(self._rule_ego)[:-50]:
                     del self._rule_ego[tick]
