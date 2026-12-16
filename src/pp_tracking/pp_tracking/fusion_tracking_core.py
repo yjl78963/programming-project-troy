@@ -39,6 +39,7 @@ class Result:
     reason: str
     source: str = 'box_ground_model'
     diagnostic_observations: tuple = ()
+    support_estimates: tuple = ()
 
 
 class FusionTracking:
@@ -87,12 +88,12 @@ class FusionTracking:
 
     @measure('fusion.compute')
     def update(self, ego, detections, points, ground, feet, *, camera, lidar_to_base, base_to_optical):
-        def reject(reason, observations=(), issues=()):
+        def reject(reason, observations=(), issues=(), estimates=()):
             tick, stamp = (ego.tick, ego.stamp_ns) if isinstance(ego, Frame) else (-1, 0)
             tracking = self.tracker.update(tick, stamp, None,
                 frame_id='map', position_reference='bottom_center')
             return Result(False, False, (), tracking, tuple(issues), reason,
-                          diagnostic_observations=tuple(observations))
+                          diagnostic_observations=tuple(observations), support_estimates=tuple(estimates))
 
         if (not isinstance(ego, Frame) or type(ego.tick) is not int or not 0 <= ego.tick < 2**64
                 or type(ego.stamp_ns) is not int or not 0 < ego.stamp_ns < 2**63):
@@ -133,8 +134,9 @@ class FusionTracking:
                 issues.append((i, str(error)))
         if issues:
             # Diagnostic partial results must not become a successful empty/fresh array.
-            return reject('POSITION_UNCONFIRMED', observations, issues)
+            return reject('POSITION_UNCONFIRMED', observations, issues, fused.estimates)
         tracking = self.tracker.update(ego.tick, ego.stamp_ns, observations,
             frame_id='map', position_reference='bottom_center')
         return Result(tracking.valid, True, tuple(observations), tracking, (),
-                      'POSITIONS_AND_TRACKING_READY' if tracking.valid else 'TRACKING_UNCONFIRMED')
+                      'POSITIONS_AND_TRACKING_READY' if tracking.valid else 'TRACKING_UNCONFIRMED',
+                      support_estimates=fused.estimates)

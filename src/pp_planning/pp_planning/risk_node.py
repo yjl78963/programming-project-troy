@@ -2,7 +2,11 @@
 
 from copy import deepcopy
 from dataclasses import replace
-from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus
+from dataclasses import asdict
+import json
+import math
+from types import SimpleNamespace
+from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from pp_tracking.pipeline_timing import measure
 import time
 
@@ -21,6 +25,8 @@ from .risk_integration import RiskCoordinator, Frame, ObservationHold
 from .risk_ros_adapter import RouteProjector, header, stamp_ns, zone_frame, sensor_frame, object_frame
 from .zone_core import finite
 from .observation_recovery import ObservationRecovery
+from .uncertain_object_core import Policy as UncertaintyPolicy, UncertaintyMemory, decode, assess
+from pp_tracking.uncertainty_contract import load_contract
 
 
 class RiskEvaluator(Node):
@@ -33,7 +39,9 @@ class RiskEvaluator(Node):
             reply_timeout=0.6, min_confidence=0.5, min_points=3, min_track_age=2,
             route_s_tolerance=0.5, ttc_unknown=1000000.0,
             observation_recovery_ticks=50, observation_stopped_speed=0.1,
-            observation_recovery_ratio=0.8, observation_recovery_tail=3, observation_recovery_seconds=2.45)
+            observation_recovery_ratio=0.8, observation_recovery_tail=3, observation_recovery_seconds=2.45,
+            uncertainty_crawl_speed=1.0, uncertainty_position_error=.75,
+            uncertainty_pedestrian_speed=5.0, uncertainty_max_anchor_age=.5, uncertainty_bounds_contract='')
         for name, value in defaults.items():
             self.declare_parameter(name, value)
         p = lambda n: self.get_parameter(n).value
@@ -59,11 +67,17 @@ class RiskEvaluator(Node):
         self.recovery_ticks = p('observation_recovery_ticks')
         self.recovery = ObservationRecovery(self.recovery_ticks, p('observation_recovery_ratio'),
             p('observation_recovery_tail'), p('observation_recovery_seconds'), p('observation_stopped_speed'))
+        bounds_contract=load_contract(p('uncertainty_bounds_contract'))
+        self.uncertainty_policy = UncertaintyPolicy(*(p('uncertainty_'+n) for n in
+            ('crawl_speed','position_error','pedestrian_speed','max_anchor_age')),
+            contract_sha256=bounds_contract['contract_sha256'] if bounds_contract else '')
+        self.uncertainty_memory = UncertaintyMemory()
         qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.request_pub = self.create_publisher(SpeedRequest, '/planning/speed_requests', qos)
         self.state_pub = self.create_publisher(RiskState, '/planning/risk', qos)
+        self.uncertainty_pub = self.create_publisher(DiagnosticArray, '/planning/uncertainty_status', qos)
         self.create_subscription(EgoState, '/ego/state', self.on_ego, qos)
         self.create_subscription(Path, '/map/route', self.on_route, latched)
         for name, msg_type, topic in (('zone', ZoneInfo, '/planning/zone_info'),
@@ -100,11 +114,14 @@ class RiskEvaluator(Node):
                  and msg.header.frame_id == 'map' and msg.header.stamp.sec >= 0
                  and 0 <= msg.header.stamp.nanosec < 10**9
                  and status.level == DiagnosticStatus.WARN and values.get('observation_state') == 'WITHHELD')
-        value = (stamp_ns(msg), msg.header.frame_id, status.message, valid)
+        normal_valid=(len(values)==len(status.values) and 0<=tick<2**64 and msg.header.frame_id=='map'
+            and msg.header.stamp.sec>=0 and 0<=msg.header.stamp.nanosec<10**9
+            and status.level==DiagnosticStatus.OK and values.get('observation_state')=='OTHER')
+        value = (stamp_ns(msg), msg.header.frame_id, status.message, valid, values.get('object_evidence_v1'),normal_valid)
         previous = self.fusion_statuses.get(tick)
         # Conflict is sticky: a later duplicate cannot restore trusted evidence.
         if previous is not None and previous[0] != value:
-            value = (value[0], value[1], value[2], False)
+            value = (value[0], value[1], value[2], False, None, False)
         self.fusion_statuses[tick] = (value, time.monotonic())
         while len(self.fusion_statuses) > 64:
             del self.fusion_statuses[min(self.fusion_statuses)]
@@ -115,10 +132,40 @@ class RiskEvaluator(Node):
         cached = self.fusion_statuses.get(ego.tick)
         if cached is None or time.monotonic()-cached[1] >= self.timeout:
             return None
-        (stamp, frame, reason, valid), _ = cached
+        (stamp, frame, reason, valid, payload, normal_valid), _ = cached
         if not valid or stamp != stamp_ns(ego) or frame != ego.header.frame_id:
             return None
-        return Frame(ego.tick, ObservationHold(reason), True)
+        if payload is None:
+            return Frame(ego.tick, ObservationHold(reason), True)
+        try:
+            data = decode(payload, ego.tick, stamp, self.uncertainty_policy)
+            proof = assess(data, self.route.segments, ego.route_s, ego.speed,
+                self.braking, self.pedestrian, self.uncertainty_policy,
+                getattr(self, 'ego_lateral_offset', 0.))
+            measured = []
+            for item in data['known_objects']:
+                pos, vel = item['position'], item['velocity'] or (0.,0.,0.)
+                measured.append(SimpleNamespace(**{k:item[k] for k in
+                    ('track_id','class_name','confidence','num_points','age')},
+                    position=SimpleNamespace(**dict(zip(('x','y','z'),pos))),
+                    velocity=SimpleNamespace(**dict(zip(('x','y','z'),vel))),
+                    distance=math.dist(pos,(ego.pose.position.x,ego.pose.position.y,ego.pose.position.z))))
+                if not item['reliable']:
+                    measured[-1].confidence=0.; measured[-1].num_points=0
+            array=SimpleNamespace(header=ego.header,tick=ego.tick,objects=measured)
+            known=object_frame(array,ego,self.route,road_provider=self.road_provider,
+                ego_lateral_offset=getattr(self,'ego_lateral_offset',0.),**self.quality).data
+            proof = self.uncertainty_memory.observe(data, proof)
+        except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as error:
+            self.uncertainty_pub.publish(DiagnosticArray(header=deepcopy(ego.header),status=[
+                DiagnosticStatus(name='uncertain_objects',level=DiagnosticStatus.WARN,message='D:INVALID_EVIDENCE',
+                    values=[KeyValue(key='tick',value=str(ego.tick)),KeyValue(key='reason',value=str(error))])]))
+            raise ValueError('UNCERTAINTY_EVIDENCE_INVALID:'+str(error)) from error
+        self.uncertainty_pub.publish(DiagnosticArray(header=deepcopy(ego.header),status=[
+            DiagnosticStatus(name='uncertain_objects',level=DiagnosticStatus.WARN,message=proof.reason,
+                values=[KeyValue(key='tick',value=str(ego.tick)),
+                        KeyValue(key='assessment',value=json.dumps(asdict(proof),allow_nan=False))])]))
+        return Frame(ego.tick, ObservationHold(reason,known,proof), True)
 
     def on_route(self, msg):
         try:
@@ -183,6 +230,15 @@ class RiskEvaluator(Node):
                        road_provider=self.road_provider,ego_lateral_offset=getattr(self,'ego_lateral_offset',0.), **self.quality))
             if hold is not None:
                 people = hold
+            elif people is not None and self.uncertainty_memory.active:
+                evidence=self.fusion_statuses.get(ego.tick)
+                if (evidence is None or time.monotonic()-evidence[1]>=self.timeout
+                        or evidence[0][0]!=stamp_ns(ego) or evidence[0][1]!='map' or not evidence[0][5]):
+                    raise ValueError('WAIT_CURRENT_FUSION_IDENTITY_EVIDENCE')
+                identity=decode(evidence[0][4],ego.tick,stamp_ns(ego),self.uncertainty_policy)['stream_id']
+                retained = self.uncertainty_memory.reobserve(ego.tick, people.data, identity)
+                if retained is not None:
+                    people = Frame(ego.tick, ObservationHold(retained.reason, people.data, retained), True)
             frames = (zone_frame(zone, ego, coverage), people, Frame(ego.tick, rule, type(rule) is bool), sensor)
         except Exception as error:
             if not expired:

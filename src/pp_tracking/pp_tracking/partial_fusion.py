@@ -4,11 +4,13 @@ import json
 import math
 import rclpy
 from diagnostic_msgs.msg import KeyValue
+from rcl_interfaces.msg import SetParametersResult
 from pp_msgs.msg import Object,ObjectArray
 from pp_integration.context import flat_ground
 from .fusion_ros_adapter import stamp_ns
 from .presentation_fusion import PresentationFusion
 from .partial_position_core import PartialPositionFusion
+from .uncertainty_contract import load_contract
 
 
 class PartialStatus:
@@ -28,7 +30,12 @@ class PartialStatus:
 class PartialObservationFusion(PresentationFusion):
     def __init__(self,**kwargs):
         super().__init__(**kwargs);original=self.core
-        self.core=PartialPositionFusion(original.distance_policy,original.position_policy,original.tracker.policy)
+        self.declare_parameter('uncertainty_bounds_contract','')
+        self.core=PartialPositionFusion(original.distance_policy,original.position_policy,original.tracker.policy,
+            bounds_contract=load_contract(self.get_parameter('uncertainty_bounds_contract').value))
+        self.add_on_set_parameters_callback(lambda values:SetParametersResult(
+            successful=not any(p.name=='uncertainty_bounds_contract' for p in values),
+            reason='Restart fusion_tracker to change metric-bound evidence'))
         self.status_pub=PartialStatus(self.status_pub,self)
 
     def finish(self,ego,reason,output=None,*,preserve=False,observation_hold=False):

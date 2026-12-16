@@ -7,6 +7,7 @@ from pp_tracking.pipeline_timing import measure
 from .pedestrian_core import PedestrianYield
 from .risk_core import evaluate_occlusion_risk
 from .zone_core import finite
+from .uncertain_object_core import Assessment
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,8 @@ class Frame:
 @dataclass(frozen=True)
 class ObservationHold:
     reason: str
+    known_objects: object = None
+    assessment: object = None
 
 
 @dataclass(frozen=True)
@@ -113,18 +116,27 @@ class RiskCoordinator:
         if not occlusion.valid:
             return unknown(occlusion.reason)
         withheld = not degraded and isinstance(objects.data, ObservationHold)
-        people = None if degraded or withheld else objects.data
+        hold = objects.data if withheld else None
+        known = hold.known_objects if withheld and type(hold.known_objects) is tuple else None
+        people = None if degraded else known if withheld else objects.data
         pedestrian = self.pedestrians.evaluate(tick, ego_s, ego_speed, data.speed_limit,
-                                               people, sensor_degraded=degraded or withheld)
+                                               people, sensor_degraded=degraded or (withheld and known is None))
         if not pedestrian.valid and not (degraded or withheld):
             return unknown(pedestrian.reason)
         self.candidates = draft
         emergency = occlusion.emergency or pedestrian.emergency
         if withheld:
-            return finish(RiskDecision(False, True, 0.0, emergency,
+            proof = hold.assessment
+            cap = (proof.speed_cap if isinstance(proof, Assessment) and proof.tick == tick
+                   and proof.all_outside and finite(proof.speed_cap) and 0 <= proof.speed_cap <= 1.
+                   and pedestrian.valid else 0.)
+            speed = min(cap, occlusion.v_allowed, pedestrian.v_allowed, float(data.speed_limit))
+            if rules.data or emergency: speed = 0.
+            prefix = 'FUSION_OBJECT_CONSTRAINT:' if isinstance(proof, Assessment) else 'FUSION_OBSERVATION_HOLD:'
+            reason = prefix+(proof.reason+';'+hold.reason if isinstance(proof, Assessment) else hold.reason)
+            return finish(RiskDecision(False, True, speed, emergency,
                 'PEDESTRIAN_YIELD' if pedestrian.held_ids else None,
-                pedestrian.critical_track_id, occlusion.critical_obstacle_id,
-                'FUSION_OBSERVATION_HOLD:'+objects.data.reason))
+                pedestrian.critical_track_id, occlusion.critical_obstacle_id, reason))
         if degraded:
             return finish(RiskDecision(False, True, 0.0, emergency, None,
                 pedestrian.critical_track_id, occlusion.critical_obstacle_id, 'SENSOR_DEGRADED'))

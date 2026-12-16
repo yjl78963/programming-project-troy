@@ -64,7 +64,8 @@ def run(partial=False, rule=False, failure="disagreement"):
             ego=h.send(tick,people=None)
             target=h.target(tick);h.flush(.01)
             req=[r for r in h.requests if r.tick==tick][-1]
-            assert req.header==ego.header and req.reason.startswith('FUSION_OBSERVATION_HOLD:')
+            prefix='FUSION_OBJECT_CONSTRAINT:' if partial else 'FUSION_OBSERVATION_HOLD:'
+            assert req.header==ego.header and req.reason.startswith(prefix)
             assert target.speed==0. and not h.supervisor.state.latched
             if failure != 'disagreement':
                 expected='TRUNCATED_BOX' if failure=='truncated' else 'DEPTH_SPREAD_TOO_LARGE'
@@ -73,6 +74,9 @@ def run(partial=False, rule=False, failure="disagreement"):
                 assert not fusion.core.output_ready
                 assert len(fusion.core.output_tracks)==1
                 assert fusion.core.anchors[1]['position_tick']==tick
+                if tick>=6:
+                    # The other current person reaches Risk despite the unresolved box.
+                    assert 1 in h.risk.core.pedestrians.held
             rows.append(dict(tick=tick,stamp_ns=ego.header.stamp.sec*10**9+ego.header.stamp.nanosec,reason=req.reason))
         return dict(status='passed',same_tick_pipeline=rows,partial_fusion=partial,rule_wrapper=rule,
             failure=failure,timers_disabled=True,synthetic_sensors=True,raw_replay=False,CARLA_run=False)

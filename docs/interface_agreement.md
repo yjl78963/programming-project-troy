@@ -545,3 +545,53 @@ ObjectArray. `withheld_only_box_indices` lists their original detection indices.
 `excluded_unlocalized_boxes` means excluded from publication **with a global hold**,
 not certified safe or off-path. Empty detection gaps do not certify free space.
 No pp_msgs field or online GT input is added. See docs/rules13_followup_20261216.md.
+
+### 2026-12-16 rules15 per-object evidence proposal (Draft)
+
+The existing `ObjectArray` publication gate remains in force. A WITHHELD status may
+add `object_evidence_v1`, a bounded JSON object with schema `troy.object-evidence.v1`,
+the same tick/stamp, a per-process `stream_id`, current validated `known_objects`, and one `uncertain_objects`
+entry per failed detection. Known objects retain their measured quality; neither
+old positions nor zero-velocity hypotheses are called current measurements.
+Each uncertain entry contains its original box/reason and, only when unique
+association is corroborated by current exclusive SUPPORTED LiDAR depth, a recent
+reliable anchor. Anchor time never advances on an uncertain detection. Clipped box
+bottoms and conditional audit ground rays are not used to create these bounds.
+Association/depth gates are not measured position-error bounds. Both nodes require
+the same `uncertainty_bounds_contract` file before any metric bound can authorize
+B movement. It binds the exact Camera/TF/ground model hash, explicit conservative
+position-error/speed limits, and at least two hashed validation evidence files.
+The files still require a human technical review of their validity and ODD scope.
+No such validated contract was available for rules13/rules15. The default empty
+path therefore keeps even otherwise plausible anchors in C (`METRIC_BOUND_NOT_VALIDATED`).
+An absent new diagnostic key keeps the legacy zero-speed hold. Excessive,
+malformed or conflicting evidence is invalid input and keeps the existing
+missing-input/grace/fault path; it cannot masquerade as a healthy observation hold.
+Missing/invalid inputs and TF failures keep the existing fault path.
+
+Risk may process the current known subset while still constraining the whole
+request. It classifies uncertain entries as A (reachable stopping corridor),
+B (a corroborated last-position reachable ball is disjoint from the entire
+stopping corridor), C (insufficient evidence), or D (invalid evidence/input).
+Only an all-B assessment can request at most the configured limited speed; every
+existing pedestrian memory, occlusion/rule cap, emergency and Supervisor protection
+still applies. A/C/D request no movement. This is a stopping-horizon certificate,
+not a free-space claim or permission for normal-speed recovery. Detector gaps
+cannot retain a B certificate. The old recovery window remains for ordinary full
+observations; no time/ratio change grants permission for an unknown object.
+An unresolved identity is retained even if later detections are empty. Only a
+current reliable measurement of the same bound track can retire its perception
+constraint; Risk pedestrian memory is still independent. An identity cannot be
+cleared by reusing a numeric ID after Fusion restarts. A current
+matching Fusion stream is required before an ordinary ObjectArray retires a bound
+constraint. Missing/conflicting identity evidence stays stopped or faults.
+A box with no defensible
+identity has no automatic clearance in this minimum implementation. Operator-led
+reinitialization while safely stopped or a separately validated reidentification/
+coverage provider is required; a node timeout or a healthy-frame ratio is not one.
+
+`/planning/uncertainty_status` is an additive DiagnosticArray output (reliable,
+depth 5, map header, same tick/stamp). It records per-object class, source anchor,
+reachable radius, corridor clearance, cap and reason. Old consumers ignore the
+new diagnostic key/topic and remain stopped. `pp_msgs` is unchanged. This proposal
+requires the related reviewer and original replay/new CARLA gates before adoption.

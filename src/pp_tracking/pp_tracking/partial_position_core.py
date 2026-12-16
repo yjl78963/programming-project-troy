@@ -3,8 +3,10 @@ from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
 import math
+import uuid
 
 from .presentation_range import RangeLimitedFusion
+from .object_evidence import evidence, contract_key
 
 
 RECOVERABLE={'FOOT_MODEL_UNCONFIRMED','AMBIGUOUS_DEPTH','INSUFFICIENT_POINTS',
@@ -15,8 +17,10 @@ WITHHELD_ONLY={'DEPTH_SPREAD_TOO_LARGE','TRUNCATED_BOX'}
 
 
 class PartialPositionFusion(RangeLimitedFusion):
-    def __init__(self,*args):
+    def __init__(self,*args,bounds_contract=None):
         super().__init__(*args)
+        self.bounds_contract=bounds_contract
+        self.stream_id=uuid.uuid4().hex
         self.anchors={};self.partial_key=None;self.output_tracks=();self.partial_info={};self.output_ready=False
         self.unlocalized_tick=None
 
@@ -47,13 +51,14 @@ class PartialPositionFusion(RangeLimitedFusion):
             result=replace(result,valid=True,positions_complete=False,tracking=tracking,
                 observations=result.diagnostic_observations,reason='PARTIAL_POSITIONS_READY')
         fresh=[t for t in result.tracking.tracks if t.observed]
+        bound_key=contract_key(self,geometry,ground.data)
         # Only current, validated 3D measurements refresh anchors. A held box never does.
         for track in fresh:
             for identity,anchor in list(self.anchors.items()):
                 if (identity!=track.track_id and anchor['track'].class_name==track.class_name
                         and math.dist(anchor['track'].position,track.position)<=.5):del self.anchors[identity]
             self.anchors[track.track_id]=dict(track=track,position_stamp_ns=ego.stamp_ns,
-                                            position_tick=ego.tick,box_tick=ego.tick)
+                position_tick=ego.tick,box_tick=ego.tick,bound_contract_sha256=bound_key)
         for identity,anchor in list(self.anchors.items()):
             if ego.tick-anchor['box_tick']>self.tracker.policy.max_gap_ticks:del self.anchors[identity]
         fresh_ids={t.track_id for t in fresh};links={}
@@ -97,6 +102,7 @@ class PartialPositionFusion(RangeLimitedFusion):
             withheld_only_box_indices=[i for i,r in result.issues if r in WITHHELD_ONLY],
             partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
             empty_detection_frame=not boxes,detection_gap_held_ids=sorted(gap_ids))
+        self.partial_info['object_evidence_v1'] = evidence(self, result, ego, boxes, geometry, fresh, ground)
         if unlocated:
             self.unlocalized_tick=ego.tick
             # Excluded unknown boxes are not a successful empty/free-space observation.

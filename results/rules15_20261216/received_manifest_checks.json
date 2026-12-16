@@ -1,0 +1,42 @@
+[
+  {
+    "case": "s2_norule",
+    "audit_summary_sha256": "67254d772047ff4b6e4757985e677398b414f3e9dd1d7f73ea2d644f9302875b",
+    "received_capture_bytes_match": true,
+    "bag_manifest_match": true,
+    "model_match": true,
+    "original_bag_bytes_read_here": false
+  },
+  {
+    "case": "s2_rule",
+    "audit_summary_sha256": "21de81e38684fa0483e3cdb559bf5a58af92565c5710ac865e44c571ea81b133",
+    "received_capture_bytes_match": true,
+    "bag_manifest_match": true,
+    "model_match": true,
+    "original_bag_bytes_read_here": false
+  },
+  {
+    "case": "lap290_a",
+    "audit_summary_sha256": "8052558234431f8a779b13325f48e42f69fed89cbe0c30e00276230b69cad6a3",
+    "received_capture_bytes_match": true,
+    "bag_manifest_match": true,
+    "model_match": true,
+    "original_bag_bytes_read_here": false
+  },
+  {
+    "case": "lap290_b",
+    "audit_summary_sha256": "9d6f304050dd0ee621b0a7e74da2fa192c855011ba0d1cd655b5b7c25e6b8aab",
+    "received_capture_bytes_match": true,
+    "bag_manifest_match": true,
+    "model_match": true,
+    "original_bag_bytes_read_here": false
+  },
+  {
+    "case": "lap_kids",
+    "audit_summary_sha256": "0ef03101f171c23b88f82360a30276ca4c001f58302965f85c92260ba352d905",
+    "received_capture_bytes_match": true,
+    "bag_manifest_match": true,
+    "model_match": true,
+    "original_bag_bytes_read_here": false
+  }
+]

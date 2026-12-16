@@ -1,5 +1,11 @@
 risk_evaluator:
   ros__parameters:
+    # Per-object stopping-horizon proposal; uncertainty never refreshes anchor time.
+    uncertainty_crawl_speed: 1.0
+    uncertainty_position_error: 0.75
+    uncertainty_pedestrian_speed: 5.0
+    uncertainty_max_anchor_age: 0.5
+    uncertainty_bounds_contract: ''
     use_sim_time: true
     # Unmeasured development values; context providers are separate from parameters.
     a_brake: 4.0

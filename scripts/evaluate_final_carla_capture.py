@@ -12,7 +12,7 @@ from final_validation_core import frame_metrics, load_receipts, sha, summarize
 from replay_recorded_recovery import ns, records, source_files
 
 TOPICS={'/map/route','/map/static_obstacles','/ego/state','/clock','/control/target_speed','/control/cmd','/system/mode',
-        '/system/health','/sim/events','/sim/fault','/planning/risk_status',
+        '/system/health','/sim/events','/sim/fault','/planning/risk_status','/planning/uncertainty_status',
         '/perception/detections','/sim/gt/actors','/planning/aeb_status','/perception/fusion_status','/planning/occluder_status',
         '/system/supervisor_response_grace','/planning/zone_info','/planning/speed_requests','/planning/risk'}
 FIELDS=['tick','stamp_ns','route_s','ego_front_route_s','speed','accel','target_count','target_speed',

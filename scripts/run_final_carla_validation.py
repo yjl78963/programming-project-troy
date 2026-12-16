@@ -25,7 +25,7 @@ CASES={'s3_baseline':'s3_occlusion_only.yaml','s3_latest':'s3_occlusion_only.yam
 TOPICS=['/clock','/tf','/tf_static','/ego/state','/ego/camera/front/image_raw',
  '/ego/camera/front/camera_info','/ego/lidar/points','/perception/detections',
  '/perception/objects','/perception/fusion_status','/planning/zone_info','/planning/risk',
- '/planning/risk_status','/planning/aeb_status','/planning/aeb_ego_speed_normalization',
+ '/planning/risk_status','/planning/uncertainty_status','/planning/aeb_status','/planning/aeb_ego_speed_normalization',
  '/planning/occluder_status','/planning/speed_requests','/control/target_speed','/control/cmd',
  '/control/metrics','/system/health','/system/mode','/system/supervisor_response_grace',
  '/map/route','/map/zones','/map/static_obstacles','/sim/events','/sim/fault','/sim/gt/actors']

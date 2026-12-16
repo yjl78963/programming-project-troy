@@ -43,5 +43,7 @@ class RangeLimitedFusion(FusionTracking):
         result = FusionTracking.update(self, ego, filtered_boxes, points, ground, filtered_feet, **kwargs)
         self.range_excluded = outside
         retained_indices = [i for i in range(len(detections.data)) if i not in omitted]
-        result = replace(result, issues=tuple((retained_indices[i], reason) for i,reason in result.issues))
+        result = replace(result, issues=tuple((retained_indices[i], reason) for i,reason in result.issues),
+            support_estimates=tuple(replace(e, detection_index=retained_indices[e.detection_index])
+                                    for e in result.support_estimates))
         return result
