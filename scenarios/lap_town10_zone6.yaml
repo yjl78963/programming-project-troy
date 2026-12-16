@@ -95,6 +95,15 @@ school_dressing:
     - {blueprint: static.prop.schoolzonedropoffmark, s: 345.0, place: road, lateral: 0.4, yaw: 180}
     - {blueprint: static.prop.schoolzonedropoffboard, s: 352.0, side: right, at: kerb, yaw: 180, ground: true}
     - {blueprint: static.prop.schoolzonenoparkboard, s: 45.0, side: right, at: kerb, yaw: 180, ground: true}
+    # v7 package (12/16): speed warning sign at the entry, enforcement CCTV by the S8 van, bollards
+    # along the kerb before both crosswalks, planters. All on the sidewalk lane found from the map
+    # (side/at), 0.4 m inside the kerb: nothing roadside may stand on the shoulder (LiDAR obstacle).
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonecctvpole, s: 56.0, side: right, at: kerb, yaw: -90, ground: true}
+    - {blueprint: static.prop.schoolzonebollard, s: 159.5, until_s: 165.5, every: 0.9, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzonebollard, s: 181.0, until_s: 186.5, every: 0.9, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzoneplanter, s: 100.0, until_s: 140.0, every: 8.0, side: right, at: kerb, ground: true}
+    - {blueprint: static.prop.schoolzoneplanter, s: 305.0, until_s: 330.0, every: 8.0, side: right, at: kerb, ground: true}
   # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 180 = the yaw the
   # old red patch needed for its text to read the right way from the ego (rules12 preview)
   zone_marking:
