@@ -303,7 +303,7 @@ def make_class(base):
             clear = self._corridor_clear(ego)
             if not clear:              # the wait restarts: stale_wait s of continuously clear corridor
                 if self._st_state is not None:
-                    self.get_logger().info(f'stale restart: corridor not clear at ego s={ego.route_s:.1f}, stop')
+                    self.get_logger().info(f'stale restart: corridor not clear at ego s={ego.route_s:.1f}, stop ({getattr(self, "_st_block", "")})')
                 self._st_state, self._st_since = None, t
                 return
             if self._st_state is None:
@@ -389,7 +389,11 @@ def make_class(base):
                     continue
                 m |= ((s > max(a1+0.3, front-0.5)) & (s < a1+8.0) & (lat*side >= self.st_half)
                       & (lat*side <= 5.0) & (h >= 0.3) & (h <= 2.0))
-            return int(m.sum()) < 3
+            n = int(m.sum())
+            self._st_block = (f'{n} pts s {s[m].min():.1f}-{s[m].max():.1f} lat {lat[m].min():+.2f}..{lat[m].max():+.2f} '
+                              f'h {h[m].min():.1f}-{h[m].max():.1f}, side vehicles {[(round(a, 1), round(b, 1), c) for a, b, c in self._sp_all]}'
+                              if n else '')
+            return n < 3
 
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
