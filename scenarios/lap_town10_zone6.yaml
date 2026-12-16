@@ -104,8 +104,8 @@ school_dressing:
     - {blueprint: static.prop.schoolzonebollard, s: 181.0, until_s: 186.5, every: 0.9, side: right, at: kerb, ground: true}
     - {blueprint: static.prop.schoolzoneplanter, s: 100.0, until_s: 140.0, every: 8.0, side: right, at: kerb, ground: true}
     - {blueprint: static.prop.schoolzoneplanter, s: 305.0, until_s: 330.0, every: 8.0, side: right, at: kerb, ground: true}
-  # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 180 = the yaw the
-  # old red patch needed for its text to read the right way from the ego (rules12 preview)
+  # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 0: the v6 marks
+  # read upside down from the ego at 180 (rules14 preview s020), unlike the old red patch
   zone_marking:
     s_start: 10.0
     s_end: 375.0
@@ -113,5 +113,5 @@ school_dressing:
     crosswalks: [166.7, 188.0]
     bus_stop_s: 350.0
     speed_circle_every: 90.0
-    paint_yaw: 180.0
+    paint_yaw: 0.0
   children: []
