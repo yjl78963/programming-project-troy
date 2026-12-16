@@ -380,7 +380,8 @@ def make_class(base):
             # 0.3 m into the ego lane, |lat| ~1.45 m) is not a person in the path: beside it the
             # corridor is the car's half width + 0.3 m
             for a0, a1, side in self._sp_all:
-                m &= ~((s >= a0-0.5) & (s <= a1+0.3) & ((lat-self.lo.offset)*side > 1.25))
+                # (+1.5 m: the LiDAR front end of a van came out ~1.2 m short, s6_van 12/16)
+                m &= ~((s >= a0-0.5) & (s <= a1+1.5) & ((lat-self.lo.offset)*side > 1.25))
             # a stationary vehicle beside the lane hides people: also its front-end strip (from its
             # front to 8 m past it, out to 5 m on its side), where a child steps out (s6_van 12/16)
             for a0, a1, side in self._sp_all:
