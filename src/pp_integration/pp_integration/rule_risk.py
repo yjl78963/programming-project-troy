@@ -49,11 +49,12 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9,
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
               school_pass_after=3.0, stale_restart=True, stale_wait=3.0, stale_creep=1.4,
-              stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6)
+              stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
+              no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance). A visible person (PEDESTRIAN_YIELD, INTENT_UNKNOWN) is not here.
 STALE = ('TRACK_NOT_REOBSERVED', 'OBSERVATION_UNCERTAIN', 'UNLOCALIZED', 'WITHHELD',
-         'POSITION_UNCONFIRMED', 'FUSION_OBSERVATION_HOLD')
+         'POSITION_UNCONFIRMED', 'FUSION_OBSERVATION_HOLD', 'WAIT_OBJECTS')
 
 
 def make_class(base):
@@ -88,6 +89,11 @@ def make_class(base):
             self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
             self.st_half = float(p('stale_half'))
             self._st_since, self._st_state = None, None
+            # no request from the base for no_result_ticks ticks in a row (fusion withheld every
+            # object, deadline): publish a stop request ourselves before the supervisor's response
+            # grace (10 ticks) runs out and latches INPUT_MISSING_LATCH for good (s6_van, lap_kids 12/16)
+            self.no_result_stop, self.no_result_ticks = bool(p('no_result_stop')), int(p('no_result_ticks'))
+            self._misses = 0
             path = os.path.expanduser(str(p('rule_scenario')))
             stops = []
             if path:
@@ -289,6 +295,30 @@ def make_class(base):
             v = self.st_creep if ego.route_s-self._st_state < self.st_creep_m else self.st_speed
             msg.speed, msg.emergency = float(v), False
             msg.reason = f'RULE_STALE_HOLD_CREEP; {msg.reason}'
+
+        def drain(self):
+            before = self.done
+            super().drain()
+            if (not self.no_result_stop or self.pending is None or self.done != self.last_key
+                    or before == self.done):
+                return
+            ego = self.pending[0]
+            if getattr(self, '_published_tick', None) == ego.tick:
+                self._misses = 0
+                return
+            self._misses += 1
+            if self._misses < self.no_result_ticks:
+                return
+            from pp_msgs.msg import SpeedRequest
+            why = str(getattr(self, '_tick_reason', None) or getattr(self, 'wait_reason', None) or 'DEADLINE')
+            req = SpeedRequest()
+            req.header, req.tick, req.source = ego.header, ego.tick, 'risk'
+            req.speed, req.emergency = 0.0, False
+            req.reason = f'RULE_RISK_NO_RESULT {why[:60]}'
+            if self._misses == self.no_result_ticks:
+                self.get_logger().info(f'no risk result for {self._misses} ticks ({why[:60]}) at ego '
+                                       f's={ego.route_s:.1f}: stop request instead of a supervisor latch')
+            self.request_pub.publish(req)
 
         def _corridor_clear(self, ego):
             if self.lo.last is None:
