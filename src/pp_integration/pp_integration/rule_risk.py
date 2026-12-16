@@ -46,7 +46,9 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               lane_change_margin=3.0, sign_class='speed_limit_30', sign_min_score=0.5,
               sign_min_height_px=10.0, sign_frames=3, sign_limit=8.33,
               lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
-              lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9)
+              lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9,
+              school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
+              school_pass_after=3.0)
 
 
 def make_class(base):
@@ -66,6 +68,15 @@ def make_class(base):
             # rule_v1 called the 2.56 m sprinter a bus and the car stopped for a bus that was not there)
             self.bus_min_top = float(p('bus_min_top_m'))
             self._bus_heights = {}
+            # 12/16 rules16 s6_van: the car passed a stopped van at the 30 km/h school-zone limit and
+            # hit the child stepping out in front of it. In a school zone, pass any stationary
+            # vehicle beside the lane (LiDAR candidate with a body >= school_pass_min_top_m high:
+            # van, SUV, truck, bus; not fences, planters or bollards) at school_pass_speed (10 km/h)
+            # from its rear to school_pass_after m past its front. No stop; the bus rule still stops.
+            self.school_pass = bool(p('school_pass'))
+            self.sp_speed, self.sp_top = float(p('school_pass_speed')), float(p('school_pass_min_top_m'))
+            self.sp_after = float(p('school_pass_after'))
+            self._veh_heights, self._sp_logged = {}, set()
             path = os.path.expanduser(str(p('rule_scenario')))
             stops = []
             if path:
@@ -166,6 +177,32 @@ def make_class(base):
                 self.lo_last = None
             return self.lo_last
 
+        def _school_pass(self, ego, zone):
+            """Speed cap for passing stationary vehicles beside the lane in a school zone."""
+            front = ego.route_s+self.rule.front
+            best, why = None, None
+            for o in zone.occlusions:
+                s0, s1, gap = o.s_start, o.s_end, o.lateral_gap
+                if front > s1+self.sp_after or s0-front > 60.0:
+                    continue
+                n, ds, dl = self.lo.tall_in(s0, s1+2.0, max(0.0, 0.8+gap), 3.0+gap, self.sp_top, 4.5)
+                prev = self._veh_heights.get(o.obstacle_id, (0, 0.0))
+                n, ds = max(prev[0], n), max(prev[1], ds)
+                self._veh_heights[o.obstacle_id] = (n, ds)
+                if not (n >= 5 and ds >= 1.0):
+                    continue
+                if o.obstacle_id not in self._sp_logged:
+                    self._sp_logged.add(o.obstacle_id)
+                    self.get_logger().info(
+                        f'school pass: stationary vehicle {o.obstacle_id} beside the lane at s={s0:.1f}-{s1:.1f} '
+                        f'({n} returns >= {self.sp_top:.1f} m, {ds:.1f} m long) -> pass at '
+                        f'{self.sp_speed:.2f} m/s (ego s={ego.route_s:.1f} v={ego.speed:.2f})')
+                d = s0-front-self.rule.stop_margin
+                c = self.sp_speed if d <= 0 else math.sqrt(self.sp_speed**2+2.0*self.rule.decel*d)
+                if best is None or c < best:
+                    best, why = c, f'RULE_SCHOOL_PASS_VEHICLE d={s0-front:.1f}'
+            return best, why
+
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
 
@@ -223,6 +260,10 @@ def make_class(base):
                 if self.lane_change and not self.lc_sent:
                     self._lane_change(ego, zone)
             cap, reason, events = self.rule.update(t, ego.route_s, ego.speed)
+            if (self.school_pass and self.lane_obstacle and zone is not None and zone.zone_type == 1):
+                pcap, preason = self._school_pass(ego, zone)
+                if pcap is not None and (cap is None or pcap < cap):
+                    cap, reason = pcap, preason
             if obstacle is not None:
                 s_near, still, n, vehicle = obstacle
                 if still and vehicle and self.lane_change and not self.lc_sent:
