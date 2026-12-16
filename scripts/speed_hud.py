@@ -13,7 +13,7 @@ from rclpy.qos import qos_profile_sensor_data
 from python_qt_binding import QtCore, QtWidgets
 from pp_msgs.msg import DrivingMode, EgoState, TargetSpeed
 
-MODES = {0: '일반 주행', 1: '스쿨존', 2: '안전 정지 중(MRM)', 3: '안전 정지 완료', 4: '센서 이상'}
+MODES = {0: 'NORMAL', 1: 'SCHOOL ZONE', 2: 'MRM (safe stop)', 3: 'STOPPED (MRC)', 4: 'SENSOR DEGRADED'}  # ASCII: the container may lack CJK fonts
 
 
 class Hud(QtWidgets.QWidget):
@@ -23,7 +23,7 @@ class Hud(QtWidgets.QWidget):
         node.create_subscription(EgoState, '/ego/state', self.on_ego, qos_profile_sensor_data)
         node.create_subscription(TargetSpeed, '/control/target_speed', self.on_target, qos_profile_sensor_data)
         node.create_subscription(DrivingMode, '/system/mode', self.on_mode, qos_profile_sensor_data)
-        self.setWindowTitle('속도')
+        self.setWindowTitle('Speed')
         self.setStyleSheet('background:#101418; color:white;')
         self.big = QtWidgets.QLabel('-- km/h')
         self.big.setStyleSheet('font-size:96px; font-weight:bold;')
@@ -56,7 +56,7 @@ class Hud(QtWidgets.QWidget):
         if self.speed is not None:
             self.big.setText(f'{max(self.speed, 0.0) * 3.6:.0f} km/h')
         if self.target is not None:
-            self.small.setText(f'목표 {max(self.target, 0.0) * 3.6:.0f} km/h')
+            self.small.setText(f'target {max(self.target, 0.0) * 3.6:.0f} km/h')
         if self.mode is not None:
             colour = '#ff6b6b' if self.mode in (2, 3, 4) else ('#ffd166' if self.mode == 1 else '#7bd389')
             self.modelbl.setStyleSheet(f'font-size:32px; font-weight:bold; color:{colour};')
