@@ -48,7 +48,12 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
               lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9,
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
-              school_pass_after=3.0)
+              school_pass_after=3.0, stale_restart=True, stale_wait=3.0, stale_creep=1.4,
+              stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6)
+# Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
+# forever: no positive clearance). A visible person (PEDESTRIAN_YIELD, INTENT_UNKNOWN) is not here.
+STALE = ('TRACK_NOT_REOBSERVED', 'OBSERVATION_UNCERTAIN', 'UNLOCALIZED', 'WITHHELD',
+         'POSITION_UNCONFIRMED', 'FUSION_OBSERVATION_HOLD')
 
 
 def make_class(base):
@@ -78,6 +83,11 @@ def make_class(base):
             self.sp_after = float(p('school_pass_after'))
             self._veh_heights, self._sp_logged = {}, set()
             self._sp_pending, self._sp_confirmed = [], []   # direct LiDAR side vehicles
+            self.stale_restart, self.st_wait = bool(p('stale_restart')), float(p('stale_wait'))
+            self.st_creep, self.st_speed = float(p('stale_creep')), float(p('stale_speed'))
+            self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
+            self.st_half = float(p('stale_half'))
+            self._st_since, self._st_state = None, None
             path = os.path.expanduser(str(p('rule_scenario')))
             stops = []
             if path:
@@ -135,6 +145,8 @@ def make_class(base):
             def ruled(msg):
                 ego = self._rule_ego.pop(msg.tick, None)
                 if ego is not None:
+                    if self.stale_restart and self.lane_obstacle:
+                        self._stale_restart(msg, ego)
                     self._apply_rule(msg, ego)
                 publish(msg)
             self.request_pub.publish = ruled
@@ -235,6 +247,57 @@ def make_class(base):
                 if best is None or c < best:
                     best, why = c, f'RULE_SCHOOL_PASS_VEHICLE d={s0-front:.1f}'
             return best, why
+
+        def _stale_restart(self, msg, ego):
+            """Restart after a stop on a person that is no longer seen or placed (12/16).
+
+            The base risk holds such a person until it is seen again on the far side or behind
+            the car, so a child that walked out of view kept the car stopped for good (S2, S6,
+            bus290, lap_kids). Here: once the car has stood still stale_wait s on such a reason
+            and the LiDAR shows the ego corridor (|lateral| <= stale_half, 0.3-2.5 m high) empty
+            for stale_clear_m m ahead, the request becomes stale_creep (5 km/h) and, after
+            stale_creep_m m with the corridor still empty, stale_speed (10 km/h). Any return in
+            the corridor puts it back to the base stop. Rule caps (crosswalk, bus, lane
+            obstacle) still apply afterwards; a visible person keeps the base behaviour."""
+            t = ego.header.stamp.sec+ego.header.stamp.nanosec*1e-9
+            stale = msg.speed <= 0.05 and any(k in msg.reason for k in STALE)
+            if not stale:
+                if self._st_state is not None:
+                    self.get_logger().info(f'stale restart: base request {msg.speed:.2f} m/s '
+                                           f'({msg.reason[:60]}) at ego s={ego.route_s:.1f}, done')
+                self._st_since, self._st_state = None, None
+                return
+            if self._st_state is None:
+                if ego.speed > 0.1:
+                    self._st_since = None
+                    return
+                if self._st_since is None:
+                    self._st_since = t
+                if t-self._st_since < self.st_wait:
+                    return
+            clear = self._corridor_clear(ego)
+            if not clear:
+                if self._st_state is not None:
+                    self.get_logger().info(f'stale restart: corridor not clear at ego s={ego.route_s:.1f}, stop')
+                self._st_state, self._st_since = None, t
+                return
+            if self._st_state is None:
+                self._st_state = ego.route_s
+                self.get_logger().info(f'stale restart: stopped {t-self._st_since:.1f} s on '
+                                       f'"{msg.reason[:80]}", LiDAR corridor clear {self.st_clear:.0f} m '
+                                       f'-> creep {self.st_creep:.2f} m/s (ego s={ego.route_s:.1f})')
+            v = self.st_creep if ego.route_s-self._st_state < self.st_creep_m else self.st_speed
+            msg.speed, msg.emergency = float(v), False
+            msg.reason = f'RULE_STALE_HOLD_CREEP; {msg.reason}'
+
+        def _corridor_clear(self, ego):
+            if self.lo.last is None:
+                return False
+            s, lat, h = self.lo.last
+            front = ego.route_s+self.rule.front
+            m = ((s > front-0.5) & (s < front+self.st_clear) & (abs(lat-self.lo.offset) <= self.st_half)
+                 & (h >= 0.3) & (h <= 2.5))
+            return int(m.sum()) < 3
 
         def bus_seen(self):
             return sum(self._bus_hits) >= self.bus_frames
