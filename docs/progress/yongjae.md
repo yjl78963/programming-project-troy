@@ -4,7 +4,7 @@
 
 7실행 capture의 소스287개씩 Git SHA 일치·scenario/bridge/CSV/event 무결성 확인. 버스 지속박스/입력분포차이, S2·아이의 실제GT 일치 확인. 정상측정이 DEPTH_SPREAD/TRUNCATED와 함께 유실되는 경로만 수정하고 불확실 박스는 WITHHELD/속도0 유지. 장기정지·새50ms·새CARLA/센서재생 미해결/미실행. 검증19검사Python620/기존ROS36 + 보류기본18/규칙18 + 실제부분Fusion pipeline2×16틱 통과. 최신팀원 별도결합충돌0·8패키지·규칙 pipeline2×16틱/코어통과. main통합보류, 상대리뷰로 결정.
 
-상세 [후속 보고/재개명령](../rules13_followup_20261216.md), 소형 results/rules13_20261216, 원본 pp_notes/rules13_20261216/received. 후속 PR은 시험결합 브랜치를base로 이번diff만 분리, PR5head 변경없음. 게시영수증은 results/rules13_20261216/publication.json에 추가 예정. 다음은 정확한 원본구간 확보·투영/깊이/자세 분석. 팀원초안은발송안함.
+상세 [후속 보고/재개명령](../rules13_followup_20261216.md), 소형 results/rules13_20261216, 원본 pp_notes/rules13_20261216/received. 후속 PR은 시험결합 브랜치를base로 이번diff만 분리, PR5head 변경없음. 구현8a0d700 일반push 후 [Draft PR6](https://github.com/yjl78963/programming-project-troy/pull/6) 생성·원격head 확인, PR5본문 최신화/head보존. pp_share 전체검증 압축 업로드 후 크기/SHA256/MD5 일치 확인(초기rclone scope403은 connector로복구). 게시영수증 results/rules13_20261216/publication.json. 다음은 정확한 원본구간 확보·투영/깊이/자세 분석. 팀원초안은발송안함.
 
 ---
 

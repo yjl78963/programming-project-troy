@@ -128,7 +128,7 @@ S2는 해당 저장scenario로 rule-stops false/true와 별도 출력, S6는 저
 
 ## 통합과 재개
 
-후속 PR은 시험 결합본 `test/jaewon-pr5-combined`을 base로 분리해 이번 코드/분석/문서만 리뷰한다. PR5 head를 덮어쓰지 않는다. main에는 선행final-validation85cb880이 없고 PR3은 미병합닫힘, PR4 base=85cb880, PR5 base=PR4/c06f752의 stacked Draft다. 따라서 향후 순서는 **선행85cb880 리뷰→PR4→PR5/c798a9e→팀원 최신9537953→이번 최소 수정**이며 이번 PR base는 주행시험 결합 기준일 뿐 main 채택 승인이 아니다.
+[후속 Draft PR #6](https://github.com/yjl78963/programming-project-troy/pull/6)은 시험 결합본 `test/jaewon-pr5-combined`을 base로 분리해 이번 코드/분석/문서만 리뷰한다. PR5 head를 덮어쓰지 않는다. main에는 선행final-validation85cb880이 없고 PR3은 미병합닫힘, PR4 base=85cb880, PR5 base=PR4/c06f752의 stacked Draft다. 따라서 향후 순서는 **선행85cb880 리뷰→PR4→PR5/c798a9e→팀원 최신9537953→이번 최소 수정**이며 이번 PR base는 주행시험 결합 기준일 뿐 main 채택 승인이 아니다.
 
 기존 bridge 계측과 `_maybe_lane_change(stamp, frame)` 충돌은7da9a8a에서 해결된 상태이고, 최신팀원과 별도 실제merge는 충돌없었다. 새 후속은 partial core/test·분석도구/문서만 변경한다. 현재 main 통합 권고는 보류, PR5 잠금 방지 효과는 인정하되 지속정지/미완주/50ms 미달을 남긴다. 최종 병합은 상대 리뷰로 결정하고 자동병합하지 않는다.
 
@@ -145,3 +145,5 @@ git rev-parse HEAD
 ```
 
 다음은 연구실 원본 요청 구간 확보→실제 투영/깊이/자세 대조→정당화할 수 있는 객체별 제외 기준 검토다. 그 전에는 장기 정지를 해결됐다고 바꾸지 않는다.
+
+전체 검증 로그/합성 fixture는 [pp_share 검증 압축](https://drive.google.com/file/d/1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd/view?usp=drivesdk)에 보존했다. 174309B, SHA256 `c7a455b5f48f841f4def39624dc10a067b73ed2a1aa3340e5bc0919b0182893a`, 원격 readback 일치·shared=true 확인. rclone은쓰기scope403으로실패했으나 연결Drive도구로 같은목적지에업로드완료했다. 구현커밋8a0d700, 게시영수증추가커밋은진행기록locator/현재HEAD로확인한다.

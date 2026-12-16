@@ -53,7 +53,11 @@
     "sha256": "c7a455b5f48f841f4def39624dc10a067b73ed2a1aa3340e5bc0919b0182893a",
     "bytes": 174309,
     "shared_destination": "pp_share/pp_runs/integ/rules13_followup_20261216/rules13_verification_20261216.tar.gz",
-    "upload_status": "rclone failed: 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT; connector fallback being checked"
+    "upload_status": "uploaded via Google Drive connector; readback SHA256/MD5/size match; shared=true",
+    "url": "https://drive.google.com/file/d/1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd/view?usp=drivesdk",
+    "file_id": "1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd",
+    "md5": "d520c5687feca82209cf3925effc812d",
+    "rclone_attempt": "403 ACCESS_TOKEN_SCOPE_INSUFFICIENT; connector fallback succeeded"
   },
   "result_sha256": {
     "local_validation.json": "7689f21355137dbbf00f149dde114825fe9d1f821727b9cf6c3ffbcbf57206d0",
