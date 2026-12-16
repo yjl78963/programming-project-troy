@@ -18,7 +18,7 @@ from pp_msgs.msg import EgoState, Detection2DArray, Object, ObjectArray
 from .fusion_distance_core import Detection, Policy as DistancePolicy, finite
 from .tracking_core import Policy as TrackingPolicy
 from .fusion_tracking_core import Frame, PositionPolicy, FusionTracking
-from .fusion_ros_adapter import stamp_ns, header, transform, camera_model, xyz_points
+from .fusion_ros_adapter import stamp_ns, header, transform, camera_model, xyz_array
 
 
 class FusionTracker(Node):
@@ -138,7 +138,7 @@ class FusionTracker(Node):
             args = dict(ego=make('map', transform('base_link', 'map', ego.pose.position, ego.pose.orientation)),
                 detections=make('camera_front_optical', tuple(Detection(d.class_name, d.score,
                     d.x_min, d.y_min, d.x_max, d.y_max) for d in det.detections)),
-                points=make('lidar_top', xyz_points(messages['points'], self.maximum)),
+                points=make('lidar_top', xyz_array(messages['points'], self.maximum)),
                 ground=make('base_link', self.ground_provider(ego)),
                 feet=make('camera_front_optical', self.feet_provider(ego, det)),
                 camera=camera_model(messages['info'], messages['image']),

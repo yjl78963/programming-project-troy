@@ -143,7 +143,16 @@ def _project_scalar_cloud(cloud, camera, lidar_to_base, base_to_optical, ground,
         yield u, v, optical[2], base, distance
 
 
+def _is_xyz_array(cloud):
+    # float64 (N, 3) array from fusion_ros_adapter.xyz_array (12/16, Kim Jaewon): the same binary64
+    # values the struct decoder gives (float32 -> float64 is exact), without building N tuples.
+    return (np is not None and isinstance(cloud, np.ndarray) and cloud.dtype == np.float64
+            and cloud.ndim == 2 and cloud.shape[1] == 3)
+
+
 def _all_builtin_floats(cloud):
+    if _is_xyz_array(cloud):
+        return True
     # C iterators avoid a Python generator invocation for every coordinate;
     # identity checks keep bool/int/subclass and unusual numeric behavior out.
     return all(map(is_, map(type, chain.from_iterable(cloud)), repeat(float)))
@@ -152,7 +161,7 @@ def _all_builtin_floats(cloud):
 def _can_batch_project(cloud, camera, lidar_to_base, base_to_optical, ground, p):
     # Python 3.12 changed sum(float) to compensated summation. This path matches
     # the ordered binary64 additions used by the Humble/Python 3.10 scalar code.
-    if (np is None or sys.version_info >= (3, 12) or not cloud
+    if (np is None or sys.version_info >= (3, 12) or len(cloud) == 0
             or type(lidar_to_base) is not Transform or type(base_to_optical) is not Transform):
         return False
     values = (camera.fx, camera.fy, camera.cx, camera.cy, ground.offset,
@@ -171,8 +180,8 @@ def _project_float_cloud(cloud, camera, lidar_to_base, base_to_optical, ground, 
     Do not use dot/matmul/FMA or NumPy norm: their reduction/rounding can change
     inclusive gates, cluster membership, or the representative support point.
     """
-    xyz = np.fromiter(chain.from_iterable(cloud), dtype=np.float64,
-                      count=3*len(cloud)).reshape(-1, 3)
+    xyz = cloud if _is_xyz_array(cloud) else np.fromiter(
+        chain.from_iterable(cloud), dtype=np.float64, count=3*len(cloud)).reshape(-1, 3)
     xyz = xyz[np.isfinite(xyz).all(axis=1)]
     if not len(xyz):
         return
@@ -254,14 +263,15 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
                 or not all(finite(v) for v in ground.normal) or not finite(ground.offset)
                 or ground.normal[2] <= 0 or abs(math.hypot(*ground.normal)-1.0) > 1e-6):
             return invalid('INVALID_GROUND_PLANE')
-        boxes, cloud = tuple(detections), tuple(tuple(point) for point in points)
+        boxes = tuple(detections)
+        cloud = points if _is_xyz_array(points) else tuple(tuple(point) for point in points)
         if any(not isinstance(b, Detection) or not isinstance(b.class_name, str) or not b.class_name
                or not all(finite(v) for v in (b.score, b.xmin, b.ymin, b.xmax, b.ymax))
                or not 0 <= b.score <= 1
                or not 0 <= b.xmin < b.xmax <= camera.width
                or not 0 <= b.ymin < b.ymax <= camera.height for b in boxes):
             return invalid('INVALID_DETECTION')
-        if any(len(point) != 3 for point in cloud):
+        if not _is_xyz_array(cloud) and any(len(point) != 3 for point in cloud):
             return invalid('INVALID_POINT_LAYOUT')
     except (TypeError, ValueError, AttributeError) as error:
         return invalid(str(error))
@@ -273,6 +283,8 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
     hits, shared = [[] for _ in boxes], [0 for _ in boxes]
     project = _project_float_cloud if _can_batch_project(
         cloud, camera, lidar_to_base, base_to_optical, ground, p) else _project_scalar_cloud
+    if project is _project_scalar_cloud and _is_xyz_array(cloud):
+        cloud = tuple(map(tuple, cloud.tolist()))   # scalar path: builtin floats as before
     for u, v, depth, base, distance in project(
             cloud, camera, lidar_to_base, base_to_optical, ground, p, boxes):
         owners = [i for i, b in enumerate(boxes) if b.xmin <= u < b.xmax and b.ymin <= v < b.ymax]
