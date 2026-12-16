@@ -78,3 +78,9 @@ expanded_02는 S2 켬·버스 a/b만 완료했고 S6를22:00에 SIGINT로 중단
 
 
 재시작 보호 최종 소스의 S2 끔은 stream_s2_02에서 다시1200틱 실행했다. 평가767틱 중716 이동, 최초+.400000005s, 마지막1초 연속 이동true, 누락0, 원본 불변을 재확인했다. 검사도 Python591+rule25 및 ROS 기능 true 각16·legacy 기본/규칙 각18로 다시 통과했다. 이전e5 영수증과 구분해 *_stream.json 및 s2_stream_receipts.json에 저장했다. 나머지는 remaining_final_01에서 검증 중이며 아직 통과 결과가 아니다.
+
+
+추가 실제 ROS 재시작 시험은 일반 부분보류16틱 뒤 Fusion을 파괴하고 같은 이름/숫자 ID를 새 프로세스 상태로 생성했다. 기존 held 기억을 유지하고 재시작12틱 모두 target0, Risk stream_fault true 및 기존 binding 유지, Supervisor MRM/latched를 확인했다. restart_ros_02.json이 완료 영수증이다. 첫01은 검사 기록부의 mode 문자열 처리 오류로 완료하지 못했으며 성공으로 세지 않는다. 온라인 노드 코드는6c09637 이후 바뀌지 않았다.
+
+
+22:44 완료5종의 최종 소스 해시를 대조해 partial_final_receipts.json을 저장했다. S2 끔716/767, 켬504/556, 버스a/b각0/2893, S6 0/2941이며 아직 lap_kids·비교·paired timing은 진행/대기다. S6 미확정 현재 관측은 INSUFFICIENT_POINTS288, AMBIGUOUS_DEPTH181, LIDAR_DEPTH_DISAGREEMENT882틱이다. 버스의 정지 suffix 평가 정의는 원래 진단 구간과 달라 해당 사유 개수를 직접 등치하지 않는다. 기본뿐 아니라 규칙 wrapper 실제 Fusion 재시작12틱도 target0/held 유지/stream_fault/MRM을 통과했다. 원본 전체 규칙 재계산 합격은 아니다.

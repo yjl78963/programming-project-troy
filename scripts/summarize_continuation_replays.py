@@ -40,6 +40,9 @@ def summarize(path):
         evaluation_unbound_issues=dict(unbound),evaluation_held_ticks_per_id=dict(held),
         evaluation_release_bases=dict(release),replay_directory=str(path),
         original_bag_sha256=plan['bag_sha256'],capture_sha256=plan['capture_sha256'],
+        original_capture_head=plan.get('capture_head'),recorded_model_sha256=plan.get('model_sha256'),
+        original_runtime_verified=plan['original_runtime_verified'],
+        explicit_assumptions=plan.get('runtime_profile',{}).get('explicit_assumptions',[]),
         source_head_at_run=plan['source_head'],verified_final_source_sha256=plan['source_sha256'],
         runtime_profile_sha256=plan['runtime_profile_sha256'],scope=plan.get('runtime_profile',{}).get('qualification'))
 

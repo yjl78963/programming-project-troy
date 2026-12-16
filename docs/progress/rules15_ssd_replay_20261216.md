@@ -105,3 +105,23 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 - 세션10436: `bash scripts/resume_continuation_20261216.sh`가 remaining_final_01의 S2on→버스a/b→S6→kids, rules13_s6_final_01 비교, lap_props_final_01 비교, timing_off/on 순서로 실행 중이다. top log는 final_serial_02.log. 첫 final_serial_01은 ROS setup의 set-u 충돌로 아무 재생도 시작하지 못했다. setup 직후에만set-u를 켜도록 고쳤다.
 - 이 실행은 완료된 내부 복사/기존 read-only CDR 인덱스만 재사용한다. S6 완료 후 재생성 가능한 해당 task의 중단 인덱스만 정리해 내부 공간을 확보하고 hash·재생성 원본 경로를 derived_index_cleanup.json에 남긴다. 원본bag/출력 JSONL/CSV/manifest는 보존한다.
 - 다음 첫 명령: `tail -n 4 /home/jaey/pp_notes/rules15_policy_resume_20261216/remaining_final_01.log`와 `ps -eo user,pid,etime,args | rg '[r]esume_continuation|[r]un_continuation|[r]eplay_uncertain'`. 이 전체 script를 기존 출력 위에 다시 실행하지 않는다. 중단된 단계/미완료 case만 새 output으로 지정한다.
+
+
+### 22:08 원격 제출본 확정
+
+최종 정책 보호 커밋6c09637c4cc77fb512ffc9368905effd1d1d5506 일반 push 완료, 원격 SHA=로컬 HEAD 확인. PR8 Draft 갱신 완료. source 노드 변경은 여기서 고정하고 세션10436의 최종 나머지 재생/비교/비용 계측을 이어간다. profile_continuation_replay.py와 resume_continuation_20261216.sh는 아직 추가 실행 도구 미커밋이며 실제 완료 후 결과와 함께 반영한다. 소형 결과는 기존e5/stream 영수증을 덮어쓰지 않는다.
+
+
+### 22:17 追加 실제 ROS 재시작 보호
+
+노드 소스6c09637은 고정했다. check_hold_pipeline_ros.py --restart 검사만 추가해 같은 연결에서 실제 Fusion을 파괴/재생성했다. 일반 보류16틱 뒤 숫자ID 재사용 재시작12틱 전부 target0, 이전 held 유지, stream_fault true, 이전 stream binding 유지, Supervisor MRM/latched PASS. restart_ros_01은 결과 기록부에서 mode 문자열에 .value를 호출한 도구 오류라 미완료다. 수정한02 로그/영수증을 보존하고 소형 JSON만 results에 추가했다. 검사 스크립트 수정은 최종 도구/결과 커밋에 포함한다.
+
+
+### 22:38 최종5종 완료
+
+최종 노드6c09637 바이트 해시를 대조한 partial_final_receipts.json 생성. S2off716/767, S2on504/556(마지막1초false), busa/b각0/2893, S6 0/2941. 모든 완료항목 원본 해시 불변/누락0 확인. 이5개만 완료이며 lap_kids와 비교/전체 비용 계측은 실행 중/대기다. 세션10436 하나를 유지하고 새 전체 재생을 중복 실행하지 않는다. 재생 소스는 계속 고정하고 분석 요약에 capture HEAD/model hash/선언 가정만 추가했다. 대표 S2 off는 커밋 직전 dirty source였지만 현재6c와 모든 노드 파일 해시가 일치한다.
+
+
+### 22:44 검증 결과 추가 게시
+
+실제 ROS 규칙 wrapper에서도 Fusion 재시작12틱 target0/held 유지/stream_fault/MRM PASS. 완료5종 해시 대조와 기본·규칙 재시작 영수증을 추가 결과 커밋으로 일반 push한다. 온라인 노드 소스는6c09637에서 그대로다. lap_kids·원본 비교·같은 조건 비용 계측은 여전히 세션10436에서 진행/대기다. 이 게시를 필수6종 합격으로 오해하지 않는다.

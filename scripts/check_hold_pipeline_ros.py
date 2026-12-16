@@ -12,7 +12,7 @@ from pp_planning.supervisor_response_grace import ResponseGraceSupervisor
 import check_presentation_ros as P
 
 
-def run(partial=False, rule=False, failure="disagreement", continuation=False):
+def run(partial=False, rule=False, failure="disagreement", continuation=False, restart=False):
     if failure != "disagreement" and not partial:raise ValueError("PARTIAL_REQUIRED")
     P.Health.Supervisor=ResponseGraceSupervisor
     from rclpy.parameter import Parameter
@@ -34,7 +34,8 @@ def run(partial=False, rule=False, failure="disagreement", continuation=False):
         # Fixture startup uses synthetic ObjectArrays before Fusion exists.
         h.risk.lidar_continuation_enabled=False
         h.ready()
-        fusion=fusion_class(parameter_overrides=[Parameter('lidar_continuation_enabled',value=continuation)] if partial else [],cli_args=['--ros-args','--params-file',str(P.ROOT/'src/pp_bringup/config/fusion_tracker.yaml')],ground_provider=lambda ego:P.F.Plane((0.,0.,1.),0.),feet_provider=lambda e,d:None,scope='synthetic_pipeline')
+        fusion_kwargs=dict(parameter_overrides=[Parameter('lidar_continuation_enabled',value=continuation)] if partial else [],cli_args=['--ros-args','--params-file',str(P.ROOT/'src/pp_bringup/config/fusion_tracker.yaml')],ground_provider=lambda ego:P.F.Plane((0.,0.,1.),0.),feet_provider=lambda e,d:None,scope='synthetic_pipeline')
+        fusion=fusion_class(**fusion_kwargs)
         h.executor.add_node(fusion)
         f=P.FusionHarness.__new__(P.FusionHarness)
         f.node,f.probe,f.executor=fusion,h.probe,h.executor
@@ -82,12 +83,30 @@ def run(partial=False, rule=False, failure="disagreement", continuation=False):
                     # The other current person reaches Risk despite the unresolved box.
                     assert 1 in h.risk.core.pedestrians.held
             rows.append(dict(tick=tick,stamp_ns=ego.header.stamp.sec*10**9+ego.header.stamp.nanosec,reason=req.reason))
-        return dict(status='passed',same_tick_pipeline=rows,partial_fusion=partial,rule_wrapper=rule,
+        restart_rows=[]
+        if restart:
+            assert partial and continuation
+            assert h.risk.core.pedestrians.held
+            prior=set(h.risk.core.pedestrians.held)
+            previous_stream=h.risk.lidar_continuation_stream
+            h.executor.remove_node(fusion);fusion.destroy_node()
+            fusion=fusion_class(**fusion_kwargs);h.executor.add_node(fusion);f.node=fusion
+            h.spin(lambda:all(pub.get_subscription_count()>0 for pub in pubs.values()))
+            h.spin(lambda:fusion.buffer.can_transform('camera_front_optical','lidar_top',P.F.rclpy.time.Time()))
+            for tick in range(21,33):
+                h.send(tick,people=None);target=h.target(tick);h.flush(.01)
+                assert target.speed==0.
+                assert prior<=set(h.risk.core.pedestrians.held)
+                restart_rows.append(dict(tick=tick,target_speed=target.speed,mode=h.supervisor.state.mode))
+            assert h.risk.lidar_continuation_stream_fault
+            assert h.risk.lidar_continuation_stream==previous_stream
+            assert h.supervisor.state.latched
+        return dict(status='passed',same_tick_pipeline=rows,restart_reused_numeric_id=restart_rows,partial_fusion=partial,rule_wrapper=rule,
             failure=failure,continuation_enabled=continuation,timers_disabled=True,synthetic_sensors=True,raw_replay=False,CARLA_run=False)
     finally:
         if fusion is not None:h.executor.remove_node(fusion);fusion.destroy_node()
         h.close()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');p.add_argument('--failure',choices=['disagreement','spread','truncated'],default='disagreement');p.add_argument('--continuation',action='store_true');a=p.parse_args()
-    r=run(a.partial,a.rule,a.failure,a.continuation);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');p.add_argument('--failure',choices=['disagreement','spread','truncated'],default='disagreement');p.add_argument('--continuation',action='store_true');p.add_argument('--restart',action='store_true');a=p.parse_args()
+    r=run(a.partial,a.rule,a.failure,a.continuation,a.restart);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
