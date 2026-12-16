@@ -84,6 +84,7 @@ def make_class(base):
             self.sp_after = float(p('school_pass_after'))
             self._veh_heights, self._sp_logged = {}, set()
             self._sp_pending, self._sp_confirmed = [], []   # direct LiDAR side vehicles
+            self._sp_all = []        # every confirmed one (restart check looks past their front)
             self.stale_restart, self.st_wait = bool(p('stale_restart')), float(p('stale_wait'))
             self.st_creep, self.st_speed = float(p('stale_creep')), float(p('stale_speed'))
             self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
@@ -226,6 +227,7 @@ def make_class(base):
                 k = (hit[0][3] if hit else 0)+1
                 if k >= 3:                        # same rear face (map s) in 3 frames: stationary
                     self._sp_confirmed.append((a0, a1, side))
+                    self._sp_all.append((a0, a1, side))
                     self.get_logger().info(
                         f'school pass: stationary vehicle beside the lane (LiDAR, side {side:+.0f}) at '
                         f's={a0:.1f}-{a1:.1f} ({nt} roof returns) -> pass at {self.sp_speed:.2f} m/s '
@@ -238,6 +240,8 @@ def make_class(base):
                 for b0, b1, bside, _ in found:         # the far end grows as more of it is seen
                     if bside == side and a0-1.5 <= b0 <= a1+1.5:
                         a1 = max(a1, b1)
+                self._sp_all = [(c0, max(c1, a1) if (c0, cs) == (a0, side) else c1, cs)
+                                for c0, c1, cs in self._sp_all]
                 if front > a1+self.sp_after:
                     continue
                 keep.append((a0, a1, side))
@@ -288,21 +292,20 @@ def make_class(base):
                                            f'({msg.reason[:60]}) at ego s={ego.route_s:.1f}, done')
                 self._st_since, self._st_state = None, None
                 return
-            if self._st_state is None:
-                if ego.speed > 0.1:
-                    self._st_since = None
-                    return
-                if self._st_since is None:
-                    self._st_since = t
-                if t-self._st_since < self.st_wait:
-                    return
+            if self._st_state is None and ego.speed > 0.1:
+                self._st_since = None
+                return
             clear = self._corridor_clear(ego)
-            if not clear:
+            if not clear:              # the wait restarts: stale_wait s of continuously clear corridor
                 if self._st_state is not None:
                     self.get_logger().info(f'stale restart: corridor not clear at ego s={ego.route_s:.1f}, stop')
                 self._st_state, self._st_since = None, t
                 return
             if self._st_state is None:
+                if self._st_since is None:
+                    self._st_since = t
+                if t-self._st_since < self.st_wait:
+                    return
                 self._st_state = ego.route_s
                 self.get_logger().info(f'stale restart: stopped {t-self._st_since:.1f} s on '
                                        f'"{msg.reason[:80]}", LiDAR corridor clear {self.st_clear:.0f} m '
@@ -342,6 +345,13 @@ def make_class(base):
             front = ego.route_s+self.rule.front
             m = ((s > front-0.5) & (s < front+self.st_clear) & (abs(lat-self.lo.offset) <= self.st_half)
                  & (h >= 0.3) & (h <= 2.5))
+            # a stationary vehicle beside the lane hides people: also its front-end strip (from its
+            # front to 8 m past it, out to 5 m on its side), where a child steps out (s6_van 12/16)
+            for a0, a1, side in self._sp_all:
+                if a1+8.0 < front-0.5 or a0 > front+self.st_clear:
+                    continue
+                m |= ((s > max(a1+0.3, front-0.5)) & (s < a1+8.0) & (lat*side >= self.st_half)
+                      & (lat*side <= 5.0) & (h >= 0.3) & (h <= 2.0))
             return int(m.sum()) < 3
 
         def bus_seen(self):
