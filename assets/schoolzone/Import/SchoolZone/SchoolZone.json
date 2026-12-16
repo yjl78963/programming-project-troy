@@ -1,0 +1,149 @@
+{
+  "maps": [],
+  "props": [
+    {
+      "name": "SchoolZoneBoard",
+      "size": "medium",
+      "source": "./Props/SchoolZoneBoard/SchoolZoneBoard.fbx",
+      "tag": "TrafficSign"
+    },
+    {
+      "name": "SchoolZoneFence",
+      "size": "medium",
+      "source": "./Props/SchoolZoneFence/SchoolZoneFence.fbx",
+      "tag": "Fence"
+    },
+    {
+      "name": "SchoolZoneRedPatch",
+      "size": "big",
+      "source": "./Props/SchoolZoneRedPatch/SchoolZoneRedPatch.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneStartMark",
+      "size": "medium",
+      "source": "./Props/SchoolZoneStartMark/SchoolZoneStartMark.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneEndMark",
+      "size": "medium",
+      "source": "./Props/SchoolZoneEndMark/SchoolZoneEndMark.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneSlowMark",
+      "size": "medium",
+      "source": "./Props/SchoolZoneSlowMark/SchoolZoneSlowMark.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneSpeedMark",
+      "size": "medium",
+      "source": "./Props/SchoolZoneSpeedMark/SchoolZoneSpeedMark.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneYellowCrosswalk",
+      "size": "medium",
+      "source": "./Props/SchoolZoneYellowCrosswalk/SchoolZoneYellowCrosswalk.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneYellowCarpet",
+      "size": "medium",
+      "source": "./Props/SchoolZoneYellowCarpet/SchoolZoneYellowCarpet.fbx",
+      "tag": "Static"
+    },
+    {
+      "name": "SchoolZoneWall",
+      "size": "medium",
+      "source": "./Props/SchoolZoneWall/SchoolZoneWall.fbx",
+      "tag": "Wall"
+    },
+    {
+      "name": "SchoolZoneGate",
+      "size": "big",
+      "source": "./Props/SchoolZoneGate/SchoolZoneGate.fbx",
+      "tag": "Wall"
+    },
+    {
+      "name": "SchoolZoneRedBase",
+      "size": "big",
+      "source": "./Props/SchoolZoneRedBase/SchoolZoneRedBase.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneRedBaseWide",
+      "size": "big",
+      "source": "./Props/SchoolZoneRedBaseWide/SchoolZoneRedBaseWide.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneSpeedCircle",
+      "size": "medium",
+      "source": "./Props/SchoolZoneSpeedCircle/SchoolZoneSpeedCircle.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneDropoffMark",
+      "size": "big",
+      "source": "./Props/SchoolZoneDropoffMark/SchoolZoneDropoffMark.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneDropoffBoard",
+      "size": "medium",
+      "source": "./Props/SchoolZoneDropoffBoard/SchoolZoneDropoffBoard.fbx",
+      "tag": "TrafficSign"
+    },
+    {
+      "name": "SchoolZoneNoParkBoard",
+      "size": "medium",
+      "source": "./Props/SchoolZoneNoParkBoard/SchoolZoneNoParkBoard.fbx",
+      "tag": "TrafficSign"
+    },
+    {
+      "name": "SchoolZoneFootprints",
+      "size": "small",
+      "source": "./Props/SchoolZoneFootprints/SchoolZoneFootprints.fbx",
+      "tag": "Static"
+    },
+    {
+      "name": "SchoolZoneEndBoard",
+      "size": "medium",
+      "source": "./Props/SchoolZoneEndBoard/SchoolZoneEndBoard.fbx",
+      "tag": "TrafficSign"
+    },
+    {
+      "name": "SchoolZoneRedLane",
+      "size": "big",
+      "source": "./Props/SchoolZoneRedLane/SchoolZoneRedLane.fbx",
+      "tag": "Road"
+    },
+    {
+      "name": "SchoolZoneSpeedWarnBoard",
+      "size": "medium",
+      "source": "./Props/SchoolZoneSpeedWarnBoard/SchoolZoneSpeedWarnBoard.fbx",
+      "tag": "TrafficSign"
+    },
+    {
+      "name": "SchoolZoneCctvPole",
+      "size": "medium",
+      "source": "./Props/SchoolZoneCctvPole/SchoolZoneCctvPole.fbx",
+      "tag": "Pole"
+    },
+    {
+      "name": "SchoolZoneBollard",
+      "size": "small",
+      "source": "./Props/SchoolZoneBollard/SchoolZoneBollard.fbx",
+      "tag": "Static"
+    },
+    {
+      "name": "SchoolZonePlanter",
+      "size": "small",
+      "source": "./Props/SchoolZonePlanter/SchoolZonePlanter.fbx",
+      "tag": "Vegetation"
+    }
+  ]
+}
