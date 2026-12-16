@@ -8,6 +8,7 @@ ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1.
 """
 import sys
 
+import numpy as np
 import rclpy
 from rclpy.qos import qos_profile_sensor_data
 from python_qt_binding import QtCore, QtGui, QtWidgets
@@ -17,8 +18,7 @@ from pp_msgs.msg import DrivingMode, EgoState, TargetSpeed
 # ASCII labels: the container may lack CJK fonts
 MODES = {0: ('NORMAL', '#7bd389'), 1: ('SCHOOL ZONE', '#ffd166'), 2: ('MRM  safe stop', '#ff6b6b'),
          3: ('STOPPED (MRC)', '#ff6b6b'), 4: ('SENSOR DEGRADED', '#ff6b6b')}
-FORMATS = {'bgra8': QtGui.QImage.Format_RGB32, 'bgr8': QtGui.QImage.Format_BGR888,
-           'rgb8': QtGui.QImage.Format_RGB888, 'rgba8': QtGui.QImage.Format_RGBA8888}
+CHANNELS = {'bgr8': 3, 'rgb8': 3, 'bgra8': 4, 'rgba8': 4}
 
 
 class View(QtWidgets.QWidget):
@@ -36,11 +36,13 @@ class View(QtWidgets.QWidget):
         t.start(30)
 
     def on_image(self, m):
-        fmt = FORMATS.get(m.encoding)
-        if fmt is None:
+        c = CHANNELS.get(m.encoding)
+        if c is None:
             return
-        data = bytes(m.data)
-        self.frame = QtGui.QImage(data, m.width, m.height, m.step, fmt).copy()
+        a = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :m.width*c].reshape(m.height, m.width, c)
+        a = a[:, :, :3] if m.encoding.startswith('rgb') else a[:, :, 2::-1]   # to RGB
+        a = np.ascontiguousarray(a)
+        self.frame = QtGui.QImage(a.data, m.width, m.height, 3*m.width, QtGui.QImage.Format_RGB888).copy()
 
     def on_ego(self, m):
         self.speed = m.speed
