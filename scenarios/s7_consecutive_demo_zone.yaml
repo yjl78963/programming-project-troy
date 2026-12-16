@@ -31,7 +31,7 @@ pedestrians:
 - blueprint: child
   ahead_of_occluder: 0.6
   side_gap: 0.3
-  trigger_distance: 10.0
+  trigger_distance: 14.0   # demo copy: steps out earlier, more room than the 1.2 m of the 12/17 dorm runs (experiment: 10.0)
   after_previous: true
   enter_after_previous: true
   min_ego_speed: 0.2

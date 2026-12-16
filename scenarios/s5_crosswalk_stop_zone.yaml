@@ -27,11 +27,11 @@ rule_stops:
 # entry boards, bollards on the kerb before the crosswalk, footprints/yellow carpet at the crossing.
 school_dressing:
   props:
-    - {blueprint: static.prop.schoolzoneboard, s: 10.0, side: right, at: kerb, yaw: 180, ground: true}
-    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzoneboard, s: 30.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 45.0, side: right, at: kerb, yaw: 180, ground: true}
     - {blueprint: static.prop.schoolzonebollard, s: 101.0, until_s: 107.0, every: 0.9, side: right, at: kerb, ground: true}
   zone_marking:
-    s_start: 10.0
+    s_start: 30.0   # the route starts in a junction: no red tile on the cross street (12/17 frame)
     s_end: 140.0
     entry_len: 30.0
     crosswalks: [107.5]
