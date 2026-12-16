@@ -49,6 +49,8 @@ SCENARIOS = {
                      'lap_town10_zone_red.yaml'),
     'lap_zone6': ('lap with the full school-zone package v6 (red lanes, road marks, boards)',
                   'lap_town10_zone6.yaml'),
+    'lap_zone50': ('lap_zone6 with a 50 km/h road first: school zone (and red paint) from s 110',
+                   'lap_town10_zone50.yaml'),
 }
 ORDER = ['1', '2', '4', '5', '6', '7', '8', '3']   # Town10 first, the Town01 sign scenario last
 
