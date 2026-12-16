@@ -60,11 +60,22 @@ def load_collector():
     return module
 
 
+def creep_speed(scenario, a):
+    """Occlusion creep speed (m/s). 1.0 as in the experiments, except on the lap routes without people
+    (lap, lap_zone*; not lap_school / lap_kids): there the car passes the stopped school bus / the van at the school-bus pass
+    speed (10 km/h, the legal 'slow') instead of crawling at 3.6 km/h (12/17 lab rehearsal)."""
+    if a.creep_speed is not None:
+        return a.creep_speed
+    name = Path(scenario).name
+    no_people = name.startswith('lap_') and not any(k in name for k in ('school', 'kids'))
+    return 2.78 if no_people else 1.0
+
+
 def launch_command(collector, scenario, a):
     args = collector.parser().parse_args([
         '--case', 'custom', '--scenario', str(scenario), '--method', a.method,
         '--output', '/tmp/demo_unused', '--carla-root', str(a.carla_root),
-        '--realtime-rate', str(a.rate), '--half', a.half])
+        '--realtime-rate', str(a.rate), '--half', a.half, '--creep-speed', str(creep_speed(scenario, a))])
     _, _, launch, _ = collector.commands(args)
     launch = list(launch)
     i = [k for k, x in enumerate(launch) if x.endswith('presentation_trial.launch.py')][0]
@@ -149,6 +160,8 @@ def main():
     p.add_argument('--no-rules', action='store_true', help='presentation_trial as delivered')
     p.add_argument('--carla-root', type=Path, default=Path.home()/'carla')
     p.add_argument('--no-restart', dest='restart', action='store_false')
+    p.add_argument('--creep-speed', type=float, default=None,
+                   help='occlusion creep m/s (default 2.78 on lap routes, 1.0 elsewhere)')
     a = p.parse_args()
     if a.which == 'list':
         for k in sorted(SCENARIOS):
