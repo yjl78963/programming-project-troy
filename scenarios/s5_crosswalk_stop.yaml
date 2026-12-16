@@ -1,0 +1,23 @@
+# S5: unsignalled crosswalk inside a school zone (Road Traffic Act art. 27 (7)): stop before the
+# stop line whether or not anyone is crossing, then go on. No pedestrian, no occluder.
+# Written by scripts/find_crosswalks.py --scan 150 (first unsignalled crosswalk found on Town10HD_Opt).
+# Crosswalk s 108.3..112.9 m, stop line 107.3 m (1 m before it).
+# Run with pp_bringup demo.launch.py (rule_stops:=true). rule_stops:=false = no rule (comparison).
+id: S5CW
+variant: crosswalk           # S5 in the 11/16 plan; S5 in the final matrix is the weather set
+road_env: CW
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200
+
+route:
+  start_spawn_index: 0
+  length: 150
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 142.9, speed_limit: 8.33}
+
+rule_stops:
+  - {kind: CROSSWALK, s: 107.3, dwell: 2.0}

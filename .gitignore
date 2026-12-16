@@ -16,3 +16,5 @@ runs/
 
 # Native build outputs are rebuilt on each target host
 *.so
+# model weights shipped with the submission (models/README.md)
+!models/*.pt
