@@ -202,7 +202,10 @@ class LidarZoneInfoManager(ZoneManager):
         for c in candidates:
             info.occlusions.append(Occlusion(obstacle_id=c.obstacle_id,s_start=c.s_start,s_end=c.s_end,
                                             lateral_gap=c.lateral_gap,cleared=bool(self.positive_clearance and fresh and c.obstacle_id in result.get('cleared_ids',[]))))
-        blocked=any(c.lateral_gap==0 for c in candidates)
+        # past the route end is not in the ego path (S1 12/16: a candidate at s=241.5 on a 215 m
+        # route stopped all three methods at s=202.6, 10 m before the finish)
+        end=self.route_length if self.route_length is not None else math.inf
+        blocked=any(c.lateral_gap==0 and c.s_start<end for c in candidates)
         stop=unknown or limits is None or blocked
         request=SpeedRequest(header=ego.header,tick=ego.tick,source='zone',
             speed=0. if stop else float(limits.requested_speed),emergency=False,
