@@ -1,0 +1,129 @@
+{
+  "same_bag": true,
+  "same_node_profile": true,
+  "before_missing": 8,
+  "after_missing": 0,
+  "ticks": [
+    {
+      "tick": 271697,
+      "stamp_ns": 2389883186160,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272010,
+      "stamp_ns": 2405533186393,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272011,
+      "stamp_ns": 2405583186394,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272017,
+      "stamp_ns": 2405883186399,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272268,
+      "stamp_ns": 2418433186586,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272269,
+      "stamp_ns": 2418483186586,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272287,
+      "stamp_ns": 2419383186600,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'LIDAR_DEPTH_DISAGREEMENT'), (1, 'OVERLAPPING_BOXES'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    },
+    {
+      "tick": 272843,
+      "stamp_ns": 2447183187014,
+      "before_risk_count": 0,
+      "after_risk_count": 1,
+      "after_risk_reason": "FUSION_OBSERVATION_HOLD:POSITION_UNCONFIRMED:((0, 'OVERLAPPING_BOXES'), (1, 'LIDAR_DEPTH_DISAGREEMENT'))",
+      "after_risk_speed": 0.0,
+      "after_target_speed": 0.0,
+      "after_supervisor": [
+        {
+          "mode": 1,
+          "reason": "READY"
+        }
+      ]
+    }
+  ],
+  "movement_authorized_by_fix": false
+}

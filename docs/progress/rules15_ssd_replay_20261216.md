@@ -83,7 +83,7 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 1차 제출 커밋 e5f888e7481edefd9c8224eec42b80f63d94d51b 일반 push 완료. git ls-remote SHA=로컬 HEAD 확인, 작업본 clean 확인. PR8 Draft 제목/본문을 S2 부분 개선과 버스 a 미해결로 갱신했다. 다음 결과는 같은 노드 소스 해시를 대조한 뒤 별도 결과 커밋으로 반영한다. expanded_02 버스 a 완료: 평가2893틱 이동0. 39416 후속 비교 대기는 유지한다.
 
 
-### 追加 지연 계측 대기
+### 추가 지연 계측 대기
 
 세션64296은 비교 대기 shell PID74323이 끝난 뒤 같은 내부 S2 bag·읽기 전용 인덱스·ROS domain125로 feature off→on을 같은 span 계측 설정에서 순차 실행한다. scripts/profile_continuation_replay.py는 측정 wrapper이며 정책 함수의 로직을 바꾸지 않는다. timing_off/on.runtime.json 및 timing_off/on_replay, timing_off/on_spans, timing_off/on.log를 사용한다. CPU 경쟁을 줄이기 위해 원본 재생/비교와 겹치지 않도록 대기한다. 이 추가 계측은 미실행 상태이며 도구는 검증 전까지 미커밋이다. 주 정책 소스는 e5f888e 이후 변경하지 않았다.
 
@@ -112,7 +112,7 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 최종 정책 보호 커밋6c09637c4cc77fb512ffc9368905effd1d1d5506 일반 push 완료, 원격 SHA=로컬 HEAD 확인. PR8 Draft 갱신 완료. source 노드 변경은 여기서 고정하고 세션10436의 최종 나머지 재생/비교/비용 계측을 이어간다. profile_continuation_replay.py와 resume_continuation_20261216.sh는 아직 추가 실행 도구 미커밋이며 실제 완료 후 결과와 함께 반영한다. 소형 결과는 기존e5/stream 영수증을 덮어쓰지 않는다.
 
 
-### 22:17 追加 실제 ROS 재시작 보호
+### 22:17 추가 실제 ROS 재시작 보호
 
 노드 소스6c09637은 고정했다. check_hold_pipeline_ros.py --restart 검사만 추가해 같은 연결에서 실제 Fusion을 파괴/재생성했다. 일반 보류16틱 뒤 숫자ID 재사용 재시작12틱 전부 target0, 이전 held 유지, stream_fault true, 이전 stream binding 유지, Supervisor MRM/latched PASS. restart_ros_01은 결과 기록부에서 mode 문자열에 .value를 호출한 도구 오류라 미완료다. 수정한02 로그/영수증을 보존하고 소형 JSON만 results에 추가했다. 검사 스크립트 수정은 최종 도구/결과 커밋에 포함한다.
 
@@ -143,8 +143,19 @@ remaining_final_01.collection_complete=true. 중단 인덱스만 successful reus
 - 다음은 S2 대표 개선 확인 후 internal verified copies로 domain126/127 두 batch를 독립 병렬 실행해 시간을 줄인다. (A:S2on/busa/S6, B:kids/busb) SSD 동시 읽기는없다. 비교/성능은 두 batch 종료 뒤 순차 실행. 새출력 holdfix_*을 사용하고 이전script/결과 위에 재실행하지 않는다. 신규guard 수정 뒤 source는 다시고정한다.
 
 
-## 22:58 最新 제출 소스 — legacy hold 응답 보완
+## 22:58 최신 제출 소스 — legacy hold 응답 보완
 
 S2 holdfix_s2_01은1200틱 새실행/평가767중716이동/마지막1초true/누락0/원본불변. Python593+rule25, overlap기본/규칙각16틱 zero reply, 실제Fusion재시작 기본/규칙각12틱 target0·held유지·MRM을 최신 소스로 통과했다. 이 수정과 영수증을 커밋·일반push한다. 앞선6c/b8 결과(특히kids8누락)는 이 최신 source의 결과로 바꾸지 않는다.
 
 세션20312가 scripts/run_continuation_holdfix_20261216.sh 실행중. 병렬PID82978(domain126:A S2on/busa/S6),82979(domain127:B kids/busb). 내부사본에서만 읽고 child별 새output holdfix_A_01/holdfix_B_01을 사용. source내용을 여기서 고정했다. 다음명령은 각 holdfix_A/B_01.log와batch.json 및 실제프로세스 확인. 두묶음 종료뒤 holdfix_rules13_01(modified/PR5,기존검증사본재사용)→holdfix_props_01(modified/PR6,새원본복사)→holdfix_timing_off/on 순차. 부하가 겹치는 A/B 지연을 정책비용 paired 결과로 쓰지 않는다. 기존중단master10436은종료, 새master중복금지.
+
+
+## 23:48 마지막 완료 지점 — 모든 최신 재생/비교/비용 수집 종료
+
+HEAD13166a5에서 source 고정. session20312 exit0 수집종료, 잔여 ROS/재생 프로세스 없음. holdfix_s2/A/B/rules13/props batch모두collection_complete=true, off/on1200틱씩끝. **시나리오 합격은 아님**. 최신8종 모든 모듈 hash와 원본대응 사본 전후SHA대조/필수6종 누락0. kids누락8개 동일tick에서Risk1/target0/READY복구, 이동0은미해결. S2off716/767,on504/556(last1sfalse),bus각0/2893,S6 0/2941,kids0/3279.
+
+rules13S6 932틱 PR5와Risk/target/emergency/Fusion차이0,초기s0 mode메시지1틱차이. props1904틱 PR6와모든비교차이0. 두사례평가suffix는종점1표본이라1초gate/실주행완주로세지않는다. pairedoff mean52.460/p9564.567,on77.418/96.732ms;ground검사평균19.849ms,50ms미달. 새CARLA0. 현재GPU는열거되지만실행파일/서버/Docker/torch/ultralytics미확보. 이전GPU실패기록과현재상태구분.
+
+현재SSD마운트rw(재개23:36), task는mount/원본쓰기를하지않음. 초기ro를전체시간대ro라고기록하지않는다. 최근USB/reset/I/O새오류없음. 원본대응내부사본을그대로보존. 구중단resume실행기는Linux retired_resume_continuation_20261216.sh로보존했고최신완료실행기는scripts/run_continuation_holdfix_20261216.sh다.
+
+새정리도구실행: scripts/finalize_continuation_results.py --root /home/jaey/pp_notes/rules15_policy_resume_20261216 --output .../closeout_01 (exit0;8종 source hash·8복구tick·두비교·동일조건을assert). 결과232KiB를Git소형결과로복사. 다음첫명령과잔여근본C정책/성능/실주행작업은 docs/rules15_continuation_closeout_20261216.md 참조. 기존전체재생반복금지. 제출code/검사는22:58push확보,전체결과정리는중단뒤23:36재개해마지막커밋/push/PR8 Draft에확정한다. 23:30전체게시완료로소급하지않는다.

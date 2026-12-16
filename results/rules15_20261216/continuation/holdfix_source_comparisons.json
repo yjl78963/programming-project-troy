@@ -1,0 +1,110 @@
+{
+  "rules13_s6": {
+    "scope": "same aligned CDR input and declared profile; base Risk where rule detections absent",
+    "left_source": "13166a51219f39c366e2eed34b10a418980e2c1a",
+    "right_source": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+    "ticks": 932,
+    "left_ticks": 932,
+    "right_ticks": 932,
+    "same_input_sha256": {
+      "/home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_final_01/s6_rule/original_copy/bag/bag_0.mcap": "623d9c6c81cde60ef93ec3f1db8635004e390de9418fbd215187253e66a48c6f"
+    },
+    "differences": {
+      "mode": 1
+    },
+    "first_examples": {
+      "mode": {
+        "tick": 104741,
+        "left": {
+          "tick": 104741,
+          "stamp_ns": 1028162056206,
+          "ego_s": 0.0,
+          "ego_speed": -1.0738016038328352e-08,
+          "risk_count": 1,
+          "risk_speed": 0.0,
+          "risk_emergency": false,
+          "risk_reason": "NO_KNOWN_RESTRICTION",
+          "target_count": 1,
+          "target_speed": 0.0,
+          "target_emergency": false,
+          "mode": [
+            {
+              "mode": 0,
+              "reason": "STARTUP_WAIT_INPUTS"
+            }
+          ],
+          "fusion_reason": "EMPTY_DETECTIONS"
+        },
+        "right": {
+          "tick": 104741,
+          "stamp_ns": 1028162056206,
+          "ego_s": 0.0,
+          "ego_speed": -1.0738016038328352e-08,
+          "risk_count": 1,
+          "risk_speed": 0.0,
+          "risk_emergency": false,
+          "risk_reason": "NO_KNOWN_RESTRICTION",
+          "target_count": 1,
+          "target_speed": 0.0,
+          "target_emergency": false,
+          "mode": [
+            {
+              "mode": 0,
+              "reason": "STARTUP_WAIT_INPUTS"
+            },
+            {
+              "mode": 0,
+              "reason": "STARTUP_READY_WAIT_NEXT_TICK"
+            }
+          ],
+          "fusion_reason": "EMPTY_DETECTIONS"
+        }
+      }
+    },
+    "new_CARLA_runs": 0,
+    "full_rule_regression_determined": false,
+    "all_prefix_request_counts": {
+      "modified": {
+        "ticks": 932,
+        "positive_risk_requests": 847,
+        "zero_risk_requests": 85,
+        "emergency_risk_requests": 1
+      },
+      "comparison": {
+        "ticks": 932,
+        "positive_risk_requests": 847,
+        "zero_risk_requests": 85,
+        "emergency_risk_requests": 1
+      }
+    }
+  },
+  "lap_props": {
+    "scope": "same aligned CDR input and declared profile; base Risk where rule detections absent",
+    "left_source": "13166a51219f39c366e2eed34b10a418980e2c1a",
+    "right_source": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+    "ticks": 1904,
+    "left_ticks": 1904,
+    "right_ticks": 1904,
+    "same_input_sha256": {
+      "/home/jaey/pp_notes/rules15_policy_resume_20261216/holdfix_props_01/lap_props/original_copy/bag/bag_0.mcap": "2ea571b64f88142ac530e595f2776e49fd500af70cc84948ad38230cf5e30e6b"
+    },
+    "differences": {},
+    "first_examples": {},
+    "new_CARLA_runs": 0,
+    "full_rule_regression_determined": false,
+    "all_prefix_request_counts": {
+      "modified": {
+        "ticks": 1904,
+        "positive_risk_requests": 718,
+        "zero_risk_requests": 1186,
+        "emergency_risk_requests": 0
+      },
+      "comparison": {
+        "ticks": 1904,
+        "positive_risk_requests": 718,
+        "zero_risk_requests": 1186,
+        "emergency_risk_requests": 0
+      }
+    }
+  }
+}

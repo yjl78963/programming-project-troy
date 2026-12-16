@@ -1,0 +1,139 @@
+{
+  "copies": [
+    {
+      "start_utc": "2026-12-16T11:52:37.095951+00:00",
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s2_norule",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/local_s2_norule",
+      "complete": true,
+      "bytes": 3915382404,
+      "source_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+      "local_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+      "capture_expected_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+      "finished_utc": "2026-12-16T11:53:05.756210+00:00"
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s2_rule",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/s2_rule/original_copy",
+      "started_utc": "2026-12-16T12:28:44.635670+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s2_rule/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/s2_rule/original_copy/bag/bag_0.mcap",
+          "bytes": 3915168881,
+          "source_stream_sha256": "7ec4ca93c49e4b15d0dcb279872420c109fe39bf7ed80207e99b1eec9bf401b5",
+          "local_sha256": "7ec4ca93c49e4b15d0dcb279872420c109fe39bf7ed80207e99b1eec9bf401b5"
+        }
+      ],
+      "finished_utc": "2026-12-16T12:29:14.608260+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap290_a",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/lap290_a/original_copy",
+      "started_utc": "2026-12-16T12:31:52.963775+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap290_a/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/lap290_a/original_copy/bag/bag_0.mcap",
+          "bytes": 13138778690,
+          "source_stream_sha256": "d7478da229f29e5b80d4ac5c5eeba19e55edc051858ae3e6e31eaf25e1a84de3",
+          "local_sha256": "d7478da229f29e5b80d4ac5c5eeba19e55edc051858ae3e6e31eaf25e1a84de3"
+        }
+      ],
+      "finished_utc": "2026-12-16T12:33:45.184110+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap290_b",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/lap290_b/original_copy",
+      "started_utc": "2026-12-16T12:42:01.494240+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap290_b/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/lap290_b/original_copy/bag/bag_0.mcap",
+          "bytes": 13138871106,
+          "source_stream_sha256": "0a36074dae4ad66f29b462d4cd5bac81e775c2c1da18d5e0f7011052b8fe0203",
+          "local_sha256": "0a36074dae4ad66f29b462d4cd5bac81e775c2c1da18d5e0f7011052b8fe0203"
+        }
+      ],
+      "finished_utc": "2026-12-16T12:43:53.421594+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s6_rule",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/s6_rule/original_copy",
+      "started_utc": "2026-12-16T12:52:17.582619+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s6_rule/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/s6_rule/original_copy/bag/bag_0.mcap",
+          "bytes": 11552936005,
+          "source_stream_sha256": "b867d3d81ffd18b44eaee97b5c50f3e3bf793d61a4795743bc8fd0d9c7568d88",
+          "local_sha256": "b867d3d81ffd18b44eaee97b5c50f3e3bf793d61a4795743bc8fd0d9c7568d88"
+        }
+      ],
+      "finished_utc": "2026-12-16T12:53:52.827329+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap_kids",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/remaining_final_01/lap_kids/original_copy",
+      "started_utc": "2026-12-16T13:34:49.617027+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap_kids/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/remaining_final_01/lap_kids/original_copy/bag/bag_0.mcap",
+          "bytes": 12971206142,
+          "source_stream_sha256": "a10d82efef4e83040d5f864f7276045f85f6723b7c3d232415aaf6fb534303f3",
+          "local_sha256": "a10d82efef4e83040d5f864f7276045f85f6723b7c3d232415aaf6fb534303f3"
+        }
+      ],
+      "finished_utc": "2026-12-16T13:36:42.708995+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules13_pr5b_20261216/s6_rule",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_final_01/s6_rule/original_copy",
+      "started_utc": "2026-12-16T13:46:21.306478+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules13_pr5b_20261216/s6_rule/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_final_01/s6_rule/original_copy/bag/bag_0.mcap",
+          "bytes": 3044426386,
+          "source_stream_sha256": "623d9c6c81cde60ef93ec3f1db8635004e390de9418fbd215187253e66a48c6f",
+          "local_sha256": "623d9c6c81cde60ef93ec3f1db8635004e390de9418fbd215187253e66a48c6f"
+        }
+      ],
+      "finished_utc": "2026-12-16T13:46:44.424139+00:00",
+      "new_kernel_errors": []
+    },
+    {
+      "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap_props",
+      "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/holdfix_props_01/lap_props/original_copy",
+      "started_utc": "2026-12-16T14:19:45.859305+00:00",
+      "complete": true,
+      "files": [
+        {
+          "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/lap_props/bag/bag_0.mcap",
+          "local": "/home/jaey/pp_notes/rules15_policy_resume_20261216/holdfix_props_01/lap_props/original_copy/bag/bag_0.mcap",
+          "bytes": 6201445060,
+          "source_stream_sha256": "2ea571b64f88142ac530e595f2776e49fd500af70cc84948ad38230cf5e30e6b",
+          "local_sha256": "2ea571b64f88142ac530e595f2776e49fd500af70cc84948ad38230cf5e30e6b"
+        }
+      ],
+      "finished_utc": "2026-12-16T14:20:35.851837+00:00",
+      "new_kernel_errors": []
+    }
+  ],
+  "original_file_writes_by_task": false,
+  "initial_mount": "ro during initial probes and checked snapshot",
+  "resume_mount_at_2336": "rw; not changed by this task",
+  "original_inputs_opened_read_only": true,
+  "permanent_hardware_repair_proven": false
+}
