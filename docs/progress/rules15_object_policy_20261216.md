@@ -30,3 +30,9 @@ python3 -B scripts/prepare_uncertainty_replay.py --capture-dir "$TROY_CAPTURE_RO
 이후 [연구실 안내](../lab_rules15_object_policy_20261216.md)의 원본 S2 재입력을 수행한다. 성공 기준은 audit exit0이 아니라 원본 조건 근거와 안전한 이동 허용 요청이다. 그 gate 실패 시 먼저 근거/정책을 보완하고 새 CARLA 통과본으로 보내지 않는다. SSD가 없으면 원본 재생 성공을 기록하지 않는다. 55GB의 새 Drive 전송을 요구하지 않는다.
 
 로컬 재검사는 `python3 -B scripts/check_uncertainty_local.py --output <새 경로>`다. 기존 결과와 최초 환경 의존 오류를 덮어쓰지 않는다. Git CLI 인증 부재 때는 승인된 GitHub 연결 API의 fast-forward 게시를 사용하며 원격 SHA와 로컬 HEAD를 대조한다. 실패하면 로컬 커밋을 보존하고 `git push -u origin feat/yongjae-object-evidence-20261216` 재시도 명령과 실패 원인을 남긴다.
+
+## 게시·공유 상태
+
+구현 커밋 `5e62f3a45fed83cec0eea2ebe69c41bc7850d3c7`을 작업 브랜치에 게시하고 Draft PR #8을 생성했다. 당시 원격 SHA=로컬 HEAD/clean 확인. 이 절과 전송 상태의 후속 문서 커밋은 구현 소스를 바꾸지 않는다.
+
+Drive 압축파일 업로드는 자동 승인 심사가 비공개 코드/분석 자료와 미검증 공유 범위를 이유로 거부했다. 추가 권한 조회에서 대상과 부모 폴더의 `anyone:writer`를 확인했다. 공유 권한을 임의로 바꾸거나 우회 업로드하지 않았다. 공개 범위를 알린 사용자 승인을 요청했고 현재 보류 상태다. 코드/검증 요약은 비공개 GitHub에 보존했다. 승인 없이 이 업로드를 재개하지 않는다.

@@ -79,7 +79,7 @@ Fusion은 기존 ObjectArray 발행 보호를 유지하면서 같은 tick/stamp�
 | 이전 PR6 hold | 0.025ms | 0.017ms | 0.047ms | 1.915ms | 0% |
 | 새 decode/분류/결합 | 0.432ms | 0.349ms | 0.835ms | 3.717ms | 0% |
 
-[pp_share의 후속 검증 자료 폴더](https://drive.google.com/drive/folders/1XXm56SU7knqcoz_7mPSADHOCHU03_-lN)에 수신 메타데이터·전체 검증 로그·실행 프로필·게시 영수증을 보존한다. 원본 55GB를 다시 업로드하는 폴더가 아니다.
+[pp_share의 후속 폴더](https://drive.google.com/drive/folders/1XXm56SU7knqcoz_7mPSADHOCHU03_-lN)는 생성했지만 압축파일 업로드는 보류했다. 자동 승인 심사가 비공개 구현/검증 자료의 외부 전송을 거부했고, 권한 확인 결과 부모와 대상 폴더 모두 `anyone:writer`였다. 공개 범위를 이해한 명시적 사용자 승인 전에는 재시도하지 않는다. 코드·소형 분석·검증 요약은 비공개 GitHub에 보존돼 있다. 준비한 압축파일은 590067B, SHA256 `d5b63045729581454c41f2fd2fc56d18b3a68575325ab9f608391a853495ea3a`이며 원본 bag은 포함하지 않는다. [전송 상태](../results/rules15_20261216/delivery_status.json)를 참고한다.
 
 ## 다음 작업과 전달 상태
 
