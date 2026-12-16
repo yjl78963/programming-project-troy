@@ -1,0 +1,11 @@
+{
+  "scope": "post-checks singleton percentile fix only; node source unchanged",
+  "command": "/usr/bin/python3 -B -m unittest discover -s scripts -p test_uncertainty_replay.py -v",
+  "tests": 14,
+  "passed": true,
+  "log_sha256": "873ea2f2c5c0ee4d46989ec01b5e03c08b18bc25fbb24c215bc9585167fe1554",
+  "source_sha256": {
+    "scripts/replay_uncertain_policy.py": "6acdd974d5ff8919836fce9df3f528c2d8aafe4e81ca34cf83806feb4b6af0e1",
+    "scripts/test_uncertainty_replay.py": "3d66a0dcd07d4327e8e8a152f3434c5f0184a22cdd491762d62b8d04c5ffe648"
+  }
+}

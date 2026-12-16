@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "same_tick_pipeline": [
+    {
+      "tick": 5,
+      "stamp_ns": 100250000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 6,
+      "stamp_ns": 100300000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 7,
+      "stamp_ns": 100350000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 8,
+      "stamp_ns": 100400000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 9,
+      "stamp_ns": 100450000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 10,
+      "stamp_ns": 100500000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 11,
+      "stamp_ns": 100550000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 12,
+      "stamp_ns": 100600000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 13,
+      "stamp_ns": 100650000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 14,
+      "stamp_ns": 100700000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 15,
+      "stamp_ns": 100750000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 16,
+      "stamp_ns": 100800000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 17,
+      "stamp_ns": 100850000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 18,
+      "stamp_ns": 100900000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 19,
+      "stamp_ns": 100950000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    },
+    {
+      "tick": 20,
+      "stamp_ns": 101000000000,
+      "reason": "FUSION_OBJECT_CONSTRAINT:UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION;UNLOCALIZED_DETECTIONS_WITHHELD:((1, 'DEPTH_SPREAD_TOO_LARGE'),)"
+    }
+  ],
+  "restart_reused_numeric_id": [
+    {
+      "tick": 21,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 22,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 23,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 24,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 25,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 26,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 27,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 28,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 29,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 30,
+      "target_speed": 0.0,
+      "mode": "SCHOOL_ZONE"
+    },
+    {
+      "tick": 31,
+      "target_speed": 0.0,
+      "mode": "MRM"
+    },
+    {
+      "tick": 32,
+      "target_speed": 0.0,
+      "mode": "MRM"
+    }
+  ],
+  "partial_fusion": true,
+  "rule_wrapper": true,
+  "failure": "spread",
+  "continuation_enabled": true,
+  "timers_disabled": true,
+  "synthetic_sensors": true,
+  "raw_replay": false,
+  "CARLA_run": false
+}

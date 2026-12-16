@@ -98,7 +98,10 @@ def index_recording(files,topics,target):
         if topic in types and types[topic]!=kind:raise ValueError('TOPIC_TYPE_CHANGED:'+topic)
         types[topic]=kind
         cls=classes.setdefault(kind,get_message(kind));msg=deserialize_message(data,cls)
+        # Bool estop/reset inputs have no Header. Their causal order is log_ns,
+        # not a fabricated simulation stamp; policy replay handles them as events.
         stamp=(ns(msg.clock) if topic=='/clock' else ns(msg.header.stamp) if hasattr(msg,'header')
+               else 0 if topic in ('/system/estop','/system/reset')
                else max((ns(t.header.stamp) for t in msg.transforms),default=0))
         tick=int(msg.tick) if hasattr(msg,'tick') else None
         db.execute('insert into inputs(topic,kind,log_ns,stamp_ns,tick,data) values(?,?,?,?,?,?)',(topic,kind,log_ns,stamp,tick,data))

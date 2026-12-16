@@ -1,0 +1,13 @@
+{
+  "same_scenario_sha256": true,
+  "same_model_sha256": true,
+  "same_raw_bag": false,
+  "old_bag_sha256": {
+    "bag_0.mcap": "623d9c6c81cde60ef93ec3f1db8635004e390de9418fbd215187253e66a48c6f"
+  },
+  "new_bag_sha256": {
+    "bag_0.mcap": "b867d3d81ffd18b44eaee97b5c50f3e3bf793d61a4795743bc8fd0d9c7568d88"
+  },
+  "before_after_on_identical_input_runs": 0,
+  "regression": "UNDETERMINED"
+}

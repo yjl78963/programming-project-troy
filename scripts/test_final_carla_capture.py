@@ -150,6 +150,7 @@ class CaptureRunnerTests(unittest.TestCase):
                wait_for_command=True,gt_visibility=True,realtime_rate=.1)
         dumped=dict(carla_bridge=capture.flatten_parameters(b),
             yolo_detector=dict(conf=.7,half=False,model='/fake/model.pt'),
+            fusion_tracker=dict(use_sim_time=True),health_monitor=dict(use_sim_time=True),
             zone_manager=dict(python_switch_interval_ms=1.,ego_lateral_offset=0.,positive_clearance=True,occluder_source='lidar',lane_width=3.5,left_lanes=1,right_lanes=0),
             supervisor=dict(response_grace_recovery_ticks=5,method='proposed'),
             risk_evaluator=dict(occlusion_preview_distance=40.,
@@ -161,6 +162,16 @@ class CaptureRunnerTests(unittest.TestCase):
             dumped['zone_manager']['lane_width']=4.
             with self.assertRaisesRegex(RuntimeError,'LIVE_PARAMETERS_DIFFER'):
                 capture.verify_parameters(dumped,a,True)
+
+    def test_missing_fusion_health_or_rule_dump_cannot_verify_capture(self):
+        a=self.args()
+        self.assertIn('fusion_tracker',capture.required_parameter_nodes(a))
+        self.assertIn('health_monitor',capture.required_parameter_nodes(a))
+        self.assertIn('rule_detector',capture.required_parameter_nodes(a,['rule_stops:=true']))
+        self.assertNotIn('rule_detector',capture.required_parameter_nodes(a,['rule_stops:=false']))
+        self.assertFalse(capture.verify_parameters({},a,True))
+        _,_,_,record=capture.commands(a)
+        self.assertIn('/system/estop',record);self.assertIn('/system/reset',record)
 
     def test_stop_only_owns_created_process_group(self):
         process=Mock(pid=123456)

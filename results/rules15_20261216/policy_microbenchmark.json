@@ -1,0 +1,33 @@
+{
+  "scope": "same-host synthetic hold workload; incremental decode/assessment/composition only",
+  "synthetic": true,
+  "iterations": 3000,
+  "objects": 8,
+  "route_segments": 200,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "timing": {
+    "PR6_hold": {
+      "count": 3000,
+      "mean": 0.025108091000000003,
+      "p50": 0.017352,
+      "p95": 0.04713269999999994,
+      "maximum": 1.91451
+    },
+    "new_decode_assess_compose": {
+      "count": 3000,
+      "mean": 0.43214031666666664,
+      "p50": 0.34945400000000004,
+      "p95": 0.8346495499999995,
+      "maximum": 3.716793
+    }
+  },
+  "missing_response_rate": 0.0,
+  "full_pipeline_50ms_verified": false,
+  "CARLA_runs": 0,
+  "raw_sensor_replays": 0,
+  "source_sha256": {
+    "src/pp_planning/pp_planning/risk_integration.py": "00b2ac7a43d7253bbf0daf62fa4ad14727d2194f949a0ed0b983b4f9ccda7fec",
+    "src/pp_planning/pp_planning/uncertain_object_core.py": "a039b143437c60fe73281d015e5cddb23c8ef7045561c561511f02e889664640",
+    "scripts/benchmark_uncertainty_policy.py": "78624bf229cd65a25c2c927798aa115340248407612cc903cadee1645b3f0a36"
+  }
+}

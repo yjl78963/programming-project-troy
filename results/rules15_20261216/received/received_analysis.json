@@ -1,0 +1,265 @@
+{
+  "schema": "troy.rules15.received-analysis.v1",
+  "scope": "received audit snapshots and capture provenance only",
+  "cases": {
+    "lap290_a": {
+      "summary_sha256": "8052558234431f8a779b13325f48e42f69fed89cbe0c30e00276230b69cad6a3",
+      "capture_head": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+      "bag_sha256": {
+        "bag_0.mcap": "52d37b3285e75154ec2c55dc2f919f03c17b65f0e5581e22cf9f7f584316efc3"
+      },
+      "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+      "frames": 5,
+      "conditional_assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+      "rules15_capture": {
+        "capture_sha256": "2fe8ebeeab58e9b7e3e69194dfa5c6cd90ae0f43c55b88362d1167f9169b7dfc",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "8e53d921af31712748475f55f1b1cf8129a3cc0ad078e4b58d9672be0d842b7e",
+        "bag_sha256": {
+          "bag_0.mcap": "d7478da229f29e5b80d4ac5c5eeba19e55edc051858ae3e6e31eaf25e1a84de3"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "lap290_b": {
+      "summary_sha256": "9d6f304050dd0ee621b0a7e74da2fa192c855011ba0d1cd655b5b7c25e6b8aab",
+      "capture_head": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+      "bag_sha256": {
+        "bag_0.mcap": "ccfec6fb3b1e8db13389557581eec47c6dcdd7a629a013b09a866a70a083e086"
+      },
+      "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+      "frames": 6,
+      "conditional_assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+      "rules15_capture": {
+        "capture_sha256": "3e6c06a4ec6f15ccf5be56f5959ade30a89e250b09655a79888b4e13408bdb66",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "8e53d921af31712748475f55f1b1cf8129a3cc0ad078e4b58d9672be0d842b7e",
+        "bag_sha256": {
+          "bag_0.mcap": "0a36074dae4ad66f29b462d4cd5bac81e775c2c1da18d5e0f7011052b8fe0203"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "lap_kids": {
+      "summary_sha256": "0ef03101f171c23b88f82360a30276ca4c001f58302965f85c92260ba352d905",
+      "capture_head": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+      "bag_sha256": {
+        "bag_0.mcap": "1e123ba40a50f899b1b1b2ef3d9f5d1180e6f296a922e47fcc0992a193efc14d"
+      },
+      "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+      "frames": 8,
+      "conditional_assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+      "rules15_capture": {
+        "capture_sha256": "8a4dcdaf7ffa1594c5c8df4754d2934cf6f1d860bbc75c592e8004c3cf6829aa",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "c51662dc108ff1b14a949aa1a269d349a009d2e4d10c20e6bd0dafac62d3fa62",
+        "bag_sha256": {
+          "bag_0.mcap": "a10d82efef4e83040d5f864f7276045f85f6723b7c3d232415aaf6fb534303f3"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "s2_norule": {
+      "summary_sha256": "67254d772047ff4b6e4757985e677398b414f3e9dd1d7f73ea2d644f9302875b",
+      "capture_head": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+      "bag_sha256": {
+        "bag_0.mcap": "f22040ad3e3c5542efb6960587e66d529506151912b0b2ee9d80c1af8cff3908"
+      },
+      "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+      "frames": 4,
+      "conditional_assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+      "rules15_capture": {
+        "capture_sha256": "86c8e6e4176a6fcd175a7925cd5f18483b396cafa490f51b2b4836c93653873a",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "c454aee3c93db622419574b8b1386225895b46d4adf291347b29aa21c0383e95",
+        "bag_sha256": {
+          "bag_0.mcap": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "s2_rule": {
+      "summary_sha256": "21de81e38684fa0483e3cdb559bf5a58af92565c5710ac865e44c571ea81b133",
+      "capture_head": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+      "bag_sha256": {
+        "bag_0.mcap": "949a2914da393d291503229f1a0f3acd3fb3f20ac8cfc1bee9472dfdac6cfa31"
+      },
+      "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+      "frames": 4,
+      "conditional_assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+      "rules15_capture": {
+        "capture_sha256": "f107d1c3e2e6d4b9f02c26c85f68683c270daf598947850a934656dd4d676634",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "c454aee3c93db622419574b8b1386225895b46d4adf291347b29aa21c0383e95",
+        "bag_sha256": {
+          "bag_0.mcap": "7ec4ca93c49e4b15d0dcb279872420c109fe39bf7ed80207e99b1eec9bf401b5"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "lap_props": {
+      "rules15_capture": {
+        "capture_sha256": "e0d8c49ee4bca6368e49d5892355887ef054d065c5a25526c36a4b924503ad26",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "cbd516c894a4d2afe24f65561e8732ece1fd2a761bfeb5e247ce76dfefc4401e",
+        "bag_sha256": {
+          "bag_0.mcap": "2ea571b64f88142ac530e595f2776e49fd500af70cc84948ad38230cf5e30e6b"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 1,
+          "right_lanes": 0,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    },
+    "s6_rule": {
+      "rules15_capture": {
+        "capture_sha256": "517d31ffb6824a82ef2b427b6845cd46c7decaddbfd401990b9ccc23b1bf8773",
+        "head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+        "scenario_sha256": "8846f1dda1cab31c50b83010c90ee57b06c0dbbbb0643fb37cf0e26295a52d5d",
+        "bag_sha256": {
+          "bag_0.mcap": "b867d3d81ffd18b44eaee97b5c50f3e3bf793d61a4795743bc8fd0d9c7568d88"
+        },
+        "model_sha256": "ef2e6fe4712e7d8cf3b3f1d1a02fc4f1e477845d972452670aecbb89aed98c41",
+        "settings": {
+          "ego_lateral_offset": 0.0,
+          "aeb_model": "swept",
+          "positive_clearance": true,
+          "profile": "latest",
+          "half": false,
+          "lane_width": 3.5,
+          "left_lanes": 0,
+          "right_lanes": 1,
+          "creep_speed": 1.0,
+          "recovery_ticks": 5,
+          "realtime_rate": 0.1,
+          "render_quality_declared": "unknown",
+          "render_quality_RPC_verified": null
+        },
+        "rule_detections_requested_in_recording": false,
+        "fusion_parameter_dump_available": false,
+        "node_timing_enabled": false
+      }
+    }
+  },
+  "box_samples": 26,
+  "quality_counts": {
+    "DEPTH_SPREAD_TOO_LARGE": 7,
+    "LIDAR_DEPTH_DISAGREEMENT": 5,
+    "INSUFFICIENT_POINTS": 3,
+    "AMBIGUOUS_DEPTH": 2,
+    "TRUNCATED_BOX": 7,
+    "POSITION_SUPPORTED_CONDITIONAL_MODEL": 2
+  },
+  "raw_sensor_replay_runs": 0,
+  "new_CARLA_runs": 0,
+  "online_policy_runs": 0,
+  "scenario_passed": null,
+  "S6_regression": "UNDETERMINED: no same-input before/after execution; S6 raw support samples unavailable",
+  "metric_bound_contract_available": false,
+  "key_limit": "Conditional ground-ray residuals and support clusters do not identify a safe off-path object."
+}

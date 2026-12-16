@@ -545,3 +545,101 @@ ObjectArray. `withheld_only_box_indices` lists their original detection indices.
 `excluded_unlocalized_boxes` means excluded from publication **with a global hold**,
 not certified safe or off-path. Empty detection gaps do not certify free space.
 No pp_msgs field or online GT input is added. See docs/rules13_followup_20261216.md.
+
+### 2026-12-16 original replay capture provenance
+
+Future captures also retain parameter dumps for fusion_tracker and health_monitor,
+and rule_detector when rule_stops is enabled. Each dump is hash-bound in capture.json;
+the rule model file hash is recorded separately from the C3 model hash. Missing
+required dumps prevent capture verification. Existing /system/estop and /system/reset
+inputs are recorded as causal events. No topic or pp_msgs schema changes are made.
+These records do not certify ground geometry or turn a completed capture into a
+scenario pass. Missing data in old bags is not filled from these future captures.
+
+### 2026-12-16 measured LiDAR continuation trial
+
+An opt-in partial Fusion trial can continue an already reliable person ID using
+unique current exclusive compact LiDAR support, adjacent-frame 3D/box association
+and locally measured ground support. It never obtains feet from a clipped box.
+The inherited foot-to-surface offset is not a fresh foot measurement. Such
+ObjectArray positions are conditional estimates, identified by
+`lidar_continuation` in same-tick fusion_status, including IDs and position error.
+Risk must wait for that terminal status, inflate the pedestrian footprint by the
+reported error, and cap movement at the configured crawl speed. The existing
+pedestrian memory/reentry/Health/emergency guards remain active. Ambiguous,
+unobserved, unsupported ground or missing current support stays WITHHELD.
+No pp_msgs change. This is an experimental measured-track continuation under
+the existing tracker/body/ground model, not an all-direction reachability B
+certificate; the old metric-bound B gate remains disabled without its contract.
+Wire quality stays zero for continued positions, so unaware consumers retain
+uncertainty. Only opted-in Risk can use current status-bound quality. Positive
+clearance for such an ID requires a continuous current support trajectory on the
+observed opposite side outside the inflated corridor, bounded measured spatial
+spread, projected separation over the existing horizon, and no current approach/
+entry hazard. Missing observations/ID discontinuity/route reset invalidate this
+evidence. Elapsed time or healthy ratios alone never release an unknown identity.
+
+### 2026-12-16 rules15 per-object evidence proposal (Draft)
+
+The existing `ObjectArray` publication gate remains in force. A WITHHELD status may
+add `object_evidence_v1`, a bounded JSON object with schema `troy.object-evidence.v1`,
+the same tick/stamp, a per-process `stream_id`, current validated `known_objects`, and one `uncertain_objects`
+entry per failed detection. Known objects retain their measured quality; neither
+old positions nor zero-velocity hypotheses are called current measurements.
+Each uncertain entry contains its original box/reason and, only when unique
+association is corroborated by current exclusive SUPPORTED LiDAR depth, a recent
+reliable anchor. Anchor time never advances on an uncertain detection. Clipped box
+bottoms and conditional audit ground rays are not used to create these bounds.
+Association/depth gates are not measured position-error bounds. Both nodes require
+the same `uncertainty_bounds_contract` file before any metric bound can authorize
+B movement. It binds the exact Camera/TF/ground model hash, explicit conservative
+position-error/speed limits, and at least two hashed validation evidence files.
+The files still require a human technical review of their validity and ODD scope.
+No such validated contract was available for rules13/rules15. The default empty
+path therefore keeps even otherwise plausible anchors in C (`METRIC_BOUND_NOT_VALIDATED`).
+An absent new diagnostic key keeps the legacy zero-speed hold. Excessive,
+malformed or conflicting evidence is invalid input and keeps the existing
+missing-input/grace/fault path; it cannot masquerade as a healthy observation hold.
+Missing/invalid inputs and TF failures keep the existing fault path.
+
+Risk may process the current known subset while still constraining the whole
+request. It classifies uncertain entries as A (reachable stopping corridor),
+B (a corroborated last-position reachable ball is disjoint from the entire
+stopping corridor), C (insufficient evidence), or D (invalid evidence/input).
+Only an all-B assessment can request at most the configured limited speed; every
+existing pedestrian memory, occlusion/rule cap, emergency and Supervisor protection
+still applies. A/C/D request no movement. This is a stopping-horizon certificate,
+not a free-space claim or permission for normal-speed recovery. Detector gaps
+cannot retain a B certificate. The old recovery window remains for ordinary full
+observations; no time/ratio change grants permission for an unknown object.
+An unresolved identity is retained even if later detections are empty. Only a
+current reliable measurement of the same bound track can retire its perception
+constraint; Risk pedestrian memory is still independent. An identity cannot be
+cleared by reusing a numeric ID after Fusion restarts. A current
+matching Fusion stream is required before an ordinary ObjectArray retires a bound
+constraint. Missing/conflicting identity evidence stays stopped or faults.
+A box with no defensible
+identity has no automatic clearance in this minimum implementation. Operator-led
+reinitialization while safely stopped or a separately validated reidentification/
+coverage provider is required; a node timeout or a healthy-frame ratio is not one.
+
+`/planning/uncertainty_status` is an additive DiagnosticArray output (reliable,
+depth 5, map header, same tick/stamp). It records per-object class, source anchor,
+reachable radius, corridor clearance, cap and reason. Old consumers ignore the
+new diagnostic key/topic and remain stopped. `pp_msgs` is unchanged. This proposal
+requires the related reviewer and original replay/new CARLA gates before adoption.
+
+
+Continuation opt-in additionally binds Risk to the validated object_evidence_v1
+process stream_id from the same Fusion status/tick. A stream change permanently
+invalidates this trial session until safely reinitialized; numeric ID reuse cannot
+clear held risk. A malformed first status cannot establish the binding. Existing
+held memory is retained and the existing input-fault/MRM protection applies.
+
+A same-header explicit legacy WITHHELD status can omit continuation JSON when
+Fusion cannot form partial evidence (for example overlapping boxes). Opted-in
+Risk must retain the ordinary zero-speed observation-hold response in that case;
+it cannot restore quality, clear memory or permit movement. An ordinary PUBLISHED
+status missing the opted-in evidence remains invalid. This fallback preserves the
+existing observation-hold/fault distinction and does not waive stream binding for
+any positive continuation.

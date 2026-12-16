@@ -1,0 +1,11 @@
+{
+  "start_utc": "2026-12-16T11:52:37.095951+00:00",
+  "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s2_norule",
+  "destination": "/home/jaey/pp_notes/rules15_policy_resume_20261216/local_s2_norule",
+  "complete": true,
+  "bytes": 3915382404,
+  "source_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+  "local_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+  "capture_expected_sha256": "8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596",
+  "finished_utc": "2026-12-16T11:53:05.756210+00:00"
+}

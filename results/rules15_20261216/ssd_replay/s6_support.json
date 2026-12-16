@@ -1,0 +1,815 @@
+{
+  "status": "audited_not_scenario_pass",
+  "frames": [
+    {
+      "tick": 213305,
+      "stamp_ns": 1837656670889,
+      "ego_s": 57.294258815182346,
+      "ego_speed": 0.7601166902197393,
+      "geometry": {
+        "boxes": [],
+        "input_points": 31061,
+        "post_filter_projected_points": 350,
+        "camera": {
+          "width": 1280,
+          "height": 720,
+          "fx": 640.0000000000001,
+          "fy": 640.0000000000001,
+          "cx": 640.0,
+          "cy": 360.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0
+            ],
+            [
+              2.220446049250313e-16,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          ],
+          "translation": [
+            -4.440892098500626e-16,
+            1.5999999999999996,
+            -1.5000000000000004
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              0.999999524950992,
+              -0.0009747167369414752,
+              -5.007306673307447e-06
+            ],
+            [
+              0.0009747167395961726,
+              0.9999995249633867,
+              5.277517313349646e-07
+            ],
+            [
+              5.006789886207961e-06,
+              -5.326321862617924e-07,
+              0.9999999999873241
+            ]
+          ],
+          "translation": [
+            32.99149703979492,
+            60.90904998779297,
+            -0.004501762334257364
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": 0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      },
+      "ground_plane_check": {
+        "selection": "base x 3..20m, abs(y)<=3m, abs(z)<=.5m",
+        "points": 3016,
+        "minimum": 0.004604220390319824,
+        "median": 0.00467681884765625,
+        "maximum": 0.004688143730163574
+      }
+    },
+    {
+      "tick": 213306,
+      "stamp_ns": 1837706670890,
+      "ego_s": 57.33224176047738,
+      "ego_speed": 0.7577001436735442,
+      "geometry": {
+        "boxes": [
+          {
+            "index": 0,
+            "bbox": {
+              "class_name": "person",
+              "score": 0.7196069359779358,
+              "xmin": 372.8360595703125,
+              "ymin": 361.53717041015625,
+              "xmax": 385.638427734375,
+              "ymax": 390.26593017578125
+            },
+            "estimate": {
+              "detection_index": 0,
+              "class_name": "person",
+              "score": 0.7196069359779358,
+              "num_points": 3,
+              "depth_optical": 28.419595718383793,
+              "range_base": 32.190315055345835,
+              "support_base": [
+                29.91959571838379,
+                11.845995903015137,
+                0.8405691385269165
+              ],
+              "depth_span": 0.18317794799804688,
+              "reason": "SUPPORTED"
+            },
+            "clusters": [
+              {
+                "points": 3,
+                "minimum": 28.3558464050293,
+                "maximum": 28.539024353027347,
+                "median": 28.419595718383793,
+                "span": 0.18317794799804688,
+                "meets_min_points": true
+              },
+              {
+                "points": 2,
+                "minimum": 29.436407089233402,
+                "maximum": 29.806636810302738,
+                "median": 29.62152194976807,
+                "span": 0.37022972106933594,
+                "meets_min_points": false
+              },
+              {
+                "points": 1,
+                "minimum": 33.7076530456543,
+                "maximum": 33.7076530456543,
+                "median": 33.7076530456543,
+                "span": 0.0,
+                "meets_min_points": false
+              }
+            ],
+            "exclusive_points": 6,
+            "shared_points": 0,
+            "ground_ray": {
+              "origin_base": [
+                1.5,
+                -1.1102230246251556e-16,
+                1.6
+              ],
+              "direction_base": [
+                0.9999999999999999,
+                0.407441806793213,
+                -0.04729051589965797
+              ],
+              "ground_depth_optical": 33.8334224011198,
+              "qualification": "Conditional flat-ground, box-bottom model; not a location bound or off-path certificate."
+            },
+            "depth_residual": 5.413826682736005,
+            "conditional_position": null,
+            "reason": "LIDAR_DEPTH_DISAGREEMENT",
+            "foot_visible_model": true
+          }
+        ],
+        "input_points": 30921,
+        "post_filter_projected_points": 338,
+        "camera": {
+          "width": 1280,
+          "height": 720,
+          "fx": 640.0000000000001,
+          "fy": 640.0000000000001,
+          "cx": 640.0,
+          "cy": 360.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0
+            ],
+            [
+              2.220446049250313e-16,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          ],
+          "translation": [
+            -4.440892098500626e-16,
+            1.5999999999999996,
+            -1.5000000000000004
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              0.9999995055601621,
+              -0.0009944239908107504,
+              5.981692414698351e-07
+            ],
+            [
+              0.0009944239920854144,
+              0.9999995055580618,
+              -2.1344322967642843e-06
+            ],
+            [
+              -5.960464150272123e-07,
+              2.1350260752609706e-06,
+              0.9999999999975432
+            ]
+          ],
+          "translation": [
+            33.02947998046875,
+            60.9090690612793,
+            -0.004500617738813162
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": 0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      },
+      "ground_plane_check": {
+        "selection": "base x 3..20m, abs(y)<=3m, abs(z)<=.5m",
+        "points": 3019,
+        "minimum": 0.0046961307525634766,
+        "median": 0.0047043561935424805,
+        "maximum": 0.004717111587524414
+      }
+    },
+    {
+      "tick": 213307,
+      "stamp_ns": 1837756670891,
+      "ego_s": 57.343102162204445,
+      "ego_speed": 0.009537980530481693,
+      "geometry": {
+        "boxes": [],
+        "input_points": 31025,
+        "post_filter_projected_points": 556,
+        "camera": {
+          "width": 1280,
+          "height": 720,
+          "fx": 640.0000000000001,
+          "fy": 640.0000000000001,
+          "cx": 640.0,
+          "cy": 360.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0
+            ],
+            [
+              2.220446049250313e-16,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          ],
+          "translation": [
+            -4.440892098500626e-16,
+            1.5999999999999996,
+            -1.5000000000000004
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              0.9999966399020565,
+              -0.0013315835755420718,
+              0.0022242009302787294
+            ],
+            [
+              0.001331576727771009,
+              0.9999991134409211,
+              4.5596023459196345e-06
+            ],
+            [
+              -0.0022242050298847964,
+              -1.597892828563384e-06,
+              0.9999975264516566
+            ]
+          ],
+          "translation": [
+            33.040340423583984,
+            60.90896987915039,
+            -0.004027099348604679
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": 0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      },
+      "ground_plane_check": {
+        "selection": "base x 3..20m, abs(y)<=3m, abs(z)<=.5m",
+        "points": 3024,
+        "minimum": 0.01089775562286377,
+        "median": 0.01528632640838623,
+        "maximum": 0.04646921157836914
+      }
+    },
+    {
+      "tick": 213337,
+      "stamp_ns": 1839256670913,
+      "ego_s": 57.34393376613908,
+      "ego_speed": -1.7401823790951028e-05,
+      "geometry": {
+        "boxes": [
+          {
+            "index": 0,
+            "bbox": {
+              "class_name": "person",
+              "score": 0.706349790096283,
+              "xmin": 373.1913757324219,
+              "ymin": 362.12200927734375,
+              "xmax": 385.8326721191406,
+              "ymax": 391.6143798828125
+            },
+            "estimate": {
+              "detection_index": 0,
+              "class_name": "person",
+              "score": 0.706349790096283,
+              "num_points": 0,
+              "depth_optical": null,
+              "range_base": null,
+              "support_base": null,
+              "depth_span": null,
+              "reason": "INSUFFICIENT_POINTS"
+            },
+            "clusters": [
+              {
+                "points": 1,
+                "minimum": 33.81296920776367,
+                "maximum": 33.81296920776367,
+                "median": 33.81296920776367,
+                "span": 0.0,
+                "meets_min_points": false
+              }
+            ],
+            "exclusive_points": 1,
+            "shared_points": 0,
+            "ground_ray": {
+              "origin_base": [
+                1.5,
+                -1.1102230246251556e-16,
+                1.6
+              ],
+              "direction_base": [
+                0.9999999999999999,
+                0.40701246261596696,
+                -0.0493974685668943
+              ],
+              "ground_depth_optical": 32.390323763924705,
+              "qualification": "Conditional flat-ground, box-bottom model; not a location bound or off-path certificate."
+            },
+            "depth_residual": null,
+            "conditional_position": null,
+            "reason": "INSUFFICIENT_POINTS",
+            "foot_visible_model": true
+          }
+        ],
+        "input_points": 31402,
+        "post_filter_projected_points": 351,
+        "camera": {
+          "width": 1280,
+          "height": 720,
+          "fx": 640.0000000000001,
+          "fy": 640.0000000000001,
+          "cx": 640.0,
+          "cy": 360.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0
+            ],
+            [
+              2.220446049250313e-16,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          ],
+          "translation": [
+            -4.440892098500626e-16,
+            1.5999999999999996,
+            -1.5000000000000004
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              0.999999112351973,
+              -0.001332112519624985,
+              2.777591026275736e-05
+            ],
+            [
+              0.0013321125226915802,
+              0.9999991127377156,
+              -9.190482100212043e-08
+            ],
+            [
+              -2.7775763190677096e-05,
+              1.2890537731316403e-07,
+              0.9999999996142451
+            ]
+          ],
+          "translation": [
+            33.04117202758789,
+            60.90896987915039,
+            -0.004494895692914724
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": 0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      },
+      "ground_plane_check": {
+        "selection": "base x 3..20m, abs(y)<=3m, abs(z)<=.5m",
+        "points": 3043,
+        "minimum": 0.004778027534484863,
+        "median": 0.004833102226257324,
+        "maximum": 0.005232095718383789
+      }
+    },
+    {
+      "tick": 216247,
+      "stamp_ns": 1984756673081,
+      "ego_s": 57.34394902492687,
+      "ego_speed": -6.219520032012878e-08,
+      "geometry": {
+        "boxes": [],
+        "input_points": 31063,
+        "post_filter_projected_points": 373,
+        "camera": {
+          "width": 1280,
+          "height": 720,
+          "fx": 640.0000000000001,
+          "fy": 640.0000000000001,
+          "cx": 640.0,
+          "cy": 360.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0
+            ],
+            [
+              2.220446049250313e-16,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          ],
+          "translation": [
+            -4.440892098500626e-16,
+            1.5999999999999996,
+            -1.5000000000000004
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              0.9999991127304432,
+              -0.0013321125232054378,
+              3.814693671528321e-06
+            ],
+            [
+              0.0013321125231957455,
+              0.9999991127377191,
+              5.08160572075249e-09
+            ],
+            [
+              -3.8146970561651316e-06,
+              -4.1359030627651384e-25,
+              0.999999999992724
+            ]
+          ],
+          "translation": [
+            33.04118728637695,
+            60.90896987915039,
+            -0.004500198177993298
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": 0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      },
+      "ground_plane_check": {
+        "selection": "base x 3..20m, abs(y)<=3m, abs(z)<=.5m",
+        "points": 3029,
+        "minimum": 0.0047113895416259766,
+        "median": 0.004718780517578125,
+        "maximum": 0.004772543907165527
+      }
+    }
+  ],
+  "input_index_sha256": "0791379adc6d53fb86ddf9220bdef3e65acc166d7f92c1d6ec2e68a4b33e871c",
+  "bag_sha256": {
+    "/media/jaey/PP_BAGS/rules15_pr6_20261216/s6_rule/bag/bag_0.mcap": "b867d3d81ffd18b44eaee97b5c50f3e3bf793d61a4795743bc8fd0d9c7568d88"
+  },
+  "capture_sha256": "517d31ffb6824a82ef2b427b6845cd46c7decaddbfd401990b9ccc23b1bf8773",
+  "geometry_source": "/home/jaey/programming-project-troy-rules13-20261216",
+  "GT_used": false,
+  "new_CARLA_runs": 0,
+  "qualification": "Original sensor snapshots under declared ground z=0 / feet margin=2. Not an off-path certificate."
+}

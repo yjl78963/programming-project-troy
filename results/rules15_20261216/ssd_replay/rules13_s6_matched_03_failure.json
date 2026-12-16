@@ -1,0 +1,9 @@
+{
+  "ROS_nodes_ran": false,
+  "raw_sensor_replay_runs": 0,
+  "CARLA_closed_loop_runs": 0,
+  "offline_delivery_gate": false,
+  "scenario_passed": null,
+  "status": "blocked_or_failed",
+  "error": "OSError:[Errno 5] Input/output error"
+}

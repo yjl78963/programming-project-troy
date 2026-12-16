@@ -1,0 +1,22 @@
+{
+  "schema": "troy.rules15.delivery.v1",
+  "implementation_commit": "5e62f3a45fed83cec0eea2ebe69c41bc7850d3c7",
+  "pull_request": "https://github.com/yjl78963/programming-project-troy/pull/8",
+  "draft": true,
+  "code_and_small_results_in_private_repository": true,
+  "drive_archive_upload": "REJECTED_BY_AUTO_REVIEW_PENDING_EXPLICIT_USER_APPROVAL",
+  "reason": "Private repository implementation and derived audit/validation evidence; destination sharing was unverified. Subsequent metadata read confirmed anyone:writer on both destination and parent.",
+  "destination": "pp_share/pp_runs/integ/rules15_object_policy_20261216",
+  "destination_folder_id": "1XXm56SU7knqcoz_7mPSADHOCHU03_-lN",
+  "destination_permission": "anyone:writer, allowFileDiscovery:false",
+  "archive_name": "rules15_policy_draft_evidence_20261216_v1.tar.gz",
+  "archive_bytes": 590067,
+  "archive_sha256": "d5b63045729581454c41f2fd2fc56d18b3a68575325ab9f608391a853495ea3a",
+  "original_bags_in_archive": false,
+  "archive_uploaded": false,
+  "bypass_attempted": false,
+  "sharing_permissions_changed": false,
+  "team_message_sent": false,
+  "raw_sensor_replay_runs": 0,
+  "new_CARLA_runs": 0
+}

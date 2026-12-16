@@ -38,8 +38,9 @@ def main():
             raise RuntimeError('COLLECTOR_LAUNCH_CHANGED')
         launch[trial[0]] = demo
         launch.append('rule_stops:='+rule)
-        if '/planning/rule_status' not in record:
-            record = [*record, '/planning/rule_status']
+        for topic in ('/planning/rule_status','/perception/rule_detections'):
+            if topic not in record:
+                record = [*record, topic]
         return scenario, latest, launch, record
     collector.commands = commands
     sys.argv = [sys.argv[0], *args]
