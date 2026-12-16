@@ -124,7 +124,10 @@ def run_one(collector, number, a):
             print(f'[{number}] map {now} -> {town}: restarting CARLA', flush=True)
             restart_carla(a.carla_root)
     print(f'\n[{number}] {title}\n    {name} ({town}), method {a.method}, rate {a.rate}', flush=True)
-    subprocess.run(['python3', str(Path.home()/'pp_runs/carla_clean.py')], stdout=subprocess.DEVNULL,
+    cleaner = Path(__file__).resolve().parent/'carla_clean.py'
+    if not cleaner.exists():
+        cleaner = Path.home()/'pp_runs/carla_clean.py'
+    subprocess.run(['python3', str(cleaner)], stdout=subprocess.DEVNULL,
                    stderr=subprocess.DEVNULL)
     proc = subprocess.Popen(launch_command(collector, scenario, a), env=environment(collector),
                             start_new_session=True)

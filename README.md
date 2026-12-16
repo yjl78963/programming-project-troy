@@ -187,7 +187,7 @@ python3 scripts/demo.py lap_zone6 --rate 0.1  # 검증 때와 같은 느린 락�
 
 - `demo.py`는 최종 수집기와 같은 launch 인자를 쓰되 bag·GT 카메라 없이 RViz를 켠다. ROS 도메인(97, localhost 전용)도 스스로 설정한다. 시나리오의 지도가 지금 지도와 다르면 CARLA를 다시 띄운다.
 - 기본 `--rate`는 1.0(실시간)이다. 8절의 검증 결과는 모두 `realtime_rate 0.1`(느린 락스텝)에서 나왔다(9절).
-- 실행 전마다 연구실 로컬 스크립트 `~/pp_runs/carla_clean.py`(남은 actor 정리)를 부른다. 저장소에는 없으며, 없으면 정리 없이 진행한다.
+- 실행 전마다 `scripts/carla_clean.py`(CARLA에 남은 차량·보행자 정리)를 부른다. 단독 실행도 된다: `python3 scripts/carla_clean.py`.
 
 ### 결과 수집과 평가 (이용재 최종 수집기)
 
