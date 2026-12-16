@@ -388,7 +388,7 @@ def make_class(base):
                 if a1+8.0 < front-0.5 or a0 > front+self.st_clear:
                     continue
                 m |= ((s > max(a1+0.3, front-0.5)) & (s < a1+8.0) & (lat*side >= self.st_half)
-                      & (lat*side <= 5.0) & (h >= 0.3) & (h <= 2.0))
+                      & (lat*side <= 4.5) & (h >= 0.3) & (h <= 2.0))   # to the vehicle's far side (4.7 m = sidewalk post, S2 12/17)
             n = int(m.sum())
             self._st_block = (f'{n} pts s {s[m].min():.1f}-{s[m].max():.1f} lat {lat[m].min():+.2f}..{lat[m].max():+.2f} '
                               f'h {h[m].min():.1f}-{h[m].max():.1f}, side vehicles {[(round(a, 1), round(b, 1), c) for a, b, c in self._sp_all]}'
