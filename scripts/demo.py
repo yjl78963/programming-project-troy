@@ -35,7 +35,7 @@ SCENARIOS = {
     '4': ('camera failure while driving (safe stop)', 's2_f1_camera_drop_zone.yaml'),
     '5': ('unsignalled crosswalk in a school zone: stop, then go', 's5_crosswalk_stop_zone.yaml'),
     '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus_zonelite.yaml'),
-    '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_final_restart.yaml'),
+    '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_demo_zone.yaml'),
     '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked_zone.yaml'),
     'lap': ('one lap of Town10: lane change, 2 crosswalks, school bus',
             'lap_town10.yaml'),
