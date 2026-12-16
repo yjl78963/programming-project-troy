@@ -102,7 +102,7 @@ school_dressing:
     # v7 package (12/16): speed warning sign at the entry, enforcement CCTV by the S8 van, bollards
     # along the kerb before both crosswalks, planters. All on the sidewalk lane found from the map
     # (side/at), 0.4 m inside the kerb: nothing roadside may stand on the shoulder (LiDAR obstacle).
-    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 95.0, side: right, at: kerb, yaw: 180, ground: true}
     - {blueprint: static.prop.schoolzonecctvpole, s: 56.0, side: right, at: kerb, yaw: -90, ground: true}
     - {blueprint: static.prop.schoolzonebollard, s: 159.5, until_s: 165.5, every: 0.9, side: right, at: kerb, ground: true}
     - {blueprint: static.prop.schoolzonebollard, s: 181.0, until_s: 186.5, every: 0.9, side: right, at: kerb, ground: true}
