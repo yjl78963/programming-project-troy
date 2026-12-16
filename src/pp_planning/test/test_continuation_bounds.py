@@ -93,9 +93,14 @@ class StatusBindingTest(unittest.TestCase):
             enabled=True,model='CURRENT_EXCLUSIVE_LIDAR_WITH_RECENT_TRUSTED_OFFSET',position_error=1.1,
             tracks=[dict(track_id=1,support_stamp_ns=100_000_000_000,foot_stamp_ns=99_000_000_000,
                 measured_reliable=True,confidence=.9,num_points=12)])
-        self.node=NS(lidar_continuation_enabled=True,timeout=.6,pedestrian=NS(pedestrian_radius=.3),fusion_statuses={})
+        from pp_planning.uncertain_object_core import Policy
+        self.evidence=dict(schema='troy.object-evidence.v1',tick=7,stamp_ns=100_000_000_000,
+            stream_id='a'*32,known_objects=[],uncertain_objects=[],detection_gap=False,
+            measurement_times_refreshed_by_uncertainty=False)
+        self.node=NS(lidar_continuation_enabled=True,timeout=.6,pedestrian=NS(pedestrian_radius=.3),
+            uncertainty_policy=Policy(),fusion_statuses={})
     def read(self,stamp=100_000_000_000,age=0.,frame='map'):
-        self.node.fusion_statuses[7]=((stamp,frame,'PUBLISHED',False,None,True,json.dumps(self.data)),time.monotonic()-age)
+        self.node.fusion_statuses[7]=((stamp,frame,'PUBLISHED',False,json.dumps(self.evidence),True,json.dumps(self.data)),time.monotonic()-age)
         return RiskEvaluator.continuation_evidence(self.node,self.ego)
     def test_current_stamp_bound_status_is_accepted(self):self.assertEqual(self.read(),self.data)
     def test_stale_or_wrong_header_status_never_authorizes_quality(self):
@@ -123,3 +128,15 @@ class StatusBindingTest(unittest.TestCase):
     def test_default_feature_does_not_interpret_conditional_evidence(self):
         self.node.lidar_continuation_enabled=False
         self.assertIsNone(RiskEvaluator.continuation_evidence(self.node,self.ego))
+
+    def test_fusion_restart_id_reuse_invalidates_session_without_clearing_memory(self):
+        self.node.held={1:10.};self.read()
+        self.evidence['stream_id']='b'*32
+        with self.assertRaisesRegex(ValueError,'STREAM_CHANGED'):self.read()
+        self.assertEqual(self.node.held,{1:10.})
+        self.evidence['stream_id']='a'*32
+        with self.assertRaisesRegex(ValueError,'STREAM_CHANGED'):self.read()
+    def test_malformed_first_stream_cannot_establish_a_binding(self):
+        self.evidence['stream_id']='invalid'
+        with self.assertRaises(ValueError):self.read()
+        self.assertIsNone(getattr(self.node,'lidar_continuation_stream',None))

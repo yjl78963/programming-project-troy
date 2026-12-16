@@ -50,7 +50,7 @@ python3 -B scripts/run_continuation_originals.py \
 
 전용 연구실 서버의 기존 준비 조건을 확인한 뒤 실행 명령은 `bash /실제_SSD_마운트/tools/quickcheck.sh feat/yongjae-object-evidence-20261216`이다. 현재 기본 false이므로 이 명령만으로 실험 정책이 활성화되지 않는다. 실험 true 설정의 검토·전체 rule/AEB 경로 검증과 원본 조건 gate를 확보하기 전 통과본 재시험을 요청하지 않는다. quickcheck의 actor 삭제/서버 종료 영향을 사전에 확인하고 S2 출발5초와 lap_kids는 별도 계측한다. 기준을 통과시키기 위해 도구/장면/모델 conf를 바꾸지 않는다.
 
-## 최종 수치
+## e5f888e 중간 수치 (재시작 보호 보완 전)
 
 실행 완료 뒤 소형 결과와 아래 표를 갱신한다. 실행 중·실패·미검증은 성공으로 바꾸지 않는다.
 
@@ -65,3 +65,16 @@ python3 -B scripts/run_continuation_originals.py \
 Python589건+rule core25 PASS. 기능 true ROS partial/truncated·rule/spread 각16틱 PASS, 기본 legacy 보류·rule 보류 각18틱 PASS. 새 잘림/무지지/깊이혼합/연관모호/ID 변경·소실/현재 진입/다중 위험/오래된 상태·잘못된 헤더·품질 검사 및 기존 Health/estop/MRM/MRC suite를 포함한다. 설정 pin 실패를 우회하지 않고 기존 파일을 복원한 뒤 최종 검사를 통과했다. feature true의 실제 전체 Health/estop fault 주입 주행을 대신하지 않는다.
 
 S2 끔 지연 mean94.152/p50 91.029/p95 123.980/max167.414ms, 누락0. 이전 동일 계측 기준 시험은 결과에 보존하나 CPU 부하를 통제한 동시 paired 성능 실험은 아니다. C3 추론·원래 DDS 대기를 제외한 헤더 정렬 후 ego→Risk/target wall 시간이며, 전체 인지→판단50ms 달성 아님.
+
+
+규칙 검출 재계산 가능성도 확인했다. SSD rule_v1.pt와 원본 RGB는 있지만 현재 ROS Python3.10에 torch/ultralytics가 없고 정상 GPU도 없으며, 원본 rule detector runtime 덤프가 누락돼 같은 설정임을 복원할 근거가 부족하다. 의존성을 설치했다고 원래 조건이 검증되는 것은 아니다. 이번에는 규칙 재추론0회로 유지하고 base Risk의 결과를 전체 rule 검증으로 바꾸지 않는다. 후속은 기존 연구실 추론 환경에서 동일 모델 해시·확인된 conf/해상도/반정밀도·runtime을 기록한 별도 조건 재추론 또는 새 원본 수집이 필요하다.
+
+
+## 22:00 재시작 보호 보완
+
+追加 검토에서 동일 numeric ID가 Fusion 재시작 후 재사용될 경우 새 연속성 근거가 이전 프로세스와 연결될 수 있는 빈틈을 확인했다. opted-in Risk는 같은 상태의 검증된 object_evidence_v1 stream_id에 세션을 묶도록 보완했다. 프로세스가 바뀌면 held 기억을 지우지 않고 해당 실험 세션을 재초기화하기 전까지 입력 오류 보호를 유지한다. 잘못된 최초 상태는 세션을 바인딩하지 않는다. 이 변경으로 영향을 받는 원본 시험은 최종 노드로 S2 대표부터 다시 실행한다.
+
+expanded_02는 S2 켬·버스 a/b만 완료했고 S6를22:00에 SIGINT로 중단했다. lap_kids와 대기 중이던 비교·전체 지연 계측도 아직 미실행이었다. 이전 표를 새 수정본 검증으로 대신하지 않는다. 부분 산출물과 cancelled_2200.json을 보존하고 SHA 대조한 내부 사본/읽기 전용 인덱스만 재사용한다.
+
+
+재시작 보호 최종 소스의 S2 끔은 stream_s2_02에서 다시1200틱 실행했다. 평가767틱 중716 이동, 최초+.400000005s, 마지막1초 연속 이동true, 누락0, 원본 불변을 재확인했다. 검사도 Python591+rule25 및 ROS 기능 true 각16·legacy 기본/규칙 각18로 다시 통과했다. 이전e5 영수증과 구분해 *_stream.json 및 s2_stream_receipts.json에 저장했다. 나머지는 remaining_final_01에서 검증 중이며 아직 통과 결과가 아니다.

@@ -628,3 +628,10 @@ depth 5, map header, same tick/stamp). It records per-object class, source ancho
 reachable radius, corridor clearance, cap and reason. Old consumers ignore the
 new diagnostic key/topic and remain stopped. `pp_msgs` is unchanged. This proposal
 requires the related reviewer and original replay/new CARLA gates before adoption.
+
+
+Continuation opt-in additionally binds Risk to the validated object_evidence_v1
+process stream_id from the same Fusion status/tick. A stream change permanently
+invalidates this trial session until safely reinitialized; numeric ID reuse cannot
+clear held risk. A malformed first status cannot establish the binding. Existing
+held memory is retained and the existing input-fault/MRM protection applies.

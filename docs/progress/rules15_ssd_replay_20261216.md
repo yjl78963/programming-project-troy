@@ -76,3 +76,32 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 - 세션39416은 PID71536의 종료와 expanded_02.collection_complete를 확인한 뒤 rules13 S6(modified/PR5), lap_props(modified/PR6)를 같은 domain124에서 순차 실행하는 대기 명령이다. 원본 동시 읽기·중복 실행을 막는다. `/home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_01.log`, `lap_props_01.log`, 각 batch.json을 확인한다. 선행 실패 시 자동 후속 실행하지 않는다.
 - 다음 첫 명령: `tail -n 3 /home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02.log` 및 `ps -eo user,pid,etime,args | rg '[r]un_continuation|[r]eplay_uncertain'`. sandbox 내부 ps는 외부 실행을 못 볼 수 있어 실제 실행 환경에서 확인한다.
 - 버스 a 첫 불확실 tick109250(s276.2004)의17×53px person/conf.7306은 DEPTH_SPREAD_TOO_LARGE, reliable anchor 없음. 이후 현재 검출이 비어도 UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION 기억이 남는다. 현재 연속성 보완은 이런 미확정 신규 ID를 안전하게 해결하지 못한다. 단순 시간 삭제는 추가하지 않는다.
+
+
+### 21:43 게시 확인
+
+1차 제출 커밋 e5f888e7481edefd9c8224eec42b80f63d94d51b 일반 push 완료. git ls-remote SHA=로컬 HEAD 확인, 작업본 clean 확인. PR8 Draft 제목/본문을 S2 부분 개선과 버스 a 미해결로 갱신했다. 다음 결과는 같은 노드 소스 해시를 대조한 뒤 별도 결과 커밋으로 반영한다. expanded_02 버스 a 완료: 평가2893틱 이동0. 39416 후속 비교 대기는 유지한다.
+
+
+### 追加 지연 계측 대기
+
+세션64296은 비교 대기 shell PID74323이 끝난 뒤 같은 내부 S2 bag·읽기 전용 인덱스·ROS domain125로 feature off→on을 같은 span 계측 설정에서 순차 실행한다. scripts/profile_continuation_replay.py는 측정 wrapper이며 정책 함수의 로직을 바꾸지 않는다. timing_off/on.runtime.json 및 timing_off/on_replay, timing_off/on_spans, timing_off/on.log를 사용한다. CPU 경쟁을 줄이기 위해 원본 재생/비교와 겹치지 않도록 대기한다. 이 추가 계측은 미실행 상태이며 도구는 검증 전까지 미커밋이다. 주 정책 소스는 e5f888e 이후 변경하지 않았다.
+
+
+## 22:01 최우선 재개 지점 — Fusion stream 보호
+
+- e5f888e 이후 Risk의 새 세션 스트림 보호를 미커밋 추가했다. 합의서 먼저 갱신, 재시작 숫자 ID 재사용에도 held 기억 유지/영구 세션 오류, malformed 최초 stream 미바인딩 검사 추가. 기본 false.
+- 기존 raw 세션57523(S6 진행 중), 대기39416·64296은 종료했다. 각각 미완료/취소이며 `expanded_02/cancelled_2200.json` 참조. S2 켬·버스 a/b의 e5 결과만 완료다. 기존S6완료 baseline과 혼동하지 않는다.
+- 새 세션76815는 checks_stream_01→feature true 기본/규칙 ROS→stream_s2_01 대표 원본 재생 순서다. source 노드 해시가 바뀌었으므로 이 최종버전의 S2 개선 확인 뒤 나머지6종을 새 출력에서 재검증한다. 원본 재복사 없이 verified 내부 사본·인덱스를 재사용하는 --reuse-copy/--reuse-index를 실행기에 추가했다.
+- 다음 첫 명령: `tail -n 8 /home/jaey/pp_notes/rules15_policy_resume_20261216/checks_stream_01.log` 및 `tail -n 3 /home/jaey/pp_notes/rules15_policy_resume_20261216/stream_s2_01.log`. 실제 프로세스도 확인하고 중복 실행 금지.
+- 대표 통과 이후 s2_rule/lap290_a/lap290_b/s6_rule은 expanded_02/각case/original_copy를 재사용한다. s6_rule/modified/input_index.sqlite는 중단 전 전체 입력 인덱스 생성 후 노드가 실행된 것이므로 manifest+digest 검사 후 read-only 재사용 가능하다. lap_kids는 아직 SSD에서 받아야 한다. rules13 S6/lap_props 비교·동일조건 off/on 비용 계측은 그 뒤 순차 실행한다.
+- 제출용 e5f888e 원격/PR8 Draft는 확보돼 있지만 위 새 보호/결과는 검증 뒤 추가 커밋·push·PR 갱신해야 한다.23:30 제출본 확보 목표 유지.
+
+
+### 22:06 최종 정책 대표 확인·순차 작업 재개
+
+- stream_s2_01은 평가 CSV 누락으로 노드 실행 전 차단. 평가용 소형 CSV만 원본에서 추가 읽고 stream_s2_02로 새 실행했다. 최종 Risk 스트림 보호 소스에서1200틱 재생, 평가767틱 이동716/최초+.400000005s/마지막1초 이동true/응답누락0/원본 바이트 불변. 이전e5 성공을 재사용한 것이 아니다.
+- checks_stream_01 Python591+rule25 PASS, 실제 ROS 기능 true 각16 및 legacy 기본/규칙 각18 PASS. s2_stream_receipts.json/validation_stream.json/각stream ROS 영수증으로 이전결과와 분리했다.
+- 세션10436: `bash scripts/resume_continuation_20261216.sh`가 remaining_final_01의 S2on→버스a/b→S6→kids, rules13_s6_final_01 비교, lap_props_final_01 비교, timing_off/on 순서로 실행 중이다. top log는 final_serial_02.log. 첫 final_serial_01은 ROS setup의 set-u 충돌로 아무 재생도 시작하지 못했다. setup 직후에만set-u를 켜도록 고쳤다.
+- 이 실행은 완료된 내부 복사/기존 read-only CDR 인덱스만 재사용한다. S6 완료 후 재생성 가능한 해당 task의 중단 인덱스만 정리해 내부 공간을 확보하고 hash·재생성 원본 경로를 derived_index_cleanup.json에 남긴다. 원본bag/출력 JSONL/CSV/manifest는 보존한다.
+- 다음 첫 명령: `tail -n 4 /home/jaey/pp_notes/rules15_policy_resume_20261216/remaining_final_01.log`와 `ps -eo user,pid,etime,args | rg '[r]esume_continuation|[r]un_continuation|[r]eplay_uncertain'`. 이 전체 script를 기존 출력 위에 다시 실행하지 않는다. 중단된 단계/미완료 case만 새 output으로 지정한다.

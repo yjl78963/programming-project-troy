@@ -78,7 +78,8 @@ class RiskEvaluator(Node):
         self.lidar_continuation_speed=p('lidar_continuation_crawl_speed')
         if (type(self.lidar_continuation_enabled) is not bool or not finite(self.lidar_continuation_speed)
                 or not 0<=self.lidar_continuation_speed<=1.):raise ValueError('INVALID_LIDAR_CONTINUATION_SPEED')
-        self.current_continuation=None
+        self.lidar_continuation_stream=None
+        self.lidar_continuation_stream_fault=False
         self.lidar_clearance_span=p('lidar_continuation_clearance_span')
         if not finite(self.lidar_clearance_span) or not 0<self.lidar_clearance_span<=.25:
             raise ValueError('INVALID_CONTINUATION_CLEARANCE_SPAN')
@@ -212,6 +213,12 @@ class RiskEvaluator(Node):
                     or type(item.get('num_points')) is not int or item['num_points']<3):
                 raise ValueError('INVALID_CONTINUATION_TRACK')
             ids.append(identity)
+        stream=decode(cached[0][4],ego.tick,stamp_ns(ego),self.uncertainty_policy)['stream_id']
+        previous=getattr(self,'lidar_continuation_stream',None)
+        if getattr(self,'lidar_continuation_stream_fault',False) or (previous is not None and previous!=stream):
+            self.lidar_continuation_stream_fault=True
+            raise ValueError('CONTINUATION_STREAM_CHANGED_REINITIALIZE_REQUIRED')
+        self.lidar_continuation_stream=stream
         return data
 
     def continued_object_copy(self,objects,data):

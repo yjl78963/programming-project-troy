@@ -72,7 +72,17 @@ def run(args):
     for name in args.only:
         case=args.output/name;case.mkdir();local=case/'original_copy'
         try:
-            copy_case(args.archive/name,local)
+            copies=dict(item.split('=',1) for item in args.reuse_copy)
+            if name in copies:
+                local=Path(copies[name]).resolve()
+                provenance=json.loads((local/'copy_provenance.json').read_text())
+                if not provenance.get('complete'):raise ValueError('COPY_INCOMPLETE')
+                capture=json.loads((local/'capture.json').read_text())
+                expected=set(capture.get('bag_files_sha256',capture.get('bag_sha256',{})).values())
+                files=list((local/'bag').glob('*.mcap'))
+                if not files or any(digest(f) not in expected for f in files):raise ValueError('REUSED_COPY_HASH_MISMATCH')
+                write(case/'reused_copy.json',dict(path=str(local),provenance_sha256=digest(local/'copy_provenance.json')))
+            else:copy_case(args.archive/name,local)
             profile=case/'runtime.json';r=prepare(local,profile,0.)
             for node in ('fusion_tracker','risk_evaluator'):r['nodes'][node]['lidar_continuation_enabled']=True
             r['nodes']['risk_evaluator']['lidar_continuation_crawl_speed']=.5
@@ -91,6 +101,8 @@ def run(args):
             for label,source in variants:
                 # Older sources do not opt into new parameters; they remain ordinary baseline nodes.
                 cmd=common+['--source-root',str(source),'--output',str(case/label)]
+                indexes=dict(item.split('=',1) for item in args.reuse_index)
+                if name in indexes:cmd+=['--input-index',indexes[name]]
                 with (case/(label+'.log')).open('w') as log:proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
                 path=case/label/'summary.json'
                 if not path.exists():raise RuntimeError('REPLAY_INCOMPLETE:'+label)
@@ -109,4 +121,6 @@ if __name__=='__main__':
     p.add_argument('--archive',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--only',nargs='+',required=True,choices=['s2_norule','s2_rule','lap290_a','lap290_b','s6_rule','lap_kids','lap_props'])
     p.add_argument('--comparison-source',type=Path)
+    p.add_argument('--reuse-copy',action='append',default=[],help='CASE=verified existing internal copy')
+    p.add_argument('--reuse-index',action='append',default=[],help='CASE=existing immutable hash-bound CDR index')
     run(p.parse_args())
