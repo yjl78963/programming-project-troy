@@ -1,0 +1,57 @@
+# Demo copy (Kim Jaewon 12/17): s7_consecutive_final_restart.yaml with both children crossing to the far
+# sidewalk instead of stopping in the next lane (the demo 1 change that removed the long hold in S2).
+# Final demonstration: measured restart >=0.2m/s. Original 1.0m/s case preserved separately.
+id: S7
+road_env: R3
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200
+route:
+  start_spawn_index: 10
+  length: 100.0
+  step: 2.0
+zones:
+- type: SCHOOL_ZONE
+  s_start: 10.0
+  s_end: 90.0
+  speed_limit: 8.33
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+pedestrians:
+- blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 8.0
+  speed: 2.0
+  cross_distance: 14.0   # demo copy: to the far sidewalk (experiment: 7.0)
+- blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 10.0
+  after_previous: true
+  enter_after_previous: true
+  min_ego_speed: 0.2
+  speed: 2.0
+  cross_distance: 14.0   # demo copy: to the far sidewalk (experiment: 8.0)
+variant: final_restart_0p2
+
+# Demo copy (Kim Jaewon 12/17): the experiment scenario s7_consecutive_final_restart.yaml unchanged, plus the school-zone
+# dressing of the same street as lap_town10_zone6 (same spawn 10, s 0-100). Only flat paint and two
+# boards before s 30: no fence/bollard/planter at the kerb (the child crosses there), nothing near
+# the occluder (s 46-70). Dressing spawns after the scenario actors, so a blocked spot is skipped.
+school_dressing:
+  props:
+    - {blueprint: static.prop.schoolzoneboard, s: 10.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+  zone_marking:
+    s_start: 10.0
+    s_end: 90.0
+    entry_len: 30.0
+    crosswalks: []
+    speed_circle_every: 0
+    paint_yaw: 0.0
+  children: []
