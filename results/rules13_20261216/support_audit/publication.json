@@ -1,0 +1,19 @@
+{
+  "branch": "feat/yongjae-rules13-evidence-20261216",
+  "PR": "https://github.com/yjl78963/programming-project-troy/pull/6",
+  "preceding_HEAD": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+  "commit_locator": "git log -1 --format=%H -- scripts/audit_fusion_support_bag.py",
+  "archive_url": "https://drive.google.com/file/d/1MzvgRj107hBBtQ__2LKbmWq2klu3sWNn/view?usp=drivesdk",
+  "archive_path": "pp_share/pp_runs/integ/rules13_followup_20261216/rules13_support_audit_20261216.tar.gz",
+  "archive_bytes": 31640,
+  "archive_sha256": "9ef5612355554efff138cb2d3b7145929bd63099dd029a099691f647c4fb05b2",
+  "archive_md5": "cdeb57d0356e4181b78a21d7c8f63449",
+  "remote_readback_verified": true,
+  "shared": true,
+  "online_code_changed": false,
+  "script_checks_passed": 98,
+  "new_checks": 24,
+  "new_rules13_raw_audits": 0,
+  "new_CARLA_runs": 0,
+  "main_integration_recommendation": "withhold; raw geometry and closed-loop gates remain"
+}

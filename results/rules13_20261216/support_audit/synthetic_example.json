@@ -1,0 +1,236 @@
+{
+  "schema": "troy.raw.support.audit.v1",
+  "status": "audited",
+  "frames": [
+    {
+      "tick": 10,
+      "stamp_ns": 101000000000,
+      "original_fusion_status": [],
+      "source_CDR_sha256": {
+        "/ego/camera/front/image_raw": [
+          "88a8721dbde389c1d0075550b345224861ee85b07dc00d1acc1c4fe256f53b17"
+        ],
+        "/ego/camera/front/camera_info": [
+          "66881734b224f34f46dbcc86a055d5aa71c8e80170396d44f2c0dc5a086a2d60"
+        ],
+        "/ego/lidar/points": [
+          "c32db6d72d0460b9d8b3a745d7d7bd0caac10b306fbea82714750af627705150"
+        ],
+        "/perception/detections": [
+          "a910d2d57c1a83ca259cf10249177d1378d92a73ea6ed3fb98fb95f51dd6ceb6"
+        ]
+      },
+      "status": "audited",
+      "geometry": {
+        "boxes": [
+          {
+            "index": 0,
+            "bbox": {
+              "class_name": "person",
+              "score": 0.8999999761581421,
+              "xmin": 305.0,
+              "ymin": 235.0,
+              "xmax": 335.0,
+              "ymax": 255.0
+            },
+            "estimate": {
+              "detection_index": 0,
+              "class_name": "person",
+              "score": 0.8999999761581421,
+              "num_points": 3,
+              "depth_optical": 10.0,
+              "range_base": 10.04987562112089,
+              "support_base": [
+                10.0,
+                0.0,
+                1.0
+              ],
+              "depth_span": 0.20000076293945312,
+              "reason": "SUPPORTED"
+            },
+            "clusters": [
+              {
+                "points": 3,
+                "minimum": 9.899999618530273,
+                "maximum": 10.100000381469727,
+                "median": 10.0,
+                "span": 0.20000076293945312,
+                "meets_min_points": true
+              }
+            ],
+            "exclusive_points": 3,
+            "shared_points": 0,
+            "ground_ray": {
+              "origin_base": [
+                -0.0,
+                -0.0,
+                1.5
+              ],
+              "direction_base": [
+                1.0,
+                0.0,
+                -0.15
+              ],
+              "ground_depth_optical": 10.0,
+              "qualification": "Conditional flat-ground, box-bottom model; not a location bound or off-path certificate."
+            },
+            "depth_residual": 0.0,
+            "conditional_position": {
+              "class_name": "person",
+              "position": [
+                110.0,
+                20.0,
+                0.0
+              ],
+              "confidence": 0.8999999761581421,
+              "num_points": 3
+            },
+            "reason": "POSITION_SUPPORTED_CONDITIONAL_MODEL",
+            "foot_visible_model": true
+          }
+        ],
+        "input_points": 3,
+        "post_filter_projected_points": 3,
+        "camera": {
+          "width": 640,
+          "height": 480,
+          "fx": 100.0,
+          "fy": 100.0,
+          "cx": 320.0,
+          "cy": 240.0,
+          "distortion": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lidar_to_base": {
+          "source": "lidar_top",
+          "target": "base_link",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "base_to_optical": {
+          "source": "base_link",
+          "target": "camera_front_optical",
+          "rotation": [
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            1.5,
+            0.0
+          ]
+        },
+        "ego_base_to_map": {
+          "source": "base_link",
+          "target": "map",
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            100.0,
+            20.0,
+            0.0
+          ]
+        },
+        "ground_model": {
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offset": -0.0
+        },
+        "distance_policy": {
+          "min_range": 0.5,
+          "max_range": 50.0,
+          "min_height": 0.2,
+          "max_height": 3.0,
+          "min_points": 3,
+          "cluster_gap": 0.75,
+          "max_depth_span": 0.5,
+          "min_depth": 0.05
+        },
+        "position_policy": {
+          "max_depth_error": 0.5,
+          "max_range": 50.0,
+          "min_ray_slope": 0.01
+        },
+        "feet_margin_px": 2.0
+      }
+    }
+  ],
+  "bag_sha256": {
+    "bag_0.mcap": "5527d12d5943528ff65276b94d106f53dd78b32f3ffba16a5b97205d61eac739"
+  },
+  "capture_sha256": "5d5094275ec6ca797df9f35743e2befe6fda69ccc0c0c85746e1a5f717dd8318",
+  "capture_head": "ed14cd6c2be876c63e621d6463b6b79d533750e9",
+  "capture_run_id": null,
+  "capture_model_sha256": null,
+  "geometry_source_sha256": {
+    "src/pp_tracking/pp_tracking/fusion_distance_core.py": "c882a2bb57c89f61c9b3eeb54eadb0106348191c0701692503f8cccdd2289966",
+    "src/pp_tracking/pp_tracking/fusion_tracking_core.py": "d1a12e93d11fcf4a4a8d88e4fc431dc40a92eb1d6c6388536d76bcde2037301a",
+    "src/pp_tracking/pp_tracking/fusion_ros_adapter.py": "96f79138ff533f4cd9bc17ff9c3c7b332402512c4b967449af3c1ab65b3e7705"
+  },
+  "tool_source_sha256": {
+    "scripts/audit_fusion_support_bag.py": "4ccf2973f4c937fb59848209bdfa5180da8c9cf096317954bffec80d41583555",
+    "scripts/replay_recorded_recovery.py": "847d2044bef13f4450f0be1d263d99cfc241ed40ee3f954806f211a200e4a44c"
+  },
+  "synthetic_inputs": true,
+  "new_CARLA_runs": 0,
+  "new_control_replays": 0,
+  "assumptions": "Pinned config and explicit flat ground/feet margin model. Live Fusion context parameters were not fully captured; conditional geometry only.",
+  "qualification": "Offline raw support extraction; reads no GT and publishes no ROS/control. Header alignment does not prove hardware synchronization. No tracker/Risk/rule_risk recomputation, off-path certificate, driving success, or real-time latency claim.",
+  "point_legend": "cyan=exclusive box support; yellow=shared/excluded support; gray=post-filter points outside boxes. CSV retains all post-filter projections."
+}

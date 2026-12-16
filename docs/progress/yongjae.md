@@ -1,3 +1,17 @@
+## 2026-12-16 rules13 원본 센서 분석 도구 구현·검증 재개
+
+작업본/브랜치 동일, 시작HEAD ed14cd6 clean. 직전 재개 시 공유rules13목록에는 원본bag추가없음·PR6새리뷰없음 확인. 이때 제안만 한 원본 투영/깊이 도구를 이번에 실제 구현함.
+
+- scripts/audit_fusion_support_bag.py: 원본/설정/소스해시·동일tick/stamp·TF 확인, bbox별 독점/공유점·깊이군집·발광선·자세와RGB SVG/CSV/JSON 오프라인 추출. 제어발행/GT입력없음. runtime ground/feet 미완전덤프이므로 조건부 재구성만 제공, 경로밖인증/전체Risk재생 아님.
+- scripts/test_final_sensor_support.py 신규24 + 기존script74 = 98 PASS. SQLite/MCAP CDR합성입력, 실제CLI합성MCAP→이미지/CSV/JSON 생성·원본해시불변. 기존620검사소스해시모두동일해 빌드/ROS결과재사용.
+- results/rules13_20261216/support_audit: 소형검증·합성예시·5실행대표tick계획(미실행). 전체원본/로그 pp_notes/rules13_20261216/support_audit_resume_01. 실제rules13원본분석0/새CARLA0·50ms미측정·장기정지미해결·main보류.
+
+pp_share에 `rules13_support_audit_20261216.tar.gz` 업로드·원격SHA256/MD5/크기일치확인. 소형게시영수증 `results/rules13_20261216/support_audit/publication.json`.
+
+상세 [원본 도구/연구실 명령](../rules13_raw_support_audit_20261216.md). 다음: 연구실 외장원본에 해당명령 실행→RGB/점군집/발깊이/자세대조→정당화 가능한 제외기준 검토. 기존범위대로 작업브랜치 일반push·PR6갱신하며 팀원직접메시지/병합 없음.
+
+---
+
 ## 2026-12-16 rules13 후속 분석·최소 수정·게시 작업
 
 새 worktree `/home/jaey/programming-project-troy-rules13-20261216`, `feat/yongjae-rules13-evidence-20261216`, 시험결합7da9a8a 기반. 기존 dirty PR5검토본 보존. 최신팀원9537953, PR5원격c798a9e 확인. AGENTS없음/README 및 사용자 협업지침 적용.

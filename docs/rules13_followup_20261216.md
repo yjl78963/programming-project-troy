@@ -147,3 +147,8 @@ git rev-parse HEAD
 다음은 연구실 원본 요청 구간 확보→실제 투영/깊이/자세 대조→정당화할 수 있는 객체별 제외 기준 검토다. 그 전에는 장기 정지를 해결됐다고 바꾸지 않는다.
 
 전체 검증 로그/합성 fixture는 [pp_share 검증 압축](https://drive.google.com/file/d/1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd/view?usp=drivesdk)에 보존했다. 174309B, SHA256 `c7a455b5f48f841f4def39624dc10a067b73ed2a1aa3340e5bc0919b0182893a`, 원격 readback 일치·shared=true 확인. rclone은쓰기scope403으로실패했으나 연결Drive도구로 같은목적지에업로드완료했다. 구현커밋8a0d700, 게시영수증추가커밋은진행기록locator/현재HEAD로확인한다.
+
+
+## 원본 분석 준비 재개
+
+이전에 제안만 했던 박스별 투영·군집 추출 도구를 구현했다. [원본 분석 실행 안내](rules13_raw_support_audit_20261216.md)와 results/rules13_20261216/support_audit의 대표tick 계획·합성검증을 따른다. 실제rules13원본미확보/분석0·장기정지미해결 판정은 그대로다. 온라인코드변경없이24신규+74기존script검사98건과CLI합성MCAP출력 검증을 완료했다.
