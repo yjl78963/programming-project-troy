@@ -26,6 +26,14 @@ class RecoveryTests(unittest.TestCase):
             for tick in range(1, 501):
                 self.assertTrue(self.step(gate, tick, hold=pattern(tick)))
 
+    def test_two_clear_then_three_holds_and_single_clear_cannot_recover(self):
+        # 20/50 healthy or nearly continuous uncertainty never authorizes motion.
+        for pattern in (lambda t:t%5 not in (3,4),lambda t:t%25!=0):
+            gate=ObservationRecovery()
+            for tick in range(1,1001):
+                self.assertTrue(self.step(gate,tick,hold=pattern(tick)))
+            self.assertTrue(gate.active)
+
     def test_moving_or_invalid_speed_cannot_build_history(self):
         for speed in (.11, -.01, float('nan'), float('inf')):
             gate = ObservationRecovery()

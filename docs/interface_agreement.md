@@ -533,3 +533,15 @@ holds; this is an explicit unsupported case, documented in docs/pr5_revision_202
 Health, estop and MRM/MRC/operator-reset protections remain in
 Supervisor. Long explicit holds stay stopped; true loss still uses existing grace/latch.
 Duplicate conflicting status/header, past ticks and mismatched stamps cannot recover.
+
+
+### 2026-12-16 rules13 partial Fusion diagnostic clarification
+
+The existing WITHHELD stop contract and recovery parameters are unchanged.
+Partial Fusion now retains other validated measurements in its internal tracker
+when a box fails DEPTH_SPREAD_TOO_LARGE or TRUNCATED_BOX. Those failed boxes
+are never linked to stale anchors, and any such box still withholds the entire
+ObjectArray. `withheld_only_box_indices` lists their original detection indices.
+`excluded_unlocalized_boxes` means excluded from publication **with a global hold**,
+not certified safe or off-path. Empty detection gaps do not certify free space.
+No pp_msgs field or online GT input is added. See docs/rules13_followup_20261216.md.

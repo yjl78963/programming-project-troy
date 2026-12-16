@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "script_test_count": 98,
+  "new_sensor_support_tests": 24,
+  "tests_command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_final*.py",
+    "-v"
+  ],
+  "CLI_command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/audit_fusion_support_bag.py",
+    "--bag",
+    "/home/jaey/pp_notes/rules13_20261216/support_audit_resume_01/synthetic/bag",
+    "--capture",
+    "/home/jaey/pp_notes/rules13_20261216/support_audit_resume_01/synthetic/capture.json",
+    "--ticks",
+    "10",
+    "--output",
+    "/home/jaey/pp_notes/rules13_20261216/support_audit_resume_01/synthetic_audit_final",
+    "--synthetic-fixture",
+    "--images"
+  ],
+  "synthetic_bag_format": "mcap",
+  "new_rules13_raw_audits": 0,
+  "new_CARLA_runs": 0,
+  "existing_620_checks_sources_unchanged": true,
+  "source_sha256": {
+    "scripts/audit_fusion_support_bag.py": "4ccf2973f4c937fb59848209bdfa5180da8c9cf096317954bffec80d41583555",
+    "scripts/test_final_sensor_support.py": "8923f330c4706e90e8d9c3e1c51a71f835dfa7e9bc02b277f3cefdfe34503dc2"
+  },
+  "result_sha256": {
+    "tests_final.log": "0820b044996fe0e86605be47173bc1fbb88743617aaf22d411f8711703c6b02e",
+    "cli_final.log": "ab527141d3f520afe6f0538a535c9bc28907b98ae0674741cee0982f030b34bb",
+    "synthetic_audit_final/summary.json": "4c2abd7b9cad4b264c482281942184c74618920d6fe79934e39bbfa8ef1947aa",
+    "synthetic_audit_final/10_points.csv": "479644711094663d4b75414367f6133e7b926d50295eb4b8a33babd44fb64227",
+    "synthetic_audit_final/10_overlay.svg": "07526c7df8949f43abb73d4eb1a167e7a42ec12fa76788878bf8d295d4331151"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "cases": {
+    "lap290_a": {
+      "ticks": [
+        2292,
+        2346,
+        2372,
+        2458,
+        5161
+      ],
+      "bag_sha256": {
+        "bag_0.mcap": "52d37b3285e75154ec2c55dc2f919f03c17b65f0e5581e22cf9f7f584316efc3"
+      },
+      "stamp_ns": {
+        "2292": 68760948880,
+        "2346": 71460948920,
+        "2372": 72760948940,
+        "2458": 77060949004,
+        "5161": 212210951018
+      },
+      "raw_bag_relative_path": "pp_archive/2026-12_bags/rules13_pr5b_20261216/lap290_a/bag",
+      "executed": false
+    },
+    "lap290_b": {
+      "ticks": [
+        43518,
+        43597,
+        43598,
+        44574,
+        44832,
+        46490
+      ],
+      "bag_sha256": {
+        "bag_0.mcap": "ccfec6fb3b1e8db13389557581eec47c6dcdd7a629a013b09a866a70a083e086"
+      },
+      "stamp_ns": {
+        "43518": 464862828155,
+        "43597": 468812828214,
+        "43598": 468862828215,
+        "44574": 517662828942,
+        "44832": 530562829134,
+        "46490": 613462830370
+      },
+      "raw_bag_relative_path": "pp_archive/2026-12_bags/rules13_pr5b_20261216/lap290_b/bag",
+      "executed": false
+    },
+    "s2_norule": {
+      "ticks": [
+        84596,
+        84664,
+        84676,
+        85442
+      ],
+      "bag_sha256": {
+        "bag_0.mcap": "f22040ad3e3c5542efb6960587e66d529506151912b0b2ee9d80c1af8cff3908"
+      },
+      "stamp_ns": {
+        "84596": 835288419864,
+        "84664": 838688419914,
+        "84676": 839288419923,
+        "85442": 877588420494
+      },
+      "raw_bag_relative_path": "pp_archive/2026-12_bags/rules13_pr5b_20261216/s2_norule/bag",
+      "executed": false
+    },
+    "s2_rule": {
+      "ticks": [
+        94266,
+        94333,
+        94346,
+        94972
+      ],
+      "bag_sha256": {
+        "bag_0.mcap": "949a2914da393d291503229f1a0f3acd3fb3f20ac8cfc1bee9472dfdac6cfa31"
+      },
+      "stamp_ns": {
+        "94266": 944409203851,
+        "94333": 947759203901,
+        "94346": 948409203911,
+        "94972": 979709204377
+      },
+      "raw_bag_relative_path": "pp_archive/2026-12_bags/rules13_pr5b_20261216/s2_rule/bag",
+      "executed": false
+    },
+    "lap_kids": {
+      "ticks": [
+        136060,
+        136062,
+        136071,
+        136073,
+        136077,
+        136140,
+        136214,
+        136530
+      ],
+      "bag_sha256": {
+        "bag_0.mcap": "1e123ba40a50f899b1b1b2ef3d9f5d1180e6f296a922e47fcc0992a193efc14d"
+      },
+      "stamp_ns": {
+        "136060": 1461853889955,
+        "136062": 1461953889956,
+        "136071": 1462403889963,
+        "136073": 1462503889964,
+        "136077": 1462703889967,
+        "136140": 1465853890014,
+        "136214": 1469553890069,
+        "136530": 1485353890305
+      },
+      "raw_bag_relative_path": "pp_archive/2026-12_bags/rules13_pr5b_20261216/lap_kids/bag",
+      "executed": false
+    }
+  },
+  "raw_audits_executed": 0,
+  "qualification": "Offline representative sample selection only; not a temporal tracking replay or driving result."
+}

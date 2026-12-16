@@ -1,3 +1,27 @@
+## 2026-12-16 rules13 원본 센서 분석 도구 구현·검증 재개
+
+작업본/브랜치 동일, 시작HEAD ed14cd6 clean. 직전 재개 시 공유rules13목록에는 원본bag추가없음·PR6새리뷰없음 확인. 이때 제안만 한 원본 투영/깊이 도구를 이번에 실제 구현함.
+
+- scripts/audit_fusion_support_bag.py: 원본/설정/소스해시·동일tick/stamp·TF 확인, bbox별 독점/공유점·깊이군집·발광선·자세와RGB SVG/CSV/JSON 오프라인 추출. 제어발행/GT입력없음. runtime ground/feet 미완전덤프이므로 조건부 재구성만 제공, 경로밖인증/전체Risk재생 아님.
+- scripts/test_final_sensor_support.py 신규24 + 기존script74 = 98 PASS. SQLite/MCAP CDR합성입력, 실제CLI합성MCAP→이미지/CSV/JSON 생성·원본해시불변. 기존620검사소스해시모두동일해 빌드/ROS결과재사용.
+- results/rules13_20261216/support_audit: 소형검증·합성예시·5실행대표tick계획(미실행). 전체원본/로그 pp_notes/rules13_20261216/support_audit_resume_01. 실제rules13원본분석0/새CARLA0·50ms미측정·장기정지미해결·main보류.
+
+pp_share에 `rules13_support_audit_20261216.tar.gz` 업로드·원격SHA256/MD5/크기일치확인. 소형게시영수증 `results/rules13_20261216/support_audit/publication.json`.
+
+상세 [원본 도구/연구실 명령](../rules13_raw_support_audit_20261216.md). 다음: 연구실 외장원본에 해당명령 실행→RGB/점군집/발깊이/자세대조→정당화 가능한 제외기준 검토. 기존범위대로 작업브랜치 일반push·PR6갱신하며 팀원직접메시지/병합 없음.
+
+---
+
+## 2026-12-16 rules13 후속 분석·최소 수정·게시 작업
+
+새 worktree `/home/jaey/programming-project-troy-rules13-20261216`, `feat/yongjae-rules13-evidence-20261216`, 시험결합7da9a8a 기반. 기존 dirty PR5검토본 보존. 최신팀원9537953, PR5원격c798a9e 확인. AGENTS없음/README 및 사용자 협업지침 적용.
+
+7실행 capture의 소스287개씩 Git SHA 일치·scenario/bridge/CSV/event 무결성 확인. 버스 지속박스/입력분포차이, S2·아이의 실제GT 일치 확인. 정상측정이 DEPTH_SPREAD/TRUNCATED와 함께 유실되는 경로만 수정하고 불확실 박스는 WITHHELD/속도0 유지. 장기정지·새50ms·새CARLA/센서재생 미해결/미실행. 검증19검사Python620/기존ROS36 + 보류기본18/규칙18 + 실제부분Fusion pipeline2×16틱 통과. 최신팀원 별도결합충돌0·8패키지·규칙 pipeline2×16틱/코어통과. main통합보류, 상대리뷰로 결정.
+
+상세 [후속 보고/재개명령](../rules13_followup_20261216.md), 소형 results/rules13_20261216, 원본 pp_notes/rules13_20261216/received. 후속 PR은 시험결합 브랜치를base로 이번diff만 분리, PR5head 변경없음. 구현8a0d700 일반push 후 [Draft PR6](https://github.com/yjl78963/programming-project-troy/pull/6) 생성·원격head 확인, PR5본문 최신화/head보존. pp_share 전체검증 압축 업로드 후 크기/SHA256/MD5 일치 확인(초기rclone scope403은 connector로복구). 게시영수증 results/rules13_20261216/publication.json. 다음은 정확한 원본구간 확보·투영/깊이/자세 분석. 팀원초안은발송안함.
+
+---
+
 ## 2026-12-16 PR5 rules10/11 후속 수정·재검토 완료 (로컬)
 
 작업본 `/home/jaey/programming-project-troy-fix-20261215`, `feat/yongjae-response-yield-20261215`, 기준e8fdcbd. 7실행소형원본과GitHub PR4/5·팀원최신ce168e4확인. Gmail해당기간알림없음. 기존dirty결합본보존, 새결합검증본 `/home/jaey/programming-project-troy-pr5-review-20261216`.

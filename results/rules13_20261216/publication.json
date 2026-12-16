@@ -1,0 +1,32 @@
+{
+  "implementation_commit": "8a0d7008a089a1b9a86f70a19199579bd311e7e8",
+  "branch": "feat/yongjae-rules13-evidence-20261216",
+  "pr": "https://github.com/yjl78963/programming-project-troy/pull/6",
+  "pr_base": "test/jaewon-pr5-combined",
+  "draft": true,
+  "mergeable_at_readback": true,
+  "PR5_body_updated": true,
+  "PR5_head_unchanged": "c798a9edc42e35123fc4adbf4b2a21eadbbdd67e",
+  "initial_push_verified_by_PR_head": true,
+  "publication_commit_locator": "git log -1 --format=%H -- results/rules13_20261216/publication.json",
+  "final_remote_verification": "Run git ls-remote origin refs/heads/feat/yongjae-rules13-evidence-20261216 and compare with git rev-parse HEAD after publication receipt push.",
+  "drive": {
+    "local": "/home/jaey/pp_notes/rules13_20261216/rules13_verification_20261216.tar.gz",
+    "sha256": "c7a455b5f48f841f4def39624dc10a067b73ed2a1aa3340e5bc0919b0182893a",
+    "bytes": 174309,
+    "shared_destination": "pp_share/pp_runs/integ/rules13_followup_20261216/rules13_verification_20261216.tar.gz",
+    "upload_status": "uploaded via Google Drive connector; readback SHA256/MD5/size match; shared=true",
+    "url": "https://drive.google.com/file/d/1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd/view?usp=drivesdk",
+    "file_id": "1IZZKLARoV6aHvHM9haCAnl1A9Etgkugd",
+    "md5": "d520c5687feca82209cf3925effc812d",
+    "rclone_attempt": "403 ACCESS_TOKEN_SCOPE_INSUFFICIENT; connector fallback succeeded"
+  },
+  "main_push": false,
+  "force_push": false,
+  "auto_merge": false,
+  "direct_team_messages_sent": false,
+  "main_integration_recommendation": "withhold; peer review and lab raw/closed-loop gates remain",
+  "persistent_stops_resolved": false,
+  "new_CARLA_runs": 0,
+  "new_raw_sensor_replays": 0
+}
