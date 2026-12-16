@@ -29,7 +29,7 @@ pedestrian:
   side_gap: 0.3
   trigger_distance: 8.0
   speed: 2.0
-  cross_distance: 7.0
+  cross_distance: 14.0   # demo copy (12/17): crosses to the far sidewalk instead of standing in the next lane (experiment YAML: 7.0)
 
 # Demo copy (Kim Jaewon 12/17): the experiment scenario s2_parked_crossing.yaml unchanged, plus the school-zone
 # dressing of the same street as lap_town10_zone6 (same spawn 10, s 0-100). Only flat paint and two
