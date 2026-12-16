@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Same synthetic sensor tick through real Fusion, Risk, Health, Zone, Supervisor."""
 import argparse,json
+import array,struct
 from copy import deepcopy
 from pathlib import Path
 from rclpy.qos import QoSProfile,ReliabilityPolicy
@@ -11,7 +12,8 @@ from pp_planning.supervisor_response_grace import ResponseGraceSupervisor
 import check_presentation_ros as P
 
 
-def run(partial=False, rule=False):
+def run(partial=False, rule=False, failure="disagreement"):
+    if failure != "disagreement" and not partial:raise ValueError("PARTIAL_REQUIRED")
     P.Health.Supervisor=ResponseGraceSupervisor
     if rule:
         from pp_integration.rule_risk import make_class
@@ -43,6 +45,14 @@ def run(partial=False, rule=False):
         def sensors(ego,**kwargs):
             packet=f.packet(ego.tick)
             packet['detections'].detections[1].y_max=240.+750./51.
+            if failure != 'disagreement':
+                box=packet['detections'].detections[1]
+                box.x_min=0. if failure=='truncated' else 50.
+                box.x_max=100.;box.y_min=245.;box.y_max=315.
+                points=[(x,0.,1.) for x in (9.9,10.,10.1)]
+                points.extend((x,5.,1.) for x in ((9.9,10.,10.1) if failure=='truncated' else (9.9,10.2,10.6)))
+                packet['points'].width=len(points);packet['points'].row_step=len(points)*16
+                packet['points'].data=array.array('B',b''.join(struct.pack('<ffff',*p,0.) for p in points))
             for name,pub in pubs.items():
                 packet[name].header.stamp=deepcopy(ego.header.stamp);pub.publish(packet[name])
         h.sensors=sensors
@@ -56,13 +66,20 @@ def run(partial=False, rule=False):
             req=[r for r in h.requests if r.tick==tick][-1]
             assert req.header==ego.header and req.reason.startswith('FUSION_OBSERVATION_HOLD:')
             assert target.speed==0. and not h.supervisor.state.latched
+            if failure != 'disagreement':
+                expected='TRUNCATED_BOX' if failure=='truncated' else 'DEPTH_SPREAD_TOO_LARGE'
+                assert expected in req.reason
+                assert fusion.core.partial_info['withheld_only_box_indices']==[1]
+                assert not fusion.core.output_ready
+                assert len(fusion.core.output_tracks)==1
+                assert fusion.core.anchors[1]['position_tick']==tick
             rows.append(dict(tick=tick,stamp_ns=ego.header.stamp.sec*10**9+ego.header.stamp.nanosec,reason=req.reason))
         return dict(status='passed',same_tick_pipeline=rows,partial_fusion=partial,rule_wrapper=rule,
-            timers_disabled=True,synthetic_sensors=True,raw_replay=False,CARLA_run=False)
+            failure=failure,timers_disabled=True,synthetic_sensors=True,raw_replay=False,CARLA_run=False)
     finally:
         if fusion is not None:h.executor.remove_node(fusion);fusion.destroy_node()
         h.close()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');a=p.parse_args()
-    r=run(a.partial,a.rule);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');p.add_argument('--failure',choices=['disagreement','spread','truncated'],default='disagreement');a=p.parse_args()
+    r=run(a.partial,a.rule,a.failure);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')

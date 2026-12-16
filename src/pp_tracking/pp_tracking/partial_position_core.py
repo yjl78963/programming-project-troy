@@ -9,6 +9,9 @@ from .presentation_range import RangeLimitedFusion
 
 RECOVERABLE={'FOOT_MODEL_UNCONFIRMED','AMBIGUOUS_DEPTH','INSUFFICIENT_POINTS',
              'GROUND_RAY_UNCONFIRMED','LIDAR_DEPTH_DISAGREEMENT'}
+# These failures may preserve OTHER valid measurements, but must never attach
+# the failed box to a stale anchor or authorize an ObjectArray publication.
+WITHHELD_ONLY={'DEPTH_SPREAD_TOO_LARGE','TRUNCATED_BOX'}
 
 
 class PartialPositionFusion(RangeLimitedFusion):
@@ -34,7 +37,7 @@ class PartialPositionFusion(RangeLimitedFusion):
         before=deepcopy(self.tracker)
         result=super().update(ego,detections,points,ground,feet,**geometry)
         if not result.valid:
-            if result.reason!='POSITION_UNCONFIRMED' or not result.issues or any(r not in RECOVERABLE for _,r in result.issues):
+            if result.reason!='POSITION_UNCONFIRMED' or not result.issues or any(r not in RECOVERABLE|WITHHELD_ONLY for _,r in result.issues):
                 return result
             # The first attempt is diagnostic only; don't lose good tracks due to one bad box.
             tracking=before.update(ego.tick,ego.stamp_ns,result.diagnostic_observations,
@@ -56,6 +59,9 @@ class PartialPositionFusion(RangeLimitedFusion):
         fresh_ids={t.track_id for t in fresh};links={}
         boxes=tuple(detections.data)
         for index,reason in result.issues:
+            if reason in WITHHELD_ONLY:
+                links[index]=[]
+                continue
             box=boxes[index];matches=[]
             for identity,anchor in self.anchors.items():
                 track=anchor['track']
@@ -88,6 +94,7 @@ class PartialPositionFusion(RangeLimitedFusion):
         self.partial_info=dict(position_unconfirmed_ids=[t.track_id for t in held],
             velocity_unconfirmed_ids=[t.track_id for t in fresh if t.velocity is None or not t.reliable],
             excluded_unlocalized_boxes=unlocated,last_position_stamp_ns=held_stamps,
+            withheld_only_box_indices=[i for i,r in result.issues if r in WITHHELD_ONLY],
             partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
             empty_detection_frame=not boxes,detection_gap_held_ids=sorted(gap_ids))
         if unlocated:

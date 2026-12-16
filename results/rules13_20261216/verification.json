@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "trial_base": "7da9a8a6fdd4617bf7355c7f5423409b5039a135",
+  "source_matches_final_checks": true,
+  "python_tests": 620,
+  "python_test_counts": {
+    "test_s1_stop.log": 8,
+    "pp_safety_unit.log": 43,
+    "sensor_criteria.log": 12,
+    "check_detection_bag.log": 15,
+    "pp_tracking_unit.log": 100,
+    "test_finalall.log": 74,
+    "test_s3_motion.log": 12,
+    "check_detection_metrics.log": 20,
+    "check_driving_metrics.log": 18,
+    "test_yield_sequence.log": 8,
+    "pp_planning_unit.log": 310
+  },
+  "local_checks": 19,
+  "existing_synthetic_ROS_cases": 36,
+  "hold_ROS_base": 18,
+  "hold_ROS_rule": 18,
+  "actual_partial_pipeline_ticks": {
+    "spread_presentation_risk": 16,
+    "truncated_rule_risk": 16
+  },
+  "latest_team_head": "9537953f85ce0ed8bc5f3a2c3529878d312ab6f4",
+  "latest_combined_head": "87fd6b5732fffa27e8cf7a0b62f2a88d88804dfe",
+  "latest_merge_conflicts": 0,
+  "latest_build": "8 packages finished [33.4s]",
+  "trial_build": "8 packages finished [34.6s]",
+  "latest_changed_files_match": [
+    "src/pp_tracking/pp_tracking/partial_position_core.py",
+    "src/pp_tracking/test/test_partial_position.py",
+    "src/pp_planning/test/test_observation_recovery.py",
+    "scripts/check_hold_pipeline_ros.py"
+  ],
+  "latest_rule_pipeline_ticks": {
+    "spread": 16,
+    "truncated": 16
+  },
+  "rule_stop_core": "ALL PASS",
+  "new_raw_sensor_replays": 0,
+  "new_CARLA_runs": 0,
+  "persistent_stops_resolved": false,
+  "post_change_50ms_verified": false,
+  "previous_attempts": {
+    "unit_fixture": "initial test point was outside fixture box; corrected bbox, final18/18 pass",
+    "source_change_guard": "checks_release rejected SOURCE_CHANGED_DURING_CHECKS; frozen checks passed"
+  },
+  "full_evidence": {
+    "local": "/home/jaey/pp_notes/rules13_20261216/rules13_verification_20261216.tar.gz",
+    "sha256": "c7a455b5f48f841f4def39624dc10a067b73ed2a1aa3340e5bc0919b0182893a",
+    "bytes": 174309,
+    "shared_destination": "pp_share/pp_runs/integ/rules13_followup_20261216/rules13_verification_20261216.tar.gz",
+    "upload_status": "rclone failed: 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT; connector fallback being checked"
+  },
+  "result_sha256": {
+    "local_validation.json": "7689f21355137dbbf00f149dde114825fe9d1f821727b9cf6c3ffbcbf57206d0",
+    "lab_analysis.json": "081b88a28e774b281beace2df58f523c1d726b66682d41c3dc267242caa6aeee",
+    "spread_pipeline.json": "5af4f0ddde81e3ea677d84860456a9a952435e4794d334113cfa68a25f1af785",
+    "hold_ros.json": "6108704945dd6cdcb696e374ccc17446a82822da439dc1833ef11751c65a1f94",
+    "truncated_rule_pipeline.json": "5fa49849e0f0eb0dff75b62e7cd3b5bd5ea7ca7492a56572b7f08934232dbf61",
+    "rule_hold_ros.json": "3e2fe6e4d817f29a0e5b9408d916be59b02b4640c4eeeb6699672255b3fbe994",
+    "latest_truncated_rule.json": "5fa49849e0f0eb0dff75b62e7cd3b5bd5ea7ca7492a56572b7f08934232dbf61",
+    "latest_spread_rule.json": "e377c26a36b5952e190c57a48c04ffd4b52db0d9bb0c2a1bc1f707b7e7de2c91"
+  },
+  "qualification": "Code/real ROS synthetic tests only. Existing lab CSV is not a new sensor replay or closed-loop run. No online exclusion certificate. Full evidence includes synthetic test bag fixtures, not rules13 raw sensor bags."
+}

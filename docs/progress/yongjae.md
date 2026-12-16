@@ -1,3 +1,13 @@
+## 2026-12-16 rules13 후속 분석·최소 수정·게시 작업
+
+새 worktree `/home/jaey/programming-project-troy-rules13-20261216`, `feat/yongjae-rules13-evidence-20261216`, 시험결합7da9a8a 기반. 기존 dirty PR5검토본 보존. 최신팀원9537953, PR5원격c798a9e 확인. AGENTS없음/README 및 사용자 협업지침 적용.
+
+7실행 capture의 소스287개씩 Git SHA 일치·scenario/bridge/CSV/event 무결성 확인. 버스 지속박스/입력분포차이, S2·아이의 실제GT 일치 확인. 정상측정이 DEPTH_SPREAD/TRUNCATED와 함께 유실되는 경로만 수정하고 불확실 박스는 WITHHELD/속도0 유지. 장기정지·새50ms·새CARLA/센서재생 미해결/미실행. 검증19검사Python620/기존ROS36 + 보류기본18/규칙18 + 실제부분Fusion pipeline2×16틱 통과. 최신팀원 별도결합충돌0·8패키지·규칙 pipeline2×16틱/코어통과. main통합보류, 상대리뷰로 결정.
+
+상세 [후속 보고/재개명령](../rules13_followup_20261216.md), 소형 results/rules13_20261216, 원본 pp_notes/rules13_20261216/received. 후속 PR은 시험결합 브랜치를base로 이번diff만 분리, PR5head 변경없음. 게시영수증은 results/rules13_20261216/publication.json에 추가 예정. 다음은 정확한 원본구간 확보·투영/깊이/자세 분석. 팀원초안은발송안함.
+
+---
+
 ## 2026-12-16 PR5 rules10/11 후속 수정·재검토 완료 (로컬)
 
 작업본 `/home/jaey/programming-project-troy-fix-20261215`, `feat/yongjae-response-yield-20261215`, 기준e8fdcbd. 7실행소형원본과GitHub PR4/5·팀원최신ce168e4확인. Gmail해당기간알림없음. 기존dirty결합본보존, 새결합검증본 `/home/jaey/programming-project-troy-pr5-review-20261216`.
