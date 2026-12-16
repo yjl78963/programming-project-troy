@@ -47,3 +47,32 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 추가 통계 수정: 1표본 p50/p95가0이 되던 경계 오류를 수정하고 재생기14검사 PASS. 기존 raw JSON은 보존하고 original_results.json에 그 singleton 오류를 명시했다. 노드 소스는 바뀌지 않았고 모든 수정본 재생의 소스 해시가 최종 노드 소스와 같음을 확인했다.
 
 다음 첫 명령: `lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS`로 SSD를 확인한다. errno5가 해결되기 전 대형 읽기를 반복하지 않는다. SSD 재연결/읽기 안정성 확인 뒤 새 output 경로에서 rules13 S6와 lap_props의 미완료 비교만 재개한다. 원래6종 장기정지를 해결하려면 C 해제의 검증된 위치/대응·통로 관측 근거 구현이 필요하다. 전체 rule 입력 보강·새 CARLA·50ms 목표는 여전히 미검증이다. 상세 명령과 각 phase의 input_plan은 Linux 결과 경로에 있다.
+
+
+## 21:30 재개 체크포인트 — PR8 정책 보완 중
+
+- 실제 HEAD bb59e7816f16e5f54d43e0de354d5ce552f196b0, 브랜치 feat/yongjae-object-evidence-20261216. 이전 커밋 보존, 새 정책은 아직 미커밋이다.
+- 사용자 포트 변경 완료 응답 후 ro SSD에서 4KiB/4MiB/64MiB 시작·중간·끝 샘플과 S2 off 전체 3,915,382,404바이트 복사를 완료했다. source stream/local rehash/capture SHA가 모두 8773dc598bd47d6fd7cbf4c72133daf76b1c1b66157436d24e1a476f7916e596. 이 시간대 새 USB/reset/I/O 오류 없음. 전체 SSD 안정성 보증은 아님.
+- 결과 루트 `/home/jaey/pp_notes/rules15_policy_resume_20261216`, `ssd_probe.json`, `local_s2_norule/copy_provenance.json`. 원본은 변경하지 않았다.
+- 현재 지지점의 유일·연속 연관과 마지막 신뢰 발 위치의 몸통 오프셋으로 동일 ID를 계속 측정하는 실험 정책을 추가했다. 잘린 박스 끝을 발로 사용하지 않는다. wire 품질은0이며 opted-in Risk만 fresh status의 측정 품질과1.1m 모델 여유를 해석한다. 미관측/중복연관/지면 부족/새 위험은 계속 정지. 전반 B metric 계약은 여전히 없음.
+- 첫 수정 s2_trial_01은 이동0으로 실패. 지지점 미분 속도 부호 노이즈가 기존1초 해제 streak를 반복 초기화함을 확인했다. 현재 반대편 지지 궤적의 공간 범위와 기존 예측/접근 보호를 함께 확인하는 보완 후 s2_trial_02 완료: 1200틱, 정지 평가767틱 중 이동요청716, 최초 평가 경계+.400000005s, 최대0.5m/s, 연속0요청 최장.350000005s, 마지막1초 이동 유지, 누락0, READY. **선언 프로필 때문에 offline gate false/exit2이며 실제 재출발·완주 합격 아님.** 지연 mean94.15/p50 91.03/p95 123.98/max167.41ms, 50ms 미달.
+- checks_04: Python582 + rule25 PASS. 현재 실험 기능은 기본 false. 다음은 기능 true ROS 보호 통합검사 후 S2 on부터 나머지 원본 재생. 과거6종 실패 baseline은 반복하지 않는다.
+- 다음 첫 명령: `ps -u jaey -o pid,etime,args | rg 'replay_uncertain|run_continuation|check_hold_pipeline'` 후 새 실행 로그 확인. 완료된 session92246은 exit2(선언 프로필 gate), 취소 아님. 새 재생은 반드시 새 출력 경로 사용.
+- CARLA/전체 rule 미검증 유지. 23:30 이전 검증 결과만 커밋·일반 push·PR8 Draft에 반영한다.
+
+
+### 21:35 후속 실행
+
+- 실행 세션57523 / PID71536은 `scripts/run_continuation_originals.py` expanded_02 순차 배치다. S2 on 완료504/556 이동요청, 마지막1초 연속 이동 false. 버스 a→b→S6→kids 진행 중. `/home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02.log`, `expanded_02/batch.json` 먼저 확인. 같은 배치 중복 실행 금지.
+- 기능 true 합성 실제 ROS 기본/truncated 및 rule/spread 각16틱 PASS. 처음 fixture startup은 Fusion 생성 전 새 status가 없어 timeout이었으며 실제 기능 시험 전에 합성 warmup을 분리한02 결과만 PASS다. 원본 노드 변경 아님.
+- 새 YAML을 기존 원본 audit 설정에 넣으면 PINNED_CONFIG_HASH_MISMATCH가 검출되어 별도 `src/pp_bringup/config/lidar_continuation.yaml`로 분리했다. 원본 pin/판정 기준은 변경하지 않았다. checks_final_02 Python589+rule25 PASS. session77675는 기본·규칙 legacy ROS18틱씩 추가 검사 중이다.
+- 최신 정책/설정 근거·한계·실행 안내는 docs/rules15_lidar_continuation_20261216.md. 기본 false이며 원본 조건 검증 gate/실주행 합격이 아니다. S2 on 일부 정지 요청은 현재 접근/진입 보호에 따른 것이므로 통과를 위해 삭제하지 않는다.
+- 다음은 expanded_02 완료 확인 후 rules13 S6와 lap_props 미완료 비교. `--comparison-source`에는 각각 실제 기존 worktree 경로를 지정한다. 원본 복사/해시 및 새 노드 실행만 새 경로에서 수행한다. 23:30 전 검증 결과 제출본 커밋·일반 push·PR8 Draft 갱신.
+
+
+### 제출용 1차 확보 (21:40 이후)
+
+- 검증된 현재 노드 변경과 S2 두 사례·최종589+25 검사·ROS 보호 영수증을 우선 커밋/일반 push한다. 실험 기본 false, PR8 Draft 유지. 나머지 재생 중이며 완료로 기록하지 않는다.
+- 세션39416은 PID71536의 종료와 expanded_02.collection_complete를 확인한 뒤 rules13 S6(modified/PR5), lap_props(modified/PR6)를 같은 domain124에서 순차 실행하는 대기 명령이다. 원본 동시 읽기·중복 실행을 막는다. `/home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_01.log`, `lap_props_01.log`, 각 batch.json을 확인한다. 선행 실패 시 자동 후속 실행하지 않는다.
+- 다음 첫 명령: `tail -n 3 /home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02.log` 및 `ps -eo user,pid,etime,args | rg '[r]un_continuation|[r]eplay_uncertain'`. sandbox 내부 ps는 외부 실행을 못 볼 수 있어 실제 실행 환경에서 확인한다.
+- 버스 a 첫 불확실 tick109250(s276.2004)의17×53px person/conf.7306은 DEPTH_SPREAD_TOO_LARGE, reliable anchor 없음. 이후 현재 검출이 비어도 UNRESOLVED_IDENTITY_REQUIRES_POSITIVE_REIDENTIFICATION 기억이 남는다. 현재 연속성 보완은 이런 미확정 신규 ID를 안전하게 해결하지 못한다. 단순 시간 삭제는 추가하지 않는다.

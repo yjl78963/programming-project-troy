@@ -11,6 +11,7 @@ from .fusion_ros_adapter import stamp_ns
 from .presentation_fusion import PresentationFusion
 from .partial_position_core import PartialPositionFusion
 from .uncertainty_contract import load_contract
+from .lidar_continuation import Policy as ContinuationPolicy
 
 
 class PartialStatus:
@@ -31,10 +32,16 @@ class PartialObservationFusion(PresentationFusion):
     def __init__(self,**kwargs):
         super().__init__(**kwargs);original=self.core
         self.declare_parameter('uncertainty_bounds_contract','')
+        self.declare_parameter('lidar_continuation_enabled',False)
+        self.declare_parameter('lidar_continuation_body_radius',.3)
+        self.declare_parameter('lidar_continuation_ground_error',.05)
+        self.declare_parameter('lidar_continuation_ground_points',10)
         self.core=PartialPositionFusion(original.distance_policy,original.position_policy,original.tracker.policy,
-            bounds_contract=load_contract(self.get_parameter('uncertainty_bounds_contract').value))
+            bounds_contract=load_contract(self.get_parameter('uncertainty_bounds_contract').value),
+            continuation_policy=ContinuationPolicy(*(self.get_parameter('lidar_continuation_'+n).value
+                for n in ('enabled','body_radius','ground_error','ground_points'))))
         self.add_on_set_parameters_callback(lambda values:SetParametersResult(
-            successful=not any(p.name=='uncertainty_bounds_contract' for p in values),
+            successful=not any(p.name=='uncertainty_bounds_contract' or p.name.startswith('lidar_continuation_') for p in values),
             reason='Restart fusion_tracker to change metric-bound evidence'))
         self.status_pub=PartialStatus(self.status_pub,self)
 
@@ -48,11 +55,12 @@ class PartialObservationFusion(PresentationFusion):
                 and reason in ('PUBLISHED','EMPTY_DETECTIONS','VELOCITY_UNCONFIRMED')):
             output=ObjectArray(header=deepcopy(ego.header),tick=ego.tick)
             info=core.partial_info;held=set(info['position_unconfirmed_ids'])
+            continued={t['track_id'] for t in info['lidar_continuation']['tracks']}
             unknown=set(info['velocity_unconfirmed_ids'])|held
             for track in core.output_tracks:
                 obj=Object(track_id=track.track_id,class_name=track.class_name,confidence=float(track.confidence),
                            age=track.age,num_points=track.num_points)
-                if track.track_id in unknown:
+                if track.track_id in unknown|continued:
                     # Legacy Object has no velocity_unknown field.
                     obj.confidence=0.;obj.num_points=0
                 velocity=track.velocity if track.velocity is not None else (0.,0.,0.)

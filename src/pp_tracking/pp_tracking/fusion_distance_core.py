@@ -83,6 +83,8 @@ class Estimate:
     support_base: Optional[Tuple[float, float, float]]
     depth_span: Optional[float]
     reason: str
+    support_center_base: object = None
+    support_extent_base: object = None
 
 
 @dataclass(frozen=True)
@@ -298,7 +300,9 @@ def fuse(detections, points, camera, lidar_to_base, base_to_optical, ground, *, 
                 depth = median(h[0] for h in group)
                 representative = min(group, key=lambda h: (abs(h[0]-depth), h))
                 estimates.append(Estimate(i, box.class_name, box.score, len(group), depth,
-                    median(h[2] for h in group), representative[1], span, 'SUPPORTED'))
+                    median(h[2] for h in group), representative[1], span, 'SUPPORTED',
+                    tuple(median(h[1][axis] for h in group) for axis in range(3)),
+                    tuple(max(h[1][axis] for h in group)-min(h[1][axis] for h in group) for axis in range(3))))
                 continue
             reason = 'DEPTH_SPREAD_TOO_LARGE'
         estimates.append(Estimate(i, box.class_name, box.score, 0, None, None, None, None, reason))

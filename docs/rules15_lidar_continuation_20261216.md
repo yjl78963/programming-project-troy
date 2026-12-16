@@ -1,0 +1,67 @@
+# PR8 측정 연속성 보완 — 2026-12-16
+
+**Draft 실험이다.** S2 대표 원본에서 이전0건이던 이동 요청을 생성했다. 원래 실주행 합격·전체 원본 조건 gate·전체 규칙 연결은 별개이며 아직 통과본으로 전달하지 않는다. 최신 케이스별 수치는 `results/rules15_20261216/continuation/`와 이 문서의 최종 표를 따른다. 이전6종 실패 결과는 보존한다.
+
+## 원인과 실제 수정
+
+S2 마지막 정상 발 측정 tick190534 이후 박스 아래가 잘렸다. 기존 발 투영은 사용할 수 없었지만, 현재 박스 안에 독점적인 LiDAR 몸통 지지가 계속 관측됐다. 기존 정책은 그 측정을 위치 정보로 연결하지 못해 TRUNCATED_BOX를 계속 전체 보류로 만들었다. 원본 표본은 `support_samples.json`이다. 센서/ego stamp·TF·CameraInfo는 기존 어댑터 검증 경로를 통과시켰다. 같은 입력에서 Supervisor READY·응답누락0인 지속 정지이며 Supervisor 입력 손실 latch가 아니다.
+
+현재 클러스터의 중앙값·공간 범위를 산출하고, 직전 틱까지 신뢰 측정을 이어 온 같은 ID에만 연결한다. 현재 박스 안의 직전 측정 몸통 투영, 양방향 유일 연관, 기존 이동 gate, compact·vertical support, 물체 부근 실제 지면 반환의 일관성을 모두 요구한다. 현재 몸통 측정에 마지막 정상 발-몸통 XY 오프셋을 더하며 잘린 박스 끝을 발로 쓰지 않는다. 원래 발 stamp는 갱신하지 않고 현재 지지 stamp를 별도로 기록한다. 이 경로로 새 ID를 만들거나 관측 gap을 건너뛰지 않는다. 지지가 없거나 혼합 깊이·중복 연관이면 계속 보류한다.
+
+Risk는 같은 tick/stamp의 명시적인 새 진단과 현재 객체를 함께 받았을 때만 조건부 측정을 해석한다. 위치 오차 모델 여유를 경로 쪽으로 적용한 뒤 기존 보행자·장애물·규칙·Health 보호를 계산하고, 이동 요청은 최대0.5m/s로 제한한다. wire confidence/num_points는0으로 보내서 새 근거를 모르는 소비자가 정상 측정으로 오해하지 않게 한다. pp_msgs/기존 토픽 정의 변경 없이 합의서에 진단 계약을 먼저 추가했다. AEB 코드는 변경하지 않았으며 이 재생의 proposed Supervisor는 zone/risk 요청을 사용한다. AEB 별도 모드 전체 연결은 새로 검증한 범위가 아니다.
+
+초기 수정 s2_trial_01은 현재 위치를 연결해도 이동0이었다. 단일 틱 미분 속도의 부호 흔들림 때문에 기존1초 해제 streak가 반복 초기화됐다. 보완은 같은 ID의 현재 지지 궤적이 불확실성을 포함한 통로의 반대편에 연속 관측되고, 공간 변동 범위와 기존 예측 horizon에서 분리되며, 현재 접근·진입 위험이 없을 때만 긍정적 해제 근거로 쓴다. 다른 held ID·현재 진입·관측 손실·ID/route 불연속은 이를 무효화한다. 시간 경과/정상 비율만으로 C를 삭제하지 않는다.
+
+## 근거 범위와 제한
+
+- `lidar_continuation_enabled`는 Fusion/Risk 모두 기본 false다. 평가 runtime에서만 명시적으로 true를 사용했다. 검증된 metric B 계약을 임의로 채우거나 활성화하지 않았다.
+- 몸통 반경0.3m는 기존 pedestrian_radius, depth0.5m는 기존 위치 정책에서 가져왔다. 여유1.1m는 두 몸통 반경+깊이 모델 오차다. 이 값은 실제 캘리브레이션 오차의 인증된 상한이 아니다. 지면0.05m는 현재 반환과 선언 평면의 일관성 gate이며, 지지점이 있다는 이유만으로 실제 노면 오차를 증명하지 않는다. 지면10점·수직 span0.3m·XY spread0.25m도 조건부 관측 gate다. threshold는 기존 ROS/YAML 설정 체계에 둔다.
+- 원본 Fusion/Health 덤프·ground/feet 공급자의 검증된 오차 계약이 없다. ground z=0 및 소스 기본값을 선언한 별도 조건이다. 새 근거가 있어도 검증된 모든 방향 reachable-ball B 증명으로 부르지 않는다. 반대편 현재 궤적의 낮은 변동으로 미래 최고 속도를 보증하지 않으며 기존 현재 접근/예측 보호를 유지한다. 따라서 실험 기본 비활성·Draft 유지가 필요하다.
+- A는 위험 정지 유지, B는 기존 검증 계약 없이는 비활성, C 중 현재 측정으로 같은 ID를 다시 연결할 수 있는 일부만 조건부 제한 이동 후보, 연결 근거 없는 C는 정지다. D는 입력/시간/TF/센서 손실의 기존 보호다. LiDAR 무반환·방위각 하나·버스 검출·GT는 해제 근거가 아니다.
+- 원본 기록 C3 검출(conf0.7)을 재사용했다. RGB/CameraInfo/LiDAR/TF/clock/ego를 실제 수정 Fusion/Zone/Health/Risk/Supervisor에 넣었다. 옛 객체/Risk/target/control/GT는 온라인 입력으로 사용하지 않는다. C3/rule 재추론은 실행하지 않았다. rule_detections가 없으므로 켬 사례는 base Risk 진단이다.
+- 평가 경계는 녹화 ego의 마지막 정지 suffix다. 횡단 종료 GT 시점이 아니다. 고정 ego 재생의 요청 시점을 실제5초 재출발·충돌0·완주로 보고하지 않는다.
+
+## SSD 보존과 실행
+
+사용자 포트 변경 완료 응답 뒤 O_DIRECT 시작/중간/끝4KiB·4MiB·64MiB 표본과 S2 off 전체3,915,382,404바이트를 읽었다. source stream·내부 사본 rehash·capture SHA가 일치하고 그 시간대 새 USB/reset/I/O 오류는 없었다. 재연결 뒤 논리 USB 경로는 기존 usb2-2/device10이라 다른 포트 재인식을 로그로 확정하지 않는다. 샘플·해당 복사 성공을 SSD 전체 안정성 보증으로 확대하지 않는다. 원본은 PP_BAGS UUID FF2B-E485의 실제 ro 마운트에서 읽었고 수정·포맷·수리하지 않았다.
+
+후속 실행기는 케이스별로 필요한 원본만 내부 SSD에 복사하고64MiB마다 새 커널 오류를 감시한다. 원본 stream hash=사본 hash=capture hash를 요구한다. 오류가 재발하면 대형 읽기를 중단한다. 결과 경로가 이미 있으면 덮어쓰지 않는다. expanded_01은 journal 날짜 파싱 오류로64MiB 뒤 중단했고 원본 오류/재생 성공으로 세지 않는다. expanded_02가 수정 실행이다.
+
+```bash
+cd /home/jaey/programming-project-troy-object-replay-20261216
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+export PYTHONDONTWRITEBYTECODE=1 ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=124
+# 먼저 기존 실행·batch.json 확인. 동시 중복 실행 금지.
+ps -eo user,pid,etime,args | rg '[r]un_continuation|[r]eplay_uncertain'
+cat /home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_02/batch.json
+# 미완료 케이스만 지정하고 출력 번호를 새로 부여한다.
+python3 -B scripts/run_continuation_originals.py \
+  --archive /media/jaey/PP_BAGS/rules15_pr6_20261216 \
+  --only s2_rule lap290_a lap290_b s6_rule lap_kids \
+  --output /home/jaey/pp_notes/rules15_policy_resume_20261216/expanded_NEW
+```
+
+정확한 각 실행 명령·원본 해시·source_sha256는 케이스 `input_plan.json`, runtime.json, batch.json과 copy_provenance.json에 남긴다. source HEAD가 bb59e78이어도 실제 미커밋 수정은 source_sha256로 식별한다. 제출 커밋에서 그 해시를 대조한다. 재생은 독립 ROS domain/새 노드·새 출력으로 실행한다. exit2는 선언 프로필 또는 이동 gate 미충족이며 exit0을 시나리오 합격으로 삼지 않는다.
+
+## 연구실 실제 주행
+
+현재 CARLA 설치/서버·Docker CLI·정상 GPU 환경을 확보하지 못해 새 CARLA0회다. S2 실제 횡단 종료+5초 이내 출발, 버스/S6 완주, 충돌0, 스쿨존30km/h초과0, S6 3초 정지·저속 통과 및 kids 완주는 미검증이다. SSD tools/quickcheck.sh의 실제 판정 기준을 바꾸지 않는다.
+
+전용 연구실 서버의 기존 준비 조건을 확인한 뒤 실행 명령은 `bash /실제_SSD_마운트/tools/quickcheck.sh feat/yongjae-object-evidence-20261216`이다. 현재 기본 false이므로 이 명령만으로 실험 정책이 활성화되지 않는다. 실험 true 설정의 검토·전체 rule/AEB 경로 검증과 원본 조건 gate를 확보하기 전 통과본 재시험을 요청하지 않는다. quickcheck의 actor 삭제/서버 종료 영향을 사전에 확인하고 S2 출발5초와 lap_kids는 별도 계측한다. 기준을 통과시키기 위해 도구/장면/모델 conf를 바꾸지 않는다.
+
+## 최종 수치
+
+실행 완료 뒤 소형 결과와 아래 표를 갱신한다. 실행 중·실패·미검증은 성공으로 바꾸지 않는다.
+
+
+| 규칙15 새 정책 | 평가틱 | 이동 요청 | 최초 요청(정지 suffix 기준) | 마지막1초 연속 이동 | 판정 |
+|---|---:|---:|---:|---|---|
+| S2 끔 |767|716|0.400000005s|true|조건부 요청 개선, 원본 gate 미충족|
+| S2 켬(base Risk) |556|504|0.400000006s|false|부분 개선, 연속 기준 실패|
+| 버스290 a/b·S6·lap_kids |—|—|—|—|재생 진행 중|
+| rules13 S6·lap_props 비교 |—|—|—|—|앞선 배치 뒤 순차 대기|
+
+Python589건+rule core25 PASS. 기능 true ROS partial/truncated·rule/spread 각16틱 PASS, 기본 legacy 보류·rule 보류 각18틱 PASS. 새 잘림/무지지/깊이혼합/연관모호/ID 변경·소실/현재 진입/다중 위험/오래된 상태·잘못된 헤더·품질 검사 및 기존 Health/estop/MRM/MRC suite를 포함한다. 설정 pin 실패를 우회하지 않고 기존 파일을 복원한 뒤 최종 검사를 통과했다. feature true의 실제 전체 Health/estop fault 주입 주행을 대신하지 않는다.
+
+S2 끔 지연 mean94.152/p50 91.029/p95 123.980/max167.414ms, 누락0. 이전 동일 계측 기준 시험은 결과에 보존하나 CPU 부하를 통제한 동시 paired 성능 실험은 아니다. C3 추론·원래 DDS 대기를 제외한 헤더 정렬 후 ego→Risk/target wall 시간이며, 전체 인지→판단50ms 달성 아님.

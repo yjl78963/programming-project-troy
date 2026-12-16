@@ -44,12 +44,27 @@ class BatchProjectionTests(unittest.TestCase):
         args = self.args(**changes)
         def outcome(fn):
             try:
-                return ('result', fn(**args))
+                result=fn(**args)
+                # The checkpoint has no added support-shape diagnostics. Preserve
+                # exact equivalence for every pre-existing decision/number.
+                result=replace(result,estimates=tuple(replace(e,support_center_base=None,
+                    support_extent_base=None) for e in result.estimates))
+                return ('result',result)
             except (TypeError, ValueError, OverflowError) as error:
                 return ('error', type(error).__name__, str(error))
         expected = outcome(self.original)
         self.assertEqual(outcome(core.fuse), expected)
         return expected
+
+    def test_new_support_center_and_extent_match_scalar_and_batch(self):
+        args=self.args()
+        batched=core.fuse(**args)
+        with patch.object(core,'_can_batch_project',return_value=False):scalar=core.fuse(**args)
+        self.assertEqual(batched,scalar)
+        estimate=batched.estimates[0]
+        self.assertIsNotNone(estimate.support_center_base)
+        self.assertEqual(len(estimate.support_extent_base),3)
+        self.assertTrue(all(v>=0 for v in estimate.support_extent_base))
 
     def test_exact_projected_coordinates_and_signed_zero_duplicates(self):
         f = geometry.FusionDistanceTest()

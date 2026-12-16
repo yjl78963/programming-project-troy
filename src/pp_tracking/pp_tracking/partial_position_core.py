@@ -7,6 +7,7 @@ import uuid
 
 from .presentation_range import RangeLimitedFusion
 from .object_evidence import evidence, contract_key
+from .lidar_continuation import Continuation,Policy as ContinuationPolicy
 
 
 RECOVERABLE={'FOOT_MODEL_UNCONFIRMED','AMBIGUOUS_DEPTH','INSUFFICIENT_POINTS',
@@ -17,9 +18,10 @@ WITHHELD_ONLY={'DEPTH_SPREAD_TOO_LARGE','TRUNCATED_BOX'}
 
 
 class PartialPositionFusion(RangeLimitedFusion):
-    def __init__(self,*args,bounds_contract=None):
+    def __init__(self,*args,bounds_contract=None,continuation_policy=ContinuationPolicy()):
         super().__init__(*args)
         self.bounds_contract=bounds_contract
+        self.continuation=Continuation(continuation_policy)
         self.stream_id=uuid.uuid4().hex
         self.anchors={};self.partial_key=None;self.output_tracks=();self.partial_info={};self.output_ready=False
         self.unlocalized_tick=None
@@ -37,19 +39,24 @@ class PartialPositionFusion(RangeLimitedFusion):
         if self.partial_key and key!=self.partial_key and (key[0]<=self.partial_key[0] or key[1]<=self.partial_key[1]):
             self.anchors.clear()
             self.unlocalized_tick=None
+            self.continuation.states.clear()
         self.partial_key=key;self.output_ready=False;self.output_tracks=();self.partial_info={}
         before=deepcopy(self.tracker)
         result=super().update(ego,detections,points,ground,feet,**geometry)
+        accepted={};original_issues=result.issues
         if not result.valid:
             if result.reason!='POSITION_UNCONFIRMED' or not result.issues or any(r not in RECOVERABLE|WITHHELD_ONLY for _,r in result.issues):
                 return result
+            accepted,additional=self.continuation.candidates(self,result,ego,tuple(detections.data),points,ground,geometry)
             # The first attempt is diagnostic only; don't lose good tracks due to one bad box.
-            tracking=before.update(ego.tick,ego.stamp_ns,result.diagnostic_observations,
+            tracking=before.update(ego.tick,ego.stamp_ns,tuple(result.diagnostic_observations)+tuple(additional),
                 frame_id='map',position_reference='bottom_center')
             self.tracker=before
             if not tracking.valid:return replace(result,tracking=tracking,reason='PARTIAL_TRACKING_UNCONFIRMED')
             result=replace(result,valid=True,positions_complete=False,tracking=tracking,
-                observations=result.diagnostic_observations,reason='PARTIAL_POSITIONS_READY')
+                observations=tuple(result.diagnostic_observations)+tuple(additional),
+                issues=tuple((i,r) for i,r in result.issues if i not in accepted),reason='PARTIAL_POSITIONS_READY')
+        self.continuation.refresh(self,result,ego,accepted)
         fresh=[t for t in result.tracking.tracks if t.observed]
         bound_key=contract_key(self,geometry,ground.data)
         # Only current, validated 3D measurements refresh anchors. A held box never does.
@@ -102,6 +109,11 @@ class PartialPositionFusion(RangeLimitedFusion):
             withheld_only_box_indices=[i for i,r in result.issues if r in WITHHELD_ONLY],
             partial_issues=list(result.issues),position_model='LAST_CONFIRMED_POSITION_ZERO_VELOCITY',
             empty_detection_frame=not boxes,detection_gap_held_ids=sorted(gap_ids))
+        self.partial_info['lidar_continuation']=dict(schema='troy.lidar-continuation.v1',tick=ego.tick,
+            stamp_ns=ego.stamp_ns,enabled=self.continuation.policy.enabled,
+            tracks=self.continuation.used,
+            position_error=2*self.continuation.policy.body_radius+self.position_policy.max_depth_error,
+            original_issues=list(original_issues),model='CURRENT_EXCLUSIVE_LIDAR_WITH_RECENT_TRUSTED_OFFSET')
         self.partial_info['object_evidence_v1'] = evidence(self, result, ego, boxes, geometry, fresh, ground)
         if unlocated:
             self.unlocalized_tick=ego.tick

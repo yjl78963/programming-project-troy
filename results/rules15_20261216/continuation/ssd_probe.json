@@ -1,0 +1,76 @@
+{
+  "start_utc": "2026-12-16T11:50:38.458227+00:00",
+  "source": "/media/jaey/PP_BAGS/rules15_pr6_20261216/s2_norule/bag/bag_0.mcap",
+  "user_reported_other_port_connected": true,
+  "logical_usb_path_observed": "2-2, device10 (unchanged from prior snapshot)",
+  "stages": [
+    {
+      "chunk_bytes": 4096,
+      "reads": [
+        {
+          "offset": 0,
+          "bytes": 4096,
+          "sha256": "d4911902d2522e6233cbb6897fa4e7b8bae272facdf68704a2b0e50d14e84804"
+        },
+        {
+          "offset": 1957687296,
+          "bytes": 4096,
+          "sha256": "0ac20e200fb4b475bb37fae09fac4047ecfeb2c6b7cbdd4fa887b5d8541c21cc"
+        },
+        {
+          "offset": 3915374592,
+          "bytes": 4096,
+          "sha256": "16f16d03c70633879e262f23c257ecf43773b142c49888c13e94ee5e2145b932"
+        }
+      ],
+      "seconds": 0.004221082999720238,
+      "kernel_errors": ""
+    },
+    {
+      "chunk_bytes": 4194304,
+      "reads": [
+        {
+          "offset": 0,
+          "bytes": 4194304,
+          "sha256": "78e9a631acaa5a00ff6aee3fd61d326df7056c3a9b63f3193ed6f6bf85a5f16f"
+        },
+        {
+          "offset": 1957687296,
+          "bytes": 4194304,
+          "sha256": "84a0879d874ca8255652a0f7d53f080d82edd7b8ccecee9c6380d0f9c04b3b8b"
+        },
+        {
+          "offset": 3911184384,
+          "bytes": 4194304,
+          "sha256": "192f5bf0c9fa61bbc3bbbe36533b23aff2b4065aa1f0104327097fd2ae5ed65b"
+        }
+      ],
+      "seconds": 0.06766782900376711,
+      "kernel_errors": ""
+    },
+    {
+      "chunk_bytes": 67108864,
+      "reads": [
+        {
+          "offset": 0,
+          "bytes": 67108864,
+          "sha256": "58ddc25d1f9d55fa473d0df3fa555ced66b4c557e88f39e0e6a0fefe0aa08900"
+        },
+        {
+          "offset": 1957687296,
+          "bytes": 67108864,
+          "sha256": "eba0c2cea75baa912f7bd78b64a662e89c2a4d65c20f8236cabdcec6003bbca5"
+        },
+        {
+          "offset": 3848269824,
+          "bytes": 67108864,
+          "sha256": "c86cb939d2a198d4717ef68570ac4f6047e4ee3b9d0eb4f90586b5ff6b9a42c8"
+        }
+      ],
+      "seconds": 0.9733843930007424,
+      "kernel_errors": ""
+    }
+  ],
+  "stable": true,
+  "qualification": "sampled direct reads only; full S2 copy/hash remains necessary"
+}

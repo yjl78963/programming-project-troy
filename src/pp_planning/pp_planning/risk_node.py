@@ -41,7 +41,9 @@ class RiskEvaluator(Node):
             observation_recovery_ticks=50, observation_stopped_speed=0.1,
             observation_recovery_ratio=0.8, observation_recovery_tail=3, observation_recovery_seconds=2.45,
             uncertainty_crawl_speed=1.0, uncertainty_position_error=.75,
-            uncertainty_pedestrian_speed=5.0, uncertainty_max_anchor_age=.5, uncertainty_bounds_contract='')
+            uncertainty_pedestrian_speed=5.0, uncertainty_max_anchor_age=.5, uncertainty_bounds_contract='',
+            lidar_continuation_enabled=False,lidar_continuation_crawl_speed=.5,
+            lidar_continuation_clearance_span=.25)
         for name, value in defaults.items():
             self.declare_parameter(name, value)
         p = lambda n: self.get_parameter(n).value
@@ -72,6 +74,14 @@ class RiskEvaluator(Node):
             ('crawl_speed','position_error','pedestrian_speed','max_anchor_age')),
             contract_sha256=bounds_contract['contract_sha256'] if bounds_contract else '')
         self.uncertainty_memory = UncertaintyMemory()
+        self.lidar_continuation_enabled=p('lidar_continuation_enabled')
+        self.lidar_continuation_speed=p('lidar_continuation_crawl_speed')
+        if (type(self.lidar_continuation_enabled) is not bool or not finite(self.lidar_continuation_speed)
+                or not 0<=self.lidar_continuation_speed<=1.):raise ValueError('INVALID_LIDAR_CONTINUATION_SPEED')
+        self.current_continuation=None
+        self.lidar_clearance_span=p('lidar_continuation_clearance_span')
+        if not finite(self.lidar_clearance_span) or not 0<self.lidar_clearance_span<=.25:
+            raise ValueError('INVALID_CONTINUATION_CLEARANCE_SPAN')
         qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -117,11 +127,12 @@ class RiskEvaluator(Node):
         normal_valid=(len(values)==len(status.values) and 0<=tick<2**64 and msg.header.frame_id=='map'
             and msg.header.stamp.sec>=0 and 0<=msg.header.stamp.nanosec<10**9
             and status.level==DiagnosticStatus.OK and values.get('observation_state')=='OTHER')
-        value = (stamp_ns(msg), msg.header.frame_id, status.message, valid, values.get('object_evidence_v1'),normal_valid)
+        value = (stamp_ns(msg), msg.header.frame_id, status.message, valid, values.get('object_evidence_v1'),normal_valid,
+                 values.get('lidar_continuation'))
         previous = self.fusion_statuses.get(tick)
         # Conflict is sticky: a later duplicate cannot restore trusted evidence.
         if previous is not None and previous[0] != value:
-            value = (value[0], value[1], value[2], False, None, False)
+            value = (value[0], value[1], value[2], False, None, False, None)
         self.fusion_statuses[tick] = (value, time.monotonic())
         while len(self.fusion_statuses) > 64:
             del self.fusion_statuses[min(self.fusion_statuses)]
@@ -132,7 +143,7 @@ class RiskEvaluator(Node):
         cached = self.fusion_statuses.get(ego.tick)
         if cached is None or time.monotonic()-cached[1] >= self.timeout:
             return None
-        (stamp, frame, reason, valid, payload, normal_valid), _ = cached
+        (stamp, frame, reason, valid, payload, normal_valid, continuation), _ = cached
         if not valid or stamp != stamp_ns(ego) or frame != ego.header.frame_id:
             return None
         if payload is None:
@@ -174,6 +185,56 @@ class RiskEvaluator(Node):
             self.route = None
             self.warn(str(error))
 
+    def continuation_evidence(self,ego):
+        if not self.lidar_continuation_enabled:return None
+        cached=self.fusion_statuses.get(ego.tick)
+        if (cached is None or time.monotonic()-cached[1]>=self.timeout
+                or cached[0][0]!=stamp_ns(ego) or cached[0][1]!='map'
+                or not(cached[0][3] or cached[0][5])):
+            raise ValueError('WAIT_CURRENT_CONTINUATION_STATUS')
+        data=json.loads(cached[0][6])
+        if (data.get('schema')!='troy.lidar-continuation.v1' or data.get('tick')!=ego.tick
+                or data.get('stamp_ns')!=stamp_ns(ego) or data.get('enabled') is not True
+                or data.get('model')!='CURRENT_EXCLUSIVE_LIDAR_WITH_RECENT_TRUSTED_OFFSET'
+                or type(data.get('tracks')) is not list or len(data['tracks'])>64
+                or not finite(data.get('position_error'))
+                or not 2*self.pedestrian.pedestrian_radius<=data['position_error']<=5.):
+            raise ValueError('INVALID_CONTINUATION_STATUS')
+        ids=[]
+        for item in data['tracks']:
+            identity=item.get('track_id')
+            if (type(identity) is not int or not 0<identity<2**32 or identity in ids
+                    or item.get('support_stamp_ns')!=stamp_ns(ego)
+                    or type(item.get('foot_stamp_ns')) is not int
+                    or not 0<item['foot_stamp_ns']<stamp_ns(ego)
+                    or type(item.get('measured_reliable')) is not bool
+                    or not finite(item.get('confidence')) or not 0<=item['confidence']<=1
+                    or type(item.get('num_points')) is not int or item['num_points']<3):
+                raise ValueError('INVALID_CONTINUATION_TRACK')
+            ids.append(identity)
+        return data
+
+    def continued_object_copy(self,objects,data):
+        if objects is None or data is None or not data['tracks']:return objects
+        result=deepcopy(objects);quality={t['track_id']:t for t in data['tracks']}
+        for obj in result.objects:
+            item=quality.get(obj.track_id)
+            if item and item['measured_reliable']:
+                obj.confidence=float(item['confidence']);obj.num_points=item['num_points']
+        return result
+
+    def inflate_continued_people(self,people,data,ego):
+        if data is None:return people
+        ids={i['track_id'] for i in data['tracks']};error=data['position_error']
+        if not ids<= {p.track_id for p in people}:raise ValueError('CONTINUATION_OBJECT_MISSING')
+        def inflate(p):
+            if p.track_id not in ids:return p
+            lateral=math.copysign(max(0.,abs(p.lateral)-error),p.lateral)
+            longitudinal=p.s-error if p.s>=ego.route_s else p.s+error
+            return replace(p,lateral=lateral,s=longitudinal,
+                road_edge_distance=max(0.,p.road_edge_distance-error) if p.road_edge_distance is not None else None)
+        return tuple(inflate(p) for p in people)
+
     @measure('risk.ego_input')
     def on_ego(self, msg):
         key = (msg.tick, stamp_ns(msg))
@@ -204,6 +265,7 @@ class RiskEvaluator(Node):
         expired = time.monotonic()-received >= self.timeout
         zone, objects, health = (self.message(n, ego.tick) for n in ('zone', 'objects', 'health'))
         frames = None
+        continuation=None
         try:
             header(ego)
             if stamp_ns(ego) <= 0 or self.get_clock().now().nanoseconds < stamp_ns(ego):
@@ -216,6 +278,7 @@ class RiskEvaluator(Node):
             if zone is None or health is None:
                 raise ValueError('WAIT_ZONE_OR_HEALTH')
             sensor = sensor_frame(health, ego)
+            continuation=self.continuation_evidence(ego) if not sensor.data else None
             hold = self.observation_hold(ego) if not sensor.data else None
             if objects is None and hold is None and not sensor.data:
                 raise ValueError('WAIT_OBJECTS')
@@ -226,9 +289,12 @@ class RiskEvaluator(Node):
                 if source == 'map' and finite(half_width) and half_width >= self.pedestrian.ego_half_width:
                     coverage = rear
             rule = self.rule_provider(ego) if self.rule_provider is not None else None
-            people = (None if sensor.data or objects is None else object_frame(objects, ego, self.route,
+            people = (None if sensor.data or objects is None else object_frame(self.continued_object_copy(objects,continuation), ego, self.route,
                        road_provider=self.road_provider,ego_lateral_offset=getattr(self,'ego_lateral_offset',0.), **self.quality))
             if hold is not None:
+                if hold.data.known_objects is not None:
+                    hold=replace(hold,data=replace(hold.data,known_objects=
+                        self.inflate_continued_people(hold.data.known_objects,continuation,ego)))
                 people = hold
             elif people is not None and self.uncertainty_memory.active:
                 evidence=self.fusion_statuses.get(ego.tick)
@@ -239,6 +305,8 @@ class RiskEvaluator(Node):
                 retained = self.uncertainty_memory.reobserve(ego.tick, people.data, identity)
                 if retained is not None:
                     people = Frame(ego.tick, ObservationHold(retained.reason, people.data, retained), True)
+            if people is not None and not isinstance(people.data,ObservationHold):
+                people=replace(people,data=self.inflate_continued_people(people.data,continuation,ego))
             frames = (zone_frame(zone, ego, coverage), people, Frame(ego.tick, rule, type(rule) is bool), sensor)
         except Exception as error:
             if not expired:
@@ -250,6 +318,10 @@ class RiskEvaluator(Node):
             self.done = self.last_key
             return
         draft = deepcopy(self.core)
+        if hasattr(draft.pedestrians,'current_support_ids'):
+            draft.pedestrians.current_support_ids=({t['track_id'] for t in continuation['tracks']
+                if t['measured_reliable']} if continuation is not None else set())
+            draft.pedestrians.support_max_span=self.lidar_clearance_span
         zone_data, people, rule, sensor = frames
         result = draft.evaluate(ego.tick, ego.route_s, ego.speed, zone_data, people, rule, sensor=sensor)
         if time.monotonic()-received >= self.timeout:
@@ -262,6 +334,9 @@ class RiskEvaluator(Node):
         if recovering and not is_hold and result.request_ready:
             result = replace(result, v_allowed=0.,
                 reason='FUSION_OBSERVATION_RECOVERING:'+result.reason+';'+self.recovery.evidence())
+        if continuation is not None and continuation['tracks'] and result.request_ready:
+            result=replace(result,v_allowed=min(result.v_allowed,self.lidar_continuation_speed),
+                reason='LIDAR_CONTINUATION_CAP:'+result.reason)
         self.core, self.done = draft, self.last_key
         if not result.request_ready:
             self.warn(result.reason)

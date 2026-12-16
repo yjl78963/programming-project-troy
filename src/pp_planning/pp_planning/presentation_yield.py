@@ -22,13 +22,42 @@ class TimedObservationYield(PedestrianYield):
         self.last_observed, self.origin_side, self.clear_since = {}, {}, {}
         self.released_ids = ()
         self.release_evidence = {}
+        self.current_support_ids=set();self.support_history={};self.support_max_span=.25
 
     def interrupt_clearance(self):
+        self.support_history.clear()
         self.identity_evidence = []
         self.clear_since.clear()
         self.previous_stamp = None
         self.released_ids = ()
         self.release_evidence = {}
+
+    def supported_clearance(self,person,origin,stamp,band,continuous):
+        identifier=person.track_id;p=self.policy
+        if (identifier not in self.current_support_ids or not person.reliable or origin is None
+                or person.lateral*origin>=-band-p.release_margin):
+            self.support_history.pop(identifier,None);return False,None
+        history=self.support_history.get(identifier,[]) if continuous else []
+        history.append((stamp,person.s,person.lateral))
+        history=history[-256:]
+        while len(history)>1 and stamp-history[1][0]>=1_000_000_000:history.pop(0)
+        self.support_history[identifier]=history
+        elapsed=(stamp-history[0][0])/1e9
+        if elapsed<1.:return False,None
+        spread=max(math.hypot(s-history[0][1],lat-history[0][2]) for _,s,lat in history)
+        if spread>self.support_max_span:return False,None
+        if any(lat*origin>=-band-p.release_margin for _,_,lat in history):return False,None
+        # Actual fresh trajectory bound supplements noisy single-frame derivatives;
+        # it never overrides current intent, predicted entry or another held ID.
+        entry=((abs(person.lateral)-band)/abs(person.v_lateral)
+               if person.lateral*person.v_lateral<0 else math.inf)
+        intends=(person.road_edge_distance is None or person.toward_road_speed is None
+            or (person.road_edge_distance<=p.intent_distance and person.toward_road_speed>=p.intent_speed))
+        velocity_bound=2*spread/elapsed
+        clearance=min(abs(lat) for _,_,lat in history)-velocity_bound*p.prediction_horizon-band
+        accepted=not intends and entry>p.prediction_horizon and clearance>0
+        return accepted,dict(basis='CURRENT_LIDAR_TRAJECTORY_OPPOSITE_SIDE',elapsed_ns=int(elapsed*1e9),
+            measured_spread=spread,measured_velocity_bound=velocity_bound,predicted_clearance=clearance)
 
     def invalidate_context(self):
         self.observed_stamp.clear()
@@ -98,6 +127,7 @@ class TimedObservationYield(PedestrianYield):
                       and self.last_tick is not None and tick == self.last_tick+1)
         if not continuous:
             self.clear_since.clear()
+            self.support_history.clear()
         self.previous_stamp = stamp
         self.released_ids = ()
         self.release_evidence = {}
@@ -116,6 +146,8 @@ class TimedObservationYield(PedestrianYield):
             self.interrupt_clearance()
             return result
         people = observations
+        self.support_history={k:v for k,v in self.support_history.items()
+            if k in self.current_support_ids and k in {p.track_id for p in people if p.reliable}}
         for person in people:
             self.first_seen.setdefault(person.track_id, stamp)
         if continuous:
@@ -137,10 +169,13 @@ class TimedObservationYield(PedestrianYield):
         policy, braking = self.policy, self.policy.braking
         band = max(policy.ego_half_width+.5,
                    policy.ego_half_width+policy.pedestrian_radius+policy.lateral_margin)
+        supported_proofs={p.track_id:self.supported_clearance(p,self.origin_side.get(p.track_id),stamp,band,continuous)
+            for p in people}
         released = []
         for identifier in tuple(self.held):
             person = self.last_observed.get(identifier)
             origin = self.origin_side.get(identifier)
+            supported,support_evidence=supported_proofs.get(identifier,(False,None))
             opposite = (person is not None and origin is not None
                         and person.lateral*origin < -band
                         and (person.lateral*person.v_lateral >= 0
@@ -151,7 +186,7 @@ class TimedObservationYield(PedestrianYield):
             behind = (person is not None
                       and person.s+policy.pedestrian_radius < ego_s-braking.rear_offset-braking.pass_margin
                       and person.v_s <= ego_speed)
-            if not (opposite or behind):
+            if not (opposite or behind or supported):
                 self.clear_since.pop(identifier, None)
                 self.release_evidence[identifier] = dict(basis='NO_POSITIVE_CLEARANCE',elapsed_ns=0,
                                                         released=False)
@@ -161,7 +196,8 @@ class TimedObservationYield(PedestrianYield):
                 basis='OBSERVED_OPPOSITE_SIDE' if opposite else 'OBSERVED_BEHIND_EGO',
                 elapsed_ns=stamp-start, released=False,
                 observed_s=person.s, observed_lateral=person.lateral)
-            if stamp-start >= 1_000_000_000:
+            if supported:self.release_evidence[identifier].update(support_evidence)
+            if supported or stamp-start >= 1_000_000_000:
                 released.append(identifier)
                 self.release_evidence[identifier]['released'] = True
                 del self.held[identifier]

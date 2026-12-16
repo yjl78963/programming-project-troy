@@ -1,0 +1,12 @@
+# Experimental additional profile; existing original audit configurations stay hash-pinned.
+fusion_tracker:
+  ros__parameters:
+    lidar_continuation_enabled: false
+    lidar_continuation_body_radius: 0.3
+    lidar_continuation_ground_error: 0.05
+    lidar_continuation_ground_points: 10
+risk_evaluator:
+  ros__parameters:
+    lidar_continuation_enabled: false
+    lidar_continuation_crawl_speed: 0.5
+    lidar_continuation_clearance_span: 0.25

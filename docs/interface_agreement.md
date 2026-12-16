@@ -556,6 +556,29 @@ inputs are recorded as causal events. No topic or pp_msgs schema changes are mad
 These records do not certify ground geometry or turn a completed capture into a
 scenario pass. Missing data in old bags is not filled from these future captures.
 
+### 2026-12-16 measured LiDAR continuation trial
+
+An opt-in partial Fusion trial can continue an already reliable person ID using
+unique current exclusive compact LiDAR support, adjacent-frame 3D/box association
+and locally measured ground support. It never obtains feet from a clipped box.
+The inherited foot-to-surface offset is not a fresh foot measurement. Such
+ObjectArray positions are conditional estimates, identified by
+`lidar_continuation` in same-tick fusion_status, including IDs and position error.
+Risk must wait for that terminal status, inflate the pedestrian footprint by the
+reported error, and cap movement at the configured crawl speed. The existing
+pedestrian memory/reentry/Health/emergency guards remain active. Ambiguous,
+unobserved, unsupported ground or missing current support stays WITHHELD.
+No pp_msgs change. This is an experimental measured-track continuation under
+the existing tracker/body/ground model, not an all-direction reachability B
+certificate; the old metric-bound B gate remains disabled without its contract.
+Wire quality stays zero for continued positions, so unaware consumers retain
+uncertainty. Only opted-in Risk can use current status-bound quality. Positive
+clearance for such an ID requires a continuous current support trajectory on the
+observed opposite side outside the inflated corridor, bounded measured spatial
+spread, projected separation over the existing horizon, and no current approach/
+entry hazard. Missing observations/ID discontinuity/route reset invalidate this
+evidence. Elapsed time or healthy ratios alone never release an unknown identity.
+
 ### 2026-12-16 rules15 per-object evidence proposal (Draft)
 
 The existing `ObjectArray` publication gate remains in force. A WITHHELD status may
