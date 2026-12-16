@@ -49,7 +49,9 @@ def run(partial=False, rule=False, failure="disagreement", continuation=False, r
         def sensors(ego,**kwargs):
             packet=f.packet(ego.tick)
             packet['detections'].detections[1].y_max=240.+750./51.
-            if failure != 'disagreement':
+            if failure == 'overlap':
+                packet['detections'].detections[1]=deepcopy(packet['detections'].detections[0])
+            elif failure != 'disagreement':
                 box=packet['detections'].detections[1]
                 box.x_min=0. if failure=='truncated' else 50.
                 box.x_max=100.;box.y_min=245.;box.y_max=315.
@@ -69,10 +71,13 @@ def run(partial=False, rule=False, failure="disagreement", continuation=False, r
             ego=h.send(tick,people=None)
             target=h.target(tick);h.flush(.01)
             req=[r for r in h.requests if r.tick==tick][-1]
-            prefix='FUSION_OBJECT_CONSTRAINT:' if partial else 'FUSION_OBSERVATION_HOLD:'
+            prefix='FUSION_OBJECT_CONSTRAINT:' if partial and failure!='overlap' else 'FUSION_OBSERVATION_HOLD:'
             assert req.header==ego.header and req.reason.startswith(prefix)
             assert target.speed==0. and not h.supervisor.state.latched
-            if failure != 'disagreement':
+            if failure == 'overlap':
+                assert 'OVERLAPPING_BOXES' in req.reason
+                assert req.speed==0.
+            elif failure != 'disagreement':
                 expected='TRUNCATED_BOX' if failure=='truncated' else 'DEPTH_SPREAD_TOO_LARGE'
                 assert expected in req.reason
                 assert fusion.core.partial_info['withheld_only_box_indices']==[1]
@@ -108,5 +113,5 @@ def run(partial=False, rule=False, failure="disagreement", continuation=False, r
         h.close()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');p.add_argument('--failure',choices=['disagreement','spread','truncated'],default='disagreement');p.add_argument('--continuation',action='store_true');p.add_argument('--restart',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--partial',action='store_true');p.add_argument('--rule',action='store_true');p.add_argument('--failure',choices=['disagreement','spread','truncated','overlap'],default='disagreement');p.add_argument('--continuation',action='store_true');p.add_argument('--restart',action='store_true');a=p.parse_args()
     r=run(a.partial,a.rule,a.failure,a.continuation,a.restart);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')

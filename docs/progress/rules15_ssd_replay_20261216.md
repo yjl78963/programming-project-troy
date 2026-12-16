@@ -125,3 +125,26 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 ### 22:44 검증 결과 추가 게시
 
 실제 ROS 규칙 wrapper에서도 Fusion 재시작12틱 target0/held 유지/stream_fault/MRM PASS. 완료5종 해시 대조와 기본·규칙 재시작 영수증을 추가 결과 커밋으로 일반 push한다. 온라인 노드 소스는6c09637에서 그대로다. lap_kids·원본 비교·같은 조건 비용 계측은 여전히 세션10436에서 진행/대기다. 이 게시를 필수6종 합격으로 오해하지 않는다.
+
+
+## 22:47 필수6종 최종 소스 재검증 완료 — 실패 유지
+
+S2off716/767, on504/556(마지막1초false), busa/b각0/2893, S6 0/2941, kids0/3279. source6c 모듈 해시/입력 전후 SHA 일치 확인. 앞5종 누락0이나 kids는8틱 누락이므로 회귀가 남았다. required_final_receipts.json과 실제 사용한 runtime_*.json을 소형 결과로 저장. 전체 문제 해결 실패/declared-profile gate false이며 새 CARLA0회 유지.
+
+remaining_final_01.collection_complete=true. 중단 인덱스만 successful reuse 뒤 제거했고 hash/재생성 원본을 derived_index_cleanup.json에 기록했다. sourcebag/모든판단출력/manifest 보존. **이제 main6종 전체 script를 다시 돌리지 않는다.** 세션10436이 rules13_s6_final_01 modified/PR5 비교→lap_props_final_01 modified/PR6 비교→timing_off/on을 순차 실행 중이다. 다음 첫 명령은 `tail -n 4 /home/jaey/pp_notes/rules15_policy_resume_20261216/rules13_s6_final_01.log`, 실제 프로세스와 해당 batch.json 확인이다. 기다리다 종료된 오래된39416/64296과 혼동하지 않는다.
+
+
+## 22:53 최우선 재개 — legacy WITHHELD 응답 회귀 수정
+
+- 6c 원본kids에8틱 Risk응답누락(0.24398%) 확인. OVERLAPPING_BOXES일 때 PartialFusion이 새 JSON 없이 유효 WITHHELD를 내는데 continuation_evidence가 json.loads(None)로 기다리다 응답을 잃었다. source실행시간초과가 아니라 실제 새 경로 회귀다. 앞5종은누락0. 기존6종 receipt의 사실 수치를 수정하지 않고 이 한계를 바로잡는다.
+- Risk는 header/tick/map/신선도를 검증한 **명시적 legacy hold+JSON없음**일 때만 기존 zero-speed hold 경로로 넘기도록 수정했다. 품질 복원/이동 허용/기억 삭제는 없다. 정상 PUBLISHED에 새 근거 없음은 계속invalid다. 합의서 먼저갱신, unit추가.
+- checks_holdfix_01 Python593+rule25 PASS, 실제ROS overlap 기본/규칙 각16틱 응답0속도 PASS. 세션73573의 holdfix_s2_01 대표 재생 중. 이 코드로 영향 검증을 다시 실행한다.
+- 기존세션10436 master와 실행중props copy를 중단. rules13_s6_final_01 비교는 이미완료했으나 **수정전6c 결과**이며 최신검증대체불가. props_partial/paired timing은 미완료. 기존파일 보존.
+- 다음은 S2 대표 개선 확인 후 internal verified copies로 domain126/127 두 batch를 독립 병렬 실행해 시간을 줄인다. (A:S2on/busa/S6, B:kids/busb) SSD 동시 읽기는없다. 비교/성능은 두 batch 종료 뒤 순차 실행. 새출력 holdfix_*을 사용하고 이전script/결과 위에 재실행하지 않는다. 신규guard 수정 뒤 source는 다시고정한다.
+
+
+## 22:58 最新 제출 소스 — legacy hold 응답 보완
+
+S2 holdfix_s2_01은1200틱 새실행/평가767중716이동/마지막1초true/누락0/원본불변. Python593+rule25, overlap기본/규칙각16틱 zero reply, 실제Fusion재시작 기본/규칙각12틱 target0·held유지·MRM을 최신 소스로 통과했다. 이 수정과 영수증을 커밋·일반push한다. 앞선6c/b8 결과(특히kids8누락)는 이 최신 source의 결과로 바꾸지 않는다.
+
+세션20312가 scripts/run_continuation_holdfix_20261216.sh 실행중. 병렬PID82978(domain126:A S2on/busa/S6),82979(domain127:B kids/busb). 내부사본에서만 읽고 child별 새output holdfix_A_01/holdfix_B_01을 사용. source내용을 여기서 고정했다. 다음명령은 각 holdfix_A/B_01.log와batch.json 및 실제프로세스 확인. 두묶음 종료뒤 holdfix_rules13_01(modified/PR5,기존검증사본재사용)→holdfix_props_01(modified/PR6,새원본복사)→holdfix_timing_off/on 순차. 부하가 겹치는 A/B 지연을 정책비용 paired 결과로 쓰지 않는다. 기존중단master10436은종료, 새master중복금지.

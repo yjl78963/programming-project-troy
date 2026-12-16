@@ -84,3 +84,27 @@ expanded_02는 S2 켬·버스 a/b만 완료했고 S6를22:00에 SIGINT로 중단
 
 
 22:44 완료5종의 최종 소스 해시를 대조해 partial_final_receipts.json을 저장했다. S2 끔716/767, 켬504/556, 버스a/b각0/2893, S6 0/2941이며 아직 lap_kids·비교·paired timing은 진행/대기다. S6 미확정 현재 관측은 INSUFFICIENT_POINTS288, AMBIGUOUS_DEPTH181, LIDAR_DEPTH_DISAGREEMENT882틱이다. 버스의 정지 suffix 평가 정의는 원래 진단 구간과 달라 해당 사유 개수를 직접 등치하지 않는다. 기본뿐 아니라 규칙 wrapper 실제 Fusion 재시작12틱도 target0/held 유지/stream_fault/MRM을 통과했다. 원본 전체 규칙 재계산 합격은 아니다.
+
+
+## 이전6c 소스 필수6종 (22:47 완료·kids 응답 누락 포함)
+
+| cases | 평가틱 | 이동요청 | 마지막1초 연속 이동 | 해석 |
+|---|---:|---:|---|---|
+| S2 끔 |767|716|true|조건부 제한 요청 개선|
+| S2 켬(base Risk) |556|504|false|부분 개선·연속 기준 실패|
+| 버스290 a |2893|0|false|장기 정지 미해결|
+| 버스290 b |2893|0|false|장기 정지 미해결|
+| S6(base Risk) |2941|0|false|장기 정지 미해결|
+| lap_kids |3279|0|false|장기 정지 미해결|
+
+required_final_receipts.json에6c 모듈 해시 일치·입력 전후 SHA 불변을 대조했다. 앞5종 누락0이지만 kids는8틱 누락이 있다. runtime_*.json은 실제 사용한 선언 프로필이다. 모든 원본조건 gate=false/실주행 판정null을 유지한다. 최종 정책은 현재 관측을 연결할 신뢰 ID가 있는 S2 일부에만 효과가 있으며, 신규 미확정 객체의 긍정적 위치/재식별 근거가 없는 버스/S6/kids를 해결하지 못했다. 서행 후 관측이 끊기면 이 정책은 다시 정지할 수 있으며 고정ego 시험으로 그 실제 거동을 검증하지 못했다.
+
+
+## 22:53 발견한 실제 회귀와 보완
+
+6c의 lap_kids 평가3279틱 중8틱은 OVERLAPPING_BOXES로 Fusion이 JSON 없이 명시적 보류를 내고, 새 Risk가 json.loads(None)를 기다리다 응답을 잃었다. 최대811.9ms는 그 대기/감독 timeout을 포함한다. 이8틱에서 Supervisor는 입력누락 grace/회복 상태였으므로 모든6종 READY·누락0이라고 보고하지 않는다. 사용자 진단의 단일 객체 이유1261/459와 객체별 누적 issue2485/1137은 집계 정의가 다르다. 전자는 해당 단일 이슈 조합 틱, 후자는 다중 객체의 사유 발생 수다.
+
+명시적 legacy WITHHELD가 same-header/fresh 상태지만 새 JSON이 없는 경우에는 기존0속도 응답만 유지하도록 고쳤다. 품질 복원·이동 허용·기억 삭제가 없고 정상 PUBLISHED에 JSON 없음은 여전히 입력 오류다. Python593+rule25 및 ROS overlap 기본/규칙 각16틱 통과 후 최신 원본 검증을 다시 실행한다. 이전6c 결과를 최종 수정본의 검증으로 대신하지 않는다.
+
+
+22:58 보류 응답 수정 소스의 S2도1200틱 새재생에서716/767 이동·마지막1초true·누락0을 유지했다. Python593+rule25, 실제 ROS overlap 기본/규칙각16틱과 재시작 기본/규칙각12틱 보호를 통과했다. 최신 결과는 holdfix_* 영수증으로 분리한다. 병렬 내부사본 두묶음은 원본 검증 throughput을 위한 것이고, 비용 비교는 모두 끝난 뒤 동일 조건 off/on을 순차 실행한다.

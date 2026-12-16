@@ -140,3 +140,11 @@ class StatusBindingTest(unittest.TestCase):
         self.evidence['stream_id']='invalid'
         with self.assertRaises(ValueError):self.read()
         self.assertIsNone(getattr(self.node,'lidar_continuation_stream',None))
+
+    def test_explicit_legacy_hold_without_continuation_preserves_stop_path(self):
+        self.node.fusion_statuses[7]=((100_000_000_000,'map','POSITION_UNCONFIRMED',True,None,False,None),time.monotonic())
+        self.assertIsNone(RiskEvaluator.continuation_evidence(self.node,self.ego))
+        self.assertIsNone(getattr(self.node,'lidar_continuation_stream',None))
+    def test_published_without_continuation_is_still_invalid(self):
+        self.node.fusion_statuses[7]=((100_000_000_000,'map','PUBLISHED',False,None,True,None),time.monotonic())
+        with self.assertRaises((ValueError,TypeError)):RiskEvaluator.continuation_evidence(self.node,self.ego)

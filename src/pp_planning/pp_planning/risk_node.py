@@ -193,7 +193,12 @@ class RiskEvaluator(Node):
                 or cached[0][0]!=stamp_ns(ego) or cached[0][1]!='map'
                 or not(cached[0][3] or cached[0][5])):
             raise ValueError('WAIT_CURRENT_CONTINUATION_STATUS')
-        data=json.loads(cached[0][6])
+        payload=cached[0][6]
+        # A valid explicit legacy hold has no continuation JSON on some
+        # perception ambiguities. Keep its zero-speed response, never restore
+        # measurement quality or authorize motion without the new evidence.
+        if payload is None and cached[0][3]:return None
+        data=json.loads(payload)
         if (data.get('schema')!='troy.lidar-continuation.v1' or data.get('tick')!=ego.tick
                 or data.get('stamp_ns')!=stamp_ns(ego) or data.get('enabled') is not True
                 or data.get('model')!='CURRENT_EXCLUSIVE_LIDAR_WITH_RECENT_TRUSTED_OFFSET'

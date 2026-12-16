@@ -635,3 +635,11 @@ process stream_id from the same Fusion status/tick. A stream change permanently
 invalidates this trial session until safely reinitialized; numeric ID reuse cannot
 clear held risk. A malformed first status cannot establish the binding. Existing
 held memory is retained and the existing input-fault/MRM protection applies.
+
+A same-header explicit legacy WITHHELD status can omit continuation JSON when
+Fusion cannot form partial evidence (for example overlapping boxes). Opted-in
+Risk must retain the ordinary zero-speed observation-hold response in that case;
+it cannot restore quality, clear memory or permit movement. An ordinary PUBLISHED
+status missing the opted-in evidence remains invalid. This fallback preserves the
+existing observation-hold/fault distinction and does not waive stream binding for
+any positive continuation.
