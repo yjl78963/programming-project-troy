@@ -62,6 +62,7 @@ class PreflightTest(unittest.TestCase):
     def test_mean_percentiles_max_and_empty_are_explicit(self):
         self.assertEqual(replay.stats([1.,2.,3.]),dict(count=3,mean=2.,p50=2.,p95=2.9,maximum=3.))
         self.assertIsNone(replay.stats([])['p95'])
+        self.assertEqual(replay.stats([36.8]),dict(count=1,mean=36.8,p50=36.8,p95=36.8,maximum=36.8))
 
 
 class ReplayEvidenceTest(unittest.TestCase):

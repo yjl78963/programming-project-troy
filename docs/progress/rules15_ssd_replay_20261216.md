@@ -31,3 +31,19 @@ cat /home/jaey/pp_notes/rules15_object_replay_20261216/matched_01/batch.json
 ```
 
 먼저 기존 실행이 진행 중인지 확인하고 같은 출력에 재실행하지 않는다. 완료 뒤 같은 입력 S6 비교와 케이스별 요청/정지/held/지연을 요약하고, 필요 검증·문서·관련 변경만 커밋·일반 push·PR8 갱신한다. 원격 SHA=로컬 HEAD를 확인한다. 실제 재출발/완주/충돌 기준은 새 CARLA가 필요하며 미실행을 유지한다.
+
+## 19:30 이후 체크포인트
+
+- 도구/완료 검사 커밋 `30c031ab90bb66b0f26b5ac18fb980ea88a4465c` 일반 push, 실제 ls-remote SHA 일치 확인. PR8 Draft 갱신 완료. 작업본 clean 확인.
+- 최종 Humble 검사 Python558건 + 규칙 core25 PASS. 합성 ROS 기본/규칙 각18 및 부분 pipeline spread/truncated_rule 각16틱 PASS. 소형 결과는 `results/rules15_20261216/ssd_replay`다.
+- rules15 S6의 수정본/PR6/PR5 각각3535틱 재생 완료, 전부 offline gate 실패. PR5/PR6 Fusion 사유 차이0틱, 속도/target 차이1틱은 초기화 tick212723(s=0)에 있다. 실패 구간 전체 정책 회귀 판정과 초기화 순서 차이는 분리한다. 전체 rule 재계산은 여전히 미실행이다.
+- 원본 S6 최초 실패213306은13×29px 박스, 지지 깊이28.4196m/조건부 지면 광선33.8334m(잔차5.4138m). 근거리 도로점 z 중앙값 .004704m. 평가기록 ground_truth_json은 빈 배열이고 RGB는 도로변 작은 구조물 부근이다. 이는 평가/원인 분석이며 온라인 제외 근거로 사용하지 않았다.
+- 기존 배치 세션58064가 후속 S2→버스→아이→소품 재생을 계속한다. `matched_01.log`, case별 summary와 `batch.json`을 먼저 확인한다. 중복 실행 금지.
+
+## 최종 재생 체크포인트 (20:30 이후)
+
+기존 세션58064는 종료했다. rules15 필수 실패6종은 수정본/PR6 모두 원본 재생 완료하였고 수정본 이동요청0으로 실패다. lap_props 수정본1904틱 완료, PR6는1904틱 입력 후 최종 원본 hash 확인 중 경로 소실로 실패했다. rules13 추가 비교는 노드 실행 전 원본 접근 실패/errno5로 중단했다. 01/02/03 출력은 모두 보존한다. 예약 실행 실패 원인은 대기 timeout이 아니라 SSD 원본 경로 소실이었다. 이후 재시도03에서 errno5를 확인했다. 현재 재생 잔여 프로세스 없음.
+
+추가 통계 수정: 1표본 p50/p95가0이 되던 경계 오류를 수정하고 재생기14검사 PASS. 기존 raw JSON은 보존하고 original_results.json에 그 singleton 오류를 명시했다. 노드 소스는 바뀌지 않았고 모든 수정본 재생의 소스 해시가 최종 노드 소스와 같음을 확인했다.
+
+다음 첫 명령: `lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS`로 SSD를 확인한다. errno5가 해결되기 전 대형 읽기를 반복하지 않는다. SSD 재연결/읽기 안정성 확인 뒤 새 output 경로에서 rules13 S6와 lap_props의 미완료 비교만 재개한다. 원래6종 장기정지를 해결하려면 C 해제의 검증된 위치/대응·통로 관측 근거 구현이 필요하다. 전체 rule 입력 보강·새 CARLA·50ms 목표는 여전히 미검증이다. 상세 명령과 각 phase의 input_plan은 Linux 결과 경로에 있다.

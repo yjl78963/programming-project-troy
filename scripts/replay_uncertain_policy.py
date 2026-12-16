@@ -38,6 +38,7 @@ def stats(values):
     values=sorted(values)
     def percentile(q):
         x=(len(values)-1)*q;i=int(x);j=min(i+1,len(values)-1)
+        if i==j:return values[i]
         return values[i]*(j-x)+values[j]*(x-i)
     return dict(count=len(values),mean=sum(values)/len(values),p50=percentile(.5),
                 p95=percentile(.95),maximum=values[-1])
