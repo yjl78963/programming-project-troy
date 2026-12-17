@@ -37,7 +37,7 @@ SCENARIOS = {
     '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus_zonelite.yaml'),
     '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_demo_zone.yaml'),
     '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked_zone.yaml'),
-    'van': ('child behind a van stopped at the kerb (presentation S5, experiment s6_van)', 's6_van.yaml'),
+    'van': ('child behind a van stopped at the kerb (presentation S5; s6_van + far sidewalk + dressing)', 's5_van_demo.yaml'),
     's4': ('presentation S4: demo 1 at night in heavy rain', 's4_night_rain_demo.yaml'),
     's4n': ('presentation S4: demo 1 at night', 's4_night_demo.yaml'),
     's4r': ('presentation S4: demo 1 in heavy daytime rain', 's4_rain_demo.yaml'),
