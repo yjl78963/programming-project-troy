@@ -50,7 +50,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
               school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=2.78,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
-              stale_gate_wait=0.5, stale_release_m=8.0, stale_release_speed=13.89,
+              stale_gate_wait=0.5, stale_gate_crawl=1.0, stale_gate_crawl_m=2.0, stale_release_m=8.0, stale_release_speed=13.89,
               no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance), and for a visible person the base holds until it walks away
@@ -98,6 +98,10 @@ def make_class(base):
             # vehicle's front is stale_gate_wait (0.5 s demo 12/17; 3 s on 12/16); after stale_release_m of restart
             # with nobody visible, drop the 10 km/h restart cap
             self.st_gate_wait = float(p('stale_gate_wait'))
+            # > 0: no stop at the vehicle front, slow to this speed until stale_gate_crawl_m past it
+            # (the 12/17 "crawl blocked the child" runs had the experiment child standing in the road
+            # anyway; s5_van_demo walks it to the sidewalk). 0: stop and look stale_gate_wait s.
+            self.st_gate_crawl, self.st_gate_crawl_m = float(p('stale_gate_crawl')), float(p('stale_gate_crawl_m'))
             self.st_release_m, self.st_release = float(p('stale_release_m')), float(p('stale_release_speed'))
             self._st_released, self._st_at_gate = False, False
             self._st_since, self._st_state = None, None
@@ -346,7 +350,18 @@ def make_class(base):
             front = ego.route_s+self.rule.front
             for a0, a1, side in self._sp_all:
                 key = (round(a0), side)
-                if key in self._st_gates or front > a1+0.3 or a0 > front+self.st_clear:
+                if key in self._st_gates or a0 > front+self.st_clear:
+                    continue
+                if self.st_gate_crawl > 0:
+                    if front > a1+self.st_gate_crawl_m:
+                        self._st_gates.add(key)
+                        self.get_logger().info(f'stale restart: crawled past the stationary vehicle front '
+                                               f's={a1:.1f} at {self.st_gate_crawl:.1f} m/s, go on (ego s={ego.route_s:.1f})')
+                        continue
+                    d = a1-0.3-front
+                    v = min(v, max(self.st_gate_crawl, math.sqrt(self.st_gate_crawl**2+2.0*self.rule.decel*max(0.0, d-0.5))))
+                    continue
+                if front > a1+0.3:
                     continue
                 d = a1-0.3-front
                 if d <= 0.5 and started and ego.speed < 0.1:
