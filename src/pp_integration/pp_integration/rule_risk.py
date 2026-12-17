@@ -51,7 +51,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=2.78,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
               stale_gate_wait=0.5, stale_gate_crawl=2.0, stale_gate_crawl_m=2.0, stale_release_m=8.0, stale_release_speed=13.89,
-              no_result_stop=True, no_result_ticks=5)
+              no_result_stop=True, no_result_ticks=5, pass_hold=True, pass_hold_ticks=20)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance), and for a visible person the base holds until it walks away
 # (PEDESTRIAN_YIELD, INTENT_UNKNOWN): a child that crossed and then stood still in the next lane
@@ -111,6 +111,13 @@ def make_class(base):
             # grace (10 ticks) runs out and latches INPUT_MISSING_LATCH for good (s6_van, lap_kids 12/16)
             self.no_result_stop, self.no_result_ticks = bool(p('no_result_stop')), int(p('no_result_ticks'))
             self._misses = 0
+            # 12/17 lap: beside the stopped bus (school pass, 10 km/h) the base withheld a tick every
+            # ~15 ticks (WAIT_OBJECTS) and each no-result stop request stopped the car: stop-go 4 times,
+            # ~10 s. While passing a confirmed stationary vehicle, a withheld tick keeps the last base
+            # speed (at most school_pass_speed) for up to pass_hold_ticks after the last base result,
+            # and only on an empty LiDAR corridor (same check as the restart); otherwise the stop as before.
+            self.pass_hold, self.pass_hold_ticks = bool(p('pass_hold')), int(p('pass_hold_ticks'))
+            self._base_last, self._substitute = None, False
             path = os.path.expanduser(str(p('rule_scenario')))
             stops, doc = [], {}
             if path:
@@ -176,6 +183,8 @@ def make_class(base):
 
             def ruled(msg):
                 ego = self._rule_ego.pop(msg.tick, None)
+                if not self._substitute:
+                    self._base_last = (msg.tick, float(msg.speed))
                 if ego is not None:
                     if self._boost_arm is not None:
                         if not self._boost_on and ego.route_s >= self._boost_arm and abs(ego.speed) < 0.1:
@@ -417,19 +426,42 @@ def make_class(base):
             # Same while the car stands still (a stop request then changes nothing on the road): the
             # supervisor waited up to its reply timeout every withheld tick, so CARLA stalled while
             # the s6_van child left the camera view (dorm 12/17 "lag").
-            need = 1 if self._st_state is not None or abs(ego.speed) < 0.1 else self.no_result_ticks
+            why = str(getattr(self, '_tick_reason', None) or getattr(self, 'wait_reason', None) or 'DEADLINE')
+            hold = self._pass_hold(ego, why)
+            need = 1 if hold or self._st_state is not None or abs(ego.speed) < 0.1 else self.no_result_ticks
             if self._misses < need:
                 return
             from pp_msgs.msg import SpeedRequest
-            why = str(getattr(self, '_tick_reason', None) or getattr(self, 'wait_reason', None) or 'DEADLINE')
             req = SpeedRequest()
             req.header, req.tick, req.source = ego.header, ego.tick, 'risk'
-            req.speed, req.emergency = 0.0, False
-            req.reason = f'RULE_RISK_NO_RESULT {why[:60]}'
-            if self._misses == need:
+            req.speed, req.emergency = float(hold or 0.0), False
+            req.reason = f'RULE_PASS_HOLD {why[:60]}' if hold else f'RULE_RISK_NO_RESULT {why[:60]}'
+            if hold:
+                self.get_logger().info(f'no risk result ({why[:60]}) beside a stationary vehicle at ego '
+                                       f's={ego.route_s:.1f}, LiDAR corridor clear: keep {hold:.2f} m/s',
+                                       throttle_duration_sec=1.0)
+            elif self._misses == need:
                 self.get_logger().info(f'no risk result for {self._misses} ticks ({why[:60]}) at ego '
                                        f's={ego.route_s:.1f}: stop request instead of a supervisor latch')
-            self.request_pub.publish(req)
+            self._substitute = True
+            try:
+                self.request_pub.publish(req)
+            finally:
+                self._substitute = False
+
+        def _pass_hold(self, ego, why):
+            """Speed to keep on a withheld tick while passing a confirmed stationary vehicle, or None."""
+            if not (self.pass_hold and self.school_pass and self.lane_obstacle) or 'WAIT_OBJECTS' not in why:
+                return None
+            last = self._base_last
+            if last is None or last[1] <= 0.05 or not 0 <= ego.tick-last[0] <= self.pass_hold_ticks:
+                return None
+            front = ego.route_s+self.rule.front
+            if not any(a0-5.0 <= front <= a1+self.sp_after for a0, a1, _ in self._sp_all):
+                return None
+            if not self._corridor_clear(ego):
+                return None
+            return min(last[1], self.sp_speed)
 
         def _corridor_clear(self, ego):
             if self.lo.last is None:
