@@ -59,4 +59,4 @@ school_dressing:
 # Demo S6 (12/17): after the car has stopped again at/after s 54 (the second child, ~55.0 on the dorm
 # runs), the occlusion creep past the van runs at 2 m/s instead of 1 (rule_risk demo_creep_boost).
 # Before that it stays 1 m/s, or the car passes the crossing line before the second child steps in.
-demo_creep_boost: {arm_s: 54.0, speed: 2.0}
+demo_creep_boost: {arm_s: 54.0, speed: 2.78}   # 10 km/h after the second child (12/17)

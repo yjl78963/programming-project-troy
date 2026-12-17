@@ -182,7 +182,10 @@ def make_class(base):
                             self._boost_on = True
                             self.get_logger().info(f'demo creep boost armed at ego s={ego.route_s:.1f}: '
                                                    f'occlusion creep -> {self._boost_speed:.2f} m/s')
-                        if (self._boost_on and 'OCCLUSION_CREEP_BOUND' in msg.reason
+                        # all the creep-phase bounds: boosting only CREEP_BOUND left ENVELOPE_TOLERANCE
+                        # at 1 m/s every ~20 ticks and the car jerked 1 <-> 2 m/s (dorm 12/17)
+                        if (self._boost_on and any(k in msg.reason for k in (
+                                'OCCLUSION_CREEP_BOUND', 'OCCLUSION_ENVELOPE_TOLERANCE', 'OCCLUSION_PREVIEW_BOUND'))
                                 and 0.05 < msg.speed < self._boost_speed):
                             msg.speed = self._boost_speed
                     if self.stale_restart and self.lane_obstacle:
