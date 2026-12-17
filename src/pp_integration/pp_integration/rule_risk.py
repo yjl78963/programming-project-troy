@@ -50,6 +50,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
               school_pass_after=3.0, stale_restart=True, stale_wait=3.0, stale_creep=1.4,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
+              stale_look_speed=1.0, stale_look_m=2.0, stale_release_m=15.0, stale_release_speed=13.89,
               no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance), and for a visible person the base holds until it walks away
@@ -93,6 +94,11 @@ def make_class(base):
             self.st_creep, self.st_speed = float(p('stale_creep')), float(p('stale_speed'))
             self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
             self.st_half = float(p('stale_half'))
+            # 12/17 demo: crawl past a stationary vehicle's front (no 3 s stop), and after
+            # stale_release_m of restart with nobody visible, drop the 10 km/h restart cap
+            self.st_look, self.st_look_m = float(p('stale_look_speed')), float(p('stale_look_m'))
+            self.st_release_m, self.st_release = float(p('stale_release_m')), float(p('stale_release_speed'))
+            self._st_looking, self._st_released = set(), False
             self._st_since, self._st_state = None, None
             self._st_gates = set()   # stationary vehicles whose front the creep has looked past
             # no request from the base for no_result_ticks ticks in a row (fusion withheld every
@@ -295,7 +301,7 @@ def make_class(base):
                 if self._st_state is not None:
                     self.get_logger().info(f'stale restart: base request {msg.speed:.2f} m/s '
                                            f'({msg.reason[:60]}) at ego s={ego.route_s:.1f}, done')
-                self._st_since, self._st_state = None, None
+                self._st_since, self._st_state, self._st_released = None, None, False
                 return
             if self._st_state is None and ego.speed > 0.1:
                 self._st_since = None
@@ -304,7 +310,7 @@ def make_class(base):
             if not clear:              # the wait restarts: stale_wait s of continuously clear corridor
                 if self._st_state is not None:
                     self.get_logger().info(f'stale restart: corridor not clear at ego s={ego.route_s:.1f}, stop ({getattr(self, "_st_block", "")})')
-                self._st_state, self._st_since = None, t
+                self._st_state, self._st_since, self._st_released = None, t, False
                 return
             if self._st_state is None:
                 if self._st_since is None:
@@ -318,28 +324,43 @@ def make_class(base):
                                        f'-> creep {self.st_creep:.2f} m/s (ego s={ego.route_s:.1f})')
             else:
                 started = False
-            v = self.st_creep if ego.route_s-self._st_state < self.st_creep_m else self.st_speed
+            moved = ego.route_s-self._st_state
+            v = self.st_creep if moved < self.st_creep_m else self.st_speed
+            # Nobody visible (the base holds a lost/unplaced track, not a seen person: no
+            # PEDESTRIAN_YIELD / INTENT_UNKNOWN) and stale_release_m driven on an empty corridor:
+            # back to the normal limits (zone, school pass and rule caps still apply), not 10 km/h to
+            # the end of the route (S4 night rain 12/17: the child was never seen again).
+            visible = any(k in msg.reason for k in ('PEDESTRIAN_YIELD', 'INTENT_UNKNOWN'))
+            if moved >= self.st_release_m and not visible:
+                v = self.st_release
+                if not self._st_released:
+                    self._st_released = True
+                    self.get_logger().info(f'stale restart: {moved:.1f} m on an empty corridor, nobody '
+                                           f'visible -> restart cap released (ego s={ego.route_s:.1f})')
             # A child hidden by a stationary vehicle beside the lane steps out at its front end
-            # (s6_van 12/16: the creep crossed that line before the child came out and stood in its
-            # way). Stop just before the vehicle's front, look past it (stale_wait s of clear
-            # corridor and front strip while standing there), then go on.
+            # (s6_van 12/16: the 1.4 m/s creep crossed that line before the child came out and stood
+            # in its way). Slow to stale_look_speed at the vehicle's front and crawl stale_look_m past
+            # it: the corridor check above covers the strip past the front (stop on any return
+            # there). 12/17: crawl instead of the 3 s stop at the front (looked like a second stop).
             front = ego.route_s+self.rule.front
             for a0, a1, side in self._sp_all:
                 key = (round(a0), side)
-                if key in self._st_gates or front > a1+0.3 or a0 > front+self.st_clear:
+                if key in self._st_gates or a0 > front+self.st_clear:
+                    continue
+                if front > a1+self.st_look_m:
+                    self._st_gates.add(key)
+                    self.get_logger().info(f'stale restart: crawled past the stationary vehicle front '
+                                           f's={a1:.1f}, go on (ego s={ego.route_s:.1f})')
                     continue
                 d = a1-0.3-front
-                if d <= 0.5 and started and ego.speed < 0.1:
-                    self._st_gates.add(key)
-                    self.get_logger().info(f'stale restart: looked past the stationary vehicle front '
-                                           f's={a1:.1f} for {self.st_wait:.1f} s, go on (ego s={ego.route_s:.1f})')
-                    continue
                 if d <= 0.5:
-                    self.get_logger().info(f'stale restart: at the stationary vehicle front s={a1:.1f}, '
-                                           f'stop and look (ego s={ego.route_s:.1f})')
-                    self._st_state, self._st_since = None, None
-                    return
-                v = min(v, max(0.4, math.sqrt(2.0*self.rule.decel*(d-0.5))))
+                    if key not in self._st_looking:
+                        self._st_looking.add(key)
+                        self.get_logger().info(f'stale restart: at the stationary vehicle front s={a1:.1f}, '
+                                               f'crawl {self.st_look:.1f} m/s past it (ego s={ego.route_s:.1f})')
+                    v = min(v, self.st_look)
+                else:
+                    v = min(v, max(self.st_look, math.sqrt(2.0*self.rule.decel*(d-0.5))))
             msg.speed, msg.emergency = float(v), False
             msg.reason = f'RULE_STALE_HOLD_CREEP; {msg.reason}'
 
