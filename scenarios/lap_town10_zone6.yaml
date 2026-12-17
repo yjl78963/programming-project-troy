@@ -39,11 +39,11 @@ route:
   step: 2.0
 
 zones:
-  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 375.0, speed_limit: 8.33}
+  - {type: SCHOOL_ZONE, s_start: 3.0, s_end: 375.0, speed_limit: 8.33}   # 12/17: from just ahead of the start (was 10: 30 km/h target before the red paint)
 
 rule_stops:
-  - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
-  - {kind: CROSSWALK, s: 188.0, dwell: 2.0}
+  - {kind: CROSSWALK, s: 166.7, dwell: 0.5}
+  - {kind: CROSSWALK, s: 188.0, dwell: 0.5}
 
 lane_change:
   enabled: true
@@ -107,7 +107,7 @@ school_dressing:
   # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 0: the v6 marks
   # read upside down from the ego at 180 (rules14 preview s020), unlike the old red patch
   zone_marking:
-    s_start: 10.0
+    s_start: 3.0
     s_end: 375.0
     entry_len: 30.0
     crosswalks: [166.7, 188.0]

@@ -1,0 +1,49 @@
+# S2: parked vehicle on the shoulder, child pedestrian hidden past its front end darts out.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+# S3 (occlusion, no pedestrian): copy this file and set pedestrian.enabled: false
+id: S2
+road_env: R3              # Town10 road 7 lane -2: 2 lanes each way, shoulder on the right
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+max_ticks: 1200            # 60 s of simulation: stop if the ego gets stuck (11/05 R1)
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  s: 55.0
+  lane_intrusion: 0.3
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 8.0
+  speed: 2.0
+  cross_distance: 14.0   # demo copy (12/17): crosses to the far sidewalk instead of standing in the next lane (experiment YAML: 7.0)
+
+# Demo copy (Kim Jaewon 12/17): the experiment scenario s2_parked_crossing.yaml unchanged, plus the school-zone
+# dressing of the same street as lap_town10_zone6 (same spawn 10, s 0-100). Only flat paint and two
+# boards before s 30: no fence/bollard/planter at the kerb (the child crosses there), nothing near
+# the occluder (s 46-70). Dressing spawns after the scenario actors, so a blocked spot is skipped.
+school_dressing:
+  props:
+    - {blueprint: static.prop.schoolzoneboard, s: 10.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+  zone_marking:
+    s_start: 10.0
+    s_end: 98.0   # "end" paint at s_end-8 = school-zone end (12/17)
+    entry_len: 30.0
+    crosswalks: []
+    speed_circle_every: 0
+    paint_yaw: 0.0
+  children: []

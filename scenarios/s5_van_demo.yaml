@@ -1,0 +1,61 @@
+# Demo copy (Kim Jaewon 12/17), presentation S5: s6_van.yaml with the child crossing on to the far
+# sidewalk (the experiment child stops in the road after 9 m and stood there, so the car never went
+# on) and the school-zone dressing of demo 1 (same street, spawn 10). Experiment YAML unchanged.
+# Child start: 4.79 m right of the inner (ego) lane = 1.29 m right of the outer-lane centre; demo 1
+# (s2_parked_crossing_zone, 3.74 m right of the outer lane, 14 m) ends 10.26 m left of it, so 11.6 m
+# here ends at the same spot.
+# S6 (van): control condition for S6 bus, same vehicle as S2. The occluder is stopped in the outer
+# lane (bus stop / delivery stop); the ego drives in the inner lane (route.lane_shift: 1), the child steps out past its front end and crosses
+# the outer lane into the ego lane. Same road, zone and occluder front position as S2.
+# The child walks one lane further than in S2, so the trigger distance is larger to keep the same
+# conflict timing as S2 d8m at 8.33 m/s.
+# S2: ~2.8 m to the ego path; here van 1.99 m wide -> child starts 4.8 m right of the ego lane center.
+# Distances are route distances s (m) from the route start. Speeds in m/s.
+id: S6
+variant: van              # bag name: YYYYMMDD_S6_van_<cond>_seed1
+road_env: R3              # Town10 road 7: 2 lanes each way; ego in the inner lane, occluder in the outer lane
+town: Town10HD_Opt
+seed: 1
+settle_ticks: 20
+
+route:
+  start_spawn_index: 10   # straight ~100 m (scripts/list_spawn_points.py)
+  lane_shift: 1           # inner lane (one lane left of the S2 lane)
+  length: 100.0
+  step: 2.0
+
+zones:
+  - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 90.0, speed_limit: 8.33}
+
+occluder:
+  blueprint: vehicle.mercedes.sprinter
+  front_s: 58.0           # front end; same crossing line as S2 (S2 log: "front s=..."; adjust if it differs)
+  placement: right_lane   # centered in the outer lane
+  physics: true
+  spawn_dz: 0.3
+
+pedestrian:
+  enabled: true
+  blueprint: child
+  ahead_of_occluder: 0.6
+  side_gap: 0.3
+  trigger_distance: 12.0  # see header
+  speed: 2.0
+  cross_distance: 11.6    # demo copy: to the far sidewalk, same end spot as demo 1 (experiment: 9.0)
+
+# Demo copy (Kim Jaewon 12/17): the experiment scenario s6_van.yaml unchanged, plus the school-zone
+# dressing of the same street as lap_town10_zone6 (same spawn 10, s 0-100). Only flat paint and two
+# boards before s 30: no fence/bollard/planter at the kerb (the child crosses there), nothing near
+# the occluder (s 46-70). Dressing spawns after the scenario actors, so a blocked spot is skipped.
+school_dressing:
+  props:
+    - {blueprint: static.prop.schoolzoneboard, s: 10.0, side: right, at: kerb, yaw: 180, ground: true}
+    - {blueprint: static.prop.schoolzonespeedwarnboard, s: 25.0, side: right, at: kerb, yaw: 180, ground: true}
+  zone_marking:
+    s_start: 10.0
+    s_end: 98.0   # "end" paint at s_end-8 = school-zone end (12/17)
+    entry_len: 30.0
+    crosswalks: []
+    speed_circle_every: 0
+    paint_yaw: 0.0
+  children: []

@@ -61,6 +61,45 @@ class LaneObstacle:
             return 0, 0.0, 0.0
         return int(m.sum()), float(np.ptp(s[m])), float(np.ptp(lat[m]))
 
+    def side_vehicles(self, s0, s1, lat_min=1.4, lat_max=4.5, low=(0.5, 1.5), top=(2.2, 3.4),
+                      min_low_len=2.0, max_low_len=14.0, min_top=5, min_top_len=1.0):
+        """Vehicles standing beside the ego lane in the last frame (school-zone pass, 12/16):
+        on one side, |lateral| in [lat_min, lat_max], a run of 1 m route-s cells with body returns
+        (`low` m high) at least `min_low_len` m long (a car body; a pole, trunk or pedestrian is
+        thinner) and at least `min_top` returns `top` m high spread over `min_top_len` m (a van, truck
+        or bus roof; a 2 m fence or a planter has none). Returns [(s_min, s_max, side, n_top)]."""
+        if self.last is None:
+            return []
+        s, lat, h = self.last
+        out = []
+        for side in (-1.0, 1.0):
+            a = lat*side
+            m = (s >= s0) & (s <= s1) & (a >= lat_min) & (a <= lat_max)
+            lo = m & (h >= low[0]) & (h <= low[1])
+            hi = m & (h >= top[0]) & (h <= top[1])
+            if lo.sum() < 4:
+                continue
+            cells = np.floor(s[lo]).astype(int)
+            uc, cnt = np.unique(cells, return_counts=True)
+            uc = uc[cnt >= 2]
+            if not len(uc):
+                continue
+            runs, start = [], uc[0]
+            for a0, a1 in zip(uc[:-1], uc[1:]):
+                if a1-a0 > 2:                    # allow one empty cell inside a body
+                    runs.append((start, a0))
+                    start = a1
+            runs.append((start, uc[-1]))
+            for c0, c1 in runs:
+                r = lo & (s >= c0) & (s < c1+1)
+                ls0, ls1 = float(s[r].min()), float(s[r].max())
+                if not (min_low_len <= ls1-ls0 <= max_low_len):
+                    continue
+                t = hi & (s >= ls0-0.5) & (s <= ls1+0.5)
+                if t.sum() >= min_top and np.ptp(s[t]) >= min_top_len:
+                    out.append((ls0, ls1, side, int(t.sum())))
+        return out
+
     def reset(self):
         self.history = []
 
@@ -77,6 +116,7 @@ class LaneObstacle:
         p = p[keep]
         found = None
         self.last = None
+        self.processed = getattr(self, 'processed', 0)+1   # frames seen (last None after one = nothing 0.3-5 m high ahead)
         if len(p):
             world = p @ quat_to_rot(*ego_quat).T + np.asarray(ego_xyz, dtype=float)
             h = world[:, 2]-ego_xyz[2]

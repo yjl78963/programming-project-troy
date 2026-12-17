@@ -29,14 +29,18 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SCENARIOS = {
-    '1': ('child crossing from behind a parked van (yield, restart)', 's2_parked_crossing.yaml'),
-    '2': ('passing a parked van, nobody comes out (occlusion creep)', 's3_occlusion_only.yaml'),
-    '3': ('school-zone entry: 30 km/h sign + map zone', 's3_sign_school_entry.yaml'),
-    '4': ('camera failure while driving (safe stop)', 's2_f1_camera_drop.yaml'),
-    '5': ('unsignalled crosswalk in a school zone: stop, then go', 's5_crosswalk_stop.yaml'),
-    '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus.yaml'),
-    '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_final_restart.yaml'),
-    '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked.yaml'),
+    '1': ('child crossing from behind a parked van (yield, restart)', 's2_parked_crossing_zone.yaml'),
+    '2': ('passing a parked van, nobody comes out (occlusion creep)', 's3_occlusion_only_zone.yaml'),
+    '3': ('school-zone entry: 30 km/h sign + map zone', 's3_sign_school_entry_zone.yaml'),
+    '4': ('camera failure while driving (safe stop)', 's2_f1_camera_drop_zone.yaml'),
+    '5': ('unsignalled crosswalk in a school zone: stop, then go', 's5_crosswalk_stop_zone.yaml'),
+    '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus_zonelite.yaml'),
+    '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_demo_zone.yaml'),
+    '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked_zone.yaml'),
+    'van': ('child behind a van stopped at the kerb (presentation S5; s6_van + far sidewalk + dressing)', 's5_van_demo.yaml'),
+    's4': ('presentation S4: demo 1 at night in heavy rain', 's4_night_rain_demo.yaml'),
+    's4n': ('presentation S4: demo 1 at night', 's4_night_demo.yaml'),
+    's4r': ('presentation S4: demo 1 in heavy daytime rain', 's4_rain_demo.yaml'),
     'lap': ('one lap of Town10: lane change, 2 crosswalks, school bus',
             'lap_town10.yaml'),
     'lap_school': ('the same lap dressed as a school street (props, children on the sidewalk)',
@@ -49,6 +53,8 @@ SCENARIOS = {
                      'lap_town10_zone_red.yaml'),
     'lap_zone6': ('lap with the full school-zone package v6 (red lanes, road marks, boards)',
                   'lap_town10_zone6.yaml'),
+    'lap_zone50': ('lap_zone6 with a 50 km/h road first: school zone (and red paint) from s 110',
+                   'lap_town10_zone50.yaml'),
 }
 ORDER = ['1', '2', '4', '5', '6', '7', '8', '3']   # Town10 first, the Town01 sign scenario last
 
@@ -60,11 +66,32 @@ def load_collector():
     return module
 
 
+def creep_speed(scenario, a):
+    """Occlusion creep speed (m/s). 2.0 in the demo scenes (experiments: 1.0; the 1 m/s creep past the van
+    after the child took ~11 s in demo S2/S6, 12/17; 2.0 = the restart pass speed past a vehicle front), except on the lap routes without people
+    (lap, lap_zone*; not lap_school / lap_kids): there the car passes the stopped school bus / the van at the school-bus pass
+    speed (10 km/h, the legal 'slow') instead of crawling at 3.6 km/h (12/17 lab rehearsal)."""
+    if a.creep_speed is not None:
+        return a.creep_speed
+    name = Path(scenario).name
+    no_people = name.startswith('lap_') and not any(k in name for k in ('school', 'kids'))
+    if 'consecutive' in name:
+        # demo S6: the second child steps in only after the first one has crossed (7 s) and only while
+        # the ego front is still before the crossing line; at 2.0 m/s the car was past it first and the
+        # second child never came (dorm 12/17). 1.0 as in the experiments.
+        return 1.0
+    if name.startswith('s4_') and name.endswith('_demo.yaml'):
+        # demo S4 (night/rain): the 2 m/s creep after the child ran 52.7 -> 64 m (~6 s) to the zone end;
+        # 2.78 (10 km/h, the restart and school-pass speed) there (dorm 12/17)
+        return 2.78
+    return 2.78 if no_people else 2.0
+
+
 def launch_command(collector, scenario, a):
     args = collector.parser().parse_args([
         '--case', 'custom', '--scenario', str(scenario), '--method', a.method,
         '--output', '/tmp/demo_unused', '--carla-root', str(a.carla_root),
-        '--realtime-rate', str(a.rate), '--half', a.half])
+        '--realtime-rate', str(a.rate), '--half', a.half, '--creep-speed', str(creep_speed(scenario, a))])
     _, _, launch, _ = collector.commands(args)
     launch = list(launch)
     i = [k for k, x in enumerate(launch) if x.endswith('presentation_trial.launch.py')][0]
@@ -149,6 +176,8 @@ def main():
     p.add_argument('--no-rules', action='store_true', help='presentation_trial as delivered')
     p.add_argument('--carla-root', type=Path, default=Path.home()/'carla')
     p.add_argument('--no-restart', dest='restart', action='store_false')
+    p.add_argument('--creep-speed', type=float, default=None,
+                   help='occlusion creep m/s (default 2.78 on lap routes, 1.0 elsewhere)')
     a = p.parse_args()
     if a.which == 'list':
         for k in sorted(SCENARIOS):

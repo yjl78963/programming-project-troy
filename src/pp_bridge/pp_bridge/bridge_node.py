@@ -740,12 +740,14 @@ class CarlaBridge(Node):
                 self.pub_info.publish(self.camera_info)
             if 'lidar' in got and not self._dropped('lidar_top'):
                 self.pub_lidar.publish(self._lidar_msg(got['lidar'], stamp))
-            actors = self._scene_actors()
-            segs, matched = self._visibility(got['inst'], actors) if 'inst' in got else (None, None)
-
+            # ego state + TF right after the sensors: the detector, zone and fusion wait for the
+            # tick in /ego/state, so publishing it after the ground-truth visibility work below
+            # (evaluation only) added that time to the whole perception->control latency (12/16).
             self.tf_br.sendTransform(make_tf(stamp, 'map', 'base_link', loc_to_ros(tf.location),
                                              euler_to_quat(*rot_to_ros(tf.rotation))))
             self.pub_state.publish(self._ego_state(stamp, frame, tf))
+            actors = self._scene_actors()
+            segs, matched = self._visibility(got['inst'], actors) if 'inst' in got else (None, None)
             self.pub_gt.publish(self._gt_actors(stamp, frame, actors, matched))
             if segs is not None:
                 self.pub_seg.publish(self._segments_msg(stamp, frame, segs))
