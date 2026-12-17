@@ -112,9 +112,17 @@ def make_class(base):
             self.no_result_stop, self.no_result_ticks = bool(p('no_result_stop')), int(p('no_result_ticks'))
             self._misses = 0
             path = os.path.expanduser(str(p('rule_scenario')))
-            stops = []
+            stops, doc = [], {}
             if path:
-                stops = (yaml.safe_load(open(path)) or {}).get('rule_stops') or []
+                doc = yaml.safe_load(open(path)) or {}
+                stops = doc.get('rule_stops') or []
+            # demo S6 only (scenario key demo_creep_boost: {arm_s, speed}): the scene keeps the 1 m/s
+            # occlusion creep so the second child still comes; once the car has stopped again at or
+            # after arm_s (the second child), the occlusion creep runs at speed instead (12/17)
+            boost = doc.get('demo_creep_boost') or {}
+            self._boost_arm = float(boost['arm_s']) if boost else None
+            self._boost_speed = float(boost.get('speed', 0.0)) if boost else 0.0
+            self._boost_on = False
             for item in stops:
                 self.rule.add_static(str(item['kind']), float(item['s']),
                                      float(item.get('dwell', p('crosswalk_dwell'))),
@@ -169,6 +177,14 @@ def make_class(base):
             def ruled(msg):
                 ego = self._rule_ego.pop(msg.tick, None)
                 if ego is not None:
+                    if self._boost_arm is not None:
+                        if not self._boost_on and ego.route_s >= self._boost_arm and abs(ego.speed) < 0.1:
+                            self._boost_on = True
+                            self.get_logger().info(f'demo creep boost armed at ego s={ego.route_s:.1f}: '
+                                                   f'occlusion creep -> {self._boost_speed:.2f} m/s')
+                        if (self._boost_on and 'OCCLUSION_CREEP_BOUND' in msg.reason
+                                and 0.05 < msg.speed < self._boost_speed):
+                            msg.speed = self._boost_speed
                     if self.stale_restart and self.lane_obstacle:
                         self._stale_restart(msg, ego)
                     self._apply_rule(msg, ego)
