@@ -50,7 +50,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
               school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=2.78,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
-              stale_gate_wait=0.5, stale_gate_crawl=1.0, stale_gate_crawl_m=2.0, stale_release_m=8.0, stale_release_speed=13.89,
+              stale_gate_wait=0.5, stale_gate_crawl=2.0, stale_gate_crawl_m=2.0, stale_release_m=8.0, stale_release_speed=13.89,
               no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance), and for a visible person the base holds until it walks away
