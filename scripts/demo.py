@@ -80,6 +80,10 @@ def creep_speed(scenario, a):
         # the ego front is still before the crossing line; at 2.0 m/s the car was past it first and the
         # second child never came (dorm 12/17). 1.0 as in the experiments.
         return 1.0
+    if name.startswith('s4_') and name.endswith('_demo.yaml'):
+        # demo S4 (night/rain): the 2 m/s creep after the child ran 52.7 -> 64 m (~6 s) to the zone end;
+        # 2.78 (10 km/h, the restart and school-pass speed) there (dorm 12/17)
+        return 2.78
     return 2.78 if no_people else 2.0
 
 
