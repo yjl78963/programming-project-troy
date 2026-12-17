@@ -75,6 +75,11 @@ def creep_speed(scenario, a):
         return a.creep_speed
     name = Path(scenario).name
     no_people = name.startswith('lap_') and not any(k in name for k in ('school', 'kids'))
+    if 'consecutive' in name:
+        # demo S6: the second child steps in only after the first one has crossed (7 s) and only while
+        # the ego front is still before the crossing line; at 2.0 m/s the car was past it first and the
+        # second child never came (dorm 12/17). 1.0 as in the experiments.
+        return 1.0
     return 2.78 if no_people else 2.0
 
 
