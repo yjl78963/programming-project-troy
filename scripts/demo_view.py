@@ -113,6 +113,8 @@ class View(QtWidgets.QWidget):
 
 
 def main():
+    import signal
+    signal.signal(signal.SIGINT, signal.SIG_DFL)   # Ctrl+C closes the window (Qt would swallow it)
     rclpy.init()
     node = rclpy.create_node('demo_view')
     app = QtWidgets.QApplication(sys.argv)
