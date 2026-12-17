@@ -47,10 +47,10 @@ zones:
   - {type: GENERAL, s_start: 0.0, s_end: 94.0, speed_limit: 13.89}
   - {type: SCHOOL_ZONE, s_start: 94.0, s_end: 375.0, speed_limit: 8.33}
 
-rule_stops:
-  - {kind: CROSSWALK, s: 163.5, dwell: 0.5}   # 12/17: stop ~3 m before the stripes (s 167.1), visible in the camera
-  - {kind: CROSSWALK, s: 182.5, dwell: 0.5}   # 12/17: likewise (188.0, then 185.0: front still over the stripes)
-  # dwell 0.5 s (was 2): the sim runs at ~0.45x real time on the lab PC, 2 s looked like 5 s
+rule_stops: []
+  # 12/17: no crosswalk stop on this lap. The crosswalks at s 167 / 188 are at a junction with traffic lights
+  # (held green): the school-zone unconditional stop (Road Traffic Act 27(7)) is only for crosswalks without
+  # signals, so the car passes them at the zone speed. The unsignalled-crosswalk stop is demo cw (s5).
 
 lane_change:
   enabled: true
