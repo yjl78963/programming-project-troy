@@ -20,7 +20,7 @@ zones:
   - {type: SCHOOL_ZONE, s_start: 10.0, s_end: 142.9, speed_limit: 8.33}
 
 rule_stops:
-  - {kind: CROSSWALK, s: 107.3, dwell: 2.0}
+  - {kind: CROSSWALK, s: 107.3, dwell: 0.5}
 
 # Demo copy (Kim Jaewon 12/17): s5_crosswalk_stop.yaml unchanged, plus school-zone dressing of this
 # street (spawn 0): red lanes at the entry and around the crosswalk (s 108.3-112.9), road marks,
