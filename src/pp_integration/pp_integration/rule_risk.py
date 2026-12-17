@@ -380,7 +380,10 @@ def make_class(base):
             # request for 3 ticks, three times: a brake each time. Answer at once instead; the
             # request goes through _stale_restart, which keeps the creep only on an empty LiDAR
             # corridor and stops otherwise.
-            need = 1 if self._st_state is not None else self.no_result_ticks
+            # Same while the car stands still (a stop request then changes nothing on the road): the
+            # supervisor waited up to its reply timeout every withheld tick, so CARLA stalled while
+            # the s6_van child left the camera view (dorm 12/17 "lag").
+            need = 1 if self._st_state is not None or abs(ego.speed) < 0.1 else self.no_result_ticks
             if self._misses < need:
                 return
             from pp_msgs.msg import SpeedRequest
