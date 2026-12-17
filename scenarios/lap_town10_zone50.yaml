@@ -1,6 +1,7 @@
 # lap_zone50 (Kim Jaewon 12/17): lap_town10_zone6 with a 50 km/h general road first (s 0-110, the S8 van
-# lane change at s 50 included), the school zone (30 km/h) from the board at s 100 and the red paint from s 110,
-# so the car is at 30 km/h before the paint (12/17 lab: ~32 km/h on the first red tile); fence s 114-156,
+# lane change at s 50 included). The school zone starts at s 100 (board, red paint, start mark); the 30 km/h
+# limit is planned from s 94 so the car's front is at 30 km/h when it reaches the board (12/17 lab: ~32 km/h
+# on the first red tile when both were at the same s); fence s 114-156,
 # to show the 50 -> 30 km/h slow-down on the lap. lap_zone6 itself is unchanged.
 # One lap of Town10 dressed as a school street (Kim Jaewon 12/15): same route and events as
 # lap_town10.yaml, plus props and children on the sidewalk (pp_bridge dressing.py).
@@ -43,8 +44,8 @@ route:
   step: 2.0
 
 zones:
-  - {type: GENERAL, s_start: 0.0, s_end: 100.0, speed_limit: 13.89}
-  - {type: SCHOOL_ZONE, s_start: 100.0, s_end: 375.0, speed_limit: 8.33}
+  - {type: GENERAL, s_start: 0.0, s_end: 94.0, speed_limit: 13.89}
+  - {type: SCHOOL_ZONE, s_start: 94.0, s_end: 375.0, speed_limit: 8.33}
 
 rule_stops:
   - {kind: CROSSWALK, s: 166.7, dwell: 2.0}
@@ -112,7 +113,7 @@ school_dressing:
   # red lanes + painted marks (v6): every driving lane, both directions. paint_yaw 0: the v6 marks
   # read upside down from the ego at 180 (rules14 preview s020), unlike the old red patch
   zone_marking:
-    s_start: 110.0
+    s_start: 100.0
     s_end: 375.0
     entry_len: 30.0
     crosswalks: [166.7, 188.0]
