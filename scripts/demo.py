@@ -67,14 +67,15 @@ def load_collector():
 
 
 def creep_speed(scenario, a):
-    """Occlusion creep speed (m/s). 1.0 as in the experiments, except on the lap routes without people
+    """Occlusion creep speed (m/s). 2.0 in the demo scenes (experiments: 1.0; the 1 m/s creep past the van
+    after the child took ~11 s in demo S2/S6, 12/17; 2.0 = the restart pass speed past a vehicle front), except on the lap routes without people
     (lap, lap_zone*; not lap_school / lap_kids): there the car passes the stopped school bus / the van at the school-bus pass
     speed (10 km/h, the legal 'slow') instead of crawling at 3.6 km/h (12/17 lab rehearsal)."""
     if a.creep_speed is not None:
         return a.creep_speed
     name = Path(scenario).name
     no_people = name.startswith('lap_') and not any(k in name for k in ('school', 'kids'))
-    return 2.78 if no_people else 1.0
+    return 2.78 if no_people else 2.0
 
 
 def launch_command(collector, scenario, a):
