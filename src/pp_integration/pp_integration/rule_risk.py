@@ -375,7 +375,13 @@ def make_class(base):
                 self._misses = 0
                 return
             self._misses += 1
-            if self._misses < self.no_result_ticks:
+            # during a restart creep (stale restart active) the base risk withholding a tick
+            # (WAIT_OBJECTS while passing the van, dorm 12/17) left the supervisor without a risk
+            # request for 3 ticks, three times: a brake each time. Answer at once instead; the
+            # request goes through _stale_restart, which keeps the creep only on an empty LiDAR
+            # corridor and stops otherwise.
+            need = 1 if self._st_state is not None else self.no_result_ticks
+            if self._misses < need:
                 return
             from pp_msgs.msg import SpeedRequest
             why = str(getattr(self, '_tick_reason', None) or getattr(self, 'wait_reason', None) or 'DEADLINE')
@@ -383,7 +389,7 @@ def make_class(base):
             req.header, req.tick, req.source = ego.header, ego.tick, 'risk'
             req.speed, req.emergency = 0.0, False
             req.reason = f'RULE_RISK_NO_RESULT {why[:60]}'
-            if self._misses == self.no_result_ticks:
+            if self._misses == need:
                 self.get_logger().info(f'no risk result for {self._misses} ticks ({why[:60]}) at ego '
                                        f's={ego.route_s:.1f}: stop request instead of a supervisor latch')
             self.request_pub.publish(req)
