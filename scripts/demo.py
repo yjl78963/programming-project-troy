@@ -37,6 +37,7 @@ SCENARIOS = {
     '6': ('stopped school bus: stop, check, pass at 10 km/h', 's6_school_bus_zonelite.yaml'),
     '7': ('two pedestrians one after another (yield, restart, yield)', 's7_consecutive_demo_zone.yaml'),
     '8': ('vehicle blocking the lane: lane change to the left', 's8_lane_blocked_zone.yaml'),
+    'van': ('child behind a van stopped at the kerb (presentation S5, experiment s6_van)', 's6_van.yaml'),
     'lap': ('one lap of Town10: lane change, 2 crosswalks, school bus',
             'lap_town10.yaml'),
     'lap_school': ('the same lap dressed as a school street (props, children on the sidewalk)',
