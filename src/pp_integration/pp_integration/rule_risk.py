@@ -50,7 +50,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
               school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=1.4,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
-              stale_gate_wait=0.5, stale_release_m=8.0, stale_release_speed=13.89,
+              stale_gate_wait=1.0, stale_release_m=8.0, stale_release_speed=13.89,
               no_result_stop=True, no_result_ticks=5)
 # Risk reasons for a stop on a person nobody can see or place any more (the base risk keeps it
 # forever: no positive clearance), and for a visible person the base holds until it walks away
@@ -95,7 +95,7 @@ def make_class(base):
             self.st_creep_m, self.st_clear = float(p('stale_creep_m')), float(p('stale_clear_m'))
             self.st_half = float(p('stale_half'))
             # 12/17 demo: the first wait after a stop is stale_wait (2 s), the look past a stationary
-            # vehicle's front is stale_gate_wait (0.5 s; 3 s on 12/16); after stale_release_m of restart
+            # vehicle's front is stale_gate_wait (1.0 s; 3 s on 12/16); after stale_release_m of restart
             # with nobody visible, drop the 10 km/h restart cap
             self.st_gate_wait = float(p('stale_gate_wait'))
             self.st_release_m, self.st_release = float(p('stale_release_m')), float(p('stale_release_speed'))
