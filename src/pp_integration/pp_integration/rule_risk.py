@@ -48,7 +48,7 @@ PARAMS = dict(rule_scenario='', rule_decel=1.5, rule_stop_margin=0.5, rule_v_sto
               lane_obstacle=True, lane_obstacle_gap=3.0, lane_obstacle_horizon=50.0,
               lane_obstacle_min_length=25.0, lidar_z=2.0, bus_min_top_m=2.9,
               school_pass=True, school_pass_speed=2.78, school_pass_min_top_m=1.6,
-              school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=1.4,
+              school_pass_after=3.0, stale_restart=True, stale_wait=2.0, stale_creep=2.78,
               stale_speed=2.78, stale_creep_m=5.0, stale_clear_m=15.0, stale_half=1.6,
               stale_gate_wait=0.5, stale_release_m=8.0, stale_release_speed=13.89,
               no_result_stop=True, no_result_ticks=5)
